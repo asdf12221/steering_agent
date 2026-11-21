@@ -1,0 +1,5 @@
+model: Qwen/Qwen3-VL-4B-Instruct
+calibration_size: 50
+question_type: object_counting
+vision_layer: 23
+max_frames: 16
