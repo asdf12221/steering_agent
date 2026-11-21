@@ -7,7 +7,7 @@ from tqdm import tqdm
 from transformers import AutoProcessor,Qwen3VLForConditionalGeneration
 
 def num(x):
- m=re.search(r'-?\\d+(?:\\.\\d+)?',str(x).replace(',','')); return float(m.group()) if m else None
+ m=re.search(r'-?\d+(?:\.\d+)?',str(x).replace(',','')); return float(m.group()) if m else None
 
 def metric(rows):
  em=[]; mr=[]; err=[]
