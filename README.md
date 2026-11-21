@@ -1,1 +1,70 @@
-# steering_agent
+# AutoSteer: 50-shot Contrastive Activation Steering
+
+A no-SAE first prototype for task-adapted steering with Qwen3-VL-4B-Instruct on VSI-Bench numeric tasks.
+
+## Fixed 150-example protocol
+- Randomly sample exactly **150** examples from the selected task JSONL using a fixed seed.
+- Use exactly **50** as the steering-construction/calibration pool.
+- Use exactly **100** as the held-out evaluation pool.
+- Internally divide the 50 calibration examples into 40 direction-fit examples and 10 calibration-validation examples for layer/strength selection.
+- After selecting the layer and strength, refit the contrastive direction on all 50 calibration examples.
+- The 100 held-out examples are never used for direction construction, layer selection, strength selection, or any other tuning.
+- Run both baseline and selected CAS policy on the same 100 examples.
+- Since the 150 examples are sampled from the supplied benchmark test split, report this as **test-adapted / calibration-on-test-split evaluation**, not an untouched official benchmark score.
+
+If several questions share a video/scene, prefer the --group-column scene_name option to keep a selected scene entirely in either calibration or held-out evaluation. The script searches for an exact 50-row whole-scene calibration subset; if no exact subset exists in the sampled 150 rows, it stops rather than silently leaking scenes. Without --group-column, the split is row-level and scene overlap is reported in split.json.
+
+## Method
+1. Sample 150 task examples with a reproducible seed.
+2. Run the baseline model on the 50 calibration examples.
+3. For each example, create a positive completion from ground truth and a negative completion from the model's wrong answer. If the baseline is already correct, use a deterministic adjacent numeric foil.
+4. Teacher-force both completions on the same video-question prompt and capture the final assistant-turn hidden state from selected Qwen3-VL language decoder layers.
+5. Compute a CAA-style direction per layer: mean(positive_state - negative_state) over the 40 direction-fit examples.
+6. Search candidate layers and strengths on the internal 10-example calibration-validation subset.
+7. Refit the selected direction using all 50 calibration examples.
+8. Compare baseline and steered performance on the 100 held-out examples.
+
+This MVP uses the final assistant-turn token state because the benchmark's object-counting answer is often a single number. It is a pragmatic contrastive representation, not a claim that the direction isolates reasoning alone; the held-out evaluation is essential.
+
+## Input JSONL
+One record per question:
+    {"id":"q1","video":"videos/scene_001.mp4","question":"How many chairs are visible?","answer":"4","question_type":"object_counting","scene_name":"scene_001"}
+
+Accepted answer field: answer or ground_truth. Accepted video field: video or video_path. Video paths may be absolute or relative to --video-root.
+
+## Install
+    pip install -r requirements.txt
+
+The script uses Decord to sample frames and Qwen3-VL's multimodal processor to build video inputs.
+
+## Run
+    python scripts/run_vsi.py \
+      --data-jsonl /path/to/object_counting.jsonl \
+      --video-root /path/to/vsi/videos \
+      --out runs/vsi_cas \
+      --model Qwen/Qwen3-VL-4B-Instruct \
+      --question-type object_counting \
+      --total-samples 150 \
+      --calibration-size 50 \
+      --search-validation-size 10 \
+      --num-frames 16 \
+      --layers 8 16 24 30 \
+      --strengths 0.05 0.1 0.2 0.4
+
+For scene-disjoint splitting, add:
+    --group-column scene_name
+
+## Outputs
+- split.json (sample IDs, 50/100 counts, scene overlap)
+- calibration_baseline.jsonl
+- contrastive_pairs.jsonl
+- search_results.jsonl
+- contrastive_directions.pt
+- selected_steering.pt
+- policy.json
+- heldout_baseline.jsonl (100 predictions)
+- heldout_steered.jsonl (100 predictions)
+- metrics.json
+
+## Scope and next steps
+This is the first static task-level CAS baseline, not yet an instance-level dynamic controller. The next milestone is a lightweight probe/bandit that selects whether to steer and which candidate layer/direction to use based on each input's hidden state. No SAE training or SAE checkpoint is required.
