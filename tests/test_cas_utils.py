@@ -5,6 +5,7 @@ from scripts.run_vsi import (
     compute_metrics,
     make_negative_answer,
     parse_number,
+    sample_experiment_rows,
 )
 
 
@@ -31,6 +32,25 @@ def test_metrics_match_exact_and_mra():
     assert result["n"] == 2
     assert result["exact_match"] == 0.5
     assert 0.0 <= result["mra"] <= 1.0
+
+
+def test_sample_experiment_rows_is_exact_and_deterministic():
+    rows = [{"id": str(i)} for i in range(200)]
+    first = sample_experiment_rows(rows, 150, 42)
+    second = sample_experiment_rows(rows, 150, 42)
+    assert len(first) == 150
+    assert [row["id"] for row in first] == [row["id"] for row in second]
+    assert len({row["id"] for row in first}) == 150
+
+
+def test_sample_experiment_rows_rejects_small_pool():
+    rows = [{"id": str(i)} for i in range(149)]
+    try:
+        sample_experiment_rows(rows, 150, 42)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Expected insufficient data to raise ValueError")
 
 
 def test_average_contrast():

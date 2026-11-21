@@ -329,6 +329,19 @@ def load_rows(path: Path, question_type: str) -> list[dict[str, Any]]:
     return normalized
 
 
+def sample_experiment_rows(
+    rows: list[dict[str, Any]], total_samples: int, seed: int
+) -> list[dict[str, Any]]:
+    """Sample the fixed-size experiment pool before any steering/evaluation."""
+    if total_samples <= 0:
+        raise ValueError("total_samples must be positive.")
+    if len(rows) < total_samples:
+        raise ValueError(
+            f"Need at least {total_samples} task rows, but found {len(rows)}."
+        )
+    return random.Random(seed).sample(rows, total_samples)
+
+
 def split_rows(
     rows: list[dict[str, Any]],
     calibration_size: int,
@@ -346,20 +359,31 @@ def split_rows(
             groups.setdefault(str(row[group_column]), []).append(row)
         keys = list(groups)
         rng.shuffle(keys)
-        calibration: list[dict[str, Any]] = []
-        heldout: list[dict[str, Any]] = []
+
+        # Find an exact-size subset of whole scenes for calibration. This keeps
+        # every selected scene entirely on one side of the 50/100 split.
+        reachable: dict[int, list[str]] = {0: []}
         for key in keys:
-            group = groups[key]
-            if len(calibration) + len(group) <= calibration_size:
-                calibration.extend(group)
-            else:
-                heldout.extend(group)
-        if len(calibration) != calibration_size:
+            group_size = len(groups[key])
+            for total, chosen in list(reachable.items()):
+                new_total = total + group_size
+                if new_total <= calibration_size and new_total not in reachable:
+                    reachable[new_total] = chosen + [key]
+            if calibration_size in reachable:
+                break
+        if calibration_size not in reachable:
             raise ValueError(
-                "Cannot form exactly the requested calibration size with whole "
-                "groups. Omit --group-column for row-level splitting, or provide "
-                "a group-safe calibration manifest."
+                "Cannot form exactly the requested calibration size using whole "
+                "groups from the sampled experiment pool. Try another --seed or "
+                "omit --group-column for row-level splitting."
             )
+        calibration_keys = set(reachable[calibration_size])
+        calibration = [
+            row for row in rows if str(row[group_column]) in calibration_keys
+        ]
+        heldout = [
+            row for row in rows if str(row[group_column]) not in calibration_keys
+        ]
         return calibration, heldout
 
     shuffled = list(rows)
@@ -376,13 +400,14 @@ def dump_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Dataset-adapted 50-shot Contrastive Activation Steering."
+        description="150-example experiment: 50-shot CAS construction plus 100 held-out evaluation."
     )
     parser.add_argument("--data-jsonl", type=Path, required=True)
     parser.add_argument("--video-root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, default=Path("runs/vsi_cas"))
     parser.add_argument("--model", default="Qwen/Qwen3-VL-4B-Instruct")
     parser.add_argument("--question-type", default="object_counting")
+    parser.add_argument("--total-samples", type=int, default=150)
     parser.add_argument("--calibration-size", type=int, default=50)
     parser.add_argument("--search-validation-size", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
@@ -405,23 +430,28 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
 
     rows = load_rows(args.data_jsonl, args.question_type)
-    if len(rows) <= args.calibration_size:
-        raise ValueError(
-            f"Need more than {args.calibration_size} rows for task "
-            f"{args.question_type!r}; found {len(rows)}."
-        )
-    calibration, heldout = split_rows(
-        rows, args.calibration_size, args.seed, args.group_column
+    experiment_rows = sample_experiment_rows(
+        rows, args.total_samples, args.seed
     )
-    if len(calibration) != args.calibration_size or not heldout:
-        raise ValueError("Need exactly the calibration size and a non-empty held-out set.")
+    calibration, heldout = split_rows(
+        experiment_rows, args.calibration_size, args.seed + 1, args.group_column
+    )
+    expected_heldout = args.total_samples - args.calibration_size
+    if (
+        len(calibration) != args.calibration_size
+        or len(heldout) != expected_heldout
+    ):
+        raise ValueError(
+            f"Expected {args.calibration_size} calibration and {expected_heldout} "
+            f"held-out rows; got {len(calibration)} and {len(heldout)}."
+        )
     if not 0 < args.search_validation_size < args.calibration_size:
         raise ValueError("search-validation-size must be between 1 and calibration-size-1.")
 
     calibration_ids = {str(row["id"]) for row in calibration}
     heldout_ids = {str(row["id"]) for row in heldout}
     group_overlap = None
-    if all("scene_name" in row for row in rows):
+    if all("scene_name" in row for row in experiment_rows):
         calibration_scenes = {str(row["scene_name"]) for row in calibration}
         heldout_scenes = {str(row["scene_name"]) for row in heldout}
         group_overlap = len(calibration_scenes & heldout_scenes)
@@ -431,11 +461,15 @@ def main() -> None:
             {
                 "seed": args.seed,
                 "question_type": args.question_type,
+                "source_task_rows": len(rows),
+                "experiment_sample_size": len(experiment_rows),
+                "unused_source_rows": len(rows) - len(experiment_rows),
                 "calibration_size": len(calibration),
                 "heldout_size": len(heldout),
                 "calibration_ids": sorted(calibration_ids),
                 "heldout_ids": sorted(heldout_ids),
                 "scene_overlap_count": group_overlap,
+                "group_column": args.group_column,
                 "protocol_warning": (
                     "Calibration examples are sampled from the supplied benchmark "
                     "test split. This is test-adapted evaluation, not an untouched "
@@ -581,6 +615,8 @@ def main() -> None:
         "method": "Contrastive Activation Steering (CAA-style)",
         "model": args.model,
         "task": args.question_type,
+        "total_experiment_samples": args.total_samples,
+        "heldout_evaluation_size": len(heldout),
         "calibration_size": args.calibration_size,
         "fit_size_for_search": len(fit_rows),
         "search_validation_size": len(validation_rows),
@@ -640,8 +676,8 @@ def main() -> None:
         ),
         "selected_policy_enabled": enabled,
         "protocol_warning": (
-            "The 50 calibration items are sampled from the supplied benchmark test "
-            "split. Remaining items are held out from adaptation, but the result is "
+            "The 50 calibration items and 100 held-out items are sampled from the supplied benchmark test "
+            "split. The 100 held-out items are not used for adaptation, but the result is "
             "not an untouched official benchmark score."
         ),
     }
