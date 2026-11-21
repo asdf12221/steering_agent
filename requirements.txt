@@ -4,3 +4,5 @@ accelerate>=1.0
 numpy>=1.26
 decord>=0.6.0
 tqdm>=4.66
+pyarrow
+pillow

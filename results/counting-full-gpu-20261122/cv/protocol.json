@@ -1,0 +1,31 @@
+{
+  "dataset": "cv",
+  "source": "/home/jingyue/icml2027/datasets/CV-Bench/test_2d.parquet",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "seed": 42,
+  "split": {
+    "fit": 50,
+    "validation": 100,
+    "heldout": 638
+  },
+  "layers": [
+    16,
+    24
+  ],
+  "strengths": [
+    0.1,
+    0.4
+  ],
+  "num_frames": 4,
+  "image_max_edge": 512,
+  "max_new_tokens": 4,
+  "implementation": {
+    "run_counting_full.py": "965d79c2329b9d3b3b87236d4960a91428f702e0fe28c9deb4b229bd6e516aea",
+    "run_counting_pilot.py": "78621569fe5db951ae7a79c77488c85c3983f6961d83e82ce8dea420e715c1da",
+    "run_vsi.py": "07c4109e2f1bd5c7f35b6379f36e93a5462167838b2c940b474b35ab98bc845e"
+  },
+  "choices_shown": false,
+  "grouping": "scene for video; source image or matching encoded image for CV",
+  "gate": "enable only on strict validation MRA gain",
+  "zero_count": "exact match gets MRA 1; other predictions get MRA 0"
+}

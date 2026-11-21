@@ -31,6 +31,10 @@ One record per question:
     {"id":"q1","video":"videos/scene_001.mp4","question":"How many chairs are visible?","answer":"4","question_type":"object_counting","scene_name":"scene_001"}
 
 Accepted answer field: answer or ground_truth. Accepted video field: video or video_path. Video paths may be absolute or relative to --video-root.
+For the original VSI-Bench `test.jsonl`, rows without a video field use
+`<dataset>/<scene_name>.mp4` relative to `--video-root`. Point `--video-root`
+at the directory containing the extracted `arkitscenes`, `scannet`, and
+`scannetpp` folders.
 
 ## Install
     pip install -r requirements.txt
@@ -53,6 +57,71 @@ The script uses Decord to sample frames and Qwen3-VL's multimodal processor to b
 
 For scene-disjoint splitting, add:
     --group-column scene_name
+
+For a local smoke test that exercises all stages on four real examples, run:
+
+```bash
+VSI=/home/jingyue/icml2027/datasets/VSI-Bench
+MODEL=/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 \
+  /home/jingyue/icml2027/.venv-vsibench/bin/python scripts/run_vsi.py \
+  --data-jsonl "$VSI/test.jsonl" --video-root "$VSI/videos" --model "$MODEL" \
+  --out results/vsi-cas-smoke-20261122 --group-column scene_name \
+  --total-samples 4 --calibration-size 2 --search-validation-size 1 \
+  --num-frames 2 --layers 16 --strengths 0.1 --max-new-tokens 2
+```
+
+These four examples only verify execution. To run the 150-example protocol,
+keep the same data and model paths and use the settings from the main run
+command above.
+
+## Cross-dataset counting pilot
+
+`scripts/run_counting_pilot.py` runs the same static CAS policy on VSI-Bench
+object counting, CV-Bench 2D Count, and BLINK Counting validation. It decodes
+the image benchmarks' answer labels to numeric targets and asks for a number
+without showing the options. For each dataset it samples distinct scenes or
+images, using 4 examples to fit, 4 to select a layer and strength, and 8
+for paired evaluation. Each split contains equal numbers of low-count
+(1–2 objects) and high-count (4+) examples. These bands are a difficulty
+proxy, and the scores are from small, test-adapted subsets.
+
+```bash
+MODEL=/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 \
+  /home/jingyue/icml2027/.venv-vsibench/bin/python scripts/run_counting_pilot.py \
+  --data-root /home/jingyue/icml2027/datasets --model "$MODEL" \
+  --out results/counting-pilot-20261122
+```
+
+The pilot also requires PyArrow and Pillow. Its paired output records the
+baseline, the agent's gated prediction, and the prediction with steering
+forced on for the best validation candidate. See the campaign's
+`protocol.json`, `summary.json`, and `heldout.jsonl`.
+
+## Full counting comparison
+
+`scripts/run_counting_full.py` fits directions on 50 examples, selects the
+layer and steering strength on another 100, and compares baseline and agent
+predictions on every remaining labeled example. The data is not filtered or
+reported by count band. Each video scene or source image stays within a
+single split. The final GPU campaign covers VSI-Bench Object Counting and
+CV-Bench 2D Count; local BLINK Counting only has 120 labeled rows.
+See the [GPU report and per-question predictions](results/counting-full-gpu-20261122/README.md).
+
+```bash
+MODEL=/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct
+DATASET=vsi  # or cv
+HF_HUB_OFFLINE=1 OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 \
+  /home/jingyue/icml2027/.venv-vsibench/bin/python scripts/run_counting_full.py \
+  --data-root /home/jingyue/icml2027/datasets --model "$MODEL" \
+  --dataset "$DATASET" --out "results/counting-full-20261122/$DATASET"
+```
+
+After an interrupted run, rerun the same command once the previous process
+has stopped to reuse its checkpoints. The final `metrics.json` reports exact
+match and MRA. `policy.json` records how validation selected the agent's
+policy, and `heldout.jsonl` retains both predictions for each test question.
 
 ## Outputs
 - split.json (sample IDs, 50/100 counts, scene overlap)

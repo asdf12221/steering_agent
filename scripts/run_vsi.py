@@ -322,6 +322,12 @@ def load_rows(path: Path, question_type: str) -> list[dict[str, Any]]:
         if row.get("question_type", question_type) == question_type:
             if "answer" not in row and "ground_truth" in row:
                 row["answer"] = row["ground_truth"]
+            if (
+                not (row.get("video") or row.get("video_path"))
+                and row.get("dataset")
+                and row.get("scene_name")
+            ):
+                row["video"] = str(Path(row["dataset"]) / f"{row['scene_name']}.mp4")
             for key in ("question", "answer"):
                 if key not in row:
                     raise ValueError(f"Row {row['id']} is missing {key!r}.")

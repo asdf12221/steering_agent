@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "n": 415,
+    "correct": 93,
+    "exact_match": 0.22409638554216868,
+    "mra": 0.30240963855421665,
+    "unparsed": 0,
+    "mae_parsed": 2.363855421686747
+  },
+  "agent": {
+    "n": 415,
+    "correct": 93,
+    "exact_match": 0.22409638554216868,
+    "mra": 0.30240963855421665,
+    "unparsed": 0,
+    "mae_parsed": 2.363855421686747
+  },
+  "delta_exact_match": 0.0,
+  "delta_mra": 0.0,
+  "enabled": false
+}
