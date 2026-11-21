@@ -16,7 +16,8 @@ def fit_correctness_probe(states: Sequence[torch.Tensor] | torch.Tensor,
                           labels: Sequence[int] | torch.Tensor,
                           ridge: float = 1.0) -> dict[str, torch.Tensor] | None:
     """Fit a dual ridge classifier; positive direction points toward correct states."""
-    x = torch.as_tensor(states, dtype=torch.float32)
+    x = (states.detach().float() if isinstance(states, torch.Tensor)
+         else torch.stack([torch.as_tensor(state, dtype=torch.float32) for state in states]))
     y = torch.as_tensor(labels, dtype=torch.float32).reshape(-1)
     if x.ndim != 2 or x.shape[0] != y.numel():
         raise ValueError("states must be [n, hidden_size] and align with labels.")
@@ -60,7 +61,8 @@ def leave_one_out_scores(states: Sequence[torch.Tensor] | torch.Tensor,
                          labels: Sequence[int] | torch.Tensor,
                          ridge: float = 1.0) -> list[float] | None:
     """Out-of-fold correctness scores used for a less optimistic gate threshold."""
-    x = torch.as_tensor(states, dtype=torch.float32)
+    x = (states.detach().float() if isinstance(states, torch.Tensor)
+         else torch.stack([torch.as_tensor(state, dtype=torch.float32) for state in states]))
     y = torch.as_tensor(labels, dtype=torch.float32).reshape(-1)
     if x.ndim != 2 or x.shape[0] != y.numel() or x.shape[0] < 5:
         return None
