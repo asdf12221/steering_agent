@@ -19,9 +19,10 @@ vllm = ["vllm-lens"]
 
 [project.scripts]
 steering-toolbox = "steering_toolbox.__main__:main"
+auto-steering = "auto_steering_agent.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["steering_toolbox*"]
+include = ["steering_toolbox*", "auto_steering_agent*"]
 
 [tool.setuptools.package-data]
 steering_toolbox = ["catalog.json"]

@@ -1,5 +1,7 @@
 # AutoSteer: 50-shot Contrastive Activation Steering
 
+> **Current development direction — Auto Steering Agent v1:** the active agent workflow uses 50 direction-fit / 50 parameter-selection / 100 independent-validation / all remaining rows for final test. The older 150-example commands and historical CAS results below are retained as experiment history; use the new [Auto Steering Agent quickstart](docs/AUTO_STEERING_AGENT_V1.md) for new agent runs.
+
 A no-SAE first prototype for task-adapted steering with Qwen3-VL-4B-Instruct on VSI-Bench numeric tasks.
 
 ## Fixed 150-example protocol
