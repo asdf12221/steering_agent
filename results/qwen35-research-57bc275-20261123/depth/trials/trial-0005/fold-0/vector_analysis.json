@@ -1,0 +1,38 @@
+{
+  "methods": [
+    "robust_mean_contrastive"
+  ],
+  "layer_norms": {
+    "16": {
+      "robust_mean_contrastive": 1.9526134729385376
+    }
+  },
+  "vector_diagnostics": {
+    "robust_mean_contrastive": {
+      "16": {
+        "finite": true,
+        "norm": 1.9526134729385376,
+        "positive_projection_mean": 3.917628288269043,
+        "negative_projection_mean": 0.10555311292409897,
+        "projection_gap": 3.812075138092041,
+        "pairwise_difference_cosine_mean": -0.01315968856215477,
+        "bootstrap_cosine_mean": 0.6222570911049843,
+        "bootstrap_cosine_p10": 0.4264560639858246,
+        "max_robust_residual_z": 2.3354899883270264,
+        "eligible": true,
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 1.9526134729385376,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {},
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

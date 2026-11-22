@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "total_attempts": 12,
+  "completed": 12,
+  "failed": 0,
+  "running": 0,
+  "positive_selection_trials": 0,
+  "negative_or_tied_selection_trials": 12,
+  "best_selection_trial": {
+    "trial_id": "trial-0001",
+    "config": {
+      "activation_pooling": "answer_mean_pool",
+      "injection_validation_samples": 4,
+      "layers": [
+        16
+      ],
+      "negative_strategy": "multi_negative",
+      "prompt_gate": false,
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "target_vector_norm": null,
+      "vector_methods": [
+        "mean_contrastive"
+      ]
+    },
+    "selection_mean_delta_mra": 0.0,
+    "fold_results": [
+      {
+        "baseline_mra": 0.86,
+        "best_candidate": {
+          "layer": 16,
+          "method": "mean_contrastive",
+          "strength": 0.1
+        },
+        "candidate_mra": 0.86,
+        "delta_mra": 0.0,
+        "fold": 0,
+        "injection_passed_pairs": 1,
+        "n": 50,
+        "policy_enabled": false,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0001/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "coverage": {
+    "methods": {
+      "mean_contrastive": 3,
+      "robust_mean_contrastive": 4,
+      "mass_mean_shift": 2,
+      "pca_direction": 1,
+      "probe_direction": 1,
+      "normalized_contrastive": 1
+    },
+    "negative_strategies": {
+      "multi_negative": 7,
+      "model_hard": 2,
+      "near_miss": 2,
+      "plausible": 1
+    },
+    "activation_pooling": {
+      "answer_mean_pool": 2,
+      "answer_last_token": 10
+    }
+  },
+  "method_development_evidence": {
+    "mean_contrastive": {
+      "development_trials": 3,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    },
+    "robust_mean_contrastive": {
+      "development_trials": 4,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    },
+    "mass_mean_shift": {
+      "development_trials": 2,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    },
+    "pca_direction": {
+      "development_trials": 1,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    },
+    "probe_direction": {
+      "development_trials": 1,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    },
+    "normalized_contrastive": {
+      "development_trials": 1,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    }
+  },
+  "failure_causes": {},
+  "no_improvement_streak": 12,
+  "research_inference": "Use held-out historical comparisons to suggest hypotheses only. Use the 50-question selection development results (and complementary-fold replication if enabled) to prioritize new experiments. Never interpret a single small gain as convergence.",
+  "recent_trials": [
+    {
+      "trial_id": "trial-0005",
+      "status": "completed",
+      "hypothesis": "Test a different decoder representation layer.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          24
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "robust_mean_contrastive"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 24,
+              "method": "robust_mean_contrastive",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0005/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0006",
+      "status": "completed",
+      "hypothesis": "Check sensitivity to lower injection strength.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.02,
+          0.08
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "mass_mean_shift"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "mass_mean_shift",
+              "strength": 0.02
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0006/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0007",
+      "status": "completed",
+      "hypothesis": "Test a larger but bounded injection range.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.2,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "robust_mean_contrastive"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "robust_mean_contrastive",
+              "strength": 0.2
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0007/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0008",
+      "status": "completed",
+      "hypothesis": "Use the principal-variance direction as an experimental diagnostic control.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "pca_direction"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "pca_direction",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0008/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0009",
+      "status": "completed",
+      "hypothesis": "Fit a regularized discriminative probe on answer activations.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "probe_direction"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "probe_direction",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0009/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0010",
+      "status": "completed",
+      "hypothesis": "Test answer-span mean pooling for token alignment robustness.",
+      "config": {
+        "activation_pooling": "answer_mean_pool",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "multi_negative",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "mass_mean_shift"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "mass_mean_shift",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0010/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0011",
+      "status": "completed",
+      "hypothesis": "Test hard model-error negative answers.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "model_hard",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "robust_mean_contrastive"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "robust_mean_contrastive",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0011/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    },
+    {
+      "trial_id": "trial-0012",
+      "status": "completed",
+      "hypothesis": "Test near-miss numerical contrast pairs.",
+      "config": {
+        "activation_pooling": "answer_last_token",
+        "injection_validation_samples": 4,
+        "layers": [
+          16
+        ],
+        "negative_strategy": "near_miss",
+        "prompt_gate": false,
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "target_vector_norm": null,
+        "vector_methods": [
+          "normalized_contrastive"
+        ]
+      },
+      "result": {
+        "fit_selection_rotations": 1,
+        "fold_results": [
+          {
+            "baseline_mra": 0.86,
+            "best_candidate": {
+              "layer": 16,
+              "method": "normalized_contrastive",
+              "strength": 0.1
+            },
+            "candidate_mra": 0.86,
+            "delta_mra": 0.0,
+            "fold": 0,
+            "injection_passed_pairs": 1,
+            "n": 50,
+            "policy_enabled": false,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/distance/trials/trial-0012/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "positive_folds": 0,
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "uses_final_validation": false
+      }
+    }
+  ],
+  "stopping_rule": "A small improvement or a streak of zero improvements never stops the search. Only the explicit trial budget, an infrastructure blocker, or user cancellation does.",
+  "final_validation_used_for_search": false
+}

@@ -1,0 +1,21 @@
+Starting cv on GPU 4 at 2026-11-23T06:43:28+08:00
+Starting mmvp on GPU 7 at 2026-11-23T06:43:28+08:00
+Starting vsi on GPU 3 at 2026-11-23T06:44:13+08:00
+Finished mmvp exit=0 at 2026-11-23T06:49:58+08:00
+Starting depth on GPU 7 at 2026-11-23T06:49:58+08:00
+Finished cv exit=0 at 2026-11-23T06:51:29+08:00
+Starting distance on GPU 4 at 2026-11-23T06:51:30+08:00
+Finished depth exit=0 at 2026-11-23T06:56:46+08:00
+Starting 3dsr on GPU 7 at 2026-11-23T06:56:47+08:00
+Finished distance exit=0 at 2026-11-23T06:59:21+08:00
+Starting perception on GPU 4 at 2026-11-23T06:59:21+08:00
+Finished vsi exit=0 at 2026-11-23T07:02:48+08:00
+Starting ssi on GPU 3 at 2026-11-23T07:02:48+08:00
+Finished 3dsr exit=0 at 2026-11-23T07:05:15+08:00
+Starting spacecast on GPU 7 at 2026-11-23T07:05:15+08:00
+Finished perception exit=0 at 2026-11-23T07:08:42+08:00
+Starting multihop on GPU 4 at 2026-11-23T07:08:43+08:00
+Finished multihop exit=0 at 2026-11-23T07:18:33+08:00
+Finished spacecast exit=0 at 2026-11-23T07:21:59+08:00
+Finished ssi exit=0 at 2026-11-23T07:37:52+08:00
+12/12 complete

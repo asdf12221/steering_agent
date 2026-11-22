@@ -1,0 +1,26 @@
+{
+  "selection_mean_delta_mra": 0.020000000000000018,
+  "selection_min_delta_mra": 0.020000000000000018,
+  "positive_folds": 1,
+  "fold_results": [
+    {
+      "fold": 0,
+      "n": 50,
+      "baseline_mra": 0.3,
+      "candidate_mra": 0.32,
+      "delta_mra": 0.020000000000000018,
+      "policy_enabled": true,
+      "best_candidate": {
+        "method": "mean_contrastive",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "injection_passed_pairs": 1,
+      "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/perception/trials/trial-0010/fold-0/frozen_policy.json",
+      "status": "evaluated"
+    }
+  ],
+  "fit_selection_rotations": 1,
+  "uses_final_validation": false,
+  "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition."
+}

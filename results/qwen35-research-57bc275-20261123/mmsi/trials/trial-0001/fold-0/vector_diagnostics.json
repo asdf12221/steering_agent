@@ -1,0 +1,25 @@
+{
+  "regularized_lda": {
+    "16": {
+      "finite": true,
+      "norm": 10.3255033493042,
+      "positive_projection_mean": -13.599103927612305,
+      "negative_projection_mean": -22.941246032714844,
+      "projection_gap": 9.342142105102539,
+      "pairwise_difference_cosine_mean": 0.18505240976810455,
+      "bootstrap_cosine_mean": 0.08837857958860695,
+      "bootstrap_cosine_p10": 0.07066714018583298,
+      "max_robust_residual_z": 3.744102716445923,
+      "eligible": true,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.3255033493042,
+        "reason": "ok"
+      }
+    }
+  }
+}

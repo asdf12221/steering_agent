@@ -1,0 +1,28 @@
+{
+  "protocol": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "validation_size": 100,
+  "baseline": {
+    "n": 100,
+    "exact_match": 0.32,
+    "mra": 0.32
+  },
+  "agent": {
+    "n": 100,
+    "exact_match": 0.32,
+    "mra": 0.32
+  },
+  "delta_exact_match": 0.0,
+  "delta_mra": 0.0,
+  "selected_policy": {
+    "enabled": true,
+    "method": "regularized_lda",
+    "layer": 16,
+    "strength": 0.4
+  },
+  "validation_used_for_adaptation": false,
+  "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+}

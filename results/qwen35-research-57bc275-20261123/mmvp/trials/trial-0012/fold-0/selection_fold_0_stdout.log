@@ -1,0 +1,27 @@
+ReAct protocol counts: {'fit': 50, 'selection': 50, 'validation': 100}
+Adaptation planner: deterministic
+{
+  "completed": true,
+  "stage": "selection_only",
+  "steps": 10,
+  "selection": {
+    "selection_examples": 50,
+    "candidate_count": 2,
+    "baseline_mra": 0.76,
+    "best_candidate": {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.76,
+      "mra": 0.76
+    },
+    "injection_eligible_pairs": 1,
+    "policy_enabled": false,
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/mmvp/trials/trial-0012/fold-0/policy.json"
+  },
+  "final_validation": null,
+  "export": null,
+  "output": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/mmvp/trials/trial-0012/fold-0"
+}

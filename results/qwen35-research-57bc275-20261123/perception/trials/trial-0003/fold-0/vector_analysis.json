@@ -1,0 +1,38 @@
+{
+  "methods": [
+    "regularized_lda"
+  ],
+  "layer_norms": {
+    "16": {
+      "regularized_lda": 5.727017402648926
+    }
+  },
+  "vector_diagnostics": {
+    "regularized_lda": {
+      "16": {
+        "finite": true,
+        "norm": 5.727017402648926,
+        "positive_projection_mean": 2.29512882232666,
+        "negative_projection_mean": -2.4784462451934814,
+        "projection_gap": 4.7735748291015625,
+        "pairwise_difference_cosine_mean": 0.04857458546757698,
+        "bootstrap_cosine_mean": 0.14147415244951844,
+        "bootstrap_cosine_p10": 0.09243187308311462,
+        "max_robust_residual_z": 3.9941461086273193,
+        "eligible": true,
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 5.727017402648926,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {},
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

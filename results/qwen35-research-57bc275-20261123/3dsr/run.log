@@ -1,0 +1,149 @@
+3dsr splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 2425}
+{"trial": "trial-0001", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 1, "budget": 12}
+{"trial": "trial-0002", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 2, "budget": 12}
+{"trial": "trial-0003", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 3, "budget": 12}
+{"trial": "trial-0004", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 4, "budget": 12}
+{"trial": "trial-0005", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 5, "budget": 12}
+{"trial": "trial-0006", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 6, "budget": 12}
+{"trial": "trial-0007", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 7, "budget": 12}
+{"trial": "trial-0008", "hypothesis": "Test whether unequal activation-difference magnitudes explain instability.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 8, "budget": 12}
+{"trial": "trial-0009", "hypothesis": "Fit a regularized discriminative probe on answer activations.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 9, "budget": 12}
+{"trial": "trial-0010", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 10, "budget": 12}
+{"trial": "trial-0011", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 11, "budget": 12}
+{"trial": "trial-0012", "hypothesis": "Use the principal-variance direction as an experimental diagnostic control.", "configuration": {"vector_methods": ["pca_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 12, "budget": 12}
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 12,
+  "total_attempts": 12,
+  "max_trials": 12,
+  "best_development_trial": {
+    "trial_id": "trial-0001",
+    "config": {
+      "vector_methods": [
+        "mean_contrastive"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_mean_pool",
+      "layers": [
+        16
+      ],
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "prompt_gate": false,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4
+    },
+    "selection_mean_delta_mra": 0.0,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.54,
+        "candidate_mra": 0.54,
+        "delta_mra": 0.0,
+        "policy_enabled": false,
+        "best_candidate": {
+          "method": "mean_contrastive",
+          "layer": 16,
+          "strength": 0.1
+        },
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/3dsr/trials/trial-0001/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/3dsr/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "3dsr",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+{
+  "finalized": {
+    "trial_id": "trial-0001",
+    "fold": 0,
+    "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/3dsr/trials/trial-0001/fold-0/frozen_policy.json",
+    "metrics": {
+      "protocol": {
+        "fit": 50,
+        "selection": 50,
+        "final_validation": 100
+      },
+      "validation_size": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.5,
+        "mra": 0.5
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.5,
+        "mra": 0.5
+      },
+      "delta_exact_match": 0.0,
+      "delta_mra": 0.0,
+      "selected_policy": {
+        "enabled": false,
+        "method": null,
+        "layer": null,
+        "strength": 0.0
+      },
+      "validation_used_for_adaptation": false,
+      "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+    },
+    "source": "final_validation_once_only",
+    "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+  }
+}
+3dsr test 50 / 2425
+3dsr test 100 / 2425
+3dsr test 150 / 2425
+3dsr test 200 / 2425
+3dsr test 250 / 2425
+3dsr test 300 / 2425
+3dsr test 350 / 2425
+3dsr test 400 / 2425
+3dsr test 450 / 2425
+3dsr test 500 / 2425
+3dsr test 550 / 2425
+3dsr test 600 / 2425
+3dsr test 650 / 2425
+3dsr test 700 / 2425
+3dsr test 750 / 2425
+3dsr test 800 / 2425
+3dsr test 850 / 2425
+3dsr test 900 / 2425
+3dsr test 950 / 2425
+3dsr test 1000 / 2425
+3dsr test 1050 / 2425
+3dsr test 1100 / 2425
+3dsr test 1150 / 2425
+3dsr test 1200 / 2425
+3dsr test 1250 / 2425
+3dsr test 1300 / 2425
+3dsr test 1350 / 2425
+3dsr test 1400 / 2425
+3dsr test 1450 / 2425
+3dsr test 1500 / 2425
+3dsr test 1550 / 2425
+3dsr test 1600 / 2425
+3dsr test 1650 / 2425
+3dsr test 1700 / 2425
+3dsr test 1750 / 2425
+3dsr test 1800 / 2425
+3dsr test 1850 / 2425
+3dsr test 1900 / 2425
+3dsr test 1950 / 2425
+3dsr test 2000 / 2425
+3dsr test 2050 / 2425
+3dsr test 2100 / 2425
+3dsr test 2150 / 2425
+3dsr test 2200 / 2425
+3dsr test 2250 / 2425
+3dsr test 2300 / 2425
+3dsr test 2350 / 2425
+3dsr test 2400 / 2425
+3dsr test 2425 / 2425

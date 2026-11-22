@@ -1,0 +1,18 @@
+{
+  "n": 365,
+  "metric": "MRA",
+  "baseline": {
+    "n": 365,
+    "exact_match": 0.2356164383561644,
+    "mra": 0.304931506849315
+  },
+  "agent": {
+    "n": 365,
+    "exact_match": 0.23835616438356164,
+    "mra": 0.3084931506849315
+  },
+  "delta_pp": 0.3561643835616468,
+  "trial_id": "trial-0010",
+  "frozen_policy_sha256": "f1973591c6ff63b671f14b1a8460384b7573417aad68ba8fdf2c2a46c4548c33",
+  "selected": true
+}

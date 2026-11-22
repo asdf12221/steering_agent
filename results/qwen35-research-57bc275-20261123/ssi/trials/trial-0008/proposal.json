@@ -1,0 +1,30 @@
+{
+  "proposal_id": "candidate-002",
+  "hypothesis": "Test if reducing outlier influence yields a more stable steering direction.",
+  "config": {
+    "vector_methods": [
+      "robust_mean_contrastive"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      16
+    ],
+    "strengths": [
+      0.1,
+      0.4
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4
+  },
+  "variable_changed": [
+    "estimator"
+  ],
+  "reason": "Current-task planning: 7 completed trials, 0 failures; controlled exploration continues until the explicit trial budget.",
+  "planning_context": {
+    "task_id": "ssi",
+    "task_family": "ssi",
+    "used_final_validation": false
+  }
+}

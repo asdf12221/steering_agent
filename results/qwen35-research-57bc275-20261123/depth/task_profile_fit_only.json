@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "task_id": "depth",
+  "task_family": "depth",
+  "modality": "image",
+  "answer_format": "choice",
+  "metric": "exact_accuracy",
+  "model_family": "qwen3-vl",
+  "fit_size": 50,
+  "question_type_counts": {
+    "unknown": 50
+  },
+  "mean_question_length_chars": 157.84,
+  "tags": [],
+  "source": "fit_only",
+  "supported_backend": "existing_multitask_adapter"
+}

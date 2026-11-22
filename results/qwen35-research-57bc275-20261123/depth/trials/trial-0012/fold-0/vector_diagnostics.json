@@ -1,0 +1,25 @@
+{
+  "actadd_single_pair": {
+    "16": {
+      "finite": true,
+      "norm": 22.885129928588867,
+      "positive_projection_mean": -197.32469177246094,
+      "negative_projection_mean": -193.29029846191406,
+      "projection_gap": -4.034393310546875,
+      "pairwise_difference_cosine_mean": -0.01315968856215477,
+      "bootstrap_cosine_mean": -0.26034709718078375,
+      "bootstrap_cosine_p10": -0.8876847624778748,
+      "max_robust_residual_z": 2.3354899883270264,
+      "eligible": false,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 22.885129928588867,
+        "reason": "ok"
+      }
+    }
+  }
+}

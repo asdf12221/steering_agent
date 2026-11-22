@@ -1,0 +1,46 @@
+{
+  "session_signature": "80bdbdc3b2f9ec50bd3343648c7c0173ef1d0b7719d0e8eb3903994558356c2f",
+  "parameters": {
+    "data_digest": "6ebea8dab1e3e4f6072483cf538a24eddfbc4998a353dc077c69b848796061ec",
+    "task_id": "multihop",
+    "task_family": "multihop",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/multihop/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 1,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "3ebc6a81879df3f6813786eb53ad8986a914a71e4c2f90ace82a64f170a4a382",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "multihop",
+    "task_family": "multihop",
+    "modality": "image",
+    "answer_format": "choice",
+    "metric": "exact_accuracy",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "unknown": 50
+    },
+    "mean_question_length_chars": 175.12,
+    "tags": [],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

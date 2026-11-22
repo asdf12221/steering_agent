@@ -1,0 +1,30 @@
+{
+  "proposal_id": "candidate-018",
+  "hypothesis": "Test a different decoder representation layer.",
+  "config": {
+    "vector_methods": [
+      "robust_mean_contrastive"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      24
+    ],
+    "strengths": [
+      0.1,
+      0.4
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4
+  },
+  "variable_changed": [
+    "layers"
+  ],
+  "reason": "Current-task planning: 6 completed trials, 0 failures; controlled exploration continues until the explicit trial budget.",
+  "planning_context": {
+    "task_id": "mmsi",
+    "task_family": "mmsi",
+    "used_final_validation": false
+  }
+}

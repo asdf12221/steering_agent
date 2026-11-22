@@ -1,0 +1,4 @@
+Starting flow on GPU 0 at 2026-11-23T07:20:35+08:00 (parallel queue)
+Starting mmsi on GPU 4 at 2026-11-23T07:20:35+08:00 (parallel queue)
+Finished flow exit=0 at 2026-11-23T07:27:08+08:00 (parallel queue)
+Finished mmsi exit=0 at 2026-11-23T07:29:01+08:00 (parallel queue)

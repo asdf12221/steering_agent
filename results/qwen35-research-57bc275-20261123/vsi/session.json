@@ -1,0 +1,48 @@
+{
+  "session_signature": "140e9acb80b3869f9ed27808631a7c42700cebdc07e68a9a79fa10f612c8e289",
+  "parameters": {
+    "data_digest": "70e7bf01806e6be5ac96afe2e931e35a25d08cd3c51b8cccd58de23012f08254",
+    "task_id": "vsi",
+    "task_family": "vsi",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/vsi/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets/VSI-Bench",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 1,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "9e7af83fc5d85bcc4c4fa61a712e1d957aa3d6aa2a4085d4abb05d4264b37d21",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "vsi",
+    "task_family": "vsi",
+    "modality": "video",
+    "answer_format": "numeric",
+    "metric": "mra",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "object_counting": 50
+    },
+    "mean_question_length_chars": 35.62,
+    "tags": [
+      "object_counting"
+    ],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

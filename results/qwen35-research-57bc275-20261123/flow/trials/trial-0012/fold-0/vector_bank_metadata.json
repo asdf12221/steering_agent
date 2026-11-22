@@ -1,0 +1,9 @@
+{
+  "layers": [
+    16
+  ],
+  "methods": [
+    "mean_contrastive"
+  ],
+  "composition": null
+}

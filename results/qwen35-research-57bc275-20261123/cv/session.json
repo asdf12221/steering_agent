@@ -1,0 +1,46 @@
+{
+  "session_signature": "52368d9f39005905bd23ad02029dc8c08e5f20fcd4a40940814680f157965fb8",
+  "parameters": {
+    "data_digest": "1233f554fdafd41e1253cd5e9808113af76f8890c3f9f8bb9ab77859003eca6d",
+    "task_id": "cv",
+    "task_family": "cv",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/cv/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets/VSI-Bench",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 1,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "3c41c5448df28dda1d0a821ae0524af47a79d9a85e704996e962c6c9e52916f8",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "cv",
+    "task_family": "cv",
+    "modality": "image",
+    "answer_format": "numeric",
+    "metric": "mra",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "unknown": 50
+    },
+    "mean_question_length_chars": 34.38,
+    "tags": [],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

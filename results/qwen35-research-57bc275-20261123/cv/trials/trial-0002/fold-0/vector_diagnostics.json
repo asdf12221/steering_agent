@@ -1,0 +1,25 @@
+{
+  "probe_direction": {
+    "16": {
+      "finite": true,
+      "norm": 9.636157989501953,
+      "positive_projection_mean": 1.812791109085083,
+      "negative_projection_mean": -6.46494722366333,
+      "projection_gap": 8.277738571166992,
+      "pairwise_difference_cosine_mean": 0.13380882143974304,
+      "bootstrap_cosine_mean": 0.09035846684128046,
+      "bootstrap_cosine_p10": 0.08335358649492264,
+      "max_robust_residual_z": 3.7561652660369873,
+      "eligible": true,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 9.636157989501953,
+        "reason": "ok"
+      }
+    }
+  }
+}

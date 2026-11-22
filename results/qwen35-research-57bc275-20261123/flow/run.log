@@ -1,0 +1,109 @@
+flow splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 433}
+{"trial": "trial-0001", "hypothesis": "Test covariance-adjusted class separation with small-sample ridge regularization.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 1, "budget": 12}
+{"trial": "trial-0002", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 2, "budget": 12}
+{"trial": "trial-0003", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 3, "budget": 12}
+{"trial": "trial-0004", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 4, "budget": 12}
+{"trial": "trial-0005", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 5, "budget": 12}
+{"trial": "trial-0006", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 6, "budget": 12}
+{"trial": "trial-0007", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 7, "budget": 12}
+{"trial": "trial-0008", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 8, "budget": 12}
+{"trial": "trial-0009", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 9, "budget": 12}
+{"trial": "trial-0010", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 10, "budget": 12}
+{"trial": "trial-0011", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 11, "budget": 12}
+{"trial": "trial-0012", "hypothesis": "Establish the paired mean activation-difference reference.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 12, "budget": 12}
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 12,
+  "total_attempts": 12,
+  "max_trials": 12,
+  "best_development_trial": {
+    "trial_id": "trial-0001",
+    "config": {
+      "vector_methods": [
+        "regularized_lda"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        16
+      ],
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "prompt_gate": false,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4
+    },
+    "selection_mean_delta_mra": 0.020000000000000018,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.54,
+        "candidate_mra": 0.56,
+        "delta_mra": 0.020000000000000018,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "regularized_lda",
+          "layer": 16,
+          "strength": 0.1
+        },
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/flow/trials/trial-0001/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/flow/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "flow",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+{
+  "finalized": {
+    "trial_id": "trial-0001",
+    "fold": 0,
+    "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/flow/trials/trial-0001/fold-0/frozen_policy.json",
+    "metrics": {
+      "protocol": {
+        "fit": 50,
+        "selection": 50,
+        "final_validation": 100
+      },
+      "validation_size": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.47,
+        "mra": 0.47
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.47,
+        "mra": 0.47
+      },
+      "delta_exact_match": 0.0,
+      "delta_mra": 0.0,
+      "selected_policy": {
+        "enabled": true,
+        "method": "regularized_lda",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "validation_used_for_adaptation": false,
+      "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+    },
+    "source": "final_validation_once_only",
+    "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+  }
+}
+flow test 50 / 433
+flow test 100 / 433
+flow test 150 / 433
+flow test 200 / 433
+flow test 250 / 433
+flow test 300 / 433
+flow test 350 / 433
+flow test 400 / 433
+flow test 433 / 433

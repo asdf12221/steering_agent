@@ -1,0 +1,35 @@
+{
+  "trial_id": "trial-0012",
+  "fold": 0,
+  "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/ssi/trials/trial-0012/fold-0/frozen_policy.json",
+  "metrics": {
+    "protocol": {
+      "fit": 50,
+      "selection": 50,
+      "final_validation": 100
+    },
+    "validation_size": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.23,
+      "mra": 0.23
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.23,
+      "mra": 0.23
+    },
+    "delta_exact_match": 0.0,
+    "delta_mra": 0.0,
+    "selected_policy": {
+      "enabled": true,
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.4
+    },
+    "validation_used_for_adaptation": false,
+    "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+  },
+  "source": "final_validation_once_only",
+  "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+}

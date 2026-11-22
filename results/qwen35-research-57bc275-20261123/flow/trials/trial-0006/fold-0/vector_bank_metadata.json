@@ -1,0 +1,9 @@
+{
+  "layers": [
+    16
+  ],
+  "methods": [
+    "regularized_lda"
+  ],
+  "composition": null
+}

@@ -1,0 +1,146 @@
+spacecast splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 2294}
+{"trial": "trial-0001", "hypothesis": "Test covariance-adjusted class separation with small-sample ridge regularization.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 1, "budget": 12}
+{"trial": "trial-0002", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 2, "budget": 12}
+{"trial": "trial-0003", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 3, "budget": 12}
+{"trial": "trial-0004", "hypothesis": "Test if reducing outlier influence yields a more stable steering direction.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 4, "budget": 12}
+{"trial": "trial-0005", "hypothesis": "Compare class centroid separation with paired differences.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 5, "budget": 12}
+{"trial": "trial-0006", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 6, "budget": 12}
+{"trial": "trial-0007", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 7, "budget": 12}
+{"trial": "trial-0008", "hypothesis": "Test whether unequal activation-difference magnitudes explain instability.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 8, "budget": 12}
+{"trial": "trial-0009", "hypothesis": "Fit a regularized discriminative probe on answer activations.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 9, "budget": 12}
+{"trial": "trial-0010", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 10, "budget": 12}
+{"trial": "trial-0011", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 11, "budget": 12}
+{"trial": "trial-0012", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 12, "budget": 12}
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 12,
+  "total_attempts": 12,
+  "max_trials": 12,
+  "best_development_trial": {
+    "trial_id": "trial-0003",
+    "config": {
+      "vector_methods": [
+        "regularized_lda"
+      ],
+      "negative_strategy": "near_miss",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        16
+      ],
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "prompt_gate": false,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4
+    },
+    "selection_mean_delta_mra": 0.03999999999999998,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.26,
+        "candidate_mra": 0.3,
+        "delta_mra": 0.03999999999999998,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "regularized_lda",
+          "layer": 16,
+          "strength": 0.1
+        },
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/spacecast/trials/trial-0003/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/spacecast/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "spacecast",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+{
+  "finalized": {
+    "trial_id": "trial-0003",
+    "fold": 0,
+    "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/spacecast/trials/trial-0003/fold-0/frozen_policy.json",
+    "metrics": {
+      "protocol": {
+        "fit": 50,
+        "selection": 50,
+        "final_validation": 100
+      },
+      "validation_size": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.34,
+        "mra": 0.34
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.35,
+        "mra": 0.35
+      },
+      "delta_exact_match": 0.009999999999999953,
+      "delta_mra": 0.009999999999999953,
+      "selected_policy": {
+        "enabled": true,
+        "method": "regularized_lda",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "validation_used_for_adaptation": false,
+      "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+    },
+    "source": "final_validation_once_only",
+    "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+  }
+}
+spacecast test 50 / 2294
+spacecast test 100 / 2294
+spacecast test 150 / 2294
+spacecast test 200 / 2294
+spacecast test 250 / 2294
+spacecast test 300 / 2294
+spacecast test 350 / 2294
+spacecast test 400 / 2294
+spacecast test 450 / 2294
+spacecast test 500 / 2294
+spacecast test 550 / 2294
+spacecast test 600 / 2294
+spacecast test 650 / 2294
+spacecast test 700 / 2294
+spacecast test 750 / 2294
+spacecast test 800 / 2294
+spacecast test 850 / 2294
+spacecast test 900 / 2294
+spacecast test 950 / 2294
+spacecast test 1000 / 2294
+spacecast test 1050 / 2294
+spacecast test 1100 / 2294
+spacecast test 1150 / 2294
+spacecast test 1200 / 2294
+spacecast test 1250 / 2294
+spacecast test 1300 / 2294
+spacecast test 1350 / 2294
+spacecast test 1400 / 2294
+spacecast test 1450 / 2294
+spacecast test 1500 / 2294
+spacecast test 1550 / 2294
+spacecast test 1600 / 2294
+spacecast test 1650 / 2294
+spacecast test 1700 / 2294
+spacecast test 1750 / 2294
+spacecast test 1800 / 2294
+spacecast test 1850 / 2294
+spacecast test 1900 / 2294
+spacecast test 1950 / 2294
+spacecast test 2000 / 2294
+spacecast test 2050 / 2294
+spacecast test 2100 / 2294
+spacecast test 2150 / 2294
+spacecast test 2200 / 2294
+spacecast test 2250 / 2294
+spacecast test 2294 / 2294

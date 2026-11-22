@@ -1,0 +1,37 @@
+{
+  "frozen_policy_sha256": "6cd87c225613e687dc5211871fed274bc557fed966d4ff83f25154ec94c6a5ac",
+  "final_metrics": {
+    "protocol": {
+      "fit": 50,
+      "selection": 50,
+      "final_validation": 100
+    },
+    "validation_size": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.5,
+      "mra": 0.5
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.5,
+      "mra": 0.5
+    },
+    "delta_exact_match": 0.0,
+    "delta_mra": 0.0,
+    "selected_policy": {
+      "enabled": false,
+      "method": null,
+      "layer": null,
+      "strength": 0.0
+    },
+    "validation_used_for_adaptation": false,
+    "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+  },
+  "adapter": {
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/3dsr/trials/trial-0001/fold-0/adapted_model.pt",
+    "base_model_weights_modified": false,
+    "policy_enabled": false,
+    "output_directory": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-research-57bc275-20261123/3dsr/trials/trial-0001/fold-0"
+  }
+}

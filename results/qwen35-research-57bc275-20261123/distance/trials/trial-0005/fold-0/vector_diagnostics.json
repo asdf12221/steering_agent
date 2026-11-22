@@ -1,0 +1,25 @@
+{
+  "robust_mean_contrastive": {
+    "24": {
+      "finite": true,
+      "norm": 11.834945678710938,
+      "positive_projection_mean": 191.92251586914062,
+      "negative_projection_mean": 51.8885498046875,
+      "projection_gap": 140.03396606445312,
+      "pairwise_difference_cosine_mean": 0.06634891033172607,
+      "bootstrap_cosine_mean": 0.897118492051959,
+      "bootstrap_cosine_p10": 0.7569581270217896,
+      "max_robust_residual_z": 2.106945753097534,
+      "eligible": true,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 11.834945678710938,
+        "reason": "ok"
+      }
+    }
+  }
+}
