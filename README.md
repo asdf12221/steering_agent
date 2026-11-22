@@ -137,3 +137,111 @@ policy, and `heldout.jsonl` retains both predictions for each test question.
 
 ## Scope and next steps
 This is the first static task-level CAS baseline, not yet an instance-level dynamic controller. The next milestone is a lightweight probe/bandit that selects whether to steer and which candidate layer/direction to use based on each input's hidden state. No SAE training or SAE checkpoint is required.
+
+
+## ReAct few-shot adaptation agent (50 / 50 / 100)
+
+`scripts/run_react_adaptation.py` adds a task-adaptation workflow around the
+repository's existing Qwen3-VL contrastive activation-vector backend. It does
+not introduce a second steering algorithm, add a new CAS variant, or update
+the base model weights. The exported artifact is a runtime adapter containing
+the selected direction and policy.
+
+### Fixed 200-question protocol
+
+The agent requires exactly 200 distinct questions in three disjoint roles:
+
+- **50 fit questions**: run baseline inference, construct positive/negative
+  teacher-forced activation pairs, and average the contrastive state differences
+  into one direction for each configured decoder layer.
+- **50 selection questions**: evaluate the baseline and configured layer /
+  strength candidates. Enable steering only if the best candidate strictly
+  improves MRA over the selection baseline.
+- **100 final-validation questions**: evaluate the frozen selected policy
+  against baseline. These questions are never used to construct vectors, select
+  a layer or strength, or change the policy.
+
+By default the script reproducibly samples 200 eligible questions from the
+input JSONL. Change `--seed` to use another sample. For exact manual control,
+pass `--split-manifest` with `fit_ids` (50 IDs), `selection_ids` (50 IDs),
+and `validation_ids` (100 IDs). The manifest roles must be disjoint and all
+IDs must exist in the source JSONL.
+
+Input JSONL schema:
+
+```json
+{"id":"q1","video":"videos/scene_001.mp4","question":"How many chairs are visible?","answer":"4","question_type":"object_counting","scene_name":"scene_001"}
+```
+
+Accepted aliases are `ground_truth` for `answer`, and `video_path` for
+`video`. Rows without an explicit video path can use `dataset` plus
+`scene_name`, which resolves to `dataset/scene_name.mp4`. This first runner
+uses the existing video backend and requires numeric answers. Use
+`--question-type all` to include all question types in the file; otherwise the
+default filter is `object_counting`.
+
+If questions from the same scene must remain together, pass
+`--group-column scene_name`. The splitter finds exact whole-group partitions
+for all three roles and fails rather than silently splitting a group when no
+exact 50 / 50 / 100 assignment exists.
+
+### Run
+
+```bash
+python scripts/run_react_adaptation.py \
+  --data-jsonl /path/to/object_counting.jsonl \
+  --video-root /path/to/videos \
+  --model /path/to/Qwen3-VL-4B-Instruct \
+  --out results/react-fewshot-run-01 \
+  --seed 42 \
+  --layers 16 24 \
+  --strengths 0.1 0.4
+```
+
+To inspect and save the split before loading the model:
+
+```bash
+python scripts/run_react_adaptation.py \
+  --data-jsonl /path/to/object_counting.jsonl \
+  --video-root /path/to/videos \
+  --model /path/to/Qwen3-VL-4B-Instruct \
+  --out results/react-fewshot-run-01 \
+  --prepare-only
+```
+
+Then start the model run in the same output directory with `--resume`. The
+script verifies that the protocol fingerprint matches before reusing any
+checkpoints. For a different data file, seed, split manifest, layer set,
+strength set, or model, use a new output directory.
+
+### ReAct architecture
+
+1. **Task analysis**: summarize task types and the fit-set target distribution.
+2. **ReAct planner**: choose the next bounded action from the current agent
+   state. The initial planner is deterministic and auditable; it can later be
+   replaced by an LLM planner without changing the execution tools.
+3. **Adaptation executor**: expose task analysis, vector construction, parameter
+   selection, final validation, and export as explicit tools. It reuses
+   `QwenVSI`, `average_contrast`, and the existing forward-hook inference path.
+4. **Evaluator / policy gate**: compare candidates only on the 50-question
+   selection set; freeze the policy before final validation.
+5. **Experiment memory**: persist fit checkpoints, predictions, policy,
+   metrics, protocol fingerprint, and the `Thought → Action → Observation`
+   trajectory in JSON / JSONL artifacts.
+
+The main actions are `ANALYZE_TASK → CONSTRUCT_VECTORS → SELECT_PARAMETERS →
+FINAL_VALIDATION → EXPORT_ADAPTED_MODEL`. This is a ReAct control loop over
+explicit tools; the first version uses a deterministic planner rather than
+calling an LLM to choose actions.
+
+Outputs include `protocol.json`, `split.json`, `task_profile.json`,
+`fit_states/`, `directions.pt`, `fit_diagnostics.json`,
+`selection_predictions.jsonl`, `policy.json`,
+`final_validation_predictions.jsonl`, `metrics.json`,
+`adapted_model.pt`, and `react_trajectory.jsonl`.
+
+**Evaluation note:** when the 200 questions are sampled from a benchmark test
+split, this is a task-adapted evaluation on that split, not an untouched
+official benchmark score. The 100 final-validation questions are held out from
+adaptation, but the full 200-question pool is still used by the adaptation
+experiment and must be reported transparently.
