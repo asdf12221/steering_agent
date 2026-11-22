@@ -1,0 +1,42 @@
+{
+  "enabled": false,
+  "reason": "no intervention-benefit predictor passed the fit-set ranking requirement",
+  "fit_baseline_correctness": {
+    "correct": 33,
+    "incorrect": 17
+  },
+  "benefit_predictors": {
+    "INTERVENTION_L24_A0.05": {
+      "n": 50,
+      "positive_benefit_rate": 0.02,
+      "mean_observed_benefit": 0.012,
+      "loo_benefit_auc": 0.30612244897959184,
+      "eligible": false,
+      "oof_score_mean": 0.011777774021029473,
+      "oof_score_min": -0.01000736653804779,
+      "oof_score_max": 0.08711791038513184
+    },
+    "INTERVENTION_L24_A0.1": {
+      "n": 50,
+      "positive_benefit_rate": 0.04,
+      "mean_observed_benefit": -0.003999999999999999,
+      "loo_benefit_auc": 0.2604166666666667,
+      "eligible": false,
+      "oof_score_mean": -0.004344777744263411,
+      "oof_score_min": -0.05340076982975006,
+      "oof_score_max": 0.06636852771043777
+    }
+  },
+  "validation_baseline": {
+    "exact_match": 0.76,
+    "mra": 0.8079999999999999
+  },
+  "candidate_results": [],
+  "best_candidate": null,
+  "selection_rule": {
+    "minimum_loo_benefit_auc": 0.55,
+    "minimum_validation_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 0
+  }
+}

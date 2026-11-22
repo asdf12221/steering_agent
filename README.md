@@ -189,3 +189,18 @@ Run paired analysis of the saved v1 predictions without loading the model:
 
 ## Scope and next steps
 This is the first static task-level CAS baseline, not yet an instance-level dynamic controller. The next milestone is a lightweight probe/bandit that selects whether to steer and which candidate layer/direction to use based on each input's hidden state. No SAE training or SAE checkpoint is required.
+
+## CAS v3: intervention-benefit-conditioned steering
+
+CAS v3 learns whether a candidate intervention is likely to improve an
+individual input, rather than only estimating baseline correctness. It uses
+leave-one-fit-example-out directions and leave-one-out benefit predictions,
+then selects a gated policy on validation data with a paired, multiplicity-
+adjusted confidence bound. Held-out labels are reserved for final reporting.
+
+See [CAS_V3_DESIGN.md](CAS_V3_DESIGN.md) for the algorithm, leakage controls,
+run commands, outputs, and limitations. The shared engine supports counting,
+spatial, transfer, and additional task loaders through the v3 entry points.
+
+See the [completed CAS v3 replication results](results/cas-v3-20261122/README.md)
+for paired v2/v3 comparisons across all 30 runs.
