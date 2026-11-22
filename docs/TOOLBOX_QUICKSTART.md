@@ -59,6 +59,40 @@ with adapter.session(pipeline, request_id="example-001"):
 
 The first model forward is treated as prompt prefill; later forwards are treated as decode steps. Use adapter.capture(["model.language_model.layers.24"], positions="last") to collect the final prompt-token activation from the first forward. A request-scoped gate is evaluated on the last prompt position once and cached for subsequent decode calls. The default positions=last modifies only the final sequence position on each forward, matching the simple generation-time residual hook used in the repository's CAS experiments.
 
+## Load and call a frozen policy through the toolbox
+
+For a saved task-level policy, use the public generation helper instead of
+registering hooks in application code:
+
+~~~python
+import torch
+from steering_toolbox import FrozenSteeringPolicy, generate_with_frozen_policy
+from steering_toolbox.adapters import HuggingFaceHookAdapter
+
+# model and processor are already loaded for the exact policy model.
+adapter = HuggingFaceHookAdapter(model)
+policy = FrozenSteeringPolicy.load("runs/counting/frozen_policy/policy")
+
+with torch.inference_mode():
+    output = generate_with_frozen_policy(
+        model,
+        adapter,
+        policy,
+        model_id="Qwen/Qwen3-VL-4B-Instruct",
+        request_id="question-001",
+        **inputs,
+        max_new_tokens=32,
+        do_sample=False,
+        use_cache=True,
+    )
+~~~
+
+The helper validates that the adapter wraps the model being called and checks
+the policy's model ID and pinned revision. If the saved policy is disabled, it
+runs the baseline without installing hooks. The caller remains responsible for
+loading the correct model/processor and supplying model-specific inputs. Wrap
+the call in torch.inference_mode() (and the desired autocast context).
+
 ## Reuse a CAS-v3 benefit predictor
 
 CAS-v3 writes models.pt with benefit_models and correctness_directions, and policy.json with the selected gate_threshold. The benefit model is trained on the activation at the selected decoder layer's final prompt position.

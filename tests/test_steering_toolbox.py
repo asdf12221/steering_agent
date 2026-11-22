@@ -11,7 +11,7 @@ from steering_toolbox import (
     TokenAdaptiveAdditiveTransform, FrozenPolicyBuilder, FrozenSteeringPolicy,
     collect_activations, frozen_steering_session, split_experiment_records,
     DatasetSchema, load_records, build_labeled_direction,
-    paired_score_report, validate_frozen_policy,
+    paired_score_report, validate_frozen_policy, generate_with_frozen_policy,
 )
 from steering_toolbox.adapters import HuggingFaceHookAdapter
 from steering_toolbox.catalog import list_methods
@@ -540,3 +540,76 @@ def test_labeled_direction_builder_supports_ridge_and_caa():
     assert ridge.shape == contrastive.shape == (5,)
     assert torch.isfinite(ridge).all() and torch.isfinite(contrastive).all()
     assert torch.dot(ridge, torch.tensor([1.0, 0, 0, 0, 0])) > 0
+
+
+
+class _GenerationToyModel(_ToyModel):
+    def generate(self, hidden, **kwargs):
+        return self.forward(hidden)
+
+
+def test_generate_with_frozen_policy_validates_and_applies_or_falls_back():
+    model = _GenerationToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    sample = torch.zeros(1, 2, 2)
+    enabled = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", method="caa",
+        target="layers.0", layer=0, strength=0.5,
+        vector=torch.tensor([1.0, 0.0]), enabled=True,
+    )
+    steered = generate_with_frozen_policy(
+        model, adapter, enabled, model_id="toy-model", hidden=sample
+    )
+    assert torch.equal(steered, torch.tensor([[[0.0, 0.0], [0.5, 0.0]]]))
+
+    disabled = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", method="caa",
+        target="layers.0", layer=0, strength=0.5,
+        vector=torch.tensor([1.0, 0.0]), enabled=False,
+    )
+    baseline = generate_with_frozen_policy(
+        model, adapter, disabled, model_id="toy-model", hidden=sample
+    )
+    assert torch.equal(baseline, sample)
+    assert len(model._forward_pre_hooks) == 0
+    assert len(model.layers[0]._forward_hooks) == 0
+
+
+def test_generate_with_frozen_policy_rejects_model_or_revision_mismatch():
+    model = _GenerationToyModel()
+    other_model = _GenerationToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    policy = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", model_revision="rev-a",
+        method="caa", target="layers.0", layer=0, strength=0.1,
+        vector=torch.tensor([1.0, 0.0]), enabled=True,
+    )
+    try:
+        generate_with_frozen_policy(
+            model, adapter, policy, model_id="other-model", model_revision="rev-a",
+            hidden=torch.zeros(1, 1, 2),
+        )
+    except ValueError as exc:
+        assert "built for" in str(exc)
+    else:
+        raise AssertionError("A model ID mismatch must be rejected.")
+
+    try:
+        generate_with_frozen_policy(
+            model, adapter, policy, model_id="toy-model",
+            hidden=torch.zeros(1, 1, 2),
+        )
+    except ValueError as exc:
+        assert "model revision" in str(exc)
+    else:
+        raise AssertionError("A pinned policy requires an explicit runtime revision.")
+
+    try:
+        generate_with_frozen_policy(
+            other_model, adapter, policy, model_id="toy-model",
+            model_revision="rev-a", hidden=torch.zeros(1, 1, 2),
+        )
+    except ValueError as exc:
+        assert "adapter must wrap" in str(exc)
+    else:
+        raise AssertionError("An adapter bound to another model must be rejected.")
