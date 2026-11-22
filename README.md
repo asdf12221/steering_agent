@@ -214,31 +214,110 @@ script verifies that the protocol fingerprint matches before reusing any
 checkpoints. For a different data file, seed, split manifest, layer set,
 strength set, or model, use a new output directory.
 
-### ReAct architecture
+### Adaptation Expert architecture
 
-1. **Task analysis**: summarize task types and the fit-set target distribution.
-2. **ReAct planner**: choose the next bounded action from the current agent
-   state. The initial planner is deterministic and auditable; it can later be
-   replaced by an LLM planner without changing the execution tools.
-3. **Adaptation executor**: expose task analysis, vector construction, parameter
-   selection, final validation, and export as explicit tools. It reuses
-   `QwenVSI`, `average_contrast`, and the existing forward-hook inference path.
-4. **Evaluator / policy gate**: compare candidates only on the 50-question
-   selection set; freeze the policy before final validation.
-5. **Experiment memory**: persist fit checkpoints, predictions, policy,
-   metrics, protocol fingerprint, and the `Thought → Action → Observation`
-   trajectory in JSON / JSONL artifacts.
+The ReAct controller is now an **Adaptation Expert** with a bounded tool registry.
+It can use an LLM planner or a deterministic fallback:
 
-The main actions are `ANALYZE_TASK → CONSTRUCT_VECTORS → SELECT_PARAMETERS →
-FINAL_VALIDATION → EXPORT_ADAPTED_MODEL`. This is a ReAct control loop over
-explicit tools; the first version uses a deterministic planner rather than
-calling an LLM to choose actions.
+- `--planner-mode auto` (default): use an OpenAI-compatible LLM when
+  `OPENAI_API_KEY` is present; otherwise use the deterministic planner.
+- `--planner-mode llm`: require `OPENAI_API_KEY` and call
+  `/chat/completions`. Configure `OPENAI_BASE_URL` and `OPENAI_MODEL` for
+  compatible providers, or pass `--planner-base-url` / `--planner-model`.
+- `--planner-mode deterministic`: never make planner API calls.
 
-Outputs include `protocol.json`, `split.json`, `task_profile.json`,
-`fit_states/`, `directions.pt`, `fit_diagnostics.json`,
-`selection_predictions.jsonl`, `policy.json`,
-`final_validation_predictions.jsonl`, `metrics.json`,
-`adapted_model.pt`, and `react_trajectory.jsonl`.
+The LLM only chooses a registered tool and JSON arguments. It cannot execute
+arbitrary Python or shell commands. `PlanValidator` rejects unknown actions,
+unknown arguments, wrong data-split roles, premature validation, and premature
+export. The expert records every Thought / Action / Observation in
+`react_trajectory.jsonl`.
+
+Registered tools:
+
+1. `inspect_model`: inspect decoder depth, hidden size, layer modules, and
+   currently supported intervention targets.
+2. `analyze_task`: summarize task distribution and fit-set target statistics.
+3. `configure_search_space`: choose candidate decoder layers, strengths, and
+   vector estimators after inspecting the model. If `--layers` is omitted,
+   the deterministic fallback starts with representative middle layers; an LLM
+   planner may choose any inspected decoder layer within the candidate budget.
+4. `run_fit_baseline`: run baseline inference and checkpoint predictions
+   for the 50 fit questions.
+5. `collect_activations`: collect positive / negative teacher-forced activations
+   from the fit questions only.
+6. `build_steering_vectors`: build each configured direction estimator from
+   the saved fit activations.
+7. `analyze_vectors`: inspect vector norms and cosine similarity between
+   strategies **within the same layer**.
+8. `compose_vectors`: optionally create a weighted sum of mean and normalized
+   contrastive vectors, only within the same layer and matching dimensions.
+9. `select_parameters`: compare method / layer / strength candidates using
+   only the 50 selection questions.
+10. `freeze_policy`: persist an immutable selection result before validation.
+11. `final_validation`: evaluate the frozen policy on the 100 final questions.
+12. `export_adapter`: export the runtime steering adapter and metadata.
+
+### Strategy library and intervention scope
+
+Implemented direction estimators:
+
+- `mean_contrastive`: mean positive-minus-negative activation difference
+  (existing baseline estimator).
+- `normalized_contrastive`: normalize each pair difference before averaging,
+  then rescale to the mean estimator's norm.
+- `pca_direction`: first principal direction of pair differences, oriented
+  toward the mean direction (experimental).
+
+The default exposes the first two methods. Weighted composition is considered
+only when same-layer similarity suggests the two directions are not effectively
+identical. Cross-layer vectors are never combined: each decoder layer is a
+separate representation space.
+
+The model inspector discovers Decoder Block, Attention, and MLP modules, but
+the current runtime hook still intervenes at **Decoder Block Output only**.
+Attention / MLP targets are reported for future implementation; they are not
+silently treated as supported intervention points.
+
+If `--layers` is omitted, the expert initially selects two representative
+layers around one-third and two-thirds depth; the LLM planner can override this
+with any inspected decoder layer. The same bounded search-space tool can adjust
+the vector methods and strengths before activation collection.
+
+The default search has 2 vector methods × 2 layers × 2 strengths = 8 candidates.
+If the expert adds a weighted-composition candidate family, the default becomes
+12 candidates. `--max-candidates` places a hard upper bound on the selection
+grid; reduce `--vector-methods`, `--layers`, or `--strengths` if the grid is
+too large.
+
+Example with the LLM planner:
+
+```bash
+export OPENAI_API_KEY="..."
+# Optional for an OpenAI-compatible provider:
+export OPENAI_BASE_URL="https://api.openai.com/v1"
+export OPENAI_MODEL="gpt-4.1-mini"
+
+python scripts/run_react_adaptation.py \
+  --data-jsonl /path/to/object_counting.jsonl \
+  --video-root /path/to/videos \
+  --model /path/to/Qwen3-VL-4B-Instruct \
+  --out results/react-expert-run-01 \
+  --planner-mode auto \
+  --vector-methods mean_contrastive normalized_contrastive \
+  --layers 16 24 --strengths 0.1 0.4 \
+  --max-candidates 12
+```
+
+For an offline run, use `--planner-mode deterministic`; the same registered
+tools, plan validation, policy freeze, and experiment trajectory are used.
+
+Outputs additionally include `model_profile.json`, `search_space.json`,
+`vector_bank.pt`, `vector_bank_metadata.json`, `vector_analysis.json`,
+and `frozen_policy.json`. Fit checkpoints are keyed by the selected layer
+set; selection and validation prediction caches carry strategy / policy
+fingerprints so a changed search plan cannot silently reuse stale predictions.
+The base model weights
+remain unchanged; `adapted_model.pt` stores a runtime adapter.
 
 **Evaluation note:** when the 200 questions are sampled from a benchmark test
 split, this is a task-adapted evaluation on that split, not an untouched

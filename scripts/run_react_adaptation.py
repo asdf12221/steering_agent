@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import os
 import random
 import sys
 from dataclasses import dataclass, field
@@ -30,6 +32,15 @@ from scripts.run_vsi import (  # noqa: E402
     make_negative_answer,
     parse_number,
 )
+from agent.adaptation_expert import AdaptationExpert  # noqa: E402
+from agent.llm_planner import make_planner  # noqa: E402
+from agent.tool_registry import ToolRegistry, ToolSpec  # noqa: E402
+from strategies.vector_composition import (  # noqa: E402
+    compose_vectors as compose_vector_tensors,
+    cosine_similarity,
+)
+from strategies.vector_strategies import build_direction, strategy_catalog  # noqa: E402
+from tools.model_inspector import inspect_model as inspect_model_profile  # noqa: E402
 
 FIT_SIZE = 50
 SELECTION_SIZE = 50
@@ -302,16 +313,25 @@ class AdaptationExecutor:
         seed: int,
         max_new_tokens: int,
         fingerprint: str,
+        vector_methods: list[str],
+        max_candidates: int,
     ) -> None:
         self.runner = runner
         self.parts = parts
         self.out_dir = out_dir
-        self.layers = layers
+        self.layers = list(layers)
+        self.default_layers = list(layers)
         self.strengths = strengths
         self.seed = seed
         self.max_new_tokens = max_new_tokens
         self.fingerprint = fingerprint
+        self.vector_methods = list(vector_methods)
+        self.max_candidates = max_candidates
+        self.fit_fingerprint = fingerprint
+        self.selection_fingerprint = fingerprint
+        self.composition_metadata: dict[str, Any] | None = None
         self.directions: dict[int, torch.Tensor] | None = None
+        self.vector_bank: dict[str, dict[int, torch.Tensor]] | None = None
         self.policy: dict[str, Any] | None = None
         self.final_report: dict[str, Any] | None = None
 
@@ -330,85 +350,380 @@ class AdaptationExecutor:
             max_new_tokens=self.max_new_tokens,
         )
 
+    def _refresh_fingerprints(self) -> None:
+        fit_payload = {"protocol": self.fingerprint, "layers": self.layers}
+        selection_payload = {
+            "protocol": self.fingerprint,
+            "layers": self.layers,
+            "strengths": self.strengths,
+            "vector_methods": list(self.vector_bank) if self.vector_bank is not None else self.vector_methods,
+            "composition": self.composition_metadata,
+        }
+        self.fit_fingerprint = hashlib.sha256(
+            json.dumps(fit_payload, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        self.selection_fingerprint = hashlib.sha256(
+            json.dumps(selection_payload, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+
+    def inspect_model(self) -> dict[str, Any]:
+        profile = inspect_model_profile(self.runner)
+        write_json(self.out_dir / "model_profile.json", profile)
+        return profile
+
     def analyze_task(self) -> dict[str, Any]:
         profile = analyze_task(self.parts)
+        profile["strategy_catalog"] = strategy_catalog()
         write_json(self.out_dir / "task_profile.json", profile)
         return profile
 
-    def construct_vectors(self) -> dict[str, Any]:
+    def configure_search_space(
+        self,
+        layers: list[int] | None = None,
+        strengths: list[float] | None = None,
+        vector_methods: list[str] | None = None,
+    ) -> dict[str, Any]:
+        available_count = len(self.runner.decoder_layers)
+        if layers is None:
+            selected_layers = self.default_layers or sorted({
+                max(0, available_count // 3),
+                max(0, min(available_count - 1, (2 * available_count) // 3)),
+            })
+        else:
+            selected_layers = [int(value) for value in layers]
+        if not selected_layers or len(set(selected_layers)) != len(selected_layers):
+            raise ValueError("The expert must select one or more unique decoder layer indices.")
+        invalid = [value for value in selected_layers if value < 0 or value >= available_count]
+        if invalid:
+            raise ValueError(f"Selected layers {invalid} are outside [0, {available_count - 1}].")
+        selected_strengths = list(self.strengths if strengths is None else strengths)
+        if not selected_strengths or len(set(selected_strengths)) != len(selected_strengths):
+            raise ValueError("Strengths must be non-empty and unique.")
+        if any(not math.isfinite(float(value)) or float(value) < 0 for value in selected_strengths):
+            raise ValueError("Steering strengths must be finite and non-negative.")
+        selected_methods = list(self.vector_methods if vector_methods is None else vector_methods)
+        known_methods = {item["name"] for item in strategy_catalog()}
+        if not selected_methods or len(set(selected_methods)) != len(selected_methods):
+            raise ValueError("Vector methods must be non-empty and unique.")
+        unknown = sorted(set(selected_methods) - known_methods)
+        if unknown:
+            raise ValueError(f"Unknown vector methods: {unknown}")
+        candidate_count = len(selected_layers) * len(selected_strengths) * len(selected_methods)
+        if candidate_count > self.max_candidates:
+            raise ValueError(
+                f"Search space has {candidate_count} candidates, exceeding "
+                f"--max-candidates={self.max_candidates}."
+            )
+        self.layers = selected_layers
+        self.strengths = [float(value) for value in selected_strengths]
+        self.vector_methods = selected_methods
+        self.runner.layers = list(selected_layers)
+        self._refresh_fingerprints()
+        result = {
+            "selected_layers": self.layers,
+            "selected_strengths": self.strengths,
+            "selected_vector_methods": self.vector_methods,
+            "candidate_count_before_composition": candidate_count,
+            "max_candidates": self.max_candidates,
+            "intervention_target": "decoder_block_output",
+            "available_decoder_layers": available_count,
+        }
+        write_json(self.out_dir / "search_space.json", result)
+        return result
+
+    def _load_fit_checkpoint(self, index: int, row: dict[str, Any]) -> tuple[Path, dict[str, Any]]:
+        checkpoint = self.out_dir / "fit_states" / f"{index:03d}.pt"
+        if not checkpoint.exists():
+            raise RuntimeError(f"Missing fit checkpoint {checkpoint}; run run_fit_baseline first.")
+        record = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if record.get("fingerprint") != self.fit_fingerprint or record.get("id") != row["id"]:
+            raise RuntimeError(f"Stale fit checkpoint: {checkpoint}; use a fresh output directory.")
+        return checkpoint, record
+
+    def _save_fit_checkpoint(self, checkpoint: Path, record: dict[str, Any]) -> None:
+        temp = checkpoint.with_suffix(".pt.tmp")
+        torch.save(record, temp)
+        temp.replace(checkpoint)
+
+    def run_fit_baseline(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Baseline collection for adaptation is restricted to the fit split.")
         fit_dir = self.out_dir / "fit_states"
         fit_dir.mkdir(parents=True, exist_ok=True)
-        pair_records: list[dict[str, Any]] = []
         cache_hits = 0
+        records = []
         for index, row in enumerate(self.parts["fit"]):
             checkpoint = fit_dir / f"{index:03d}.pt"
             if checkpoint.exists():
                 record = torch.load(checkpoint, map_location="cpu", weights_only=True)
-                if record.get("fingerprint") != self.fingerprint or record.get("id") != row["id"]:
+                if record.get("fingerprint") != self.fit_fingerprint or record.get("id") != row["id"]:
                     raise RuntimeError(f"Stale fit checkpoint: {checkpoint}; use a fresh output directory.")
-                cache_hits += 1
+                if "baseline" in record:
+                    cache_hits += 1
+                    records.append(record)
+                    continue
             else:
-                baseline = self._predict(row)
-                target = parse_number(row["answer"])
-                assert target is not None
-                negative = make_negative_answer(target, parse_number(baseline), self.seed + index)
-                pair_states = self.runner.collect_pair_states(
-                    row, format_number(target), negative
-                )
-                record = {
-                    "id": row["id"],
-                    "fingerprint": self.fingerprint,
-                    "baseline": baseline,
-                    "negative_answer": negative,
-                    "states": pair_states,
-                }
-                temp = checkpoint.with_suffix(".pt.tmp")
-                torch.save(record, temp)
-                temp.replace(checkpoint)
-            pair_records.append(record)
-
-        self.directions = {
-            layer: average_contrast([record["states"][layer] for record in pair_records])
-            for layer in self.layers
+                record = {"id": row["id"], "fingerprint": self.fit_fingerprint}
+            record["baseline"] = self._predict(row)
+            self._save_fit_checkpoint(checkpoint, record)
+            records.append(record)
+        baseline_rows = [
+            {**row, "prediction": record["baseline"]}
+            for row, record in zip(self.parts["fit"], records)
+        ]
+        metrics = score_predictions(baseline_rows, "prediction")
+        write_jsonl(self.out_dir / "fit_baseline.jsonl", baseline_rows)
+        write_json(self.out_dir / "fit_diagnostics.json", metrics)
+        return {
+            "fit_examples": len(records),
+            "checkpoint_cache_hits": cache_hits,
+            "baseline_metrics": metrics,
+            "artifact": str(self.out_dir / "fit_baseline.jsonl"),
         }
+
+    def collect_activations(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Activation collection for vector construction is restricted to fit.")
+        if not self.layers:
+            raise RuntimeError("Configure a non-empty search space before collecting activations.")
+        cache_hits = 0
+        for index, row in enumerate(self.parts["fit"]):
+            checkpoint, record = self._load_fit_checkpoint(index, row)
+            if "states" in record:
+                cache_hits += 1
+                continue
+            target = parse_number(row["answer"])
+            assert target is not None
+            negative = make_negative_answer(
+                target, parse_number(record.get("baseline", "")), self.seed + index
+            )
+            pair_states = self.runner.collect_pair_states(
+                row, format_number(target), negative
+            )
+            record["negative_answer"] = negative
+            record["states"] = pair_states
+            self._save_fit_checkpoint(checkpoint, record)
+        return {
+            "fit_examples": len(self.parts["fit"]),
+            "activation_cache_hits": cache_hits,
+            "layers": self.layers,
+            "artifact_directory": str(self.out_dir / "fit_states"),
+        }
+
+    def build_steering_vectors(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Steering-vector construction is restricted to the fit split.")
+        if not self.layers:
+            raise RuntimeError("Configure a non-empty search space before building vectors.")
+        pair_records = []
+        for index, row in enumerate(self.parts["fit"]):
+            _checkpoint, record = self._load_fit_checkpoint(index, row)
+            if "states" not in record:
+                raise RuntimeError("Missing fit activations; run collect_activations first.")
+            pair_records.append(record)
+        self.vector_bank = {
+            method: {
+                layer: build_direction(
+                    method, [record["states"][layer] for record in pair_records]
+                )
+                for layer in self.layers
+            }
+            for method in self.vector_methods
+        }
+        baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
+        self.directions = self.vector_bank[baseline_method]
+        torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
+        self.composition_metadata = None
+        write_json(self.out_dir / "vector_bank_metadata.json", {
+            "layers": self.layers,
+            "methods": list(self.vector_bank),
+            "composition": None,
+        })
+        self._refresh_fingerprints()
         torch.save(self.directions, self.out_dir / "directions.pt")
         baseline_rows = [
             {**row, "prediction": record["baseline"]}
             for row, record in zip(self.parts["fit"], pair_records)
         ]
-        write_jsonl(self.out_dir / "fit_baseline.jsonl", baseline_rows)
         fit_metrics = score_predictions(baseline_rows, "prediction")
+        write_jsonl(self.out_dir / "fit_baseline.jsonl", baseline_rows)
         write_json(self.out_dir / "fit_diagnostics.json", fit_metrics)
         return {
             "fit_examples": len(pair_records),
             "layers": self.layers,
-            "direction_dimensions": {str(k): int(v.numel()) for k, v in self.directions.items()},
-            "checkpoint_cache_hits": cache_hits,
+            "methods": list(self.vector_bank),
+            "direction_dimensions": {
+                method: {str(layer): int(vector.numel()) for layer, vector in vectors.items()}
+                for method, vectors in self.vector_bank.items()
+            },
             "fit_baseline_metrics": fit_metrics,
-            "artifact": str(self.out_dir / "directions.pt"),
+            "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
-    def select_parameters(self) -> dict[str, Any]:
-        if self.directions is None:
-            self.directions = torch.load(
-                self.out_dir / "directions.pt", map_location="cpu", weights_only=True
+    def construct_vectors(self, source_split: str = "fit") -> dict[str, Any]:
+        """Compatibility wrapper for the original all-in-one vector construction action."""
+        self.run_fit_baseline(source_split=source_split)
+        self.collect_activations(source_split=source_split)
+        return self.build_steering_vectors(source_split=source_split)
+
+    def analyze_vectors(self) -> dict[str, Any]:
+        if self.vector_bank is None:
+            bank_path = self.out_dir / "vector_bank.pt"
+            if bank_path.exists():
+                self.vector_bank = torch.load(bank_path, map_location="cpu", weights_only=True)
+            else:
+                self.vector_bank = {
+                    "mean_contrastive": torch.load(
+                        self.out_dir / "directions.pt", map_location="cpu", weights_only=True
+                    )
+                }
+        metadata_path = self.out_dir / "vector_bank_metadata.json"
+        if metadata_path.exists():
+            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
+        self._refresh_fingerprints()
+        comparisons = {}
+        norms = {}
+        for layer in self.layers:
+            norms[str(layer)] = {
+                method: float(torch.linalg.vector_norm(vectors[layer].float()))
+                for method, vectors in self.vector_bank.items()
+            }
+            if "mean_contrastive" in self.vector_bank and "normalized_contrastive" in self.vector_bank:
+                comparisons[str(layer)] = cosine_similarity(
+                    self.vector_bank["mean_contrastive"][layer],
+                    self.vector_bank["normalized_contrastive"][layer],
+                )
+        composition_candidate_count = (
+            (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
+        )
+        suggest = (
+            bool(comparisons)
+            and "weighted_sum" not in self.vector_bank
+            and composition_candidate_count <= self.max_candidates
+            and any(abs(value) < 0.995 for value in comparisons.values())
+        )
+        result = {
+            "methods": list(self.vector_bank),
+            "layer_norms": norms,
+            "same_layer_cosine_similarity": comparisons,
+            "suggest_composition": suggest,
+            "composition_rule": "Only combine vectors from the same layer and compatible dimensions.",
+        }
+        write_json(self.out_dir / "vector_analysis.json", result)
+        return result
+
+    def compose_vectors(
+        self, method: str = "weighted_sum", weights: list[float] | None = None
+    ) -> dict[str, Any]:
+        if method != "weighted_sum":
+            raise ValueError("Only weighted_sum composition is implemented in this version.")
+        if self.vector_bank is None:
+            self.vector_bank = torch.load(
+                self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
+        source_methods = ["mean_contrastive", "normalized_contrastive"]
+        if any(name not in self.vector_bank for name in source_methods):
+            raise ValueError("weighted_sum requires mean_contrastive and normalized_contrastive vectors.")
+        if "weighted_sum" in self.vector_bank:
+            return {
+                "method": method,
+                "already_composed": True,
+                "artifact": str(self.out_dir / "vector_bank.pt"),
+            }
+        projected_candidates = (
+            (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
+        )
+        if projected_candidates > self.max_candidates:
+            raise ValueError(
+                f"Composition would create {projected_candidates} candidates, "
+                f"exceeding --max-candidates={self.max_candidates}."
+            )
+        weights = weights or [0.5, 0.5]
+        if (
+            len(weights) != 2
+            or any(not math.isfinite(float(value)) or float(value) < 0 for value in weights)
+            or sum(float(value) for value in weights) <= 0
+        ):
+            raise ValueError("weights must contain two finite non-negative values with a positive sum.")
+        composed = {}
+        for layer in self.layers:
+            base = self.vector_bank["mean_contrastive"][layer]
+            other = self.vector_bank["normalized_contrastive"][layer]
+            composed[layer] = compose_vector_tensors(
+                [base, other], [float(value) for value in weights], preserve_norm=base
+            )
+        self.vector_bank["weighted_sum"] = composed
+        self.composition_metadata = {
+            "method": method,
+            "source_methods": source_methods,
+            "weights": [float(value) for value in weights],
+        }
+        torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
+        write_json(self.out_dir / "vector_bank_metadata.json", {
+            "layers": self.layers,
+            "methods": list(self.vector_bank),
+            "composition": self.composition_metadata,
+        })
+        self._refresh_fingerprints()
+        return {
+            "method": method,
+            "source_methods": source_methods,
+            "weights": [float(value) for value in weights],
+            "layers": self.layers,
+            "same_layer_only": True,
+            "artifact": str(self.out_dir / "vector_bank.pt"),
+        }
+
+    def select_parameters(self, source_split: str = "selection") -> dict[str, Any]:
+        if source_split != "selection":
+            raise ValueError("Parameter search is restricted to the selection split.")
+        if self.vector_bank is None:
+            bank_path = self.out_dir / "vector_bank.pt"
+            if bank_path.exists():
+                self.vector_bank = torch.load(bank_path, map_location="cpu", weights_only=True)
+            else:
+                self.vector_bank = {
+                    "mean_contrastive": torch.load(
+                        self.out_dir / "directions.pt", map_location="cpu", weights_only=True
+                    )
+                }
         path = self.out_dir / "selection_predictions.jsonl"
         cached = read_jsonl_by_id(path)
+        candidate_specs = [
+            (method, layer, strength)
+            for method in self.vector_bank
+            for layer in self.layers
+            for strength in self.strengths
+        ]
+        if len(candidate_specs) > self.max_candidates:
+            raise ValueError(
+                f"Candidate grid has {len(candidate_specs)} combinations, exceeding "
+                f"--max-candidates={self.max_candidates}. Reduce methods/layers/strengths."
+            )
         candidate_fields = {
-            (layer, strength): candidate_key(layer, strength)
-            for layer in self.layers for strength in self.strengths
+            (method, layer, strength): (
+                f"{method}__layer_{layer}__strength_{strength:g}"
+            )
+            for method, layer, strength in candidate_specs
         }
-        for index, row in enumerate(self.parts["selection"]):
+        for row in self.parts["selection"]:
             row_id = str(row["id"])
             existing = cached.get(row_id)
             required = ["baseline", *candidate_fields.values()]
-            if existing and all(field in existing for field in required):
+            if (
+                existing
+                and existing.get("selection_fingerprint") == self.selection_fingerprint
+                and all(field in existing for field in required)
+            ):
                 continue
-            record = {**row, "baseline": self._predict(row)}
-            for (layer, strength), field_name in candidate_fields.items():
+            record = {
+                **row,
+                "selection_fingerprint": self.selection_fingerprint,
+                "baseline": self._predict(row),
+            }
+            for (method, layer, strength), field_name in candidate_fields.items():
                 record[field_name] = self._predict(
-                    row, layer, self.directions[layer], strength
+                    row, layer, self.vector_bank[method][layer], strength
                 )
             cached[row_id] = record
             append_jsonl(path, record)
@@ -416,8 +731,9 @@ class AdaptationExecutor:
         selection_rows = [cached[str(row["id"])] for row in self.parts["selection"]]
         baseline_metrics = score_predictions(selection_rows, "baseline")
         candidates = []
-        for (layer, strength), field_name in candidate_fields.items():
+        for (method, layer, strength), field_name in candidate_fields.items():
             candidates.append({
+                "method": method,
                 "layer": layer,
                 "strength": strength,
                 "field": field_name,
@@ -425,7 +741,10 @@ class AdaptationExecutor:
             })
         best = max(
             candidates,
-            key=lambda item: (item["mra"], item["exact_match"], -item["strength"], -item["layer"]),
+            key=lambda item: (
+                item["mra"], item["exact_match"], -item["strength"],
+                -item["layer"], item["method"],
+            ),
         )
         enabled = best["mra"] > baseline_metrics["mra"] + 1e-12
         self.policy = {
@@ -434,45 +753,94 @@ class AdaptationExecutor:
             "selection_baseline": baseline_metrics,
             "candidates": candidates,
             "best_candidate": best,
+            "selected_method": best["method"] if enabled else None,
             "selected_layer": best["layer"] if enabled else None,
             "selected_strength": best["strength"] if enabled else 0.0,
             "gate": "enable only when candidate MRA is strictly greater than selection baseline MRA",
             "selection_ids": [str(row["id"]) for row in self.parts["selection"]],
             "final_validation_used_for_selection": False,
+            "frozen": False,
         }
         write_json(self.out_dir / "policy.json", self.policy)
         return {
             "selection_examples": len(selection_rows),
+            "candidate_count": len(candidates),
             "baseline_mra": baseline_metrics["mra"],
             "best_candidate": best,
             "policy_enabled": enabled,
             "artifact": str(self.out_dir / "policy.json"),
         }
 
+    def freeze_policy(self) -> dict[str, Any]:
+        policy_path = self.out_dir / "policy.json"
+        if not policy_path.exists():
+            raise RuntimeError("Cannot freeze policy before parameter selection.")
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        policy["frozen"] = True
+        policy["selection_fingerprint"] = self.selection_fingerprint
+        policy["final_validation_used_for_selection"] = False
+        write_json(self.out_dir / "frozen_policy.json", policy)
+        self.policy = policy
+        return {
+            "frozen": True,
+            "enabled": bool(policy["enabled"]),
+            "selected_method": policy.get("selected_method"),
+            "selected_layer": policy.get("selected_layer"),
+            "selected_strength": policy.get("selected_strength"),
+            "artifact": str(self.out_dir / "frozen_policy.json"),
+        }
+
     def final_validation(self) -> dict[str, Any]:
-        if self.policy is None:
-            self.policy = json.loads((self.out_dir / "policy.json").read_text(encoding="utf-8"))
-        if self.directions is None:
-            self.directions = torch.load(
-                self.out_dir / "directions.pt", map_location="cpu", weights_only=True
-            )
+        frozen_path = self.out_dir / "frozen_policy.json"
+        if not frozen_path.exists():
+            raise RuntimeError("Final validation requires frozen_policy.json.")
+        self.policy = json.loads(frozen_path.read_text(encoding="utf-8"))
+        if not self.policy.get("frozen"):
+            raise RuntimeError("Policy is not marked frozen.")
+        if self.vector_bank is None:
+            bank_path = self.out_dir / "vector_bank.pt"
+            if bank_path.exists():
+                self.vector_bank = torch.load(bank_path, map_location="cpu", weights_only=True)
+            else:
+                self.vector_bank = {
+                    "mean_contrastive": torch.load(
+                        self.out_dir / "directions.pt", map_location="cpu", weights_only=True
+                    )
+                }
+        validation_fingerprint = hashlib.sha256(
+            json.dumps({
+                "selection_fingerprint": self.selection_fingerprint,
+                "frozen_policy": self.policy,
+            }, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
         enabled = bool(self.policy["enabled"])
         layer = self.policy["selected_layer"]
+        method = self.policy.get("selected_method") or "mean_contrastive"
         strength = float(self.policy["selected_strength"])
-        direction = self.directions[int(layer)] if enabled else None
+        direction = self.vector_bank[method][int(layer)] if enabled else None
         path = self.out_dir / "final_validation_predictions.jsonl"
         cached = read_jsonl_by_id(path)
         for row in self.parts["validation"]:
             row_id = str(row["id"])
             existing = cached.get(row_id)
-            if existing and "baseline" in existing and "agent" in existing:
+            if (
+                existing
+                and existing.get("validation_fingerprint") == validation_fingerprint
+                and "baseline" in existing
+                and "agent" in existing
+            ):
                 continue
             baseline = self._predict(row)
             agent_prediction = (
                 self._predict(row, int(layer), direction, strength)
                 if enabled else baseline
             )
-            cached[row_id] = {**row, "baseline": baseline, "agent": agent_prediction}
+            cached[row_id] = {
+                **row,
+                "validation_fingerprint": validation_fingerprint,
+                "baseline": baseline,
+                "agent": agent_prediction,
+            }
             append_jsonl(path, cached[row_id])
 
         validation_rows = [cached[str(row["id"])] for row in self.parts["validation"]]
@@ -487,6 +855,7 @@ class AdaptationExecutor:
             "delta_mra": agent_metrics["mra"] - baseline_metrics["mra"],
             "selected_policy": {
                 "enabled": enabled,
+                "method": method if enabled else None,
                 "layer": layer,
                 "strength": strength,
             },
@@ -500,27 +869,34 @@ class AdaptationExecutor:
         return self.final_report
 
     def export_adapted_model(self) -> dict[str, Any]:
-        if self.policy is None:
-            self.policy = json.loads((self.out_dir / "policy.json").read_text(encoding="utf-8"))
-        if self.directions is None:
-            self.directions = torch.load(
-                self.out_dir / "directions.pt", map_location="cpu", weights_only=True
+        frozen_path = self.out_dir / "frozen_policy.json"
+        if not frozen_path.exists():
+            raise RuntimeError("Adapter export requires a frozen policy.")
+        self.policy = json.loads(frozen_path.read_text(encoding="utf-8"))
+        if self.vector_bank is None:
+            self.vector_bank = torch.load(
+                self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
         best = self.policy["best_candidate"]
         enabled = bool(self.policy["enabled"])
         layer = int(best["layer"])
+        method = best.get("method", "mean_contrastive")
         strength = float(best["strength"])
+        selected_direction = self.vector_bank[method][layer] if enabled else None
         package = {
-            "method": "existing_contrastive_activation_vector",
+            "method": "runtime_steering_adapter",
             "model": getattr(self.runner, "model_name", None),
             "policy_enabled": enabled,
+            "selected_method": method if enabled else None,
             "selected_layer": layer if enabled else None,
             "selected_strength": strength if enabled else 0.0,
-            "selected_direction": self.directions[layer] if enabled else None,
-            "directions_by_layer": self.directions,
+            "selected_direction": selected_direction,
+            "directions_by_method_and_layer": self.vector_bank,
             "policy": self.policy,
+            "strategy_catalog": strategy_catalog(),
             "protocol": {"fit": 50, "selection": 50, "final_validation": 100},
-            "note": "This package stores a runtime steering adapter; base model weights are unchanged.",
+            "selection_fingerprint": self.selection_fingerprint,
+            "note": "Runtime steering adapter; base model weights are unchanged.",
         }
         artifact = self.out_dir / "adapted_model.pt"
         torch.save(package, artifact)
@@ -628,11 +1004,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--group-column", default=None,
                         help="Optional scene/group field; no group may cross partitions.")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--layers", type=int, nargs="+", default=[16, 24])
+    parser.add_argument(
+        "--layers", type=int, nargs="+", default=None,
+        help="Candidate decoder layers. Omit to let the expert choose representative middle layers.",
+    )
     parser.add_argument("--strengths", type=float, nargs="+", default=[0.1, 0.4])
+    parser.add_argument(
+        "--vector-methods", nargs="+",
+        choices=["mean_contrastive", "normalized_contrastive", "pca_direction"],
+        default=["mean_contrastive", "normalized_contrastive"],
+        help="Implemented vector estimators exposed to the adaptation expert.",
+    )
+    parser.add_argument("--max-candidates", type=int, default=12)
+    parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
+    parser.add_argument("--planner-model", default=None)
+    parser.add_argument("--planner-base-url", default=None)
     parser.add_argument("--num-frames", type=int, default=16)
     parser.add_argument("--max-new-tokens", type=int, default=8)
-    parser.add_argument("--max-agent-steps", type=int, default=6)
+    parser.add_argument("--max-agent-steps", type=int, default=16)
     parser.add_argument("--prepare-only", action="store_true",
                         help="Validate and save the 200-question split without loading the model.")
     parser.add_argument("--resume", action="store_true",
@@ -642,12 +1031,20 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    if not args.layers or len(set(args.layers)) != len(args.layers) or any(x < 0 for x in args.layers):
+    if args.layers is not None and (
+        not args.layers or len(set(args.layers)) != len(args.layers) or any(x < 0 for x in args.layers)
+    ):
         raise ValueError("--layers must contain unique non-negative layer indices.")
-    if not args.strengths or len(set(args.strengths)) != len(args.strengths) or any(x < 0 for x in args.strengths):
-        raise ValueError("--strengths must contain unique non-negative values.")
-    if args.num_frames < 1 or args.max_new_tokens < 1:
-        raise ValueError("--num-frames and --max-new-tokens must be positive.")
+    if (
+        not args.strengths
+        or len(set(args.strengths)) != len(args.strengths)
+        or any(not math.isfinite(x) or x < 0 for x in args.strengths)
+    ):
+        raise ValueError("--strengths must contain unique finite non-negative values.")
+    if args.num_frames < 1 or args.max_new_tokens < 1 or args.max_candidates < 1:
+        raise ValueError("--num-frames, --max-new-tokens, and --max-candidates must be positive.")
+    if not args.vector_methods or len(set(args.vector_methods)) != len(args.vector_methods):
+        raise ValueError("--vector-methods must contain unique strategy names.")
 
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -672,12 +1069,26 @@ def main() -> None:
         "split": split_metadata,
         "layers": args.layers,
         "strengths": args.strengths,
+        "vector_methods": args.vector_methods,
+        "max_candidates": args.max_candidates,
+        "planner_mode": args.planner_mode,
+        "planner_backend": (
+            "openai_compatible_llm"
+            if args.planner_mode == "llm" or (
+                args.planner_mode == "auto" and os.getenv("OPENAI_API_KEY")
+            )
+            else "deterministic"
+        ),
+        "planner_model": args.planner_model or os.getenv("OPENAI_MODEL") or "gpt-4.1-mini",
+        "planner_base_url": args.planner_base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
         "num_frames": args.num_frames,
         "max_new_tokens": args.max_new_tokens,
-        "adaptation_backend": "repository scripts/run_vsi.py QwenVSI + average_contrast",
+        "adaptation_backend": "repository QwenVSI forward hooks + registered vector estimators",
         "react_actions": [
-            "ANALYZE_TASK", "CONSTRUCT_VECTORS", "SELECT_PARAMETERS",
-            "FINAL_VALIDATION", "EXPORT_ADAPTED_MODEL",
+            "inspect_model", "analyze_task", "configure_search_space",
+            "run_fit_baseline", "collect_activations", "build_steering_vectors",
+            "analyze_vectors", "compose_vectors", "select_parameters",
+            "freeze_policy", "final_validation", "export_adapter",
         ],
     }
     fingerprint = hashlib.sha256(
@@ -706,28 +1117,140 @@ def main() -> None:
         print(f"Prepared split and protocol at {args.out}", flush=True)
         return
 
-    runner = QwenVSI(args.model, args.video_root, args.num_frames, args.layers)
+    planner = make_planner(args.planner_mode, model=args.planner_model, base_url=args.planner_base_url)
+    print(f"Adaptation planner: {planner.name}", flush=True)
+    runner = QwenVSI(args.model, args.video_root, args.num_frames, args.layers or [])
     runner.model_name = args.model
     executor = AdaptationExecutor(
         runner=runner,
         parts=parts,
         out_dir=args.out,
-        layers=args.layers,
+        layers=args.layers or [],
         strengths=args.strengths,
         seed=args.seed,
         max_new_tokens=args.max_new_tokens,
         fingerprint=fingerprint,
+        vector_methods=args.vector_methods,
+        max_candidates=args.max_candidates,
     )
-    agent = ReActAdaptationAgent(
-        executor=executor,
+    registry = ToolRegistry()
+    registry.register(ToolSpec(
+        name="inspect_model",
+        description="Read model configuration, decoder depth, hidden size, and supported hook targets.",
+        handler=executor.inspect_model,
+        enabled_when=lambda state: state.model_profile is None,
+    ))
+    registry.register(ToolSpec(
+        name="analyze_task",
+        description="Summarize task distribution and fit-set target statistics.",
+        handler=executor.analyze_task,
+        enabled_when=lambda state: state.task_profile is None,
+    ))
+    registry.register(ToolSpec(
+        name="configure_search_space",
+        description="Choose supported decoder layers, steering strengths, and vector estimators from the inspected model.",
+        handler=executor.configure_search_space,
+        optional_args=("layers", "strengths", "vector_methods"),
+        enabled_when=lambda state: (
+            state.model_profile is not None
+            and state.task_profile is not None
+            and state.search_space_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="run_fit_baseline",
+        description="Run baseline inference and checkpoint predictions for the 50 fit examples only.",
+        handler=executor.run_fit_baseline,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.search_space_observation is not None
+            and state.baseline_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="collect_activations",
+        description="Collect positive/negative teacher-forced activations from the 50 fit examples only.",
+        handler=executor.collect_activations,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.baseline_observation is not None
+            and state.activation_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="build_steering_vectors",
+        description="Build the configured steering-vector estimators from cached fit activations.",
+        handler=executor.build_steering_vectors,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.activation_observation is not None
+            and state.vector_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="analyze_vectors",
+        description="Analyze vector norms and cosine similarity only within matching layers.",
+        handler=executor.analyze_vectors,
+        enabled_when=lambda state: (
+            state.vector_observation is not None and state.vector_analysis is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="compose_vectors",
+        description="Compose same-layer mean and normalized contrastive vectors using a bounded weighted sum.",
+        handler=executor.compose_vectors,
+        optional_args=("method", "weights"),
+        enabled_when=lambda state: (
+            state.vector_analysis is not None
+            and state.vector_analysis.get("suggest_composition")
+            and state.composition_observation is None
+            and state.selection_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="select_parameters",
+        description="Evaluate method/layer/strength candidates on the 50 selection examples only.",
+        handler=executor.select_parameters,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.vector_analysis is not None and state.selection_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="freeze_policy",
+        description="Freeze the selection-set winner before final validation.",
+        handler=executor.freeze_policy,
+        enabled_when=lambda state: (
+            state.selection_observation is not None and not state.policy_frozen
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="final_validation",
+        description="Evaluate the frozen policy on the 100 final-validation examples without tuning.",
+        handler=executor.final_validation,
+        enabled_when=lambda state: (
+            state.policy_frozen and state.validation_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
+        name="export_adapter",
+        description="Export the selected runtime adapter and strategy metadata.",
+        handler=executor.export_adapted_model,
+        enabled_when=lambda state: (
+            state.validation_observation is not None and state.export_observation is None
+        ),
+    ))
+    agent = AdaptationExpert(
+        registry=registry,
+        planner=planner,
         out_dir=args.out,
         max_steps=args.max_agent_steps,
     )
     state = agent.run()
     print(json.dumps({
-        "completed": state.done,
+        "completed": state.finished,
         "steps": state.step,
-        "policy": state.selection_observation,
+        "selection": state.selection_observation,
         "final_validation": state.validation_observation,
         "export": state.export_observation,
         "output": str(args.out.resolve()),
