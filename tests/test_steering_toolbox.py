@@ -315,6 +315,7 @@ def test_catalog_contains_native_llm_and_vlm_methods():
     assert len(methods) >= 15
     assert any(item["implementation_status"] == "native" and "LLM" in item["modalities"] for item in methods)
     assert any("VLM" in item["modalities"] for item in methods)
+    assert all(item["id"] != "sae-feature" for item in methods)
 
 
 def test_experiment_split_is_50_fit_50_selection_100_validation_and_remaining_test():
