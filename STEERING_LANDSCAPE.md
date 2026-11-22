@@ -7,7 +7,7 @@
 Do not organize the library only by paper names. A reusable steering method can be described by:
 
 1. **Control surface** — input/prompt, structure/weights, state/activations/attention, or output/logits/decoding.
-2. **Estimator** — learns or extracts a direction, subspace, SAE feature, head score, token sensitivity or other artifact.
+2. **Estimator** — learns or extracts a direction, subspace, head score, token sensitivity or other artifact.
 3. **Selector** — chooses layer, module, head, token, decoding step or expert.
 4. **Transform** — adds, removes, rotates, projects, patches, rescales, edits QK weights or biases logits.
 5. **Gate** — determines whether and when the transform fires.
@@ -24,7 +24,6 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 | Probe / head steering | ITI, ridge probe | Linear probe and selected heads/directions | Head / layer | Labeled activation probes |
 | Conditional steering | CAST, threshold gates, CAS v2/v3 | Condition detector + behavior vector | Request / token | Small calibration set |
 | Distribution-aware steering | IDS and norm-/subspace-aware variants | Scale or projection rule | Input / layer | Activation statistics |
-| Sparse feature steering (deferred) | SAE feature addition, suppression or clamping | SAE checkpoint + feature IDs | Feature / token | Compatible pretrained SAE or SAE training |
 | Learned representation intervention | ReFT, LoReFT, DAS, RePS | Learned intervention parameters | Subspace / token / layer | Optimization or task calibration |
 | Attention / KV / decoding-site | ITI, QK-product edits, KV interventions | Head scores, QK update, cache operation | Head / token / step | Method-dependent |
 | VLM visual grounding | VISTA, SteerVLM | Vision-sensitive activations and/or logits | Modality path / layer / token | Some are training-free; others calibrate data |
@@ -37,7 +36,6 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 - **CAA** averages positive-minus-negative activations. The activation capture position matters: answer-completion states can accidentally encode answer-token identity. For reasoning tasks, pre-answer or carefully matched states are safer hypotheses to test.
 - **ITI** steers selected attention heads using truthfulness-related probes. The toolbox now includes a per-head ridge-probe estimator with disjoint validation ranking and an input pre-hook for the attention output projection. Verify that the chosen module receives concatenated pre-projection head states; a residual-stream hook alone does not reproduce ITI.
 - **CAST** separates a condition signal from a behavior direction and gates the behavior vector. The toolbox includes a CAST-style linear condition probe plus an independent CAA behavior direction. A detector with high AUC is not evidence that the intervention helps.
-- **SAE feature steering** is catalogued but deferred from the current milestone. No SAE checkpoint or SAELens dependency is required for the active methods.
 - **ReFT / LoReFT / DAS** are learned representation interventions. The toolbox includes a generic low-rank paired-state map primitive, but does not claim canonical ReFT/LoReFT task-loss optimization.
 - **VISTA** combines activation-space visual information reinforcement with early-layer token-logit information. It is not a generic single-vector recipe. The paper reports training-free inference-time intervention and evaluates hallucination benchmarks: [PMLR 2025](https://proceedings.mlr.press/v267/li25ca.html).
 - **SteerVLM** studies lightweight activation steering for VLM control and hallucination mitigation, and introduces the VNIA dataset: [Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1285/).
@@ -55,10 +53,9 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 |---|---|---|
 | Simple behavior or style control | ActAdd, CAA | Fast baseline; monitor coherence and unrelated capability drift |
 | Conditional refusal / behavior policy | CAST, probe gate + CAA | Separate condition-detection errors from intervention failures |
-| Truthfulness / factuality | ITI, SAE feature steering, CAA | ITI needs head-level access; a truthfulness probe is not a causal guarantee |
+| Truthfulness / factuality | ITI, CAA | ITI needs head-level access; a truthfulness probe is not a causal guarantee |
 | VLM object hallucination | VISTA, SteerVLM, TLVS | Prefer visual-evidence-aware and decode-step methods; validate image-token handling |
 | Task-specific visual reasoning | CAA/CAS v3, ReFT/LoReFT | Current CAS v3 positive evidence is concentrated on VSI counting; do not assume transfer |
-| Feature-level interpretability | SAE feature steering | Requires a compatible SAE and feature validation |
 | Causal localization | Activation patching with NNsight / PyVene | Analysis first; causal importance does not guarantee a useful control direction |
 | High-throughput inference | vLLM-Lens or AISteer360 integrations | Benchmark per-request hook overhead and serving compatibility |
 
@@ -70,7 +67,6 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 | [PyVene](https://github.com/stanfordnlp/pyvene) | Composable, serializable PyTorch interventions | Yes | Architecture-dependent | Optional backend; not vendored |
 | [NNsight](https://github.com/ndif-team/nnsight) | Activation tracing, intervention and remote model access | Yes | Model-dependent | Optional backend; not vendored |
 | [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Decoder-only mechanistic interpretability and activation cache | Strong | Limited / model-dependent | Optional backend |
-| [SAELens](https://github.com/decoderesearch/SAELens) | Load, train and analyse sparse autoencoders | Strong | Any compatible PyTorch layer, checkpoint-dependent | Optional backend |
 | [vLLM-Lens](https://github.com/UKGovernmentBEIS/vllm-lens) | Per-request activation capture and steering in vLLM serving | Strong | Depends on vLLM model support | Optional backend |
 | [AI Steerability 360](https://github.com/IBM/AISteer360) | Composable steering pipelines and Inspect-based evaluation | Strong | Verify model support | External toolkit to compare / bridge |
 | [EasyEdit2](https://github.com/zjunlp/EasyEdit) | Unified inference-time steering workflows and editing ecosystem | Strong | Expanded multimodal support; verify each method | External toolkit to compare / bridge |
@@ -84,7 +80,7 @@ The first toolbox slice is deliberately small and testable:
 
 - **Estimators:** CAA mean-difference, ActAdd positional difference, dual-ridge discriminative direction, binary ridge probes, CAST-style condition/behavior decomposition, ITI-style per-head probe ranking, paired-state low-rank map fitting.
 - **Gates:** always-on, linear threshold, binary linear-probe gate, CAS-v3 benefit predictor, callable, AND/OR composition.
-- **Transforms:** additive residual update, projection removal, per-head additive steering, token-adaptive strength, norm-preserving rotation, low-rank paired-state map, logit bias helper. SAE is deferred.
+- **Transforms:** additive residual update, projection removal, per-head additive steering, token-adaptive strength, norm-preserving rotation, low-rank paired-state map, logit bias helper.
 - **Pipeline:** compose rules by module path; choose token/request gate scope, phase and positions.
 - **Runtime:** request-scoped Hugging Face/PyTorch output hooks and input pre-hooks, including capture of pre-output-projection attention head activations.
 - **Discovery:** JSON method catalog and optional backend availability check.
@@ -127,7 +123,6 @@ Do not select and report a method on the same held-out labels. A high probe AUC 
 - [SteerScope](https://yht0511.github.io/SteerScope/) — multi-dimensional steering evaluation including efficacy, language quality, capabilities, safety, generalization and sample sensitivity.
 - [Steerability Challenge](https://steerability.github.io/competition/) — evaluation framing for reducing dishonesty while preserving general capability.
 - [vLLM-Lens](https://github.com/UKGovernmentBEIS/vllm-lens) — serving-time activation capture and per-request steering hooks.
-- [PyVene](https://github.com/stanfordnlp/pyvene), [SAELens](https://github.com/decoderesearch/SAELens), [EasyEdit2](https://github.com/zjunlp/EasyEdit).
 
 A third-party curated index, [Awesome LLM Steering](https://dlmastery.github.io/steeringresearch/awesome-steering.html), is useful for discovery but should not be treated as an authoritative source. Verify each paper and code release independently.
 
@@ -140,4 +135,4 @@ CAA directions are computed only from the first 50 examples. The second 50 selec
 
 The splitter optionally keeps whole source groups together, fails closed when exact group sizes cannot be formed, and records every split ID in a manifest. If the source is an official benchmark test partition, the development subsets are test-adapted and the remaining rows must not be described as the benchmark's untouched official score.
 
-See [docs/FROZEN_POLICY_AGENT.md](docs/FROZEN_POLICY_AGENT.md). This milestone excludes per-example method selection, benefit prediction, runtime gating and SAE.
+See [docs/FROZEN_POLICY_AGENT.md](docs/FROZEN_POLICY_AGENT.md). This milestone excludes per-example method selection, benefit prediction and runtime gating.

@@ -4,13 +4,21 @@ on:
   push:
     paths:
       - "steering_toolbox/**"
+      - "auto_steering_agent/**"
+      - "examples/**"
+      - "scripts/run_auto_steering.py"
       - "tests/test_steering_toolbox.py"
+      - "tests/test_auto_steering_agent.py"
       - "pyproject.toml"
       - ".github/workflows/steering-toolbox-tests.yml"
   pull_request:
     paths:
       - "steering_toolbox/**"
+      - "auto_steering_agent/**"
+      - "examples/**"
+      - "scripts/run_auto_steering.py"
       - "tests/test_steering_toolbox.py"
+      - "tests/test_auto_steering_agent.py"
       - "pyproject.toml"
       - ".github/workflows/steering-toolbox-tests.yml"
 
@@ -28,12 +36,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e . pytest
       - name: Run toolbox tests
-        run: pytest -q tests/test_steering_toolbox.py
+        run: pytest -q tests/test_steering_toolbox.py tests/test_auto_steering_agent.py
       - name: Smoke-test CLI
         run: |
           python -m steering_toolbox list
           python -m steering_toolbox list --modality VLM
           python -m steering_toolbox backends
+          auto-steering --help
           python - <<'PY'
           import json
           with open('/tmp/steering-task.jsonl', 'w') as handle:
@@ -45,4 +54,4 @@ jobs:
           test "$(wc -l < /tmp/steering-split/parameter_selection.jsonl)" -eq 50
           test "$(wc -l < /tmp/steering-split/independent_validation.jsonl)" -eq 100
           test "$(wc -l < /tmp/steering-split/final_test.jsonl)" -eq 60
-          python -m py_compile scripts/run_frozen_vsi.py scripts/run_vsi.py scripts/run_frozen_multitask.py
+          python -m py_compile auto_steering_agent/*.py examples/vsi_qwen3vl_adapter.py scripts/run_auto_steering.py scripts/run_frozen_vsi.py scripts/run_vsi.py scripts/run_frozen_multitask.py

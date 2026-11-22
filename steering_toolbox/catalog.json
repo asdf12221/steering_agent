@@ -109,29 +109,6 @@
     "source": "https://arxiv.org/abs/2409.05907"
   },
   {
-    "id": "sae-feature",
-    "name": "SAE feature steering",
-    "aliases": [
-      "sae",
-      "sparse-feature-steering"
-    ],
-    "family": "sparse feature intervention",
-    "modalities": [
-      "LLM",
-      "VLM"
-    ],
-    "surface": "state",
-    "intervention_site": "SAE latent feature space",
-    "signal": "pretrained SAE matched to exact model/layer",
-    "training": "no training if a compatible pretrained SAE exists; otherwise train SAE",
-    "artifact": "SAE checkpoint + feature IDs and target activations",
-    "controller": "static or feature-activation gate",
-    "implementation_status": "deferred",
-    "backend": "SAEFeatureTransform + optional SAELens",
-    "caveats": "Deferred in the current milestone by design. No SAE checkpoint, SAELens install or SAE-specific path is required for the active toolbox.",
-    "source": "https://github.com/decoderesearch/SAELens"
-  },
-  {
     "id": "reft",
     "name": "Representation Fine-Tuning (ReFT / LoReFT)",
     "aliases": [

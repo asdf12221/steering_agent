@@ -145,7 +145,7 @@ For Qwen3-VL, model.language_model.layers.<n> may be the appropriate decoder pat
 - For high-throughput serving, prefer a backend designed for serving such as vLLM-Lens and benchmark hook overhead.
 
 
-## CAST-style conditional steering (no SAE required)
+## CAST-style conditional steering
 
 Fit the condition detector and behavior direction from separate activation sets. Keep a disjoint validation set for the condition probe.
 
@@ -275,7 +275,7 @@ The rotation preserves each activation's L2 norm. It is a reusable geometric pri
 
 ## Stable task-level frozen policy (no Dynamic Controller)
 
-This milestone builds one fixed task-level policy offline and applies it unchanged at inference time. It does not perform per-example benefit prediction, method switching, token-adaptive control or SAE.
+This milestone builds one fixed task-level policy offline and applies it unchanged at inference time. It does not perform per-example benefit prediction, method switching or token-adaptive control.
 
 The entire input file is assigned to four disjoint splits:
 
