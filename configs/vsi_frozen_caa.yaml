@@ -1,21 +1,32 @@
 task: vsi_object_counting
 model: Qwen/Qwen3-VL-4B-Instruct
 method: CAA
-total_samples: 150
-calibration_size: 50
-direction_fit_size: 40
-search_validation_size: 10
-heldout_size: 100
+split_policy: use_all_source_rows
+direction_fit_size: 50
+parameter_selection_size: 50
+independent_validation_size: 100
+final_test_size: remaining_rows
 layers: [8, 16, 24, 30]
 strengths: [0.05, 0.1, 0.2, 0.4]
 direction_resamples: 5
 direction_sample_fraction: 0.8
 bootstrap_samples: 2000
 selection:
-  minimum_validation_gain: 0.0
+  minimum_gain: 0.0
   require_positive_bonferroni_bootstrap_ci_lower_bound: true
+independent_validation:
+  minimum_gain: 0.0
+  require_positive_paired_bootstrap_ci_lower_bound: true
+  may_change_policy: false
+final_test:
+  report_only: true
+  may_change_policy: false
 runtime:
   policy: frozen
   gate: always_on
   dynamic_controller: false
   sae: false
+benchmark_warning: >
+  If the source rows are from the official benchmark test partition,
+  development subsets are test-adapted and the remaining rows are not
+  an untouched official benchmark test score.

@@ -241,29 +241,48 @@ The rotation preserves each activation's L2 norm. It is a reusable geometric pri
 
 ## Stable task-level frozen policy (no Dynamic Controller)
 
-This milestone constructs one fixed policy offline and applies it unchanged to every test input. It does not perform per-example benefit prediction, method switching, token-adaptive control or SAE.
+This milestone builds one fixed task-level policy offline and applies it unchanged at inference time. It does not perform per-example benefit prediction, method switching, token-adaptive control or SAE.
 
-The established 150-example protocol is:
+The entire input file is assigned to four disjoint splits:
 
-- 40 fit examples: build candidate CAA directions.
-- 10 search-validation examples: choose one layer and strength.
-- Refit the chosen direction on all 50 calibration examples after selection.
-- 100 held-out examples: final paired report only.
+- 50 direction-fit examples: construct the CAA direction.
+- 50 parameter-selection examples: select one layer and strength; do not refit the direction.
+- 100 independent-validation examples: evaluate the frozen policy once, without tuning.
+- All remaining examples: final test, untouched until independent validation has been reported.
 
-Create the split with the explicit task schema:
+Create the split from the entire JSONL/JSON/CSV file:
 
-```bash
-python -m steering_toolbox dataset split --path /path/to/task.jsonl --out runs/task-split --input-field question --target-field answer --id-field id --total-samples 150 --calibration-size 50 --search-validation-size 10 --seed 42
-```
+~~~bash
+python -m steering_toolbox dataset split \
+  --path /path/to/task.jsonl \
+  --out runs/task-split \
+  --input-field question \
+  --target-field answer \
+  --id-field id \
+  --direction-fit-size 50 \
+  --parameter-selection-size 50 \
+  --independent-validation-size 100 \
+  --seed 42
+~~~
 
-Add --group-field scene_name to keep complete scenes/videos in one split. Exact-size group splitting fails closed if it cannot satisfy the requested counts.
+Add --group-field scene_name to keep complete scenes/videos in one split. Exact-size group splitting fails closed if it cannot satisfy all three requested sizes. The remaining groups are assigned to final test. The split manifest records all IDs and group-overlap checks.
 
 For the Qwen3-VL-4B VSI object-counting run:
 
-```bash
-python scripts/run_frozen_vsi.py --data-jsonl /path/to/VSI-Bench/test.jsonl --video-root /path/to/VSI-Bench/videos --model Qwen/Qwen3-VL-4B-Instruct --out results/frozen-vsi-caa --question-type object_counting --layers 8 16 24 30 --strengths 0.05 0.1 0.2 0.4
-```
+~~~bash
+python scripts/run_frozen_vsi.py \
+  --data-jsonl /path/to/VSI-Bench/test.jsonl \
+  --video-root /path/to/VSI-Bench/videos \
+  --model Qwen/Qwen3-VL-4B-Instruct \
+  --out results/frozen-vsi-caa \
+  --question-type object_counting \
+  --direction-fit-size 50 \
+  --parameter-selection-size 50 \
+  --independent-validation-size 100 \
+  --layers 8 16 24 30 \
+  --strengths 0.05 0.1 0.2 0.4
+~~~
 
-The run writes a frozen policy directory, candidate search report, direction stability diagnostics, split manifest, paired held-out predictions and metrics. The policy uses AlwaysOnGate. If no candidate has a positive Bonferroni-adjusted paired-bootstrap lower confidence bound and non-negative validation gain, the artifact is disabled and the runtime runs baseline.
+The run writes separate direction-fit, parameter-selection, independent-validation and final-test manifests/predictions, a frozen policy, search results, direction stability diagnostics and separate metrics for validation and final test.
 
-See [FROZEN_POLICY_AGENT.md](FROZEN_POLICY_AGENT.md) for the API, protocol, limitations and generic VLM integration contract. The generic JSON/JSONL/CSV loader does not decode media; the caller supplies a task-specific processor/collator. Benchmark-test calibration is test-adapted evaluation, not an untouched official test score.
+Important: if the source JSONL is the official VSI-Bench test partition, using 200 examples for construction, selection and validation makes the remaining subset an internally held-out final test, not an untouched official benchmark test score. For a publishable official-test result, build and select the policy on a separate training/validation partition.

@@ -28,7 +28,7 @@ class FrozenSteeringPolicy:
     positions: str = "last"
     transform: str = "additive"
     metric_name: str = "score"
-    validation_metrics: dict[str, Any] = field(default_factory=dict)
+    selection_metrics: dict[str, Any] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
@@ -118,7 +118,7 @@ class FrozenSteeringPolicy:
             "positions": self.positions,
             "transform": self.transform,
             "metric_name": self.metric_name,
-            "validation_metrics": self.validation_metrics,
+            "selection_metrics": self.selection_metrics,
             "metadata": self.metadata,
             "vector_file": vector_name,
             "vector_sha256": vector_sha256,
@@ -159,6 +159,6 @@ class FrozenSteeringPolicy:
             positions=payload.get("positions", "last"),
             transform=payload.get("transform", "additive"),
             metric_name=payload.get("metric_name", "score"),
-            validation_metrics=payload.get("validation_metrics", {}),
+            selection_metrics=payload.get("selection_metrics", payload.get("validation_metrics", {})),
             metadata=payload.get("metadata", {}),
         )

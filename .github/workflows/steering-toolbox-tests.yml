@@ -37,10 +37,12 @@ jobs:
           python - <<'PY'
           import json
           with open('/tmp/steering-task.jsonl', 'w') as handle:
-              for i in range(160):
+              for i in range(260):
                   handle.write(json.dumps({'id': str(i), 'question': f'q{i}', 'answer': str(i % 3)}) + '\n')
           PY
-          python -m steering_toolbox dataset split --path /tmp/steering-task.jsonl --out /tmp/steering-split --total-samples 150 --calibration-size 50 --search-validation-size 10
-          test "$(wc -l < /tmp/steering-split/fit.jsonl)" -eq 40
-          test "$(wc -l < /tmp/steering-split/search_validation.jsonl)" -eq 10
-          test "$(wc -l < /tmp/steering-split/heldout.jsonl)" -eq 100
+          python -m steering_toolbox dataset split --path /tmp/steering-task.jsonl --out /tmp/steering-split --direction-fit-size 50 --parameter-selection-size 50 --independent-validation-size 100
+          test "$(wc -l < /tmp/steering-split/direction_fit.jsonl)" -eq 50
+          test "$(wc -l < /tmp/steering-split/parameter_selection.jsonl)" -eq 50
+          test "$(wc -l < /tmp/steering-split/independent_validation.jsonl)" -eq 100
+          test "$(wc -l < /tmp/steering-split/final_test.jsonl)" -eq 60
+          python -m py_compile scripts/run_frozen_vsi.py scripts/run_vsi.py

@@ -227,27 +227,36 @@ The native VLM adapter requires explicit module paths and does not yet infer ima
 
 ## Stable task-level frozen Steering Policy
 
-The next milestone is an offline Policy Builder, not a Dynamic Steering Controller. It builds one fixed policy for a task, then applies it unchanged at inference time.
+This milestone is an offline Policy Builder, not a Dynamic Steering Controller. It constructs one fixed policy per task and applies it unchanged at inference time.
 
-The default 150-example protocol is 40 direction-fit + 10 search-validation + 100 held-out. After validation selects a layer and strength, the selected CAA direction is refit on all 50 calibration examples. Held-out examples are report-only. If the paired-bootstrap validation lower bound is not positive, the saved policy is disabled and inference falls back to baseline.
+The full input file is split into four disjoint subsets:
+
+| Split | Default size | Purpose |
+|---|---:|---|
+| Direction construction | 50 | Build CAA directions from contrastive activations |
+| Parameter selection | 50 | Select one layer and strength using paired scores |
+| Independent validation | 100 | Evaluate the frozen policy once; do not tune from these results |
+| Final test | All remaining rows | Final paired evaluation only |
+
+The CAA direction is constructed using only the first 50 examples. The 50 parameter-selection examples choose only the layer and strength; they are never used to refit the direction. The selected policy is saved before independent validation. The 100 validation examples and remaining final-test examples are never used to modify the policy.
 
 Implemented components:
 
 - JSONL / JSON / CSV task adapter with explicit field schema and optional source-group-disjoint splitting.
-- Batched activation collector with a task-specific processor/collator callback.
-- CAA direction fitting and seeded resampling stability diagnostics; binary Ridge direction primitive.
-- Validation-only layer/strength grid search with paired, Bonferroni-adjusted bootstrap confidence intervals.
+- Deterministic four-way splitter that assigns every source row exactly once and reserves all remaining rows for final test.
+- Batched activation capture and CAA direction fitting on the 50-example fit split.
+- Layer/strength grid search on a separate 50-example parameter-selection split with paired, Bonferroni-adjusted bootstrap confidence intervals.
 - Frozen policy artifact with model provenance, SHA-256-protected direction tensor, and AlwaysOn runtime.
-- Held-out paired reporting that never mutates or reselects the policy.
+- Separate 100-example independent-validation and remaining final-test paired reports.
 - End-to-end Qwen3-VL-4B VSI object-counting entry point.
 
 This milestone deliberately excludes per-example benefit prediction, runtime method switching, token-adaptive gates and SAE.
 
 See [Frozen Policy Agent design and quickstart](docs/FROZEN_POLICY_AGENT.md).
 
-Create a dataset split:
+Create the four-way split from the entire input file:
 
-    python -m steering_toolbox dataset split --path /path/to/task.jsonl --out runs/task-split --total-samples 150 --calibration-size 50 --search-validation-size 10
+    python -m steering_toolbox dataset split --path /path/to/task.jsonl --out runs/task-split --direction-fit-size 50 --parameter-selection-size 50 --independent-validation-size 100
 
 Run the Qwen3-VL VSI example:
 

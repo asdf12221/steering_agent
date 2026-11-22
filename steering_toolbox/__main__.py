@@ -32,7 +32,9 @@ def main():
 
     dataset = sub.add_parser("dataset", help="Dataset utilities")
     dataset_sub = dataset.add_subparsers(dest="dataset_command", required=True)
-    split = dataset_sub.add_parser("split", help="Create fit/validation/held-out JSONL splits")
+    split = dataset_sub.add_parser(
+        "split", help="Create 50-fit / 50-selection / 100-validation / remaining-test splits"
+    )
     split.add_argument("--path", type=Path, required=True)
     split.add_argument("--out", type=Path, required=True)
     split.add_argument("--format", choices=("jsonl", "json", "csv"))
@@ -41,9 +43,9 @@ def main():
     split.add_argument("--target-field", default="answer")
     split.add_argument("--id-field", default="id")
     split.add_argument("--group-field", default=None)
-    split.add_argument("--total-samples", type=int, default=150)
-    split.add_argument("--calibration-size", type=int, default=50)
-    split.add_argument("--search-validation-size", type=int, default=10)
+    split.add_argument("--direction-fit-size", type=int, default=50)
+    split.add_argument("--parameter-selection-size", type=int, default=50)
+    split.add_argument("--independent-validation-size", type=int, default=100)
     split.add_argument("--seed", type=int, default=42)
 
     policy = sub.add_parser("policy", help="Inspect a saved frozen policy")
@@ -70,16 +72,19 @@ def main():
         )
         splits = split_experiment_records(
             records,
-            total_samples=args.total_samples,
-            calibration_size=args.calibration_size,
-            search_validation_size=args.search_validation_size,
+            direction_fit_size=args.direction_fit_size,
+            parameter_selection_size=args.parameter_selection_size,
+            independent_validation_size=args.independent_validation_size,
             seed=args.seed,
             group_field=args.group_field,
         )
         args.out.mkdir(parents=True, exist_ok=True)
-        _write_jsonl(args.out / "fit.jsonl", splits.fit)
-        _write_jsonl(args.out / "search_validation.jsonl", splits.search_validation)
-        _write_jsonl(args.out / "heldout.jsonl", splits.heldout)
+        _write_jsonl(args.out / "direction_fit.jsonl", splits.fit)
+        _write_jsonl(args.out / "parameter_selection.jsonl", splits.parameter_selection)
+        _write_jsonl(
+            args.out / "independent_validation.jsonl", splits.independent_validation
+        )
+        _write_jsonl(args.out / "final_test.jsonl", splits.test)
         (args.out / "split.json").write_text(
             json.dumps(splits.manifest, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
@@ -98,7 +103,7 @@ def main():
             "enabled": frozen.enabled,
             "positions": frozen.positions,
             "metric_name": frozen.metric_name,
-            "validation_metrics": frozen.validation_metrics,
+            "selection_metrics": frozen.selection_metrics,
             "metadata": frozen.metadata,
         }, indent=2, ensure_ascii=False))
 

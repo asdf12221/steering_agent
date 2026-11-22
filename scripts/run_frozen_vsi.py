@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build and evaluate one frozen CAA policy on VSI-Bench object counting.
+"""Build, independently validate, and finally test one frozen CAA policy on VSI-Bench.
 
-Protocol: sample 150 rows; use 40 fit rows to construct directions, 10
-search-validation rows to choose layer/strength, then refit the chosen direction
-on all 50 calibration rows. The remaining 100 rows are held out until the policy
-is frozen. No runtime benefit predictor or per-example steering decision is used.
+Protocol: 50 rows construct CAA directions; a disjoint 50 rows select layer
+and strength; a further 100 rows independently validate the frozen policy;
+every remaining row is reserved for final testing. No later split is used to
+change the selected policy.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from run_vsi import (
     parse_number,
 )
 from steering_toolbox.construction import FrozenPolicyBuilder
-from steering_toolbox.policy import paired_score_report
+from steering_toolbox.policy import paired_score_report, validate_frozen_policy
 from steering_toolbox.task_adapter import split_experiment_records
 
 
@@ -46,9 +46,9 @@ def numeric_mra(prediction: str, target_value: Any) -> float:
     ) / 10.0
 
 
-
-
 def metric_summary(rows: list[dict[str, Any]], prediction_field: str) -> dict[str, Any]:
+    if not rows:
+        raise ValueError("Cannot summarize an empty evaluation split.")
     scores = []
     exact = []
     absolute_errors = []
@@ -87,7 +87,9 @@ def module_targets(runner: QwenVSI, layers: list[int]) -> dict[int, str]:
     for layer in layers:
         module = runner.decoder_layers[layer]
         if id(module) not in names_by_identity:
-            raise RuntimeError(f"Could not resolve the named_modules path for decoder layer {layer}.")
+            raise RuntimeError(
+                f"Could not resolve the named_modules path for decoder layer {layer}."
+            )
         targets[layer] = names_by_identity[id(module)]
     return targets
 
@@ -105,6 +107,59 @@ def stack_pairs(
     return result
 
 
+def evaluate_frozen_split(
+    runner: QwenVSI,
+    rows: list[dict[str, Any]],
+    policy,
+    *,
+    split_name: str,
+    output_dir: Path,
+    max_new_tokens: int,
+    bootstrap_samples: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Paired baseline/steered evaluation; never changes the frozen policy."""
+    predictions = []
+    baseline_scores, steered_scores = [], []
+    for index, row in enumerate(rows):
+        baseline = runner.generate(row, max_new_tokens=max_new_tokens)
+        if policy.enabled:
+            steered = runner.generate(
+                row,
+                layer=int(policy.layer),
+                direction=policy.vector,
+                strength=policy.strength,
+                max_new_tokens=max_new_tokens,
+            )
+        else:
+            steered = baseline
+        baseline_scores.append(numeric_mra(baseline, row["answer"]))
+        steered_scores.append(numeric_mra(steered, row["answer"]))
+        predictions.append({
+            **row,
+            "baseline": baseline,
+            "steered": steered,
+            "policy_enabled": policy.enabled,
+        })
+        print(f"{split_name} {index + 1}/{len(rows)}", flush=True)
+
+    dump_jsonl(output_dir / f"{split_name}.jsonl", predictions)
+    report = paired_score_report(
+        baseline_scores,
+        steered_scores,
+        n_bootstrap=bootstrap_samples,
+        seed=seed,
+    )
+    return {
+        "n": len(rows),
+        "policy_enabled": policy.enabled,
+        "baseline": metric_summary(predictions, "baseline"),
+        "steered": metric_summary(predictions, "steered"),
+        "paired": report,
+        "predictions_file": f"{split_name}.jsonl",
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-jsonl", type=Path, required=True)
@@ -113,9 +168,9 @@ def main() -> None:
     parser.add_argument("--model", default="Qwen/Qwen3-VL-4B-Instruct")
     parser.add_argument("--model-revision", default=None)
     parser.add_argument("--question-type", default="object_counting")
-    parser.add_argument("--total-samples", type=int, default=150)
-    parser.add_argument("--calibration-size", type=int, default=50)
-    parser.add_argument("--search-validation-size", type=int, default=10)
+    parser.add_argument("--direction-fit-size", type=int, default=50)
+    parser.add_argument("--parameter-selection-size", type=int, default=50)
+    parser.add_argument("--independent-validation-size", type=int, default=100)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--num-frames", type=int, default=16)
     parser.add_argument("--layers", type=int, nargs="+", default=[8, 16, 24, 30])
@@ -124,6 +179,8 @@ def main() -> None:
     parser.add_argument("--bootstrap-samples", type=int, default=2000)
     parser.add_argument("--direction-repeats", type=int, default=5)
     parser.add_argument("--min-direction-cosine", type=float, default=None)
+    parser.add_argument("--min-selection-gain", type=float, default=0.0)
+    parser.add_argument("--min-independent-validation-gain", type=float, default=0.0)
     parser.add_argument("--group-column", default=None)
     args = parser.parse_args()
 
@@ -131,16 +188,12 @@ def main() -> None:
         raise ValueError("layers must be a non-empty list of unique indices.")
     if len(set(args.strengths)) != len(args.strengths) or not args.strengths:
         raise ValueError("strengths must be a non-empty list of unique values.")
-    if any(value <= 0 for value in args.strengths):
-        raise ValueError("All strengths must be positive.")
+    if any(not math.isfinite(value) or value <= 0 for value in args.strengths):
+        raise ValueError("All strengths must be finite and positive.")
     if args.bootstrap_samples < 100:
         raise ValueError("bootstrap-samples must be at least 100.")
-    if args.total_samples != 150 or args.calibration_size != 50:
-        print(
-            "Note: this run uses the configured sample counts; the established "
-            "default protocol is 50 calibration + 100 held-out.",
-            flush=True,
-        )
+    if args.min_selection_gain < 0 or args.min_independent_validation_gain < 0:
+        raise ValueError("Selection and independent-validation gains cannot be negative.")
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -149,9 +202,9 @@ def main() -> None:
     rows = load_rows(args.data_jsonl, args.question_type)
     splits = split_experiment_records(
         rows,
-        total_samples=args.total_samples,
-        calibration_size=args.calibration_size,
-        search_validation_size=args.search_validation_size,
+        direction_fit_size=args.direction_fit_size,
+        parameter_selection_size=args.parameter_selection_size,
+        independent_validation_size=args.independent_validation_size,
         seed=args.seed,
         group_field=args.group_column,
     )
@@ -162,19 +215,23 @@ def main() -> None:
         "model_revision": args.model_revision,
         "seed": args.seed,
         "sample_protocol": splits.manifest,
-        "direction_fit": "teacher-forced positive answer versus baseline-wrong answer or deterministic nearby numeric foil",
         "direction_fit_rows": len(splits.fit),
-        "search_validation_rows": len(splits.search_validation),
-        "heldout_rows": len(splits.heldout),
+        "parameter_selection_rows": len(splits.parameter_selection),
+        "independent_validation_rows": len(splits.independent_validation),
+        "final_test_rows": len(splits.test),
         "layers": args.layers,
         "strengths": args.strengths,
         "metric": "VSI numeric MRA",
-        "policy": "one fixed layer, direction and strength; AlwaysOn at inference",
+        "policy": "one fixed direction from fit split, one selected layer/strength; AlwaysOn at inference",
         "runtime_controller": False,
-        "heldout_use": "report-only after policy selection and refit; never tune from heldout",
+        "independent_validation_use": (
+            "report-only after policy freeze; never tune direction, layer, strength or threshold"
+        ),
+        "final_test_use": "one final paired evaluation; never used for any policy decision",
         "benchmark_warning": (
-            "When these rows come from the official benchmark test partition, "
-            "the result is test-adapted and must not be reported as an untouched official test score."
+            "When the source file is an official benchmark test partition, the "
+            "development subsets are test-adapted. The remaining final-test subset "
+            "is internally held out, not an untouched official benchmark test score."
         ),
     }
     protocol_path = args.out / "protocol.json"
@@ -185,6 +242,13 @@ def main() -> None:
         raise RuntimeError("Existing split differs; use a fresh output directory.")
     write_json(protocol_path, protocol)
     write_json(split_path, splits.manifest)
+    dump_jsonl(args.out / "direction_fit.jsonl", splits.fit)
+    dump_jsonl(args.out / "parameter_selection.jsonl", splits.parameter_selection)
+    dump_jsonl(
+        args.out / "independent_validation_manifest.jsonl",
+        splits.independent_validation,
+    )
+    dump_jsonl(args.out / "final_test_manifest.jsonl", splits.test)
 
     runner = QwenVSI(
         args.model, args.video_root, args.num_frames, args.layers,
@@ -192,14 +256,11 @@ def main() -> None:
     )
     targets = module_targets(runner, args.layers)
 
-    calibration = splits.calibration
-    calibration_baseline: dict[str, str] = {}
-    pair_states: dict[str, dict[int, tuple[torch.Tensor, torch.Tensor]]] = {}
-    baseline_rows = []
-    for index, row in enumerate(calibration):
+    # Stage 1: capture contrastive activations on the 50 direction-fit examples only.
+    fit_pair_states: dict[str, dict[int, tuple[torch.Tensor, torch.Tensor]]] = {}
+    fit_baseline_rows = []
+    for index, row in enumerate(splits.fit):
         prediction = runner.generate(row, max_new_tokens=args.max_new_tokens)
-        calibration_baseline[str(row["id"])] = prediction
-        baseline_rows.append({**row, "prediction": prediction})
         target = parse_number(row["answer"])
         if target is None:
             raise ValueError(f"VSI counting target for row {row['id']} is not numeric.")
@@ -207,34 +268,35 @@ def main() -> None:
             target, parse_number(prediction), args.seed + index
         )
         positive = format_number(target)
-        pair_states[str(row["id"])] = runner.collect_pair_states(
+        fit_pair_states[str(row["id"])] = runner.collect_pair_states(
             row, positive, negative
         )
+        fit_baseline_rows.append({**row, "baseline": prediction})
         print(
-            f"calibration {index + 1}/{len(calibration)}: captured contrastive states",
+            f"direction-fit {index + 1}/{len(splits.fit)}: captured contrastive states",
             flush=True,
         )
+    dump_jsonl(args.out / "direction_fit_baseline.jsonl", fit_baseline_rows)
+    fit_pairs = stack_pairs(fit_pair_states, splits.fit, args.layers)
 
-    dump_jsonl(args.out / "calibration_baseline.jsonl", baseline_rows)
-    dump_jsonl(
-        args.out / "fit.jsonl",
-        [{**row, "role": "fit"} for row in splits.fit],
-    )
-    dump_jsonl(
-        args.out / "search_validation.jsonl",
-        [{**row, "role": "search_validation"} for row in splits.search_validation],
-    )
+    # Stage 2: select layer/strength on a disjoint 50-example split.
+    selection_baseline_rows = []
+    selection_baseline_scores = []
+    selection_baseline_by_id: dict[str, str] = {}
+    for index, row in enumerate(splits.parameter_selection):
+        prediction = runner.generate(row, max_new_tokens=args.max_new_tokens)
+        selection_baseline_by_id[str(row["id"])] = prediction
+        selection_baseline_scores.append(numeric_mra(prediction, row["answer"]))
+        selection_baseline_rows.append({**row, "baseline": prediction})
+        print(
+            f"parameter-selection baseline {index + 1}/{len(splits.parameter_selection)}",
+            flush=True,
+        )
+    dump_jsonl(args.out / "parameter_selection_baseline.jsonl", selection_baseline_rows)
 
-    fit_pairs = stack_pairs(pair_states, splits.fit, args.layers)
-    calibration_pairs = stack_pairs(pair_states, calibration, args.layers)
-    validation_baseline_scores = [
-        numeric_mra(calibration_baseline[str(row["id"])], row["answer"])
-        for row in splits.search_validation
-    ]
-
-    def evaluate_candidate(candidate, validation_records):
+    def evaluate_candidate(candidate, selection_records):
         scores = []
-        for row in validation_records:
+        for row in selection_records:
             prediction = runner.generate(
                 row,
                 layer=candidate.layer,
@@ -251,7 +313,7 @@ def main() -> None:
         model_revision=args.model_revision,
         strengths=args.strengths,
         metric_name="vsi_mra",
-        min_validation_gain=0.0,
+        min_selection_gain=args.min_selection_gain,
         n_bootstrap=args.bootstrap_samples,
         seed=args.seed,
         direction_repeats=args.direction_repeats,
@@ -260,59 +322,83 @@ def main() -> None:
     )
     build_result = builder.build_caa(
         fit_pairs_by_layer=fit_pairs,
-        calibration_pairs_by_layer=calibration_pairs,
+        selection_records=splits.parameter_selection,
+        selection_baseline_scores=selection_baseline_scores,
         target_by_layer=targets,
-        validation_records=splits.search_validation,
-        baseline_scores=validation_baseline_scores,
         evaluate_candidate=evaluate_candidate,
     )
     build_result.save(args.out / "frozen_policy")
     policy = build_result.policy
+    print(
+        "Frozen policy saved before independent validation: "
+        f"enabled={policy.enabled}, layer={policy.layer}, strength={policy.strength}",
+        flush=True,
+    )
 
-    heldout_rows = []
-    baseline_scores, steered_scores = [], []
-    for index, row in enumerate(splits.heldout):
-        baseline = runner.generate(row, max_new_tokens=args.max_new_tokens)
-        if policy.enabled:
-            steered = runner.generate(
-                row,
-                layer=int(policy.layer),
-                direction=policy.vector,
-                strength=policy.strength,
-                max_new_tokens=args.max_new_tokens,
-            )
-        else:
-            steered = baseline
-        baseline_scores.append(numeric_mra(baseline, row["answer"]))
-        steered_scores.append(numeric_mra(steered, row["answer"]))
-        heldout_rows.append({
-            **row,
-            "baseline": baseline,
-            "steered": steered,
-            "deployed": steered if policy.enabled else baseline,
-            "policy_enabled": policy.enabled,
-        })
-        print(f"heldout {index + 1}/{len(splits.heldout)}", flush=True)
-
-    dump_jsonl(args.out / "heldout.jsonl", heldout_rows)
-    baseline_metrics = metric_summary(heldout_rows, "baseline")
-    deployed_metrics = metric_summary(heldout_rows, "deployed")
-    report = paired_score_report(
-        baseline_scores,
-        steered_scores,
-        n_bootstrap=args.bootstrap_samples,
+    # Stage 3: independent validation. Its result is report-only and cannot tune policy.
+    independent_validation = evaluate_frozen_split(
+        runner,
+        splits.independent_validation,
+        policy,
+        split_name="independent_validation",
+        output_dir=args.out,
+        max_new_tokens=args.max_new_tokens,
+        bootstrap_samples=args.bootstrap_samples,
         seed=args.seed + 9001,
     )
+    independent_rows = [
+        json.loads(line)
+        for line in (args.out / "independent_validation.jsonl").read_text(
+            encoding="utf-8"
+        ).splitlines()
+        if line.strip()
+    ]
+    validation_acceptance = validate_frozen_policy(
+        policy,
+        [
+            numeric_mra(row["baseline"], row["answer"])
+            for row in independent_rows
+        ],
+        [
+            numeric_mra(row["steered"], row["answer"])
+            for row in independent_rows
+        ],
+        min_gain=args.min_independent_validation_gain,
+        n_bootstrap=args.bootstrap_samples,
+        seed=args.seed + 19001,
+    )
+    independent_validation["acceptance_report"] = validation_acceptance
+    write_json(args.out / "independent_validation_metrics.json", independent_validation)
+
+    # Stage 4: final test. No policy changes are allowed after this point.
+    final_test = evaluate_frozen_split(
+        runner,
+        splits.test,
+        policy,
+        split_name="final_test",
+        output_dir=args.out,
+        max_new_tokens=args.max_new_tokens,
+        bootstrap_samples=args.bootstrap_samples,
+        seed=args.seed + 29003,
+    )
+    write_json(args.out / "final_test_metrics.json", final_test)
+
     metrics = {
         "policy_enabled": policy.enabled,
         "policy_reason": build_result.search.reason,
-        "baseline": baseline_metrics,
-        "deployed": deployed_metrics,
-        "paired_heldout": report,
-        "heldout_is_report_only": True,
+        "selected_layer": policy.layer,
+        "selected_strength": policy.strength,
+        "direction_fit_examples": len(splits.fit),
+        "parameter_selection_examples": len(splits.parameter_selection),
+        "independent_validation_examples": len(splits.independent_validation),
+        "final_test_examples": len(splits.test),
+        "parameter_selection": build_result.search.to_dict(),
+        "independent_validation": independent_validation,
+        "final_test": final_test,
+        "final_test_is_report_only": True,
     }
     write_json(args.out / "metrics.json", metrics)
-    print(json.dumps({"policy": build_result.search.to_dict(), "metrics": metrics}, indent=2), flush=True)
+    print(json.dumps(metrics, indent=2), flush=True)
 
 
 if __name__ == "__main__":

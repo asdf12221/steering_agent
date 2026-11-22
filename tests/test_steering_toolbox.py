@@ -317,26 +317,48 @@ def test_catalog_contains_native_llm_and_vlm_methods():
     assert any("VLM" in item["modalities"] for item in methods)
 
 
-def test_experiment_split_matches_50_calibration_100_heldout_protocol():
+def test_experiment_split_is_50_fit_50_selection_100_validation_and_remaining_test():
     records = [
         {"id": f"q{i}", "question": f"question {i}", "answer": str(i % 7), "scene": f"s{i}"}
-        for i in range(180)
+        for i in range(260)
     ]
     first = split_experiment_records(
-        records, total_samples=150, calibration_size=50,
-        search_validation_size=10, seed=13, group_field="scene",
+        records, direction_fit_size=50, parameter_selection_size=50,
+        independent_validation_size=100, seed=13, group_field="scene",
     )
     second = split_experiment_records(
-        records, total_samples=150, calibration_size=50,
-        search_validation_size=10, seed=13, group_field="scene",
+        records, direction_fit_size=50, parameter_selection_size=50,
+        independent_validation_size=100, seed=13, group_field="scene",
     )
-    assert (len(first.fit), len(first.search_validation), len(first.heldout)) == (40, 10, 100)
+    assert (
+        len(first.fit), len(first.parameter_selection),
+        len(first.independent_validation), len(first.test),
+    ) == (50, 50, 100, 60)
     assert first.manifest == second.manifest
-    assert not set(first.manifest["fit_ids"]) & set(first.manifest["search_validation_ids"])
-    assert not set(first.manifest["fit_ids"]) & set(first.manifest["heldout_ids"])
-    assert first.manifest["group_overlap"] == {
-        "fit_validation": 0, "fit_heldout": 0, "validation_heldout": 0
-    }
+    split_id_sets = [
+        set(first.manifest[key]) for key in (
+            "direction_fit_ids", "parameter_selection_ids",
+            "independent_validation_ids", "final_test_ids",
+        )
+    ]
+    for i, left in enumerate(split_id_sets):
+        for right in split_id_sets[i + 1:]:
+            assert not left & right
+    assert set.union(*split_id_sets) == {row["id"] for row in records}
+    assert all(value == 0 for value in first.manifest["group_overlap"].values())
+
+
+def test_experiment_split_requires_a_nonempty_remaining_final_test():
+    records = [
+        {"id": f"q{i}", "question": f"question {i}", "answer": str(i % 7)}
+        for i in range(200)
+    ]
+    try:
+        split_experiment_records(records)
+    except ValueError as exc:
+        assert "final test split" in str(exc)
+    else:
+        raise AssertionError("A non-empty final test split must be required.")
 
 
 def test_caa_direction_resampling_stability_is_reported():
@@ -354,14 +376,14 @@ def test_caa_direction_resampling_stability_is_reported():
 
 def test_validation_grid_search_chooses_only_from_validation_scores():
     from steering_toolbox.construction import grid_search_frozen_policy
-    records = [{"id": f"v{i}"} for i in range(10)]
+    records = [{"id": f"s{i}"} for i in range(50)]
     directions = {8: torch.tensor([1.0, 0.0]), 16: torch.tensor([0.0, 1.0])}
     targets = {8: "layers.0", 16: "layers.1"}
     def evaluate(candidate, rows):
         gain = 0.2 if candidate.layer == 8 else 0.1
         return [gain for _ in rows]
     result = grid_search_frozen_policy(
-        directions, targets, [0.1], records, [0.0] * 10, evaluate,
+        directions, targets, [0.1], records, [0.0] * 50, evaluate,
         n_bootstrap=100, seed=4,
     )
     assert result.enabled
@@ -370,12 +392,10 @@ def test_validation_grid_search_chooses_only_from_validation_scores():
     assert result.candidate_results[0]["delta_ci"][0] > 0
 
 
-def test_frozen_policy_builder_refits_on_all_calibration_pairs():
+def test_frozen_policy_builder_keeps_direction_fit_separate_from_selection():
     torch.manual_seed(37)
-    fit_positive = torch.randn(40, 6) + torch.tensor([1.5, 0, 0, 0, 0, 0])
-    fit_negative = torch.randn(40, 6)
-    cal_positive = torch.randn(50, 6) + torch.tensor([1.5, 0, 0, 0, 0, 0])
-    cal_negative = torch.randn(50, 6)
+    fit_positive = torch.randn(50, 6) + torch.tensor([1.5, 0, 0, 0, 0, 0])
+    fit_negative = torch.randn(50, 6)
     builder = FrozenPolicyBuilder(
         task_name="toy-task", model_id="toy-vlm", strengths=[0.1],
         metric_name="accuracy", n_bootstrap=100, seed=9,
@@ -383,20 +403,20 @@ def test_frozen_policy_builder_refits_on_all_calibration_pairs():
     )
     result = builder.build_caa(
         fit_pairs_by_layer={8: (fit_positive, fit_negative)},
-        calibration_pairs_by_layer={8: (cal_positive, cal_negative)},
+        selection_records=[{"id": f"s{i}"} for i in range(50)],
+        selection_baseline_scores=[0.0] * 50,
         target_by_layer={8: "layers.0"},
-        validation_records=[{"id": f"v{i}"} for i in range(10)],
-        baseline_scores=[0.0] * 10,
         evaluate_candidate=lambda candidate, rows: [0.5] * len(rows),
     )
     assert result.policy.enabled
-    assert result.policy.metadata["fit_pairs"] == 40
-    assert result.policy.metadata["calibration_pairs"] == 50
+    assert result.policy.metadata["direction_fit_pairs"] == 50
+    assert result.policy.metadata["parameter_selection_examples"] == 50
+    assert result.policy.metadata["direction_refit_after_selection"] is False
     assert result.policy.layer == 8
     assert result.policy.metadata["runtime_controller"] is False
     assert torch.allclose(
         result.policy.vector,
-        (cal_positive - cal_negative).mean(dim=0),
+        (fit_positive - fit_negative).mean(dim=0),
         atol=1e-6,
     )
 
@@ -406,7 +426,7 @@ def test_frozen_policy_save_load_checksum_and_model_guard(tmp_path):
         task_name="counting", model_id="toy-model", model_revision="rev-a",
         method="caa", target="layers.0", layer=0, strength=0.15,
         vector=torch.tensor([1.0, 2.0]), enabled=True,
-        validation_metrics={"mean_delta": 0.2},
+        selection_metrics={"mean_delta": 0.2},
     )
     path = tmp_path / "frozen"
     policy.save(path)
@@ -475,6 +495,7 @@ def test_heldout_validator_reports_without_mutating_policy():
     report = validate_frozen_policy(
         policy, [0.0] * 10, [0.2] * 10, n_bootstrap=100, seed=1
     )
+    assert report["accepted_on_independent_validation"]
     assert report["accepted_on_heldout"]
     assert report["policy_mutated"] is False
     assert policy.enabled

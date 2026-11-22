@@ -1,4 +1,4 @@
-"""Validation-only grid search for a single frozen Steering Policy."""
+"""Parameter-selection-only grid search for a single frozen Steering Policy."""
 from __future__ import annotations
 
 import math
@@ -33,7 +33,7 @@ class GridSearchResult:
     baseline_mean: float
     best_candidate: SteeringCandidate | None
     candidate_results: list[dict[str, Any]]
-    n_validation: int
+    n_selection: int
     metric_name: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,7 +41,7 @@ class GridSearchResult:
             "enabled": self.enabled,
             "reason": self.reason,
             "baseline_mean": self.baseline_mean,
-            "n_validation": self.n_validation,
+            "n_selection": self.n_selection,
             "metric_name": self.metric_name,
             "best_candidate": (
                 {
@@ -97,29 +97,29 @@ def grid_search_frozen_policy(
     directions_by_layer: Mapping[int, torch.Tensor],
     target_by_layer: Mapping[int, str],
     strengths: Sequence[float],
-    validation_records: Sequence[Any],
-    baseline_scores: Sequence[float],
+    selection_records: Sequence[Any],
+    selection_baseline_scores: Sequence[float],
     evaluate_candidate: Callable[[SteeringCandidate, Sequence[Any]], Sequence[float]],
     *,
     method: str = "caa",
     metric_name: str = "score",
-    min_validation_gain: float = 0.0,
+    min_selection_gain: float = 0.0,
     n_bootstrap: int = 2000,
     seed: int = 42,
     require_positive_ci: bool = True,
 ) -> GridSearchResult:
-    """Select method/layer/strength using validation only; never sees held-out data.
+    """Select method/layer/strength using selection only; never sees held-out data.
 
-    evaluate_candidate must return one metric value per validation record, in
-    the same order as baseline_scores. Higher values are assumed better.
+    evaluate_candidate must return one metric value per selection record, in
+    the same order as selection_baseline_scores. Higher values are assumed better.
     """
-    if not validation_records:
-        raise ValueError("Validation split cannot be empty.")
-    baseline = [float(value) for value in baseline_scores]
-    if len(baseline) != len(validation_records):
-        raise ValueError("baseline_scores must align one-to-one with validation_records.")
+    if not selection_records:
+        raise ValueError("Parameter-selection split cannot be empty.")
+    baseline = [float(value) for value in selection_baseline_scores]
+    if len(baseline) != len(selection_records):
+        raise ValueError("selection_baseline_scores must align one-to-one with selection_records.")
     if not all(torch.isfinite(torch.tensor(value)) for value in baseline):
-        raise ValueError("Baseline validation scores must be finite.")
+        raise ValueError("Baseline selection scores must be finite.")
     if not strengths or any(not math.isfinite(float(value)) or float(value) <= 0 for value in strengths):
         raise ValueError("Provide positive steering strengths.")
     layers = sorted(directions_by_layer)
@@ -142,14 +142,14 @@ def grid_search_frozen_policy(
     results = []
     family_size = len(candidates)
     for index, candidate in enumerate(candidates):
-        scores = [float(value) for value in evaluate_candidate(candidate, validation_records)]
+        scores = [float(value) for value in evaluate_candidate(candidate, selection_records)]
         if len(scores) != len(baseline):
             raise ValueError(
                 f"Candidate {candidate.layer}/{candidate.strength} returned {len(scores)} "
-                f"scores for {len(baseline)} validation rows."
+                f"scores for {len(baseline)} selection rows."
             )
         if not all(torch.isfinite(torch.tensor(value)) for value in scores):
-            raise ValueError("Candidate validation scores must all be finite.")
+            raise ValueError("Candidate selection scores must all be finite.")
         deltas = [new - old for new, old in zip(scores, baseline)]
         ci = paired_bootstrap_ci(
             deltas, family_size=family_size, n_bootstrap=n_bootstrap,
@@ -171,7 +171,7 @@ def grid_search_frozen_policy(
 
     eligible_indices = [
         index for index, result in enumerate(results)
-        if result["mean_delta"] >= min_validation_gain
+        if result["mean_delta"] >= min_selection_gain
         and (not require_positive_ci or result["delta_ci"][0] > 0.0)
     ]
     selection_pool = eligible_indices or list(range(len(results)))
@@ -187,9 +187,9 @@ def grid_search_frozen_policy(
     best_result = results[best_index]
     enabled = best_index in eligible_indices
     reason = (
-        "selected candidate passed the validation gain and confidence-bound requirements"
+        "selected candidate passed the selection gain and confidence-bound requirements"
         if enabled else
-        "no candidate passed the validation acceptance rule; deploy the baseline"
+        "no candidate passed the selection acceptance rule; deploy the baseline"
     )
     return GridSearchResult(
         enabled=bool(enabled),
@@ -197,6 +197,6 @@ def grid_search_frozen_policy(
         baseline_mean=sum(baseline) / len(baseline),
         best_candidate=best,
         candidate_results=results,
-        n_validation=len(validation_records),
+        n_selection=len(selection_records),
         metric_name=metric_name,
     )

@@ -134,8 +134,10 @@ A third-party curated index, [Awesome LLM Steering](https://dlmastery.github.io/
 
 ## 8. Stable task-level Frozen Policy Builder
 
-The current next milestone is offline task-level construction, not a Dynamic Steering Controller. A task adapter loads records with an explicit schema; a processor-specific callback collects activations; CAA builds candidate directions; validation selects a fixed layer and strength; and a provenance-aware policy artifact is deployed with an always-on gate.
+The active implementation is a fixed task-level policy, not a Dynamic Steering Controller. The full source file is split into 50 direction-fit examples, 50 parameter-selection examples, 100 independent-validation examples, and every remaining row as final test.
 
-The first end-to-end protocol preserves the repository's 150-row design: 40 direction-fit, 10 search-validation, then refit on all 50 calibration rows, with 100 held out for final reporting. Parameter search uses paired per-example scores and a Bonferroni-adjusted bootstrap confidence interval. If no candidate passes the validation acceptance rule, deployment falls back to baseline.
+CAA directions are computed only from the first 50 examples. The second 50 select a layer and strength without refitting the direction. The policy is saved before the 100-example independent validation. The final test split is not touched until after validation reporting and is never used for policy decisions.
 
-See [docs/FROZEN_POLICY_AGENT.md](docs/FROZEN_POLICY_AGENT.md). This milestone does not include per-example method selection, benefit prediction, runtime gating or SAE.
+The splitter optionally keeps whole source groups together, fails closed when exact group sizes cannot be formed, and records every split ID in a manifest. If the source is an official benchmark test partition, the development subsets are test-adapted and the remaining rows must not be described as the benchmark's untouched official score.
+
+See [docs/FROZEN_POLICY_AGENT.md](docs/FROZEN_POLICY_AGENT.md). This milestone excludes per-example method selection, benefit prediction, runtime gating and SAE.

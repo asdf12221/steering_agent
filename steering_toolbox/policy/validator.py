@@ -64,10 +64,12 @@ def validate_frozen_policy(
         baseline_scores, steered_scores, n_bootstrap=n_bootstrap, seed=seed
     )
     report["policy_enabled"] = policy.enabled
-    report["accepted_on_heldout"] = (
+    accepted = (
         bool(policy.enabled)
         and report["mean_delta"] >= min_gain
         and report["delta_ci"][0] > 0.0
     )
+    report["accepted_on_independent_validation"] = accepted
+    report["accepted_on_heldout"] = accepted  # backwards-compatible alias
     report["policy_mutated"] = False
     return report

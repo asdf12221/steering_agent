@@ -1,4 +1,4 @@
-"""Offline orchestration for selecting and freezing one task-level CAA policy."""
+"""Offline CAA construction on fit data and layer/strength selection on a disjoint split."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -38,10 +38,11 @@ class FrozenPolicyBuildResult:
 
 
 class FrozenPolicyBuilder:
-    """Fit CAA on fit data, search on validation, then refit on calibration.
+    """Fit CAA directions on fit data and choose layer/strength on selection data.
 
-    No runtime benefit gate or input-dependent method selection is created.
-    The returned policy is fixed and uses AlwaysOnGate at inference time.
+    The direction is never refit on the parameter-selection, independent-
+    validation, or final-test examples. The returned policy is fixed and uses
+    AlwaysOnGate at inference time; there is no per-example controller.
     """
 
     def __init__(
@@ -52,7 +53,7 @@ class FrozenPolicyBuilder:
         model_revision: str | None = None,
         strengths: Sequence[float] = (0.05, 0.1, 0.2),
         metric_name: str = "score",
-        min_validation_gain: float = 0.0,
+        min_selection_gain: float = 0.0,
         n_bootstrap: int = 2000,
         seed: int = 42,
         direction_repeats: int = 5,
@@ -65,7 +66,7 @@ class FrozenPolicyBuilder:
         self.model_revision = model_revision
         self.strengths = tuple(float(value) for value in strengths)
         self.metric_name = metric_name
-        self.min_validation_gain = float(min_validation_gain)
+        self.min_selection_gain = float(min_selection_gain)
         self.n_bootstrap = int(n_bootstrap)
         self.seed = int(seed)
         self.direction_repeats = int(direction_repeats)
@@ -76,8 +77,8 @@ class FrozenPolicyBuilder:
             raise ValueError("task_name and model_id are required.")
         if not self.strengths or any(value <= 0 for value in self.strengths):
             raise ValueError("strengths must be a non-empty sequence of positive values.")
-        if self.min_validation_gain < 0:
-            raise ValueError("min_validation_gain cannot be negative.")
+        if self.min_selection_gain < 0:
+            raise ValueError("min_selection_gain cannot be negative.")
         if self.n_bootstrap < 100:
             raise ValueError("n_bootstrap must be at least 100.")
         if self.direction_repeats < 2:
@@ -89,19 +90,33 @@ class FrozenPolicyBuilder:
         self,
         *,
         fit_pairs_by_layer: Mapping[int, tuple[torch.Tensor, torch.Tensor]],
-        calibration_pairs_by_layer: Mapping[int, tuple[torch.Tensor, torch.Tensor]],
+        selection_records: Sequence[Any],
+        selection_baseline_scores: Sequence[float],
         target_by_layer: Mapping[int, str],
-        validation_records: Sequence[Any],
-        baseline_scores: Sequence[float],
         evaluate_candidate: Callable,
         metric_name: str | None = None,
     ) -> FrozenPolicyBuildResult:
         if not fit_pairs_by_layer:
-            raise ValueError("No fit-set activation pairs were supplied.")
+            raise ValueError("No direction-fit activation pairs were supplied.")
+        if not selection_records:
+            raise ValueError("Parameter-selection split cannot be empty.")
+        if len(selection_records) != len(selection_baseline_scores):
+            raise ValueError(
+                "selection_baseline_scores must align with selection_records."
+            )
+
         fit_directions: dict[int, torch.Tensor] = {}
         diagnostics: dict[str, Any] = {}
+        fit_counts: set[int] = set()
         for layer in sorted(fit_pairs_by_layer):
             positive, negative = fit_pairs_by_layer[layer]
+            positive = torch.as_tensor(positive)
+            negative = torch.as_tensor(negative)
+            if positive.shape != negative.shape or positive.ndim != 2:
+                raise ValueError(
+                    f"Layer {layer} fit pairs must have matching [examples, hidden] tensors."
+                )
+            fit_counts.add(int(positive.shape[0]))
             direction = build_caa_direction(positive, negative)
             replicates = fit_caa_replicates(
                 positive, negative,
@@ -112,7 +127,7 @@ class FrozenPolicyBuilder:
             stability = summarize_direction_stability(replicates)
             diagnostics[str(layer)] = {
                 **stability,
-                "fit_pairs": int(torch.as_tensor(positive).shape[0]),
+                "fit_pairs": int(positive.shape[0]),
                 "direction_norm": float(torch.linalg.vector_norm(direction)),
                 "eligible": (
                     self.min_direction_cosine is None
@@ -121,6 +136,8 @@ class FrozenPolicyBuilder:
             }
             if diagnostics[str(layer)]["eligible"]:
                 fit_directions[int(layer)] = direction
+        if len(fit_counts) != 1:
+            raise ValueError("Every candidate layer must use the same direction-fit examples.")
         if not fit_directions:
             raise RuntimeError(
                 "All candidate layers failed the configured direction-stability threshold."
@@ -130,36 +147,28 @@ class FrozenPolicyBuilder:
             fit_directions,
             target_by_layer,
             self.strengths,
-            validation_records,
-            baseline_scores,
+            selection_records,
+            selection_baseline_scores,
             evaluate_candidate,
             method="caa",
             metric_name=metric_name or self.metric_name,
-            min_validation_gain=self.min_validation_gain,
+            min_selection_gain=self.min_selection_gain,
             n_bootstrap=self.n_bootstrap,
             seed=self.seed,
             require_positive_ci=True,
         )
         best = search.best_candidate
         if best is None:
-            raise RuntimeError("Grid search did not produce a candidate.")
-        if best.layer not in calibration_pairs_by_layer:
-            raise ValueError(f"Missing full-calibration activations for layer {best.layer}.")
+            raise RuntimeError("Parameter search did not produce a candidate.")
 
-        # Refit the selected direction on all calibration examples only after
-        # the layer/strength choice has been made on search-validation.
-        final_positive, final_negative = calibration_pairs_by_layer[best.layer]
-        final_direction = build_caa_direction(final_positive, final_negative)
+        # Crucially, retain the direction built from the 50 fit examples.
+        # The 50 parameter-selection examples choose only layer and strength.
+        selected_direction = fit_directions[best.layer]
         best_result = next(
             item for item in search.candidate_results
             if item["layer"] == best.layer and item["strength"] == best.strength
         )
-        fit_count = int(torch.as_tensor(fit_pairs_by_layer[best.layer][0]).shape[0])
-        calibration_count = int(torch.as_tensor(final_positive).shape[0])
-        if calibration_count < fit_count or calibration_count - fit_count != len(validation_records):
-            raise ValueError(
-                "calibration_pairs_by_layer must contain fit plus search-validation examples."
-            )
+        fit_count = next(iter(fit_counts))
         policy = FrozenSteeringPolicy(
             task_name=self.task_name,
             model_id=self.model_id,
@@ -168,22 +177,22 @@ class FrozenPolicyBuilder:
             target=best.target,
             layer=best.layer,
             strength=best.strength,
-            vector=final_direction,
+            vector=selected_direction,
             enabled=search.enabled,
             positions=self.positions,
             metric_name=metric_name or self.metric_name,
-            validation_metrics={
+            selection_metrics={
                 "baseline_mean": search.baseline_mean,
                 "candidate_mean": best_result["candidate_mean"],
                 "mean_delta": best_result["mean_delta"],
                 "delta_ci": best_result["delta_ci"],
-                "n_validation": search.n_validation,
+                "n_selection": search.n_selection,
                 "acceptance_reason": search.reason,
             },
             metadata={
-                "fit_pairs": fit_count,
-                "calibration_pairs": calibration_count,
-                "search_validation_pairs": calibration_count - fit_count,
+                "direction_fit_pairs": fit_count,
+                "parameter_selection_examples": search.n_selection,
+                "direction_refit_after_selection": False,
                 "direction_stability": diagnostics[str(best.layer)],
                 "strengths_searched": list(self.strengths),
                 "seed": self.seed,
