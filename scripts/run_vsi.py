@@ -98,13 +98,15 @@ class QwenVSI:
         video_root: Path,
         num_frames: int,
         layers: list[int],
+        model_revision: str | None = None,
     ) -> None:
         self.video_root = video_root
         self.num_frames = num_frames
         self.layers = layers
         self.frame_cache: dict[str, np.ndarray] = {}
 
-        self.processor = AutoProcessor.from_pretrained(model_name)
+        revision_kwargs = {} if model_revision is None else {"revision": model_revision}
+        self.processor = AutoProcessor.from_pretrained(model_name, **revision_kwargs)
         if torch.cuda.is_available():
             dtype = (
                 torch.bfloat16
@@ -113,13 +115,14 @@ class QwenVSI:
             )
             self.model = Qwen3VLForConditionalGeneration.from_pretrained(
                 model_name,
+                **revision_kwargs,
                 torch_dtype=dtype,
                 device_map="auto",
                 attn_implementation="sdpa",
             ).eval()
         else:
             self.model = Qwen3VLForConditionalGeneration.from_pretrained(
-                model_name, torch_dtype=torch.float32
+                model_name, **revision_kwargs, torch_dtype=torch.float32
             ).eval()
             self.model.to("cpu")
 

@@ -34,3 +34,13 @@ jobs:
           python -m steering_toolbox list
           python -m steering_toolbox list --modality VLM
           python -m steering_toolbox backends
+          python - <<'PY'
+          import json
+          with open('/tmp/steering-task.jsonl', 'w') as handle:
+              for i in range(160):
+                  handle.write(json.dumps({'id': str(i), 'question': f'q{i}', 'answer': str(i % 3)}) + '\n')
+          PY
+          python -m steering_toolbox dataset split --path /tmp/steering-task.jsonl --out /tmp/steering-split --total-samples 150 --calibration-size 50 --search-validation-size 10
+          test "$(wc -l < /tmp/steering-split/fit.jsonl)" -eq 40
+          test "$(wc -l < /tmp/steering-split/search_validation.jsonl)" -eq 10
+          test "$(wc -l < /tmp/steering-split/heldout.jsonl)" -eq 100

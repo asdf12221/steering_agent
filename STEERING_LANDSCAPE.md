@@ -130,3 +130,12 @@ Do not select and report a method on the same held-out labels. A high probe AUC 
 - [PyVene](https://github.com/stanfordnlp/pyvene), [SAELens](https://github.com/decoderesearch/SAELens), [EasyEdit2](https://github.com/zjunlp/EasyEdit).
 
 A third-party curated index, [Awesome LLM Steering](https://dlmastery.github.io/steeringresearch/awesome-steering.html), is useful for discovery but should not be treated as an authoritative source. Verify each paper and code release independently.
+
+
+## 8. Stable task-level Frozen Policy Builder
+
+The current next milestone is offline task-level construction, not a Dynamic Steering Controller. A task adapter loads records with an explicit schema; a processor-specific callback collects activations; CAA builds candidate directions; validation selects a fixed layer and strength; and a provenance-aware policy artifact is deployed with an always-on gate.
+
+The first end-to-end protocol preserves the repository's 150-row design: 40 direction-fit, 10 search-validation, then refit on all 50 calibration rows, with 100 held out for final reporting. Parameter search uses paired per-example scores and a Bonferroni-adjusted bootstrap confidence interval. If no candidate passes the validation acceptance rule, deployment falls back to baseline.
+
+See [docs/FROZEN_POLICY_AGENT.md](docs/FROZEN_POLICY_AGENT.md). This milestone does not include per-example method selection, benefit prediction, runtime gating or SAE.

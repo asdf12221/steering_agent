@@ -8,7 +8,10 @@ from steering_toolbox import (
     CASTEstimator, HeadwiseAdditiveTransform, ITIHeadEstimator,
     NormPreservingRotationTransform, PairedStateMapEstimator,
     RidgeDirectionEstimator, RidgeProbeEstimator, SteeringPipeline, SteeringRule,
-    TokenAdaptiveAdditiveTransform,
+    TokenAdaptiveAdditiveTransform, FrozenPolicyBuilder, FrozenSteeringPolicy,
+    collect_activations, frozen_steering_session, split_experiment_records,
+    DatasetSchema, load_records, build_labeled_direction,
+    paired_score_report, validate_frozen_policy,
 )
 from steering_toolbox.adapters import HuggingFaceHookAdapter
 from steering_toolbox.catalog import list_methods
@@ -312,3 +315,207 @@ def test_catalog_contains_native_llm_and_vlm_methods():
     assert len(methods) >= 15
     assert any(item["implementation_status"] == "native" and "LLM" in item["modalities"] for item in methods)
     assert any("VLM" in item["modalities"] for item in methods)
+
+
+def test_experiment_split_matches_50_calibration_100_heldout_protocol():
+    records = [
+        {"id": f"q{i}", "question": f"question {i}", "answer": str(i % 7), "scene": f"s{i}"}
+        for i in range(180)
+    ]
+    first = split_experiment_records(
+        records, total_samples=150, calibration_size=50,
+        search_validation_size=10, seed=13, group_field="scene",
+    )
+    second = split_experiment_records(
+        records, total_samples=150, calibration_size=50,
+        search_validation_size=10, seed=13, group_field="scene",
+    )
+    assert (len(first.fit), len(first.search_validation), len(first.heldout)) == (40, 10, 100)
+    assert first.manifest == second.manifest
+    assert not set(first.manifest["fit_ids"]) & set(first.manifest["search_validation_ids"])
+    assert not set(first.manifest["fit_ids"]) & set(first.manifest["heldout_ids"])
+    assert first.manifest["group_overlap"] == {
+        "fit_validation": 0, "fit_heldout": 0, "validation_heldout": 0
+    }
+
+
+def test_caa_direction_resampling_stability_is_reported():
+    torch.manual_seed(31)
+    positive = torch.randn(40, 8) + torch.tensor([2.0, 0, 0, 0, 0, 0, 0, 0])
+    negative = torch.randn(40, 8)
+    from steering_toolbox.construction import fit_caa_replicates, summarize_direction_stability
+    directions = fit_caa_replicates(
+        positive, negative, repeats=5, sample_fraction=0.8, seed=7
+    )
+    report = summarize_direction_stability(directions)
+    assert report["n_replicates"] == 5
+    assert report["mean_pairwise_cosine"] > 0.7
+
+
+def test_validation_grid_search_chooses_only_from_validation_scores():
+    from steering_toolbox.construction import grid_search_frozen_policy
+    records = [{"id": f"v{i}"} for i in range(10)]
+    directions = {8: torch.tensor([1.0, 0.0]), 16: torch.tensor([0.0, 1.0])}
+    targets = {8: "layers.0", 16: "layers.1"}
+    def evaluate(candidate, rows):
+        gain = 0.2 if candidate.layer == 8 else 0.1
+        return [gain for _ in rows]
+    result = grid_search_frozen_policy(
+        directions, targets, [0.1], records, [0.0] * 10, evaluate,
+        n_bootstrap=100, seed=4,
+    )
+    assert result.enabled
+    assert result.best_candidate.layer == 8
+    assert result.best_candidate.target == "layers.0"
+    assert result.candidate_results[0]["delta_ci"][0] > 0
+
+
+def test_frozen_policy_builder_refits_on_all_calibration_pairs():
+    torch.manual_seed(37)
+    fit_positive = torch.randn(40, 6) + torch.tensor([1.5, 0, 0, 0, 0, 0])
+    fit_negative = torch.randn(40, 6)
+    cal_positive = torch.randn(50, 6) + torch.tensor([1.5, 0, 0, 0, 0, 0])
+    cal_negative = torch.randn(50, 6)
+    builder = FrozenPolicyBuilder(
+        task_name="toy-task", model_id="toy-vlm", strengths=[0.1],
+        metric_name="accuracy", n_bootstrap=100, seed=9,
+        direction_repeats=3,
+    )
+    result = builder.build_caa(
+        fit_pairs_by_layer={8: (fit_positive, fit_negative)},
+        calibration_pairs_by_layer={8: (cal_positive, cal_negative)},
+        target_by_layer={8: "layers.0"},
+        validation_records=[{"id": f"v{i}"} for i in range(10)],
+        baseline_scores=[0.0] * 10,
+        evaluate_candidate=lambda candidate, rows: [0.5] * len(rows),
+    )
+    assert result.policy.enabled
+    assert result.policy.metadata["fit_pairs"] == 40
+    assert result.policy.metadata["calibration_pairs"] == 50
+    assert result.policy.layer == 8
+    assert result.policy.metadata["runtime_controller"] is False
+    assert torch.allclose(
+        result.policy.vector,
+        (cal_positive - cal_negative).mean(dim=0),
+        atol=1e-6,
+    )
+
+
+def test_frozen_policy_save_load_checksum_and_model_guard(tmp_path):
+    policy = FrozenSteeringPolicy(
+        task_name="counting", model_id="toy-model", model_revision="rev-a",
+        method="caa", target="layers.0", layer=0, strength=0.15,
+        vector=torch.tensor([1.0, 2.0]), enabled=True,
+        validation_metrics={"mean_delta": 0.2},
+    )
+    path = tmp_path / "frozen"
+    policy.save(path)
+    loaded = FrozenSteeringPolicy.load(path)
+    assert loaded.enabled
+    assert torch.equal(loaded.vector, policy.vector)
+    loaded.validate_model("toy-model", "rev-a")
+    try:
+        loaded.validate_model("other-model")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Model mismatch should be rejected.")
+    assert loaded.to_pipeline().rules[0].gate.__class__.__name__ == "AlwaysOnGate"
+
+
+def test_frozen_runtime_applies_one_static_policy_and_disabled_policy_is_baseline():
+    model = _ToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    policy = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", method="caa",
+        target="layers.0", layer=0, strength=0.5,
+        vector=torch.tensor([1.0, 0.0]), enabled=True,
+    )
+    sample = torch.zeros(1, 2, 2)
+    with frozen_steering_session(adapter, policy, request_id="static-1"):
+        steered = model(sample)
+    assert torch.equal(steered, torch.tensor([[[0.0, 0.0], [0.5, 0.0]]]))
+    disabled = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", method="caa",
+        target="layers.0", layer=0, strength=0.5,
+        vector=torch.tensor([1.0, 0.0]), enabled=False,
+    )
+    with frozen_steering_session(adapter, disabled):
+        baseline = model(sample)
+    assert torch.equal(baseline, sample)
+
+
+def test_activation_collector_batches_and_restores_model_mode():
+    model = _ToyModel()
+    model.train()
+    adapter = HuggingFaceHookAdapter(model)
+    records = [
+        {"hidden": torch.tensor([[1.0, 0.0], [2.0, 0.0]])},
+        {"hidden": torch.tensor([[3.0, 0.0]])},
+        {"hidden": torch.tensor([[4.0, 0.0], [5.0, 0.0]])},
+    ]
+    captured = collect_activations(
+        model, adapter, records, "layers.0",
+        batch_builder=lambda batch: {
+            "hidden": torch.stack([row["hidden"] for row in batch])
+        },
+        batch_size=1, positions="last",
+    )
+    assert captured["layers.0"].shape == (3, 2)
+    assert torch.equal(captured["layers.0"][:, 0], torch.tensor([2.0, 3.0, 5.0]))
+    assert model.training
+
+
+def test_heldout_validator_reports_without_mutating_policy():
+    policy = FrozenSteeringPolicy(
+        task_name="toy", model_id="toy-model", method="caa",
+        target="layers.0", layer=0, strength=0.1,
+        vector=torch.tensor([1.0, 0.0]), enabled=True,
+    )
+    report = validate_frozen_policy(
+        policy, [0.0] * 10, [0.2] * 10, n_bootstrap=100, seed=1
+    )
+    assert report["accepted_on_heldout"]
+    assert report["policy_mutated"] is False
+    assert policy.enabled
+
+
+def test_paired_score_report_rejects_unpaired_lengths():
+    try:
+        paired_score_report([0.0, 1.0], [1.0], n_bootstrap=100)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Unpaired scores must be rejected.")
+
+
+def test_explicit_dataset_schema_loads_jsonl_and_preserves_media_fields(tmp_path):
+    path = tmp_path / "task.jsonl"
+    path.write_text(
+        '{"uid":"a","query":"what is shown?","gold":"cat","scene_key":"scene-1","image":"a.jpg"}\n'
+        '{"uid":"b","query":"where is it?","gold":"left","scene_key":"scene-2","image":"b.jpg"}\n',
+        encoding="utf-8",
+    )
+    rows = load_records(
+        path,
+        schema=DatasetSchema(
+            input_field="query", target_field="gold",
+            id_field="uid", group_field="scene_key",
+        ),
+    )
+    assert rows[0]["id"] == "a"
+    assert rows[0]["input"] == "what is shown?"
+    assert rows[0]["target"] == "cat"
+    assert rows[0]["source_group"] == "scene-1"
+    assert rows[0]["image"] == "a.jpg"
+
+
+def test_labeled_direction_builder_supports_ridge_and_caa():
+    torch.manual_seed(51)
+    states = torch.randn(30, 5)
+    labels = (states[:, 0] > 0).long()
+    ridge = build_labeled_direction(states, labels, method="ridge", ridge=0.5)
+    contrastive = build_labeled_direction(states, labels, method="caa", seed=3)
+    assert ridge.shape == contrastive.shape == (5,)
+    assert torch.isfinite(ridge).all() and torch.isfinite(contrastive).all()
+    assert torch.dot(ridge, torch.tensor([1.0, 0, 0, 0, 0])) > 0
