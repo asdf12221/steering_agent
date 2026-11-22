@@ -136,26 +136,52 @@ class ExperimentMemory:
             poolings[pooling] = poolings.get(pooling, 0) + 1
 
         method_evidence: dict[str, dict[str, Any]] = {}
+
+        def add_method_evidence(
+            method: str, delta: float, fold_count: int,
+            positive_folds: int, no_eligible_folds: int = 0,
+        ) -> None:
+            record = method_evidence.setdefault(method, {
+                "development_trials": 0, "total_delta_mra": 0.0,
+                "positive_trials": 0, "replicated_positive_trials": 0,
+                "no_eligible_folds": 0,
+            })
+            record["development_trials"] += 1
+            record["total_delta_mra"] += delta
+            record["positive_trials"] += int(delta > 0)
+            record["replicated_positive_trials"] += int(
+                fold_count >= 2 and positive_folds == fold_count
+            )
+            record["no_eligible_folds"] += no_eligible_folds
+
         for trial in completed:
-            delta = trial.get("result", {}).get("selection_mean_delta_mra")
-            if delta is None:
+            result = trial.get("result", {})
+            candidate_results = result.get("multi_round_validation", {}).get("candidates", [])
+            if candidate_results:
+                # Batch scans must attribute evidence to each actual candidate,
+                # never copy the campaign winner's score onto every method.
+                for candidate in candidate_results:
+                    delta = candidate.get("mean_delta_mra")
+                    if delta is None:
+                        continue
+                    add_method_evidence(
+                        str(candidate["method"]), float(delta),
+                        int(candidate.get("fold_count", 0)),
+                        int(candidate.get("positive_folds", 0)),
+                    )
                 continue
-            fold_results = trial.get("result", {}).get("fold_results", [])
-            for method in trial["proposal"]["config"]["vector_methods"]:
-                record = method_evidence.setdefault(method, {
-                    "development_trials": 0, "total_delta_mra": 0.0,
-                    "positive_trials": 0, "replicated_positive_trials": 0,
-                    "no_eligible_folds": 0,
-                })
-                record["development_trials"] += 1
-                record["total_delta_mra"] += delta
-                record["positive_trials"] += int(delta > 0)
-                record["replicated_positive_trials"] += int(
-                    len(fold_results) >= 2 and all(x["delta_mra"] > 0 for x in fold_results)
-                )
-                record["no_eligible_folds"] += sum(
-                    fold.get("status") == "no_eligible_vectors" for fold in fold_results
-                )
+            delta = result.get("selection_mean_delta_mra")
+            methods_in_trial = trial["proposal"]["config"].get("vector_methods", [])
+            # Legacy/single-method trials can be attributed to that method.
+            # A multi-method result without candidate-level metrics is ambiguous.
+            if delta is None or len(methods_in_trial) != 1:
+                continue
+            fold_results = result.get("fold_results", [])
+            add_method_evidence(
+                str(methods_in_trial[0]), float(delta), len(fold_results),
+                sum(float(item.get("delta_mra", 0.0)) > 0 for item in fold_results),
+                sum(item.get("status") == "no_eligible_vectors" for item in fold_results),
+            )
         for record in method_evidence.values():
             count = record["development_trials"]
             record["mean_selection_delta_mra"] = record.pop("total_delta_mra") / count
@@ -199,10 +225,10 @@ class ExperimentMemory:
             "failure_causes": failure_causes,
             "no_improvement_streak": no_gain_streak,
             "research_inference": (
-                "Use held-out historical comparisons to suggest hypotheses only. "
-                "Use the 50-question selection development results (and "
-                "complementary-fold replication if enabled) to prioritize new "
-                "experiments. Never interpret a single small gain as convergence."
+                "Use only this task's Fit-only vector diagnostics and this task's "
+                "50-question Selection results (plus complementary-fold replication "
+                "when enabled) to prioritize experiments. Never interpret a single "
+                "small gain as convergence or read another task's experiment memory."
             ),
             "recent_trials": [
                 {

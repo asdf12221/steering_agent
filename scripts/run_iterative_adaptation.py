@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 from agent.research_memory import ExperimentMemory, canonical_hash
 from agent.research_planner import ResearchPlanner
 from agent.task_context import build_task_profile
+from agent.multi_round_validator import MultiRoundValidator
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -59,7 +60,7 @@ def resolve_layers(model: str, requested: list[int] | None) -> list[int]:
         depth = int(count)
         return list(dict.fromkeys([
             min(depth - 1, max(0, round(depth * fraction)))
-            for fraction in (0.5, 0.75)
+            for fraction in (0.33, 0.55, 0.77)
         ]))
     except (OSError, ValueError, ImportError) as exc:
         raise ValueError(
@@ -184,6 +185,7 @@ def build_trial_command(
         "--activation-pooling", config["activation_pooling"],
         "--injection-validation-samples", str(config.get("injection_validation_samples", 4)),
         "--preflight-policy", "diagnostic",
+        "--candidate-top-k", str(config.get("candidate_top_k", 8)),
         "--max-candidates", "32",
     ]
     if config.get("prompt_gate"):
@@ -229,10 +231,32 @@ def selection_result(
     best = policy.get("best_candidate")
     candidate_mra = float(best["mra"]) if best else float(baseline["mra"])
     delta = candidate_mra - float(baseline["mra"])
+    pool_path = output / "candidate_pool.json"
+    pool = read_json(pool_path) if pool_path.exists() else {}
+    quality_by_id = {
+        item["candidate_id"]: item.get("quality_score")
+        for item in pool.get("all_candidates", [])
+    }
+    candidates = []
+    for item in policy.get("candidates", []):
+        method = item["method"]
+        layer = int(item["layer"])
+        strength = float(item["strength"])
+        candidates.append({
+            "method": method,
+            "layer": layer,
+            "strength": strength,
+            "mra": float(item["mra"]),
+            "exact_match": float(item["exact_match"]),
+            "delta_mra": float(item["mra"]) - float(baseline["mra"]),
+            "delta_exact_match": float(item["exact_match"]) - float(baseline["exact_match"]),
+            "quality_score": quality_by_id.get(f"{method}::layer_{layer}"),
+        })
     return {
         "fold": fold,
         "n": int(policy["selection_size"]),
         "baseline_mra": float(baseline["mra"]),
+        "baseline_exact_match": float(baseline["exact_match"]),
         "candidate_mra": candidate_mra,
         "delta_mra": delta,
         "policy_enabled": bool(policy["enabled"]),
@@ -240,6 +264,9 @@ def selection_result(
             "method": best.get("method"), "layer": best.get("layer"),
             "strength": best.get("strength"),
         } if best else None,
+        "candidates": candidates,
+        "candidate_pool_selected": pool.get("selected", []),
+        "candidate_pool_reserve": pool.get("reserve", []),
         "injection_passed_pairs": policy.get("injection_validation_passed", 0),
         "policy_path": str(output / "frozen_policy.json"),
         "status": "no_eligible_vectors" if not best else "evaluated",
@@ -275,11 +302,18 @@ def perform_trial(
         fold_results.append(selection_result(output, config, fold))
 
     deltas = [item["delta_mra"] for item in fold_results]
+    multi_round = MultiRoundValidator().summarize(fold_results)
+    quality_pool = (
+        fold_results[0].get("candidate_pool_selected", [])
+        + fold_results[0].get("candidate_pool_reserve", [])
+    )
     summary = {
         "selection_mean_delta_mra": sum(deltas) / len(deltas),
         "selection_min_delta_mra": min(deltas),
         "positive_folds": sum(value > 0 for value in deltas),
         "fold_results": fold_results,
+        "multi_round_validation": multi_round,
+        "candidate_quality_pool": quality_pool,
         "fit_selection_rotations": args.crossfit_rounds,
         "uses_final_validation": False,
         "interpretation": (
@@ -294,7 +328,12 @@ def perform_trial(
 
 def classify_failure(exc: Exception) -> str:
     message = str(exc).lower()
-    if "correctness probe" in message or "no eligible" in message:
+    if (
+        "correctness probe" in message
+        or "no eligible" in message
+        or "candidate manager selected no" in message
+        or "every vector construction candidate failed" in message
+    ):
         return "method_not_applicable"
     if "cuda" in message or "out of memory" in message:
         return "infrastructure_gpu"

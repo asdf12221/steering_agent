@@ -63,6 +63,34 @@ class ResearchMemoryTests(unittest.TestCase):
             })
             self.assertEqual(memory.summary()["total_attempts"], 2)
 
+    def test_batch_scan_memory_attributes_scores_per_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = ExperimentMemory(tmp)
+            config = {
+                **candidate_library()[0]["config"],
+                "vector_methods": ["mean_contrastive", "robust_mean_contrastive"],
+            }
+            trial = memory.start_trial({"hypothesis": "batch scan", "config": config})
+            memory.finish_trial(trial["trial_id"], {
+                "selection_mean_delta_mra": 0.2,
+                "multi_round_validation": {
+                    "candidates": [
+                        {"method": "mean_contrastive", "mean_delta_mra": 0.01,
+                         "fold_count": 2, "positive_folds": 2},
+                        {"method": "robust_mean_contrastive", "mean_delta_mra": -0.03,
+                         "fold_count": 2, "positive_folds": 0},
+                    ]
+                },
+                "fold_results": [{"delta_mra": 0.2}, {"delta_mra": 0.2}],
+            })
+            evidence = memory.summary()["method_development_evidence"]
+            self.assertAlmostEqual(
+                evidence["mean_contrastive"]["mean_selection_delta_mra"], 0.01
+            )
+            self.assertAlmostEqual(
+                evidence["robust_mean_contrastive"]["mean_selection_delta_mra"], -0.03
+            )
+
     def test_config_distance_and_library_uniqueness(self):
         options = candidate_library(layers=[24, 16])
         hashes = [canonical_hash(x["config"]) for x in options]
@@ -100,8 +128,13 @@ class TaskIsolationTests(unittest.TestCase):
                 new_task_memory, layers=[8, 12], task_profile=new_profile
             )
             self.assertEqual(new_task_memory.summary()["total_attempts"], 0)
-            self.assertEqual(new_first["config"]["vector_methods"], ["mean_contrastive"])
-            self.assertEqual(new_first["config"]["layers"], [8])
+            self.assertEqual(
+                set(new_first["config"]["vector_methods"]),
+                {item["name"] for item in __import__("strategies.vector_strategies", fromlist=["strategy_catalog"]).strategy_catalog()},
+            )
+            self.assertEqual(new_first["config"]["layers"], [8, 12])
+            self.assertEqual(new_first["config"]["strengths"], [0.1])
+            self.assertEqual(new_first["planning_context"]["research_stage"], "broad_vector_scan")
             self.assertEqual(new_first["planning_context"]["task_id"], "distance")
             self.assertNotIn("related_experience_ids", new_first["planning_context"])
             self.assertIsNone(new_first["config"]["target_vector_norm"])
@@ -121,6 +154,47 @@ class TaskIsolationTests(unittest.TestCase):
         self.assertEqual(args.question_type, "all")
         self.assertEqual(args.task_id, "auto")
         self.assertIsNone(args.layers)
+
+    def test_planner_refines_vector_candidates_after_broad_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = ExperimentMemory(tmp)
+            planner = ResearchPlanner("deterministic")
+            profile = build_task_profile(
+                [{"question_type": "counting", "question": "How many?", "answer": 2}
+                 for _ in range(50)],
+                task_id="counting", task_family="counting",
+                model="Qwen/Qwen3-VL-4B-Instruct",
+            )
+            scan = planner.propose(memory, layers=[8, 16, 24], task_profile=profile)
+            self.assertEqual(scan["planning_context"]["research_stage"], "broad_vector_scan")
+            self.assertEqual(len(scan["config"]["vector_methods"]), 9)
+            self.assertEqual(scan["config"]["strengths"], [0.1])
+            trial = memory.start_trial(scan)
+            memory.finish_trial(trial["trial_id"], {
+                "selection_mean_delta_mra": 0.01,
+                "multi_round_validation": {
+                    "candidates": [{
+                        "method": "robust_mean_contrastive", "layer": 16,
+                        "strength": 0.1, "mean_delta_mra": 0.015,
+                        "positive_folds": 2, "quality_score": 0.92,
+                        "status": "crossfit_consistent",
+                    }]
+                },
+            })
+            followup = planner.propose(
+                memory, layers=[8, 16, 24], task_profile=profile
+            )
+            self.assertEqual(
+                followup["planning_context"]["research_stage"],
+                "candidate_strength_refinement",
+            )
+            self.assertEqual(
+                followup["config"]["vector_methods"],
+                ["robust_mean_contrastive"],
+            )
+            self.assertEqual(followup["config"]["layers"], [16])
+            self.assertEqual(followup["config"]["strengths"], [0.05, 0.1, 0.2, 0.4])
+            self.assertEqual(followup["config"]["candidate_top_k"], 1)
 
     def test_candidate_methods_scoped_to_current_task(self):
         profile = build_task_profile(
@@ -166,6 +240,7 @@ class RunnerSafetyTests(unittest.TestCase):
             output = Path(root) / "fold-0"
             select = build_trial_command(args, config, Path(root) / "split.json", output, "selection")
             self.assertIn("--selection-only", select)
+            self.assertIn("--candidate-top-k", select)
             self.assertNotIn("--finalize-only", select)
             self.assertIn("--preflight-policy", select)
             self.assertIn("diagnostic", select)
@@ -181,9 +256,13 @@ class RunnerSafetyTests(unittest.TestCase):
             path = Path(root)
             (path / "frozen_policy.json").write_text(json.dumps({
                 "frozen": True, "selection_size": 50,
-                "selection_baseline": {"mra": 0.36},
-                "best_candidate": {"mra": 0.364, "method": "robust_mean_contrastive",
+                "selection_baseline": {"mra": 0.36, "exact_match": 0.4},
+                "best_candidate": {"mra": 0.364, "exact_match": 0.42,
+                                   "method": "robust_mean_contrastive",
                                    "layer": 24, "strength": 0.1},
+                "candidates": [{"mra": 0.364, "exact_match": 0.42,
+                                "method": "robust_mean_contrastive",
+                                "layer": 24, "strength": 0.1}],
                 "enabled": True, "injection_validation_passed": 1,
             }), encoding="utf-8")
             result = selection_result(path, {}, 0)

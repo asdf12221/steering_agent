@@ -46,6 +46,9 @@ from strategies.prompt_correctness import (  # noqa: E402
 )
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
+from strategies.vector_analyzer import analyze_vector, analyze_vector_redundancy  # noqa: E402
+from agent.vector_factory import VectorFactory  # noqa: E402
+from agent.candidate_manager import CandidateManager  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
 from validation.injection_validator import (  # noqa: E402
     validate_injection_candidates, select_preflight_eligible_candidates,
@@ -331,6 +334,7 @@ class AdaptationExecutor:
         preflight_policy: str = "strict",
         prompt_gate: bool = False,
         target_vector_norm: float | None = None,
+        candidate_top_k: int = 8,
     ) -> None:
         self.runner = runner
         self.parts = parts
@@ -351,6 +355,12 @@ class AdaptationExecutor:
         self.preflight_policy = preflight_policy
         self.prompt_gate = bool(prompt_gate)
         self.target_vector_norm = target_vector_norm
+        self.candidate_top_k = int(candidate_top_k)
+        if self.candidate_top_k < 1:
+            raise ValueError("candidate_top_k must be positive.")
+        self.vector_build_report: dict[str, Any] = {}
+        self.candidate_pool: dict[str, Any] | None = None
+        self.candidate_selection: list[dict[str, Any]] = []
         self.prompt_probe_bank: dict[int, dict[str, torch.Tensor]] = {}
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
@@ -404,6 +414,7 @@ class AdaptationExecutor:
             "prompt_gate": self.prompt_gate,
             "target_vector_norm": self.target_vector_norm,
             "preflight_policy": self.preflight_policy,
+            "candidate_top_k": self.candidate_top_k,
         }
         self.fit_fingerprint = hashlib.sha256(
             json.dumps(fit_payload, sort_keys=True).encode("utf-8")
@@ -488,6 +499,7 @@ class AdaptationExecutor:
             "activation_pooling": self.activation_pooling,
             "candidate_count_before_composition": candidate_count,
             "max_candidates": self.max_candidates,
+            "candidate_top_k": self.candidate_top_k,
             "intervention_target": "decoder_block_output",
             "available_decoder_layers": available_count,
         }
@@ -662,48 +674,71 @@ class AdaptationExecutor:
             if "states" not in record:
                 raise RuntimeError("Missing fit activations; run collect_activations first.")
             pair_records.append(record)
-        self.vector_bank = {}
+
         self.prompt_probe_bank = {}
-        for method in self.vector_methods:
-            self.vector_bank[method] = {}
-            for layer in self.layers:
-                pairs, positives, negatives = self._fit_pair_data(layer)
-                if method == "prompt_correctness_probe":
-                    states, labels = self._fit_prompt_data(layer)
-                    probe = fit_correctness_probe(states, labels)
-                    if probe is None:
-                        raise ValueError(
-                            f"Cannot train correctness probe at layer {layer}: "
-                            "need at least 2 baseline-correct and 2 baseline-incorrect fit questions."
-                        )
-                    loo = leave_one_out_scores(states, labels)
-                    if loo is None:
-                        raise ValueError("Leave-one-out correctness threshold unavailable.")
-                    probe["gate_threshold"] = torch.tensor(quantile_threshold(loo, 0.75))
-                    self.prompt_probe_bank[layer] = probe
-                    direction = probe["direction"]
-                else:
-                    direction = build_direction(
-                        method, pairs,
-                        positive_activations=positives,
-                        negative_activations=negatives,
+        pair_cache = {layer: self._fit_pair_data(layer) for layer in self.layers}
+        expected_dimensions = {
+            layer: int(pair_cache[layer][0][0][0].numel()) for layer in self.layers
+        }
+
+        def build_one(method: str, layer: int) -> torch.Tensor:
+            pairs, positives, negatives = pair_cache[layer]
+            if method == "prompt_correctness_probe":
+                states, labels = self._fit_prompt_data(layer)
+                probe = fit_correctness_probe(states, labels)
+                if probe is None:
+                    raise ValueError(
+                        f"Layer {layer}: need at least two baseline-correct and "
+                        "two baseline-incorrect Fit examples for correctness probe."
                     )
-                if self.target_vector_norm is not None:
-                    norm = torch.linalg.vector_norm(direction.float())
-                    if float(norm) <= 1e-12:
-                        raise ValueError("Cannot rescale a near-zero steering direction.")
-                    direction = direction.float() * (self.target_vector_norm / norm)
-                self.vector_bank[method][layer] = direction
+                loo = leave_one_out_scores(states, labels)
+                if loo is None:
+                    raise ValueError(f"Layer {layer}: correctness-probe LOO scores unavailable.")
+                probe["gate_threshold"] = torch.tensor(quantile_threshold(loo, 0.75))
+                self.prompt_probe_bank[layer] = probe
+                direction = probe["direction"]
+            else:
+                direction = build_direction(
+                    method, pairs,
+                    positive_activations=positives,
+                    negative_activations=negatives,
+                )
+            direction = direction.detach().float().reshape(-1)
+            if self.target_vector_norm is not None:
+                norm = torch.linalg.vector_norm(direction)
+                if float(norm) <= 1e-12:
+                    raise ValueError("Cannot rescale a near-zero steering direction.")
+                direction = direction * (self.target_vector_norm / norm)
+            return direction
+
+        factory = VectorFactory(
+            max_candidates=max(128, len(self.vector_methods) * len(self.layers))
+        )
+        built = factory.build(
+            self.vector_methods, self.layers, build_one, expected_dimensions
+        )
+        self.vector_bank = built.vector_bank
+        self.vector_build_report = built.summary()
+        if not self.vector_bank:
+            write_json(self.out_dir / "vector_build_report.json", self.vector_build_report)
+            raise RuntimeError(
+                "Every vector construction candidate failed. Inspect vector_build_report.json."
+            )
         if self.prompt_probe_bank:
             torch.save(self.prompt_probe_bank, self.out_dir / "prompt_probe_bank.pt")
-        baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
+        baseline_method = (
+            "mean_contrastive" if "mean_contrastive" in self.vector_bank
+            else next(iter(self.vector_bank))
+        )
         self.directions = self.vector_bank[baseline_method]
         torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
         self.composition_metadata = None
+        write_json(self.out_dir / "vector_build_report.json", self.vector_build_report)
         write_json(self.out_dir / "vector_bank_metadata.json", {
             "layers": self.layers,
             "methods": list(self.vector_bank),
             "composition": None,
+            "candidate_failures": self.vector_build_report["failures"],
         })
         self._refresh_fingerprints()
         torch.save(self.directions, self.out_dir / "directions.pt")
@@ -718,11 +753,14 @@ class AdaptationExecutor:
             "fit_examples": len(pair_records),
             "layers": self.layers,
             "methods": list(self.vector_bank),
+            "built_candidates": len(built.candidates),
+            "failed_candidates": len(built.failures),
             "direction_dimensions": {
                 method: {str(layer): int(vector.numel()) for layer, vector in vectors.items()}
                 for method, vectors in self.vector_bank.items()
             },
             "fit_baseline_metrics": fit_metrics,
+            "build_report": str(self.out_dir / "vector_build_report.json"),
             "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
@@ -745,65 +783,148 @@ class AdaptationExecutor:
                 }
         metadata_path = self.out_dir / "vector_bank_metadata.json"
         if metadata_path.exists():
-            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
+            self.composition_metadata = json.loads(
+                metadata_path.read_text(encoding="utf-8")
+            ).get("composition")
         self._refresh_fingerprints()
-        comparisons = {}
-        norms = {}
+
+        norms: dict[str, dict[str, float]] = {}
         self.vector_diagnostics = {}
         for layer in self.layers:
+            available = {
+                method: vectors[layer] for method, vectors in self.vector_bank.items()
+                if layer in vectors
+            }
             norms[str(layer)] = {
-                method: float(torch.linalg.vector_norm(vectors[layer].float()))
-                for method, vectors in self.vector_bank.items()
+                method: float(torch.linalg.vector_norm(vector.float()))
+                for method, vector in available.items()
             }
             pairs, _positives, _negatives = self._fit_pair_data(layer)
-            for method, vectors in self.vector_bank.items():
-                structural = validate_vector(vectors[layer], expected_dim=pairs[0][0].numel())
+            for method, vector in available.items():
                 if method == "prompt_correctness_probe":
                     states, labels = self._fit_prompt_data(layer)
-                    positives = torch.stack([x.float() for x, correct in zip(states, labels) if correct])
-                    negatives = torch.stack([x.float() for x, correct in zip(states, labels) if not correct])
-                    gap = float(torch.dot(
-                        positives.mean(0) - negatives.mean(0), vectors[layer].float()
-                    ))
-                    loo = leave_one_out_scores(states, labels)
-                    diagnostic = {
-                        "finite": structural["finite"],
-                        "norm": structural["norm"],
-                        "projection_gap": gap,
-                        "fit_correct_count": sum(labels),
-                        "fit_incorrect_count": len(labels) - sum(labels),
-                        "leave_one_out_correctness_auc": (
-                            binary_auc(labels, loo) if loo is not None else None
-                        ),
-                        "method": "correctness_conditioned_prompt",
-                        "eligible": gap > 0 and bool(structural["passed"]),
-                    }
+                    positive_states = [
+                        state.float().reshape(-1)
+                        for state, correct in zip(states, labels) if correct
+                    ]
+                    negative_states = [
+                        state.float().reshape(-1)
+                        for state, correct in zip(states, labels) if not correct
+                    ]
+                    if positive_states and negative_states:
+                        positive_matrix = torch.stack(positive_states)
+                        negative_matrix = torch.stack(negative_states)
+                        prompt_delta = positive_matrix.mean(0) - negative_matrix.mean(0)
+                        gap = float(torch.dot(prompt_delta, vector.float()))
+                        pooled = torch.sqrt((
+                            positive_matrix.var(0, unbiased=False).mean()
+                            + negative_matrix.var(0, unbiased=False).mean()
+                        ) / 2.0).clamp_min(1e-8)
+                        loo_cosines = []
+                        if len(states) >= 4:
+                            for index in range(len(states)):
+                                keep = [j for j in range(len(states)) if j != index]
+                                pos = [j for j in keep if labels[j]]
+                                neg = [j for j in keep if not labels[j]]
+                                if len(pos) < 2 or len(neg) < 2:
+                                    continue
+                                estimate = (
+                                    torch.stack([states[j].float().reshape(-1) for j in pos]).mean(0)
+                                    - torch.stack([states[j].float().reshape(-1) for j in neg]).mean(0)
+                                )
+                                denom = (
+                                    torch.linalg.vector_norm(vector.float())
+                                    * torch.linalg.vector_norm(estimate)
+                                ).clamp_min(1e-12)
+                                loo_cosines.append(float(torch.dot(vector.float(), estimate) / denom))
+                        loo_scores = leave_one_out_scores(states, labels)
+                        diagnostic = {
+                            "finite": bool(torch.isfinite(vector).all()),
+                            "norm": float(torch.linalg.vector_norm(vector.float())),
+                            "projection_gap": gap,
+                            "standardized_projection_gap": gap / float(pooled),
+                            "leave_one_out_cosine_mean": (
+                                sum(loo_cosines) / len(loo_cosines) if loo_cosines else None
+                            ),
+                            "leave_one_out_cosine_p10": (
+                                float(torch.tensor(loo_cosines).quantile(0.1))
+                                if loo_cosines else None
+                            ),
+                            "bootstrap_cosine_mean": None,
+                            "bootstrap_cosine_p10": None,
+                            "max_robust_residual_z": 0.0,
+                            "fit_correct_count": sum(labels),
+                            "fit_incorrect_count": len(labels) - sum(labels),
+                            "leave_one_out_correctness_auc": (
+                                binary_auc(labels, loo_scores) if loo_scores is not None else None
+                            ),
+                            "method": "correctness_conditioned_prompt",
+                            "analysis_source": "fit_only",
+                            "eligible": gap > 0 and bool(torch.isfinite(vector).all()),
+                        }
+                    else:
+                        diagnostic = {
+                            "finite": bool(torch.isfinite(vector).all()),
+                            "norm": float(torch.linalg.vector_norm(vector.float())),
+                            "projection_gap": -1.0,
+                            "eligible": False,
+                            "method": "correctness_conditioned_prompt",
+                            "analysis_source": "fit_only",
+                        }
+                    diagnostic["structural_validation"] = validate_vector(
+                        vector, expected_dim=pairs[0][0][0].numel()
+                    )
+                    diagnostic["eligible"] = bool(
+                        diagnostic.get("eligible")
+                        and diagnostic["structural_validation"]["passed"]
+                    )
                 else:
-                    diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
-                diagnostic["structural_validation"] = structural
-                diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
+                    diagnostic = analyze_vector(
+                        vector, pairs, seed=self.seed + layer, bootstrap_samples=64
+                    )
                 self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
-            if "mean_contrastive" in self.vector_bank and "normalized_contrastive" in self.vector_bank:
-                comparisons[str(layer)] = cosine_similarity(
-                    self.vector_bank["mean_contrastive"][layer],
-                    self.vector_bank["normalized_contrastive"][layer],
-                )
+
+        redundancy = analyze_vector_redundancy(self.vector_bank)
+        manager = CandidateManager(
+            top_k=self.candidate_top_k,
+            reserve_k=max(4, self.candidate_top_k // 2),
+        )
+        self.candidate_pool = manager.select(self.vector_bank, self.vector_diagnostics)
+        self.candidate_pool["redundancy_by_layer"] = redundancy
+        self.candidate_pool["construction_failures"] = self.vector_build_report.get("failures", [])
+        self.candidate_selection = list(self.candidate_pool["selected"])
         write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
+        write_json(self.out_dir / "candidate_pool.json", self.candidate_pool)
+
         composition_candidate_count = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
         suggest = (
-            bool(comparisons)
+            "mean_contrastive" in self.vector_bank
+            and "normalized_contrastive" in self.vector_bank
             and "weighted_sum" not in self.vector_bank
             and composition_candidate_count <= self.max_candidates
-            and any(abs(value) < 0.995 for value in comparisons.values())
+            and any(
+                abs(value) < 0.995
+                for layer_values in redundancy.values()
+                for value in layer_values.values()
+            )
         )
         result = {
             "methods": list(self.vector_bank),
             "layer_norms": norms,
             "vector_diagnostics": self.vector_diagnostics,
-            "same_layer_cosine_similarity": comparisons,
-            "suggest_composition": suggest,
+            "same_layer_cosine_similarity": redundancy,
+            "candidate_pool": {
+                "generated": self.candidate_pool["generated_count"],
+                "eligible": self.candidate_pool["eligible_count"],
+                "selected": self.candidate_pool["selected_count"],
+                "reserve": self.candidate_pool["reserve_count"],
+                "rejected": self.candidate_pool["rejected_count"],
+                "selected_candidate_ids": self.candidate_pool["selected_candidate_ids"],
+                "artifact": str(self.out_dir / "candidate_pool.json"),
+            },
+            "suggest_composition": bool(suggest),
             "composition_rule": "Only combine vectors from the same layer and compatible dimensions.",
         }
         write_json(self.out_dir / "vector_analysis.json", result)
@@ -862,12 +983,14 @@ class AdaptationExecutor:
             "composition": self.composition_metadata,
         })
         self._refresh_fingerprints()
+        analysis = self.analyze_vectors()
         return {
             "method": method,
             "source_methods": source_methods,
             "weights": [float(value) for value in weights],
             "layers": self.layers,
             "same_layer_only": True,
+            "candidate_pool": analysis["candidate_pool"],
             "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
@@ -882,25 +1005,42 @@ class AdaptationExecutor:
             diagnostics_path = self.out_dir / "vector_diagnostics.json"
             if diagnostics_path.exists():
                 self.vector_diagnostics = json.loads(diagnostics_path.read_text(encoding="utf-8"))
-        for method, layer_vectors in self.vector_bank.items():
-            for layer, vector in layer_vectors.items():
-                if str(layer) not in self.vector_diagnostics.get(method, {}):
-                    pairs, _positives, _negatives = self._fit_pair_data(int(layer))
-                    if method == "prompt_correctness_probe":
-                        raise RuntimeError("Correctness probe diagnostics must be computed by analyze_vectors.")
-                    diagnostic = diagnose_vector(vector, pairs, seed=self.seed + int(layer))
-                    structural = validate_vector(vector, expected_dim=pairs[0][0].numel())
-                    diagnostic["structural_validation"] = structural
-                    diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
-                    self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
+        if self.candidate_pool is None:
+            pool_path = self.out_dir / "candidate_pool.json"
+            if not pool_path.exists():
+                raise RuntimeError("Run analyze_vectors before injection validation.")
+            self.candidate_pool = json.loads(pool_path.read_text(encoding="utf-8"))
+            self.candidate_selection = list(self.candidate_pool.get("selected", []))
+        selected_pairs = {
+            (item["method"], int(item["layer"]))
+            for item in self.candidate_selection
+        }
+        candidate_bank = {
+            method: {
+                layer: vector for layer, vector in layer_vectors.items()
+                if (method, int(layer)) in selected_pairs
+            }
+            for method, layer_vectors in self.vector_bank.items()
+            if any((method, int(layer)) in selected_pairs for layer in layer_vectors)
+        }
+        candidate_diagnostics = {
+            method: {
+                str(layer): value for layer, value in layers.items()
+                if (method, int(layer)) in selected_pairs
+            }
+            for method, layers in self.vector_diagnostics.items()
+            if any((method, int(layer)) in selected_pairs for layer in layers)
+        }
+        if not candidate_bank:
+            raise RuntimeError("Candidate Manager selected no structurally valid vectors.")
         reference_strengths = [value for value in self.strengths if value > 0]
         if not reference_strengths:
             raise ValueError("Injection preflight requires at least one positive steering strength.")
         report = validate_injection_candidates(
             runner=self.runner,
             rows=self.parts["selection"],
-            vector_bank=self.vector_bank,
-            vector_diagnostics=self.vector_diagnostics,
+            vector_bank=candidate_bank,
+            vector_diagnostics=candidate_diagnostics,
             negative_strategy=self.negative_strategy,
             seed=self.seed,
             strength=min(reference_strengths),
@@ -909,7 +1049,7 @@ class AdaptationExecutor:
         screened = list(report.get("passed_candidates", []))
         report["screen_passed_candidates"] = screened
         report["passed_candidates"] = select_preflight_eligible_candidates(
-            report, self.vector_diagnostics, self.preflight_policy
+            report, candidate_diagnostics, self.preflight_policy
         )
         report["preflight_policy"] = self.preflight_policy
         report["diagnostic_only_candidates"] = [
@@ -923,6 +1063,7 @@ class AdaptationExecutor:
             "reference_strength": report["reference_strength"],
             "sample_count": report["sample_count"],
             "candidate_count": report["candidate_count"],
+            "candidate_pool_selected": len(self.candidate_selection),
             "passed_candidates": report["passed_candidates"],
             "artifact": str(self.out_dir / "injection_validation.json"),
         }
@@ -951,6 +1092,15 @@ class AdaptationExecutor:
         eligible_pairs = {
             (item["method"], int(item["layer"]))
             for item in self.injection_report.get("passed_candidates", [])
+        }
+        if self.candidate_pool is None and (self.out_dir / "candidate_pool.json").exists():
+            self.candidate_pool = json.loads(
+                (self.out_dir / "candidate_pool.json").read_text(encoding="utf-8")
+            )
+            self.candidate_selection = list(self.candidate_pool.get("selected", []))
+        quality_by_id = {
+            item["candidate_id"]: item.get("quality_score")
+            for item in (self.candidate_pool or {}).get("all_candidates", [])
         }
         candidate_specs = [
             (method, layer, strength)
@@ -1002,6 +1152,7 @@ class AdaptationExecutor:
                 "layer": layer,
                 "strength": strength,
                 "field": field_name,
+                "quality_score": quality_by_id.get(f"{method}::layer_{layer}"),
                 **score_predictions(selection_rows, field_name),
             })
         best = max(
@@ -1024,6 +1175,8 @@ class AdaptationExecutor:
             "prompt_gate": bool(self.prompt_gate and best is not None and best.get("method") == "prompt_correctness_probe"),
             "target_vector_norm": self.target_vector_norm,
             "injection_validation_passed": len(eligible_pairs),
+            "candidate_pool_path": str(self.out_dir / "candidate_pool.json"),
+            "candidate_top_k": self.candidate_top_k,
             "preflight_policy": self.preflight_policy,
             "gate": "candidate passes structural checks and configured injection screening, then must strictly improve selection MRA",
             "selection_ids": [str(row["id"]) for row in self.parts["selection"]],
@@ -1048,6 +1201,10 @@ class AdaptationExecutor:
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
         policy["frozen"] = True
         policy["selection_fingerprint"] = self.selection_fingerprint
+        policy["candidate_pool_path"] = str(self.out_dir / "candidate_pool.json")
+        policy["candidate_manager_selected_ids"] = (
+            (self.candidate_pool or {}).get("selected_candidate_ids", [])
+        )
         policy["final_validation_used_for_selection"] = False
         write_json(self.out_dir / "frozen_policy.json", policy)
         self.policy = policy
@@ -1315,6 +1472,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-vector-norm", type=float, default=None,
                         help="Optionally rescale each candidate direction to this exact L2 norm.")
     parser.add_argument("--max-candidates", type=int, default=32)
+    parser.add_argument(
+        "--candidate-top-k", type=int, default=8,
+        help="Maximum diverse Fit-only vector candidates passed to injection and Selection.",
+    )
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
     parser.add_argument("--planner-base-url", default=None)
@@ -1348,6 +1509,7 @@ def main() -> None:
     if (
         args.num_frames < 1 or args.max_new_tokens < 1
         or args.max_candidates < 1 or args.injection_validation_samples < 1
+        or args.candidate_top_k < 1
     ):
         raise ValueError("Frame, token, candidate, and injection-validation counts must be positive.")
     if not args.vector_methods or len(set(args.vector_methods)) != len(args.vector_methods):
@@ -1391,6 +1553,7 @@ def main() -> None:
         "preflight_policy": args.preflight_policy,
         "prompt_gate": args.prompt_gate,
         "target_vector_norm": args.target_vector_norm,
+        "candidate_top_k": args.candidate_top_k,
         "max_candidates": args.max_candidates,
         "planner_mode": args.planner_mode,
         "planner_backend": (
@@ -1459,6 +1622,7 @@ def main() -> None:
         preflight_policy=args.preflight_policy,
         prompt_gate=args.prompt_gate,
         target_vector_norm=args.target_vector_norm,
+        candidate_top_k=args.candidate_top_k,
     )
     if args.finalize_only:
         policy_path = args.out / "frozen_policy.json"
@@ -1531,7 +1695,7 @@ def main() -> None:
     ))
     registry.register(ToolSpec(
         name="build_steering_vectors",
-        description="Build the configured steering-vector estimators from cached fit activations.",
+        description="Batch-build every configured method/layer vector from cached Fit-only activations; isolate failures per candidate.",
         handler=executor.build_steering_vectors,
         optional_args=("source_split",),
         enabled_when=lambda state: (
@@ -1541,7 +1705,7 @@ def main() -> None:
     ))
     registry.register(ToolSpec(
         name="analyze_vectors",
-        description="Analyze vector norms and cosine similarity only within matching layers.",
+        description="Analyze Fit-only bootstrap and leave-one-out stability, projection separation, outliers and same-layer redundancy; rank diverse candidates before Selection.",
         handler=executor.analyze_vectors,
         enabled_when=lambda state: (
             state.vector_observation is not None and state.vector_analysis is None
@@ -1561,7 +1725,7 @@ def main() -> None:
     ))
     registry.register(ToolSpec(
         name="validate_injection",
-        description="Run hook-contract checks and teacher-forced answer-margin preflight on selection examples; only passing vectors proceed.",
+        description="Run hook-contract checks and teacher-forced answer-margin preflight only on Candidate Manager selections from the Fit-only vector pool.",
         handler=executor.validate_injection,
         optional_args=("source_split",),
         enabled_when=lambda state: (

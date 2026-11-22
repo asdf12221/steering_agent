@@ -26,6 +26,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "prompt_gate": False,
     "target_vector_norm": None,
     "injection_validation_samples": 4,
+    "candidate_top_k": 8,
 }
 
 
@@ -205,93 +206,210 @@ class ResearchPlanner:
         task_profile: dict[str, Any] | None = None,
         allowed_methods: list[str] | None = None,
     ) -> dict[str, Any] | None:
-        """Balance current-task method coverage, failures and development results."""
+        """Scout a diverse vector bank first, then refine evidence-backed candidates."""
         tried = memory.used_signatures()
         summary = memory.summary()
         trials = list(memory.trial_events().values())
-        last = trials[-1] if trials else None
-        best = summary.get("best_selection_trial")
-        options = [
-            item for item in candidate_library(
-                layers, include_prompt_probe, task_profile, allowed_methods
-            ) if canonical_hash(item["config"]) not in tried
-        ]
+        completed = [trial for trial in trials if trial["status"] == "completed"]
+        available = {item["name"] for item in strategy_catalog()}
+        if allowed_methods is not None:
+            unknown = set(allowed_methods) - available
+            if unknown:
+                raise ValueError(f"Unknown registered methods: {sorted(unknown)}")
+            available.intersection_update(allowed_methods)
+        if not include_prompt_probe or (
+            task_profile and task_profile.get("answer_format") != "numeric"
+        ):
+            available.discard("prompt_correctness_probe")
+        selected_layers = list(dict.fromkeys(layers or [16, 24]))
+        if not available:
+            raise ValueError("No registered vector methods are compatible with this task.")
 
-        if not options:
-            # Long-horizon expansion: only supported methods and settings,
-            # generated from the current model layer set, never a VSI constant.
-            available = sorted(
-                set(allowed_methods) if allowed_methods else {
-                    item["name"] for item in strategy_catalog()
-                }
+        options: list[dict[str, Any]] = []
+        stage = "broad_vector_scan"
+        if not trials:
+            config = {
+                **DEFAULT_CONFIG,
+                "vector_methods": sorted(available),
+                "layers": selected_layers,
+                "strengths": [0.1],
+                "candidate_top_k": min(8, max(1, len(available) * len(selected_layers))),
+            }
+            options.append({
+                "proposal_id": "vector-scout-001",
+                "hypothesis": (
+                    "Construct a diverse bank of all registered compatible estimators "
+                    "across representative decoder layers, analyze Fit-only quality, "
+                    "and pass only the most stable non-redundant candidates to injection."
+                ),
+                "config": config,
+                "variable_changed": ["vector_estimators", "layers"],
+                "research_stage": stage,
+            })
+        else:
+            evidence_rows: list[dict[str, Any]] = []
+            for trial in completed:
+                result = trial.get("result", {})
+                source_config = trial["proposal"]["config"]
+                validation = result.get("multi_round_validation", {})
+                for candidate in validation.get("candidates", []):
+                    evidence_rows.append({
+                        **candidate,
+                        "source_config": source_config,
+                        "source_trial": trial["trial_id"],
+                    })
+                if not validation.get("candidates"):
+                    for candidate in result.get("candidate_quality_pool", []):
+                        evidence_rows.append({
+                            "method": candidate["method"],
+                            "layer": candidate["layer"],
+                            "strength": 0.1,
+                            "mean_delta_mra": None,
+                            "positive_folds": 0,
+                            "quality_score": candidate.get("quality_score"),
+                            "status": "quality_only",
+                            "source_config": source_config,
+                            "source_trial": trial["trial_id"],
+                        })
+
+            unique: dict[tuple[str, int], dict[str, Any]] = {}
+            for candidate in evidence_rows:
+                key = (str(candidate["method"]), int(candidate["layer"]))
+                current = unique.get(key)
+                rank = (
+                    candidate.get("status") == "crossfit_consistent",
+                    candidate.get("status") in {
+                        "provisional_positive", "promising_needs_revalidation"
+                    },
+                    float(candidate.get("mean_delta_mra") or -1.0),
+                    float(candidate.get("quality_score") or 0.0),
+                )
+                current_rank = (
+                    current.get("status") == "crossfit_consistent",
+                    current.get("status") in {
+                        "provisional_positive", "promising_needs_revalidation"
+                    },
+                    float(current.get("mean_delta_mra") or -1.0),
+                    float(current.get("quality_score") or 0.0),
+                ) if current else None
+                if current is None or rank > current_rank:
+                    unique[key] = candidate
+            ranked = sorted(
+                unique.values(),
+                key=lambda item: (
+                    item.get("status") == "crossfit_consistent",
+                    item.get("status") in {
+                        "provisional_positive", "promising_needs_revalidation"
+                    },
+                    float(item.get("mean_delta_mra") or -1.0),
+                    float(item.get("quality_score") or 0.0),
+                ),
+                reverse=True,
             )
-            if not include_prompt_probe:
-                available = [m for m in available if m != "prompt_correctness_probe"]
-            for method in available:
-                for layer in list(dict.fromkeys(layers or [16, 24])):
-                    for negative in ("multi_negative", "model_hard", "near_miss", "plausible"):
-                        for pooling in ("answer_last_token", "answer_mean_pool"):
-                            for strengths in ([0.05, 0.1], [0.1, 0.2], [0.2, 0.4]):
-                                config = _recipe(
-                                    method, primary=layer, negative_strategy=negative,
-                                    activation_pooling=pooling, strengths=strengths,
-                                )
-                                if canonical_hash(config) in tried:
-                                    continue
-                                options.append({
-                                    "proposal_id": f"extended-{len(options) + 1:04d}",
-                                    "hypothesis": (
-                                        "Continue unexplored estimator/negative/pooling/layer/"
-                                        "strength combinations after the initial controlled sweep."
-                                    ),
-                                    "config": config,
-                                    "variable_changed": [
-                                        "estimator", "negative_strategy", "activation_pooling",
-                                        "layers", "strengths",
-                                    ],
-                                })
-                                if len(options) >= 100:
-                                    break
-                            if len(options) >= 100:
-                                break
-                        if len(options) >= 100:
+
+            for rank, candidate in enumerate(ranked[:4]):
+                method_name = str(candidate["method"])
+                layer = int(candidate["layer"])
+                if method_name not in available or layer not in selected_layers:
+                    continue
+                source = candidate.get("source_config") or DEFAULT_CONFIG
+                base = {
+                    **DEFAULT_CONFIG,
+                    "vector_methods": [method_name],
+                    "layers": [layer],
+                    "negative_strategy": source.get("negative_strategy", "multi_negative"),
+                    "activation_pooling": source.get("activation_pooling", "answer_last_token"),
+                    "prompt_gate": bool(
+                        source.get("prompt_gate", False)
+                        and method_name == "prompt_correctness_probe"
+                    ),
+                    "candidate_top_k": 1,
+                }
+                options.append({
+                    "proposal_id": f"refine-strength-{rank + 1:02d}",
+                    "hypothesis": (
+                        f"Refine injection strength for {method_name} at layer {layer}; "
+                        f"prior status={candidate.get('status')}, "
+                        f"selection delta={candidate.get('mean_delta_mra')}, "
+                        f"Fit-only quality={candidate.get('quality_score')}."
+                    ),
+                    "config": {
+                        **base,
+                        "strengths": [0.05, 0.1, 0.2, 0.4],
+                    },
+                    "variable_changed": ["strengths"],
+                    "research_stage": "candidate_strength_refinement",
+                    "candidate_evidence": {
+                        "method": method_name, "layer": layer,
+                        "status": candidate.get("status"),
+                        "mean_delta_mra": candidate.get("mean_delta_mra"),
+                        "quality_score": candidate.get("quality_score"),
+                    },
+                })
+                if base["negative_strategy"] != "model_hard":
+                    options.append({
+                        "proposal_id": f"refine-negative-{rank + 1:02d}",
+                        "hypothesis": (
+                            f"Keep {method_name} at layer {layer} fixed and test "
+                            "model-hard negatives as a single construction change."
+                        ),
+                        "config": {
+                            **base, "negative_strategy": "model_hard",
+                            "strengths": [0.1, 0.2],
+                        },
+                        "variable_changed": ["negative_strategy"],
+                        "research_stage": "candidate_negative_refinement",
+                    })
+                if base["activation_pooling"] != "answer_mean_pool":
+                    options.append({
+                        "proposal_id": f"refine-pooling-{rank + 1:02d}",
+                        "hypothesis": (
+                            f"Keep {method_name} at layer {layer} fixed and test "
+                            "answer-span mean pooling as a single construction change."
+                        ),
+                        "config": {
+                            **base, "activation_pooling": "answer_mean_pool",
+                            "strengths": [0.1, 0.2],
+                        },
+                        "variable_changed": ["activation_pooling"],
+                        "research_stage": "candidate_pooling_refinement",
+                    })
+
+            stage = "candidate_refinement"
+            options = [
+                item for item in options
+                if canonical_hash(item["config"]) not in tried
+            ]
+            if not options:
+                stage = "new_hypothesis_scan"
+                for item in candidate_library(
+                    selected_layers, include_prompt_probe, task_profile,
+                    allowed_methods=sorted(available),
+                ):
+                    if canonical_hash(item["config"]) not in tried:
+                        item["research_stage"] = stage
+                        options.append(item)
+                        if len(options) >= 24:
                             break
-                    if len(options) >= 100:
-                        break
-                if len(options) >= 100:
-                    break
+
+        options = [
+            item for item in options
+            if canonical_hash(item["config"]) not in tried
+        ]
         if not options:
             return None
 
-        best_config = (
-            best["config"] if best and best["selection_mean_delta_mra"] > 0 else None
-        )
-        method_counts = summary.get("coverage", {}).get("methods", {})
-        candidate_count = len(trials)
-
         def priority(option: dict[str, Any]) -> tuple[float, int]:
-            cfg = option["config"]
-            method = cfg["vector_methods"][0]
-            index = int(option["proposal_id"].split("-")[-1])
-            # A fresh task starts with neutral CAA-style baselines, not the
-            # winner of a benchmark the user never asked to reproduce.
-            score = 0.15 if method == "mean_contrastive" else 0.0
-            score -= 0.012 * index
-            score -= 0.045 * method_counts.get(method, 0)
-            if best_config is not None:
-                distance = config_distance(cfg, best_config)
-                if distance == 1:
-                    score += 0.70
-                elif distance == 0:
-                    score += 0.22
-            if last and last["status"] == "failed":
-                failure = (last.get("result") or {}).get("category")
-                if failure == "method_not_applicable" and method in last["proposal"]["config"]["vector_methods"]:
-                    score -= 0.45
-            # Every fourth proposal emphasizes exploration despite local gains.
-            if candidate_count % 4 == 3:
-                score -= 0.55 * method_counts.get(method, 0)
-            return score, -index
+            evidence = option.get("candidate_evidence", {})
+            status = evidence.get("status")
+            score = float(evidence.get("mean_delta_mra") or 0.0) * 2.0
+            score += float(evidence.get("quality_score") or 0.0)
+            if status == "crossfit_consistent":
+                score += 1.0
+            elif status == "promising_needs_revalidation":
+                score += 0.5
+            suffix = option["proposal_id"].split("-")[-1]
+            return score, -int(suffix) if suffix.isdigit() else 0
 
         options.sort(key=priority, reverse=True)
         chosen = self._llm_choice(summary, options, task_profile)
@@ -301,13 +419,14 @@ class ResearchPlanner:
         )
         selected = dict(selected)
         selected["reason"] = (
-            f"Current-task planning: {summary['completed']} completed trials, "
-            f"{summary['failed']} failures; controlled exploration continues "
-            "until the explicit trial budget."
+            f"Current-task {stage}: {summary['completed']} completed trials, "
+            f"{summary['failed']} failures; broad generation precedes diagnostic "
+            "screening, then candidate-level multi-round refinement."
         )
         selected["planning_context"] = {
             "task_id": (task_profile or {}).get("task_id"),
             "task_family": (task_profile or {}).get("task_family"),
+            "research_stage": selected.get("research_stage", stage),
             "used_final_validation": False,
         }
         return selected

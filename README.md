@@ -390,3 +390,84 @@ justify using the reserved 100 questions during the research loop.
 
 These changes are engineering support for new numeric-video tasks; new-task
 GPU improvements still require direct validation.
+
+
+## Vector candidate research pipeline
+
+The iterative adaptation agent now uses a **Generate → Analyze → Select →
+Validate → Refine** workflow. It does not spend the full 50-question
+Selection inference budget on every registered estimator.
+
+### 1. Broad Fit-only vector generation
+
+The first research trial builds a batch of all registered, task-compatible
+vector estimators over three representative layers inferred from the current
+model depth (or supplied with \`--layers\`). A single reference strength is
+used in this scout pass. The current registry includes paired mean contrast,
+robust mean, class-centroid shift, normalized contrast, logistic probe,
+regularized LDA, PCA, single-pair ActAdd-style contrast and the optional
+pre-answer correctness probe.
+
+\`agent/vector_factory.py\` isolates every method/layer build. If one estimator
+fails (for example, the Fit set does not contain enough correct/incorrect
+examples for the correctness probe), the error is recorded in
+\`vector_build_report.json\` and the other candidates continue to build.
+
+### 2. Fit-only vector analysis and candidate management
+
+\`strategies/vector_analyzer.py\` and
+\`agent/candidate_manager.py\` analyze and rank candidates using:
+
+- Bootstrap direction cosine mean / lower quantile.
+- Leave-one-out direction stability.
+- Positive/negative projection gap and standardized separation.
+- Outlier residual sensitivity.
+- Same-layer pairwise cosine redundancy.
+
+The quality score is norm-invariant and its component weights are saved in
+\`candidate_pool.json\`. The manager first preserves coverage across layers,
+then fills the candidate budget with high-quality non-redundant directions.
+It retains a reserve pool instead of discarding every candidate that does
+not make the first cut. Structurally invalid vectors are rejected; uncertain
+or low-scoring vectors remain inspectable. Vector quality is a diagnostic
+prior, not a substitute for task performance.
+
+The default initial scan uses up to 8 selected vectors. Set
+\`--candidate-top-k\` on the lower-level runner to change this budget.
+Only selected candidates proceed to injection preflight and generation-based
+Selection, which controls inference cost.
+
+### 3. Multi-round candidate validation and targeted refinement
+
+\`agent/multi_round_validator.py\` compares every method/layer/strength
+candidate across complementary Fit/Selection rotations. It distinguishes
+crossfit-consistent positive results, provisional one-fold results, mixed
+results requiring revalidation, and non-promoted candidates. It does not
+promote any candidate to a final result based on development data alone.
+
+After the broad scan, \`ResearchPlanner\` prioritizes candidates using both
+Fit-only vector quality and their multi-round Selection evidence. It then
+runs focused experiments: local strength refinement first, followed by
+one-factor negative-construction or activation-pooling changes. If no
+candidate has a Selection gain, high-quality reserve candidates can still
+receive further testing. The planner continues within the explicit trial
+budget; a small first gain does not stop research.
+
+### Artifacts
+
+Each trial fold contains:
+
+- \`vector_build_report.json\`: every generated method/layer and isolated build failure.
+- \`vector_bank.pt\`: full candidate tensor bank.
+- \`vector_diagnostics.json\`: per-vector quality metrics.
+- \`vector_analysis.json\`: candidate counts and analysis summary.
+- \`candidate_pool.json\`: selected candidates, reserves, rejected vectors and redundancy.
+- \`injection_validation.json\`: hook and injection preflight on selected candidates.
+- \`frozen_policy.json\`: generation-based Selection results.
+- The trial root's \`trial_summary.json\`: aggregated multi-round candidate evidence.
+
+Run the iterative command with \`--crossfit-rounds 2\` to use both complementary
+50/50 development rotations. The 100-question Final partition remains
+untouched until an explicit one-time \`--finalize-trial best\` operation.
+All memory and candidate artifacts remain local to the current task's
+\`--out\` directory; there is no cross-task experience store.
