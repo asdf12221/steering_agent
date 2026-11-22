@@ -261,3 +261,18 @@ Create the four-way split from the entire input file:
 Run the Qwen3-VL VSI example:
 
     python scripts/run_frozen_vsi.py --data-jsonl /path/to/VSI-Bench/test.jsonl --video-root /path/to/VSI-Bench/videos --model Qwen/Qwen3-VL-4B-Instruct --out results/frozen-vsi-caa
+
+Run the multi-task Frozen CAA experiment through the shared Steering Toolbox
+(runtime capture, frozen-policy construction, and request-scoped generation):
+
+    python scripts/run_frozen_multitask.py \
+      --dataset vsi --data-root /path/to/datasets \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --out results/frozen-toolbox/vsi
+
+Use `--smoke` for a small execution check before a full GPU run. The runner
+supports `vsi`, `cv`, `3dsr`, `spacecast`, `flow`, `depth`,
+`distance`, `mmsi`, `ssi`, `mmvp`, `perception`, and `multihop`.
+Each task writes a protocol manifest with the toolbox version and exact split
+IDs. A disabled policy intentionally evaluates as baseline fallback.
+
