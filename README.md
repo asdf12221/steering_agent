@@ -363,3 +363,18 @@ The lower-level adaptation runner additionally accepts
 performance improvements. The pre-answer correctness approach is motivated
 by CAS v2 but has **not** yet been validated as an exact reproduction on the
 same checkpoint and same questions.
+
+
+### Exploratory injection screening versus strict deployment screening
+
+The lower-level adapter defaults to --preflight-policy strict: candidates
+must pass tensor/hook checks, vector diagnostics, and a positive
+teacher-forced margin screen. A four-example margin screen can be noisy.
+The **long-horizon research runner** therefore explicitly uses
+--preflight-policy diagnostic: non-finite and invalid-hook vectors still fail,
+but structurally valid directions can enter development selection even if
+their four-example margin effect is negative. The full selection metrics
+decide whether steering stays enabled. This prevents prematurely abandoning
+promising directions on the basis of a very small preflight, while preserving
+the safety and experiment-audit record in injection_validation.json.
+It does not weaken the one-time 100-question final-validation boundary.

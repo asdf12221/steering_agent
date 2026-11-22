@@ -98,6 +98,8 @@ class RunnerSafetyTests(unittest.TestCase):
             select = build_trial_command(args, config, Path(root) / "split.json", output, "selection")
             self.assertIn("--selection-only", select)
             self.assertNotIn("--finalize-only", select)
+            self.assertIn("--preflight-policy", select)
+            self.assertIn("diagnostic", select)
             self.assertIn("--prompt-gate", select)
             self.assertIn("prompt_correctness_probe", select)
             finalize = build_trial_command(args, config, Path(root) / "split.json", output, "finalize")

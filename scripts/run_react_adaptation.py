@@ -47,7 +47,9 @@ from strategies.prompt_correctness import (  # noqa: E402
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
-from validation.injection_validator import validate_injection_candidates  # noqa: E402
+from validation.injection_validator import (  # noqa: E402
+    validate_injection_candidates, select_preflight_eligible_candidates,
+)
 from tools.model_inspector import inspect_model as inspect_model_profile  # noqa: E402
 
 FIT_SIZE = 50
@@ -326,6 +328,7 @@ class AdaptationExecutor:
         negative_strategy: str = "multi_negative",
         activation_pooling: str = "answer_last_token",
         injection_samples: int = 4,
+        preflight_policy: str = "strict",
         prompt_gate: bool = False,
         target_vector_norm: float | None = None,
     ) -> None:
@@ -343,6 +346,9 @@ class AdaptationExecutor:
         self.negative_strategy = negative_strategy
         self.activation_pooling = activation_pooling
         self.injection_samples = injection_samples
+        if preflight_policy not in {"strict", "diagnostic"}:
+            raise ValueError("preflight_policy must be strict or diagnostic.")
+        self.preflight_policy = preflight_policy
         self.prompt_gate = bool(prompt_gate)
         self.target_vector_norm = target_vector_norm
         self.prompt_probe_bank: dict[int, dict[str, torch.Tensor]] = {}
@@ -397,6 +403,7 @@ class AdaptationExecutor:
             "composition": self.composition_metadata,
             "prompt_gate": self.prompt_gate,
             "target_vector_norm": self.target_vector_norm,
+            "preflight_policy": self.preflight_policy,
         }
         self.fit_fingerprint = hashlib.sha256(
             json.dumps(fit_payload, sort_keys=True).encode("utf-8")
@@ -899,6 +906,15 @@ class AdaptationExecutor:
             strength=min(reference_strengths),
             sample_limit=self.injection_samples,
         )
+        screened = list(report.get("passed_candidates", []))
+        report["screen_passed_candidates"] = screened
+        report["passed_candidates"] = select_preflight_eligible_candidates(
+            report, self.vector_diagnostics, self.preflight_policy
+        )
+        report["preflight_policy"] = self.preflight_policy
+        report["diagnostic_only_candidates"] = [
+            item for item in report["passed_candidates"] if item not in screened
+        ]
         self.injection_report = report
         write_json(self.out_dir / "injection_validation.json", report)
         write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
@@ -1008,7 +1024,8 @@ class AdaptationExecutor:
             "prompt_gate": bool(self.prompt_gate and best is not None and best.get("method") == "prompt_correctness_probe"),
             "target_vector_norm": self.target_vector_norm,
             "injection_validation_passed": len(eligible_pairs),
-            "gate": "candidate must pass vector-quality and teacher-forced injection preflight, then strictly improve selection MRA",
+            "preflight_policy": self.preflight_policy,
+            "gate": "candidate passes structural checks and configured injection screening, then must strictly improve selection MRA",
             "selection_ids": [str(row["id"]) for row in self.parts["selection"]],
             "final_validation_used_for_selection": False,
             "frozen": False,
@@ -1289,6 +1306,10 @@ def parse_args() -> argparse.Namespace:
         default="answer_last_token",
     )
     parser.add_argument("--injection-validation-samples", type=int, default=4)
+    parser.add_argument(
+        "--preflight-policy", choices=["strict", "diagnostic"], default="strict",
+        help="strict requires positive margin screen; diagnostic logs margin but allows structurally valid candidates into selection.",
+    )
     parser.add_argument("--prompt-gate", action="store_true",
                         help="Use a fit-calibrated per-question correctness gate for prompt_correctness_probe.")
     parser.add_argument("--target-vector-norm", type=float, default=None,
@@ -1367,6 +1388,7 @@ def main() -> None:
         "negative_strategy": args.negative_strategy,
         "activation_pooling": args.activation_pooling,
         "injection_validation_samples": args.injection_validation_samples,
+        "preflight_policy": args.preflight_policy,
         "prompt_gate": args.prompt_gate,
         "target_vector_norm": args.target_vector_norm,
         "max_candidates": args.max_candidates,
@@ -1434,6 +1456,7 @@ def main() -> None:
         negative_strategy=args.negative_strategy,
         activation_pooling=args.activation_pooling,
         injection_samples=args.injection_validation_samples,
+        preflight_policy=args.preflight_policy,
         prompt_gate=args.prompt_gate,
         target_vector_norm=args.target_vector_norm,
     )
@@ -1441,13 +1464,18 @@ def main() -> None:
         policy_path = args.out / "frozen_policy.json"
         if not policy_path.exists():
             raise RuntimeError("Cannot finalize: no frozen_policy.json in the selected trial directory.")
-        if (args.out / "metrics.json").exists():
-            raise RuntimeError("Final evaluation has already been completed in this directory.")
+        if (args.out / "finalization_receipt.json").exists():
+            raise RuntimeError("This frozen policy has already been finalized.")
         frozen = json.loads(policy_path.read_text(encoding="utf-8"))
         if not frozen.get("frozen"):
             raise RuntimeError("Refusing final evaluation of an unfrozen policy.")
         executor.selection_fingerprint = frozen["selection_fingerprint"]
-        report = executor.final_validation()
+        # If the process crashed after metrics.json but before export, resume
+        # the export without rerunning/retuning final validation.
+        if (args.out / "metrics.json").exists():
+            report = json.loads((args.out / "metrics.json").read_text(encoding="utf-8"))
+        else:
+            report = executor.final_validation()
         exported = executor.export_adapted_model()
         write_json(args.out / "finalization_receipt.json", {
             "frozen_policy_sha256": hashlib.sha256(policy_path.read_bytes()).hexdigest(),

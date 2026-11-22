@@ -8,7 +8,9 @@ from strategies.pair_construction import build_negative_answers
 from strategies.vector_diagnostics import diagnose_vector
 from strategies.vector_strategies import build_direction, strategy_catalog
 from validation.hook_validator import run_hook_contract_checks, steer_hidden
-from validation.injection_validator import validate_injection_candidates
+from validation.injection_validator import (
+    validate_injection_candidates, select_preflight_eligible_candidates,
+)
 from validation.vector_validator import validate_vector
 
 
@@ -139,6 +141,33 @@ class FakeRunner:
 
 
 class InjectionPreflightTests(unittest.TestCase):
+    def test_diagnostic_preflight_keeps_structural_vectors_for_selection(self):
+        report = {
+            "hook_contract": {"passed": True},
+            "passed_candidates": [],
+        }
+        diagnostics = {
+            "prompt_correctness_probe": {
+                "24": {
+                    "eligible": True,
+                    "structural_validation": {"passed": True},
+                }
+            },
+            "invalid": {
+                "16": {
+                    "eligible": False,
+                    "structural_validation": {"passed": False},
+                }
+            },
+        }
+        self.assertEqual(
+            select_preflight_eligible_candidates(report, diagnostics, "strict"), []
+        )
+        self.assertEqual(
+            select_preflight_eligible_candidates(report, diagnostics, "diagnostic"),
+            [{"method": "prompt_correctness_probe", "layer": 24}],
+        )
+
     def test_positive_margin_shift_passes_preflight(self):
         rows = [{"id": "a", "answer": "1"}, {"id": "b", "answer": "1"}]
         bank = {"robust_mean_contrastive": {3: torch.tensor([1.0, 0.0])}}

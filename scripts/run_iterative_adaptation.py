@@ -49,6 +49,8 @@ def make_session(args: argparse.Namespace) -> dict[str, Any]:
         "group_column": args.group_column,
         "num_frames": args.num_frames,
         "max_new_tokens": args.max_new_tokens,
+        "crossfit_rounds": args.crossfit_rounds,
+        "layers": args.layers,
     }
     path = args.out / "session.json"
     if path.exists():
@@ -132,6 +134,7 @@ def build_trial_command(
         "--negative-strategy", config["negative_strategy"],
         "--activation-pooling", config["activation_pooling"],
         "--injection-validation-samples", str(config.get("injection_validation_samples", 4)),
+        "--preflight-policy", "diagnostic",
         "--max-candidates", "32",
     ]
     if config.get("prompt_gate"):
@@ -158,9 +161,12 @@ def execute_command(command: list[str], output: Path, stage_name: str) -> None:
         try:
             subprocess.run(command, stdout=stdout, stderr=stderr, check=True)
         except subprocess.CalledProcessError as exc:
+            stderr.flush()
+            stderr_path = output / (stage_name + "_stderr.log")
+            detail = stderr_path.read_text(encoding="utf-8", errors="replace")[-1800:]
             raise RuntimeError(
                 f"{stage_name} failed (exit={exc.returncode}); "
-                f"check {output / (stage_name + '_stderr.log')}"
+                f"check {stderr_path}. Tail: {detail}"
             ) from exc
 
 
@@ -284,9 +290,11 @@ def finalize_trial(
     if not frozen.exists():
         raise RuntimeError(f"No frozen policy exists at {frozen}")
     config = trial["proposal"]["config"]
-    command = build_trial_command(args, config, manifest, output, "finalize")
-    execute_command(command, output, "finalization")
-    receipt = read_json(output / "finalization_receipt.json")
+    receipt_path = output / "finalization_receipt.json"
+    if not receipt_path.exists():
+        command = build_trial_command(args, config, manifest, output, "finalize")
+        execute_command(command, output, "finalization")
+    receipt = read_json(receipt_path)
     result = {
         "trial_id": trial_id,
         "fold": 0,

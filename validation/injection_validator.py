@@ -97,3 +97,29 @@ def validate_injection_candidates(
             "Final validation is not accessed."
         ),
     }
+
+
+def select_preflight_eligible_candidates(
+    report: dict[str, Any],
+    diagnostics: dict[str, dict[str, dict[str, Any]]],
+    policy: str = "strict",
+) -> list[dict[str, Any]]:
+    """Keep hard tensor/structure checks, optionally relax tiny-sample margin screening.
+
+    strict: require a positive answer-margin screen.
+    diagnostic: record a negative margin but still allow structurally valid
+    directions into selection. This is useful for long-horizon *exploratory*
+    campaigns where four margin examples can be a false-negative screen.
+    """
+    if policy not in {"strict", "diagnostic"}:
+        raise ValueError("Preflight policy must be strict or diagnostic.")
+    if not report.get("hook_contract", {}).get("passed"):
+        raise RuntimeError("No candidate is admissible when hook-contract checks fail.")
+    if policy == "strict":
+        return list(report.get("passed_candidates", []))
+    candidates: list[dict[str, Any]] = []
+    for method, layers in diagnostics.items():
+        for layer, result in layers.items():
+            if result.get("eligible") and result.get("structural_validation", {}).get("passed"):
+                candidates.append({"method": method, "layer": int(layer)})
+    return sorted(candidates, key=lambda item: (item["method"], item["layer"]))
