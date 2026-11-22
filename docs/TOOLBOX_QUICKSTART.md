@@ -5,7 +5,9 @@
 From the repository root:
 
 ```bash
-pip install -e .
+pip install -e ".[hf]"
+# Optional integrations can be installed separately, for example:
+# pip install -e ".[sae]" or pip install -e ".[trace]"
 python -m steering_toolbox list
 python -m steering_toolbox list --modality VLM
 python -m steering_toolbox backends
