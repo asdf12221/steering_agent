@@ -201,3 +201,6 @@ adjusted confidence bound. Held-out labels are reserved for final reporting.
 See [CAS_V3_DESIGN.md](CAS_V3_DESIGN.md) for the algorithm, leakage controls,
 run commands, outputs, and limitations. The shared engine supports counting,
 spatial, transfer, and additional task loaders through the v3 entry points.
+
+See the [completed CAS v3 replication results](results/cas-v3-20261122/README.md)
+for paired v2/v3 comparisons across all 30 runs.

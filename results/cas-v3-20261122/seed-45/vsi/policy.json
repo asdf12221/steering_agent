@@ -1,0 +1,154 @@
+{
+  "enabled": true,
+  "reason": "passed benefit-prediction and multiplicity-adjusted validation gates",
+  "fit_baseline_correctness": {
+    "correct": 10,
+    "incorrect": 40
+  },
+  "benefit_predictors": {
+    "INTERVENTION_L16_A0.1": {
+      "n": 50,
+      "positive_benefit_rate": 0.04,
+      "mean_observed_benefit": 0.026000000000000002,
+      "loo_benefit_auc": 0.0625,
+      "eligible": false,
+      "oof_score_mean": 0.025943411849439144,
+      "oof_score_min": 0.010329008102416992,
+      "oof_score_max": 0.03543597459793091
+    },
+    "INTERVENTION_L24_A0.05": {
+      "n": 50,
+      "positive_benefit_rate": 0.14,
+      "mean_observed_benefit": 0.11600000000000002,
+      "loo_benefit_auc": 0.5415282392026578,
+      "eligible": false,
+      "oof_score_mean": 0.11732760265469551,
+      "oof_score_min": 0.004293449223041534,
+      "oof_score_max": 0.220407634973526
+    },
+    "INTERVENTION_L24_A0.1": {
+      "n": 50,
+      "positive_benefit_rate": 0.18,
+      "mean_observed_benefit": 0.136,
+      "loo_benefit_auc": 0.6910569105691057,
+      "eligible": true,
+      "oof_score_mean": 0.13724538758397103,
+      "oof_score_min": -0.002613380551338196,
+      "oof_score_max": 0.26088136434555054
+    }
+  },
+  "validation_baseline": {
+    "exact_match": 0.25,
+    "mra": 0.3250000000000001
+  },
+  "candidate_results": [
+    {
+      "layer": 24,
+      "strength": 0.1,
+      "gate_quantile": 0.5,
+      "intervention_field": "INTERVENTION_L24_A0.1",
+      "benefit_field": "PREDICTED_BENEFIT_L24_A0.1",
+      "gate_field": "GATE_L24_A0.1_Q0.5",
+      "policy_field": "POLICY_L24_A0.1_Q0.5",
+      "benefit_auc": 0.6910569105691057,
+      "gate_threshold": 0.13471657037734985,
+      "n": 100,
+      "baseline_exact_match": 0.25,
+      "candidate_exact_match": 0.31,
+      "delta_exact_match": 0.06,
+      "exact_delta_ci": [
+        0.01,
+        0.12
+      ],
+      "baseline_mra": 0.3250000000000001,
+      "candidate_mra": 0.37900000000000006,
+      "delta_mra": 0.054000000000000006,
+      "mra_delta_ci": [
+        0.009000000000000001,
+        0.10800000000000003
+      ],
+      "exact_transitions": {
+        "both_correct": 25,
+        "regression": 0,
+        "improvement": 6,
+        "both_wrong": 69
+      },
+      "mcnemar_exact_p": 0.03125,
+      "validation_gate_rate": 0.44
+    },
+    {
+      "layer": 24,
+      "strength": 0.1,
+      "gate_quantile": 0.75,
+      "intervention_field": "INTERVENTION_L24_A0.1",
+      "benefit_field": "PREDICTED_BENEFIT_L24_A0.1",
+      "gate_field": "GATE_L24_A0.1_Q0.75",
+      "policy_field": "POLICY_L24_A0.1_Q0.75",
+      "benefit_auc": 0.6910569105691057,
+      "gate_threshold": 0.17082658410072327,
+      "n": 100,
+      "baseline_exact_match": 0.25,
+      "candidate_exact_match": 0.28,
+      "delta_exact_match": 0.03,
+      "exact_delta_ci": [
+        0.0,
+        0.07
+      ],
+      "baseline_mra": 0.3250000000000001,
+      "candidate_mra": 0.3520000000000001,
+      "delta_mra": 0.027000000000000003,
+      "mra_delta_ci": [
+        0.0,
+        0.063
+      ],
+      "exact_transitions": {
+        "both_correct": 25,
+        "regression": 0,
+        "improvement": 3,
+        "both_wrong": 72
+      },
+      "mcnemar_exact_p": 0.25,
+      "validation_gate_rate": 0.19
+    }
+  ],
+  "best_candidate": {
+    "layer": 24,
+    "strength": 0.1,
+    "gate_quantile": 0.5,
+    "intervention_field": "INTERVENTION_L24_A0.1",
+    "benefit_field": "PREDICTED_BENEFIT_L24_A0.1",
+    "gate_field": "GATE_L24_A0.1_Q0.5",
+    "policy_field": "POLICY_L24_A0.1_Q0.5",
+    "benefit_auc": 0.6910569105691057,
+    "gate_threshold": 0.13471657037734985,
+    "n": 100,
+    "baseline_exact_match": 0.25,
+    "candidate_exact_match": 0.31,
+    "delta_exact_match": 0.06,
+    "exact_delta_ci": [
+      0.01,
+      0.12
+    ],
+    "baseline_mra": 0.3250000000000001,
+    "candidate_mra": 0.37900000000000006,
+    "delta_mra": 0.054000000000000006,
+    "mra_delta_ci": [
+      0.009000000000000001,
+      0.10800000000000003
+    ],
+    "exact_transitions": {
+      "both_correct": 25,
+      "regression": 0,
+      "improvement": 6,
+      "both_wrong": 69
+    },
+    "mcnemar_exact_p": 0.03125,
+    "validation_gate_rate": 0.44
+  },
+  "selection_rule": {
+    "minimum_loo_benefit_auc": 0.55,
+    "minimum_validation_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 2
+  }
+}

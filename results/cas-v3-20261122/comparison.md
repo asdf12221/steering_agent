@@ -1,0 +1,32 @@
+| Task | Seed | Holdout | v2 agent Δ | v3 agent Δ | v3 candidate Δ | v3 enabled | Status |
+|---|---:|---:|---:|---:|---:|---|---|
+| vsi | 42 | 415 | +6.92 | +6.39 | +6.39 | yes | complete |
+| ssi | 42 | 850 | +0.00 | +0.00 | +0.00 | no | complete |
+| spacecast | 42 | 2344 | +0.00 | +0.00 | +0.00 | no | complete |
+| 3dsr | 42 | 2475 | +0.00 | +0.00 | +0.00 | no | complete |
+| multihop | 42 | 1350 | +0.00 | +0.00 | +0.00 | no | complete |
+| perception | 42 | 1159 | +0.00 | +0.00 | +0.00 | no | complete |
+| mmsi | 42 | 850 | +0.00 | +0.00 | +0.00 | no | complete |
+| cv | 42 | 638 | +0.00 | +0.00 | -0.27 | no | complete |
+| flow | 42 | 483 | +0.00 | +0.00 | +0.00 | no | complete |
+| depth | 42 | 450 | +0.00 | +0.00 | +0.00 | no | complete |
+| distance | 42 | 450 | +0.00 | +0.00 | +0.00 | no | complete |
+| mmvp | 42 | 150 | +0.00 | +0.00 | +0.00 | no | complete |
+| ssi | 43 | 850 | +0.00 | +0.00 | +0.00 | no | complete |
+| spacecast | 43 | 2344 | +0.00 | +0.00 | +0.00 | no | complete |
+| 3dsr | 43 | 2475 | +0.00 | +0.00 | +0.00 | no | complete |
+| multihop | 43 | 1350 | +0.00 | +0.00 | +0.00 | no | complete |
+| perception | 43 | 1159 | +0.00 | +0.00 | +0.00 | no | complete |
+| mmsi | 43 | 850 | +0.00 | +0.00 | +0.00 | no | complete |
+| vsi | 43 | 415 | +8.27 | +6.99 | +6.99 | yes | complete |
+| cv | 43 | 638 | +0.00 | +0.00 | +0.00 | no | complete |
+| flow | 43 | 483 | +0.00 | +0.00 | +0.00 | no | complete |
+| depth | 43 | 450 | +0.00 | +0.00 | +0.00 | no | complete |
+| distance | 43 | 450 | +0.00 | +0.00 | +1.11 | no | complete |
+| mmvp | 43 | 150 | +0.00 | +0.00 | +0.00 | no | complete |
+| vsi | 44 | 415 | +0.00 | +0.00 | +0.00 | no | complete |
+| cv | 44 | 638 | +0.00 | +0.00 | +0.13 | no | complete |
+| vsi | 45 | 415 | +8.87 | +5.69 | +5.69 | yes | complete |
+| cv | 45 | 638 | +0.00 | +0.00 | +0.09 | no | complete |
+| vsi | 46 | 415 | +4.96 | +4.29 | +4.29 | yes | complete |
+| cv | 46 | 638 | +0.00 | +0.00 | -0.20 | no | complete |

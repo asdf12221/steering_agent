@@ -1,0 +1,57 @@
+{
+  "method": "intervention_benefit_conditioned_cas_v3",
+  "dataset": "flow",
+  "source": "/home/jingyue/icml2027/datasets/FlowBench/real_colour_som_left_right",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "seed": 43,
+  "split": {
+    "fit": 50,
+    "validation": 100,
+    "heldout": 483
+  },
+  "layers": [
+    16,
+    24
+  ],
+  "relative_strengths": [
+    0.05,
+    0.1
+  ],
+  "benefit_gate_quantiles": [
+    0.5,
+    0.75
+  ],
+  "ridge": 1.0,
+  "min_benefit_auc": 0.55,
+  "min_validation_gain": 0.01,
+  "bootstrap_samples": 5000,
+  "generation_limit": 4,
+  "direction_method": "leave-one-fit-example-out correctness ridge probe on pre-answer prompt states",
+  "treatment_target": "per-example task metric(intervention) minus task metric(baseline)",
+  "benefit_model": "dual ridge regression from pre-answer prompt state to paired intervention gain",
+  "benefit_score": "leave-one-fit-example-out prediction from the benefit regressor",
+  "gate": "intervene only when predicted benefit is strictly above a non-negative fit-OOF quantile",
+  "validation": "choose layer, strength and gate quantile using validation only; Bonferroni-adjusted paired bootstrap lower CI > 0",
+  "heldout": "never used for direction fitting, benefit-model fitting, threshold setting, or policy selection",
+  "cross_fitting": "each fit row's intervention direction excludes that row; benefit thresholds use leave-one-out benefit predictions",
+  "grouping": "whole source_group assigned to one split",
+  "task_protocol": {
+    "choices_shown": true,
+    "metric": "option accuracy",
+    "max_image_edge": 384,
+    "max_new_tokens": 4,
+    "flow": "motion prompt + image_before only; official test remains held out",
+    "cv": "group by source scene and exact image bytes",
+    "mmsi": "all task types; connected components of identical image bytes"
+  },
+  "implementation_sha256": {
+    "run_cas_v3.py": "79466c3df4acc6152ce965c6dedf1fc30d2617ef6b750bf15c7056af1ac8305a",
+    "cas_v3_utils.py": "40b3b812c3f08af1f9f160d3eef7678fde82ba1ea5886ab022ee635c66005d6b",
+    "cas_v2_utils.py": "b2cdf4824ab9f9dd40abd4ad56080785fd6ef177f7c97d084695ea403bde6f68",
+    "run_counting_cas_v2.py": "8657e67f703a282e40aff976260b53857cde205ef243af8e6891b6fbc81b58ee",
+    "run_counting_full.py": "965d79c2329b9d3b3b87236d4960a91428f702e0fe28c9deb4b229bd6e516aea",
+    "run_vsi.py": "07c4109e2f1bd5c7f35b6379f36e93a5462167838b2c940b474b35ab98bc845e",
+    "run_transfer_cas_v2.py": "8d74d414afba8a373890deffc57e3c934427824dca7ac52399db88778e94bb9a",
+    "run_spatial_cas_v2.py": "e48d4beae13d5fa9990479cdaebd3135b0d7d500110b086675413f3012a4c155"
+  }
+}
