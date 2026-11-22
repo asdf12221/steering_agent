@@ -226,6 +226,27 @@ All data, model and construction settings enter the run fingerprint.
 --planner-mode auto uses an OpenAI-compatible LLM if OPENAI_API_KEY is set,
 or a deterministic planner otherwise.
 
+### Real-model injection smoke before the 200-question experiment
+
+The separate one-row smoke test does not touch the formal 100-question final
+evaluation and does not claim benchmark improvement. It verifies the target
+answer-token span, vector dimensions, hook cleanup, and teacher-forced margin
+under positive and negative steering on the actual Qwen3-VL checkpoint:
+
+    python scripts/smoke_steering_injection.py \
+      --data-jsonl /path/to/object_counting.jsonl \
+      --video-root /path/to/videos \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --layer 16 --strength 0.1 \
+      --method mean_contrastive \
+      --activation-pooling answer_last_token \
+      --out results/steering-smoke.json
+
+This smoke exits with status 2 if the checks fail. Try a different layer,
+pooling method or vector estimator before launching the formal 200-question
+adaptation. Because a single example is used to build and verify the vector,
+the smoke is only a technical preflight, not an unbiased effectiveness estimate.
+
 ### Agent tool flow
 
     inspect_model

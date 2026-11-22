@@ -8,6 +8,7 @@ on:
       - "validation/**"
       - "tools/**"
       - "scripts/run_vsi.py"
+      - "scripts/smoke_steering_injection.py"
       - "scripts/run_react_adaptation.py"
       - "tests/test_adaptation_expert.py"
       - "tests/test_steering_construction.py"
@@ -19,6 +20,7 @@ on:
       - "validation/**"
       - "tools/**"
       - "scripts/run_vsi.py"
+      - "scripts/smoke_steering_injection.py"
       - "scripts/run_react_adaptation.py"
       - "tests/test_adaptation_expert.py"
       - "tests/test_steering_construction.py"
@@ -38,7 +40,7 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Compile Python modules
         run: |
-          python -m py_compile scripts/run_vsi.py scripts/run_react_adaptation.py
+          python -m py_compile scripts/run_vsi.py scripts/run_react_adaptation.py scripts/smoke_steering_injection.py
           python -m py_compile agent/*.py strategies/*.py validation/*.py tools/*.py
           python -m py_compile tests/test_adaptation_expert.py tests/test_steering_construction.py
       - name: Run expert and vector-construction tests
