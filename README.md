@@ -285,96 +285,108 @@ effects on your actual Qwen3-VL checkpoint before the full 200-question
 campaign. Do not tune on final validation.
 
 
-## Long-horizon VSI-Bench research agent: history, planning and repeated trials
+## Task-local iterative adaptation (no cross-task memory)
 
-The new scripts/run_iterative_adaptation.py runs multiple development-only
-adaptation experiments, remembering both failures and successes. It **does not
-stop** when a small gain is found or after a few unproductive trials.
-The stopping boundary is an explicit cumulative max-trials budget, exhaustion
-of supported configurations, a persistent infrastructure blocker, or the user.
-Increase max-trials on a later invocation to continue from disk.
+The iterative agent is a **single-task research loop**: each new campaign
+starts from the 50 fit questions of *its own* task, proposes a steering
+construction experiment, runs 50-question development selection, writes a
+persistent experiment event, and continues to the next proposal. It does not
+stop because a small gain was discovered or because a few trials failed.
+Only the cumulative trial budget, exhausted candidate space, infrastructure
+errors, or an explicit user stop end the campaign.
 
-A versioned hypothesis seed in research/history/vsi_count_comparison_20261123.json
-records the historical CAS v2 versus Adaptation Expert comparison: a
-pre-answer correctness ridge-probe steering experiment showed +6.92 pp
-held-out MRA on its 415 questions, whereas an answer-contrastive robust mean
-experiment reported +0.41 pp on a different 365-question split. Those
-experiments also changed activation position, injected norm and per-question
-gating, so the scores are confounded **hypothesis context, not comparable
-selection rewards**.
+### Memory and planning boundaries
 
-Agent modules:
-- agent/research_memory.py: fsync-backed append-only trial events, recovery,
-  duplicate-signature avoidance, failure taxonomy, strategy coverage, grouped
-  development evidence, best selection trial, and a regenerable summary.
-- agent/research_planner.py: proposes untried controlled experiments from
-  history. It explores alternative estimators, layers, negative sampling,
-  activation pooling, calibrated direction norms, strength, and per-question
-  correctness gating; exploits neighboring configurations if development
-  results justify it. An optional LLM can select only from an allow-listed
-  proposal library, never execute arbitrary Python or shell.
-- strategies/prompt_correctness.py: CAS-v2-style correctness ridge probe
-  trained on pre-answer prompt states labelled by baseline correctness,
-  calibrated with fit leave-one-out scores.
-- scripts/run_react_adaptation.py: new selection-only and finalize-only stages
-  so the 100 final questions are not used during iterative search.
+- **Task profile:** `<out>/task_profile_fit_only.json` contains the current
+  task's question-type distribution, model family, numeric/video backend,
+  optional task tags and question-length statistics. No held-out labels or
+  historical benchmark results are used.
+- **Task-local memory:** `<out>/memory/experiment_events.jsonl` records
+  proposals, settings, completed results and failure causes; its derived
+  `memory_summary.json` tracks method coverage and the best development
+  result. There is no global or shared memory store.
+- **Research planner:** `agent/research_planner.py` uses this task's profile
+  and *only this task's* development history to balance exploration and
+  one-factor follow-ups. Its default is a neutral CAA/mean-difference
+  reference, not a previously successful VSI-Bench recipe. A registered
+  library of vector constructors supplies the candidate strategies.
+- **Isolation:** another task must use a different `--out` directory.
+  The session signature binds dataset hash, task descriptor, model, frame
+  configuration and split. It rejects accidental reuse of a directory with
+  mismatched settings. No automatic import of older experiment comparisons
+  or other tasks is possible.
 
-The same 200 unique questions are partitioned into a 100-question
-development pool and a reserved 100-question final pool. Each trial uses
-50 fit / 50 selection. With crossfit-rounds=2, a second complementary
-50/50 rotation checks whether gains replicate. Both development rotations
-never touch the final 100. Repeated experimentation on the development pool
-still induces model-selection bias. Previously inspected benchmark test
-questions cannot count as untouched final evaluation.
+The archived VSI example under `research/history/` is left as a standalone
+reference file; **the research agent never loads it**. There is no
+`--history-context` or `--experience-store` option.
 
-Preview the next experiment without GPU execution:
+### What tasks does the implementation actually support?
 
-    python scripts/run_iterative_adaptation.py \
-      --data-jsonl /path/to/object_counting.jsonl \
-      --video-root /path/to/videos \
-      --model /path/to/Qwen3-VL-4B-Instruct \
-      --out results/vsi-iterative-research \
-      --seed 42 --group-column scene_name \
-      --max-trials 12 --crossfit-rounds 2 \
-      --research-planner-mode deterministic
+The memory and planning logic can characterize different tasks separately.
+The current execution backend remains Qwen3-VL on videos with **numeric
+answers**, such as new counting or numerical spatial/temporal datasets.
+A free-text, categorical, audio, or image-only task needs its own evaluator,
+model-input adapter and positive/negative example builder first; the runner
+rejects unsupported modalities/answer formats instead of claiming that they
+work. Existing MRA scoring is most meaningful for numeric tasks where a
+relative-error score makes sense.
 
-Execute just the first experiment as a complete smoke test by adding
---execute --one-trial to the command. Remove --one-trial to continue until
-the explicit budget. Increase --max-trials to 24 or 40 on a later call with
-the same output directory to continue, without discarding historical memory.
+A campaign maintains the original 200-question protocol: 50 fit,
+50 selection and 100 final. With `--crossfit-rounds 2` it repeats the
+experiment with the 50/50 roles exchanged and records whether gains persist.
+The 100 final questions remain unused throughout iterative experimentation;
+they can be scored only once, on an explicitly frozen policy.
 
-The memory files are memory/experiment_events.jsonl and
-memory/memory_summary.json. Trial artifacts live under
-trials/trial-NNNN/fold-0 and optionally fold-1. A stopped process with an
-incomplete trial resumes that same trial, rather than falsely counting it
-as completed.
+### Server usage for a new numeric-video task
 
-Only once the campaign is intentionally finished, explicitly run the same
-command with --finalize-trial best instead of --execute. This evaluates the
-frozen winner (fold-0) on the reserved 100 exactly once; it never chooses a
-fold post hoc by its selection score, and it locks the session thereafter.
-Use truly fresh data if prior experiments have already examined any of
-those final questions.
+Preview the first proposal without running GPU inference:
 
-The lower-level adaptation runner additionally accepts
---selection-only, --finalize-only --resume,
---vector-methods prompt_correctness_probe, --prompt-gate and
---target-vector-norm. These are research treatments, not guaranteed
-performance improvements. The pre-answer correctness approach is motivated
-by CAS v2 but has **not** yet been validated as an exact reproduction on the
-same checkpoint and same questions.
+```bash
+python scripts/run_iterative_adaptation.py \
+  --data-jsonl /datasets/new_task.jsonl \
+  --video-root /datasets/videos \
+  --model /models/Qwen3-VL-4B-Instruct \
+  --out results/my_new_task \
+  --task-id my_new_task \
+  --task-family numeric_reasoning \
+  --question-type all \
+  --seed 42 --max-trials 20 --crossfit-rounds 2 \
+  --research-planner-mode deterministic
+```
 
+The planner infers candidate decoder layers from the *current* model config.
+You can override them with `--layers` if model config introspection is
+unavailable.
 
-### Exploratory injection screening versus strict deployment screening
+To run exactly one trial, add `--execute --one-trial`. Remove
+`--one-trial` for autonomous experimentation until the trial budget.
+To continue later, increase `--max-trials` using the same `--out`
+and input settings. Existing trial artifacts and event logs are resumed
+without starting the search again from zero.
 
-The lower-level adapter defaults to --preflight-policy strict: candidates
-must pass tensor/hook checks, vector diagnostics, and a positive
-teacher-forced margin screen. A four-example margin screen can be noisy.
-The **long-horizon research runner** therefore explicitly uses
---preflight-policy diagnostic: non-finite and invalid-hook vectors still fail,
-but structurally valid directions can enter development selection even if
-their four-example margin effect is negative. The full selection metrics
-decide whether steering stays enabled. This prevents prematurely abandoning
-promising directions on the basis of a very small preflight, while preserving
-the safety and experiment-audit record in injection_validation.json.
-It does not weaken the one-time 100-question final-validation boundary.
+To adapt **another new task**, choose a new dataset and a *different*
+`--out` path. No results, scores or vectors from the previous task are
+loaded. It begins with its own neutral baseline and learns from its own
+failures and improvements.
+
+The optional `--research-planner-mode auto` enables an OpenAI-compatible
+LLM to choose among validated experiment proposals, when
+`OPENAI_API_KEY` is provided. Otherwise the deterministic planner is
+used. Both consult only the current task.
+
+After research is complete, `--finalize-trial best` evaluates the
+frozen fold-0 winner on the reserved 100 examples **once**, and the
+campaign is then locked from further tuning. If those questions were
+previously studied, they are not an untouched final evaluation.
+
+### Injection screening
+
+The iterative research runner uses `--preflight-policy diagnostic`.
+Broken hooks, non-finite directions and invalid dimensions fail; a noisy
+four-question answer-margin screen is recorded but alone cannot reject
+a structurally valid vector from the 50-question development selection.
+The lower-level adapter defaults to strict screening. This does not
+justify using the reserved 100 questions during the research loop.
+
+These changes are engineering support for new numeric-video tasks; new-task
+GPU improvements still require direct validation.

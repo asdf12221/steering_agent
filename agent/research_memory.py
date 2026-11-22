@@ -1,8 +1,7 @@
-"""Durable, replayable experiment memory for long-horizon steering research.
+"""Durable experiment memory scoped to a single adaptation task and output directory.
 
 The JSONL event log is authoritative; summaries are derived views. Trial
-selection does not use final-validation metrics, and historical test results
-are imported as context only, never as candidate-selection rewards.
+selection never uses final-validation metrics or information from other tasks.
 """
 from __future__ import annotations
 
@@ -55,14 +54,6 @@ class ExperimentMemory:
         self.events.append(event)
         self.save_summary()
         return event
-
-    def import_context(self, context: dict[str, Any]) -> None:
-        """Import only once. Imported held-out results are not optimization rewards."""
-        identifier = str(context.get("experiment_id", canonical_hash(context)))
-        for event in self.events:
-            if event["type"] == "import_context" and event.get("identifier") == identifier:
-                return
-        self.append("import_context", identifier=identifier, context=context)
 
     def trial_events(self) -> dict[str, dict[str, Any]]:
         trials: dict[str, dict[str, Any]] = {}
@@ -144,9 +135,6 @@ class ExperimentMemory:
             pooling = config.get("activation_pooling", "")
             poolings[pooling] = poolings.get(pooling, 0) + 1
 
-        history = [
-            event["context"] for event in self.events if event["type"] == "import_context"
-        ]
         method_evidence: dict[str, dict[str, Any]] = {}
         for trial in completed:
             delta = trial.get("result", {}).get("selection_mean_delta_mra")
@@ -207,7 +195,6 @@ class ExperimentMemory:
                 "negative_strategies": negatives,
                 "activation_pooling": poolings,
             },
-            "history_context": history,
             "method_development_evidence": method_evidence,
             "failure_causes": failure_causes,
             "no_improvement_streak": no_gain_streak,

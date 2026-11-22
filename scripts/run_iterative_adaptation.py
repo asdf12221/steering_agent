@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 
 from agent.research_memory import ExperimentMemory, canonical_hash
 from agent.research_planner import ResearchPlanner
+from agent.task_context import build_task_profile
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -36,11 +37,47 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def resolve_layers(model: str, requested: list[int] | None) -> list[int]:
+    """Infer candidate decoder indices from the current model config."""
+    if requested is not None:
+        values = list(dict.fromkeys(requested))
+        if not values or any(value < 0 for value in values):
+            raise ValueError("--layers requires one or more nonnegative decoder indices.")
+        return values
+    try:
+        from transformers import AutoConfig
+        config = AutoConfig.from_pretrained(model, trust_remote_code=False)
+        text_config = getattr(config, "text_config", None)
+        if text_config is None:
+            text_config = getattr(config, "language_config", None)
+        relevant = text_config if text_config is not None else config
+        count = getattr(relevant, "num_hidden_layers", None)
+        if count is None:
+            count = getattr(relevant, "n_layer", None)
+        if count is None or int(count) < 2:
+            raise ValueError("Could not infer decoder depth from model config.")
+        depth = int(count)
+        return list(dict.fromkeys([
+            min(depth - 1, max(0, round(depth * fraction)))
+            for fraction in (0.5, 0.75)
+        ]))
+    except (OSError, ValueError, ImportError) as exc:
+        raise ValueError(
+            "Cannot infer decoder depth; pass explicit --layers "
+            "for this model."
+        ) from exc
+
+
 def make_session(args: argparse.Namespace) -> dict[str, Any]:
     args.out.mkdir(parents=True, exist_ok=True)
     data_digest = hashlib.sha256(args.data_jsonl.read_bytes()).hexdigest()
     signature_data = {
         "data_digest": data_digest,
+        "task_id": args.task_id,
+        "task_family": args.task_family,
+        "task_tags": sorted(args.task_tags),
+        "modality": args.modality,
+        "answer_format": args.answer_format,
         "data_jsonl": str(args.data_jsonl.resolve()),
         "video_root": str(args.video_root.resolve()),
         "model": args.model,
@@ -69,6 +106,17 @@ def make_session(args: argparse.Namespace) -> dict[str, Any]:
     filtered_type = None if args.question_type == "all" else args.question_type
     rows = normalize_rows(read_jsonl(args.data_jsonl), filtered_type)
     splits, metadata = make_protocol_split(rows, seed=args.seed, group_column=args.group_column)
+    task_profile = build_task_profile(
+        splits["fit"],
+        task_id=args.task_id,
+        task_family=args.task_family,
+        model=args.model,
+        modality=args.modality,
+        answer_format=args.answer_format,
+        metric="mra",
+        tags=args.task_tags,
+    )
+    write_json(args.out / "task_profile_fit_only.json", task_profile)
     manifest = {
         "fit_ids": [row["id"] for row in splits["fit"]],
         "selection_ids": [row["id"] for row in splits["selection"]],
@@ -81,6 +129,7 @@ def make_session(args: argparse.Namespace) -> dict[str, Any]:
         "session_signature": canonical_hash(signature_data),
         "parameters": signature_data,
         "manifest_sha256": canonical_hash(manifest),
+        "task_profile": task_profile,
         "created_with": "scripts/run_iterative_adaptation.py",
         "final_validation_policy": (
             "The final 100 question IDs are held aside. Historical test-set "
@@ -317,7 +366,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--video-root", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--question-type", default="object_counting")
+    parser.add_argument(
+        "--question-type", default="all",
+        help="Input question-type filter; 'all' avoids inheriting a counting-only default.",
+    )
+    parser.add_argument(
+        "--task-id", default="auto",
+        help="Stable semantic task identifier (auto: infer from fit question types).",
+    )
+    parser.add_argument(
+        "--task-family", default="auto",
+        help="Task family used for comparable experience retrieval (e.g. object_counting, distance_estimation).",
+    )
+    parser.add_argument(
+        "--task-tags", nargs="*", default=[],
+        help="Optional semantic tags for task similarity; only used as metadata.",
+    )
+    parser.add_argument("--modality", choices=["video"], default="video")
+    parser.add_argument("--answer-format", choices=["numeric"], default="numeric")
     parser.add_argument("--group-column", default=None)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--num-frames", type=int, default=8)
@@ -326,15 +392,14 @@ def parse_args() -> argparse.Namespace:
                         help="Total cumulative attempt budget. Increase on resume to keep exploring.")
     parser.add_argument("--crossfit-rounds", type=int, choices=[1, 2], default=1,
                         help="Use 2 to cross-check each proposal on complementary 50-fit/50-select folds.")
-    parser.add_argument("--layers", type=int, nargs="+", default=[24, 16],
-                        help="Available searched layers in priority order.")
+    parser.add_argument(
+        "--layers", type=int, nargs="+", default=None,
+        help="Allowed decoder layers; omitted: infer middle/deeper candidates from current model config.",
+    )
     parser.add_argument("--research-planner-mode",
                         choices=["deterministic", "auto", "llm"], default="auto")
     parser.add_argument("--research-planner-model", default=None)
     parser.add_argument("--research-planner-base-url", default=None)
-    parser.add_argument("--history-context", type=Path, default=(
-        ROOT / "research" / "history" / "vsi_count_comparison_20261123.json"
-    ))
     parser.add_argument("--execute", action="store_true",
                         help="Run available experiments up to max-trials instead of previewing a plan.")
     parser.add_argument("--one-trial", action="store_true",
@@ -352,11 +417,12 @@ def main() -> None:
         raise ValueError("Trial, frame and token budgets must be positive.")
     if args.execute and args.finalize_trial is not None:
         raise ValueError("--execute and --finalize-trial cannot be combined.")
-    make_session(args)
+    args.layers = resolve_layers(args.model, args.layers)
+    session = make_session(args)
+    task_profile = session["task_profile"]
+    # Per-task isolation: no shared store and no automatic history imports.
+    # All trial feedback is scoped to args.out/memory.
     memory = ExperimentMemory(args.out / "memory")
-    if args.history_context.exists():
-        context = read_json(args.history_context)
-        memory.import_context(context)
     planner = ResearchPlanner(
         mode=args.research_planner_mode,
         model=args.research_planner_model,
@@ -374,17 +440,23 @@ def main() -> None:
             return pending
         if memory.summary()["total_attempts"] >= args.max_trials:
             return None
-        proposal = planner.propose(memory, layers=args.layers)
+        proposal = planner.propose(
+            memory, layers=args.layers, task_profile=task_profile,
+        )
         if proposal is None:
             return None
         return memory.start_trial(proposal)
 
     if not args.execute:
         pending = memory.pending()
-        proposal = pending["proposal"] if pending else planner.propose(memory, layers=args.layers)
+        proposal = pending["proposal"] if pending else planner.propose(
+            memory, layers=args.layers, task_profile=task_profile,
+        )
         print(json.dumps({
             "mode": "preview_only", "existing_trials": memory.summary()["total_attempts"],
             "max_trials": args.max_trials, "next_proposal": proposal,
+            "task_profile": task_profile,
+            "memory_scope": "current_task_only",
             "memory_summary": str(memory.summary_path),
             "final_validation_untouched_by_campaign": True,
         }, indent=2, ensure_ascii=False), flush=True)
@@ -431,6 +503,8 @@ def main() -> None:
         "max_trials": args.max_trials,
         "best_development_trial": summary["best_selection_trial"],
         "memory_path": str(memory.events_path),
+        "memory_scope": "current_task_only",
+        "task_id": task_profile["task_id"],
         "final_validation_used_for_search": False,
         "next": (
             "Increase --max-trials on a later invocation to keep exploring, "
