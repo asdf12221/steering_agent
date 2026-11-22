@@ -93,7 +93,7 @@ class StrategyPlanner:
         available = {item.method_id: item for item in self.registry.available(profile.modality)}
         skipped = {
             method_id: "not registered as a complete native v1 strategy"
-            for method_id in ("actadd", "iti", "cast", "sae-feature", "reft")
+            for method_id in ("actadd", "iti", "cast", "reft")
         }
         if requested == "auto":
             methods = sorted(available)

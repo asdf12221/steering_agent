@@ -40,7 +40,7 @@ The agent also orchestrates these Toolbox tools:
 8. independent validation and deployment gating;
 9. final test.
 
-ActAdd is not redundantly searched as a separate multi-example method because its paired-difference recipe overlaps CAA in this setting. ITI, CAST, SAE, ReFT and paper-reference methods remain visible in the wider catalog but are not claimed as complete v1 strategies. They can be added after their task/model adapters and end-to-end recipes are tested.
+ActAdd is not redundantly searched as a separate multi-example method because its paired-difference recipe overlaps CAA in this setting. ITI, CAST, ReFT and paper-reference methods are not claimed as complete v1 strategies. They can be added after their task/model adapters and end-to-end recipes are tested.
 
 The default search grid is 2 strategies × 4 layers × 4 strengths = 32 candidates. --experiment-budget bounds this count. If the plan exceeds the budget, the agent stops with an explicit error rather than silently dropping candidates.
 
