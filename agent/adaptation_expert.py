@@ -20,6 +20,7 @@ class ExpertState:
     vector_observation: dict[str, Any] | None = None
     vector_analysis: dict[str, Any] | None = None
     composition_observation: dict[str, Any] | None = None
+    injection_validation_observation: dict[str, Any] | None = None
     selection_observation: dict[str, Any] | None = None
     policy_frozen: bool = False
     validation_observation: dict[str, Any] | None = None
@@ -40,6 +41,7 @@ class ExpertState:
             "construct_vectors": "vector_observation",
             "analyze_vectors": "vector_analysis",
             "compose_vectors": "composition_observation",
+            "validate_injection": "injection_validation_observation",
             "select_parameters": "selection_observation",
             "final_validation": "validation_observation",
             "export_adapter": "export_observation",
@@ -89,6 +91,7 @@ class AdaptationExpert:
             "vector_observation": self.state.vector_observation,
             "vector_analysis": self.state.vector_analysis,
             "composition_observation": self.state.composition_observation,
+            "injection_validation_observation": self.state.injection_validation_observation,
             "selection_observation": self.state.selection_observation,
             "policy_frozen": self.state.policy_frozen,
             "validation_observation": self.state.validation_observation,
@@ -97,7 +100,8 @@ class AdaptationExpert:
             "data_protocol": {"fit": 50, "selection": 50, "final_validation": 100},
             "constraints": [
                 "Only fit rows may construct vectors.",
-                "Only selection rows may compare or choose strategies.",
+                "Only selection rows may validate injection or compare and choose strategies.",
+                "Run validate_injection before select_parameters; only passing candidates may be searched.",
                 "Final validation is read-only and may not change the policy.",
                 "Use only registered tools; never generate or execute Python code.",
             ],

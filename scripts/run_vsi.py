@@ -16,6 +16,9 @@ import torch
 from tqdm import tqdm
 from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 
+from strategies.activation_extraction import answer_token_span, pool_answer_hidden
+from validation.hook_validator import steer_module_output
+
 
 NUMBER_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
@@ -220,21 +223,8 @@ class QwenVSI:
             module = self.decoder_layers[layer]
 
             def steering_hook(_module, _inputs, output):
-                hidden = first_hidden(output)
-                # On prefill this is the final prompt position; during cached
-                # decoding the sequence length is normally one. Steering only
-                # the final position avoids rewriting all visual/prompt tokens.
-                updated = hidden.clone()
-                updated[:, -1, :] = updated[:, -1, :] + (
-                    strength * direction.to(
-                        device=updated.device, dtype=updated.dtype
-                    )
-                )
-                if isinstance(output, tuple):
-                    return (updated, *output[1:])
-                if isinstance(output, list):
-                    return [updated, *output[1:]]
-                return updated
+                # During generation the final hidden position predicts the next token.
+                return steer_module_output(output, direction, strength)
 
             handle = module.register_forward_hook(steering_hook)
 
@@ -258,55 +248,114 @@ class QwenVSI:
             clean_up_tokenization_spaces=False,
         ).strip()
 
+    def _answer_span(
+        self, row: dict[str, Any], inputs: dict[str, Any], completion: str
+    ) -> tuple[int, int]:
+        prompt_inputs = self.make_inputs(row)
+        tokenizer = getattr(self.processor, "tokenizer", self.processor)
+        return answer_token_span(
+            inputs["input_ids"][0],
+            prompt_inputs["input_ids"][0],
+            completion,
+            tokenizer,
+        )
+
     def collect_pair_states(
         self,
         row: dict[str, Any],
         positive_answer: str,
         negative_answer: str,
+        pooling: str = "answer_last_token",
     ) -> dict[int, tuple[torch.Tensor, torch.Tensor]]:
-        """Capture each layer's final assistant-turn state under teacher forcing."""
+        """Capture answer-content activations, excluding assistant end markers."""
+        if pooling not in {"answer_last_token", "answer_mean_pool"}:
+            raise ValueError(f"Unsupported activation pooling: {pooling}")
         captured: dict[int, torch.Tensor] = {}
         handles = []
 
-        def make_capture_hook(layer: int):
+        def make_capture_hook(layer: int, span: tuple[int, int]):
             def capture_hook(_module, _inputs, output):
                 hidden = first_hidden(output)
-                captured[layer] = hidden[0, -1, :].detach().float().cpu()
+                captured[layer] = pool_answer_hidden(hidden[0], span, pooling)
                 return output
             return capture_hook
-
-        for layer in self.layers:
-            handles.append(
-                self.decoder_layers[layer].register_forward_hook(
-                    make_capture_hook(layer)
-                )
-            )
 
         def forward_completion(completion: str) -> dict[int, torch.Tensor]:
             captured.clear()
             inputs = self.make_inputs(row, assistant_completion=completion)
-            with torch.inference_mode():
-                # Only last-token logits are needed; hooks collect hidden states.
-                try:
-                    self.model(**inputs, use_cache=False, logits_to_keep=1)
-                except TypeError:
-                    self.model(**inputs, use_cache=False)
+            span = self._answer_span(row, inputs, completion)
+            local_handles = [
+                self.decoder_layers[layer].register_forward_hook(
+                    make_capture_hook(layer, span)
+                )
+                for layer in self.layers
+            ]
+            try:
+                with torch.inference_mode():
+                    try:
+                        self.model(**inputs, use_cache=False, logits_to_keep=1)
+                    except TypeError:
+                        self.model(**inputs, use_cache=False)
+            finally:
+                for handle in local_handles:
+                    handle.remove()
             missing = set(self.layers) - set(captured)
             if missing:
                 raise RuntimeError(f"Activation hooks did not fire for layers {missing}")
             return dict(captured)
 
-        try:
-            positive = forward_completion(positive_answer)
-            negative = forward_completion(negative_answer)
-        finally:
-            for handle in handles:
-                handle.remove()
-
+        positive = forward_completion(positive_answer)
+        negative = forward_completion(negative_answer)
         return {
             layer: (positive[layer], negative[layer])
             for layer in self.layers
         }
+
+    def score_completion(
+        self,
+        row: dict[str, Any],
+        completion: str,
+        layer: int | None = None,
+        direction: torch.Tensor | None = None,
+        strength: float = 0.0,
+    ) -> float:
+        """Mean teacher-forced log probability of answer content tokens."""
+        inputs = self.make_inputs(row, assistant_completion=completion)
+        start, end = self._answer_span(row, inputs, completion)
+        if start < 1:
+            raise RuntimeError("Answer span has no preceding context token for causal scoring.")
+        handle = None
+        if direction is not None and strength != 0.0 and layer is not None:
+            def scoring_hook(_module, _inputs, output):
+                # Position t predicts answer token t+1; mirror cached generation.
+                return steer_module_output(
+                    output, direction, strength, start=start - 1, end=end - 1
+                )
+            handle = self.decoder_layers[layer].register_forward_hook(scoring_hook)
+        prompt_length = int(inputs["input_ids"].shape[1])
+        retained = prompt_length - (start - 1)
+        try:
+            with torch.inference_mode():
+                try:
+                    outputs = self.model(
+                        **inputs, use_cache=False, logits_to_keep=retained
+                    )
+                    logits = outputs.logits[0, :end - start, :].float()
+                except TypeError:
+                    outputs = self.model(**inputs, use_cache=False)
+                    logits = outputs.logits[0, start - 1:end - 1, :].float()
+        finally:
+            if handle is not None:
+                handle.remove()
+        targets = inputs["input_ids"][0, start:end]
+        if logits.shape[0] != targets.shape[0] or targets.numel() == 0:
+            raise RuntimeError(
+                f"Answer scoring span mismatch: logits={logits.shape[0]}, targets={targets.numel()}."
+            )
+        token_log_probs = torch.log_softmax(logits, dim=-1).gather(
+            1, targets.unsqueeze(1)
+        )
+        return float(token_log_probs.mean().item())
 
 
 def load_rows(path: Path, question_type: str) -> list[dict[str, Any]]:

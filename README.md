@@ -141,186 +141,124 @@ This is the first static task-level CAS baseline, not yet an instance-level dyna
 
 ## ReAct few-shot adaptation agent (50 / 50 / 100)
 
-`scripts/run_react_adaptation.py` adds a task-adaptation workflow around the
-repository's existing Qwen3-VL contrastive activation-vector backend. It does
-not introduce a second steering algorithm, add a new CAS variant, or update
-the base model weights. The exported artifact is a runtime adapter containing
-the selected direction and policy.
+The Adaptation Expert is a bounded ReAct controller for Qwen3-VL
+decoder-block-output steering. Base model weights remain unchanged.
+Attention and MLP are *inspected only*; steering operates on decoder block
+output. The current runner supports numeric-answer video tasks.
 
-### Fixed 200-question protocol
+### Strict experiment protocol
 
-The agent requires exactly 200 distinct questions in three disjoint roles:
+- **50 Fit**: baseline inference, positive/negative completion pairs, answer
+  token activation extraction, construction and vector diagnostics.
+- **50 Selection**: small injection preflight, followed by selection only
+  among preflight-passing method/layer/strength candidates.
+- **100 Final Validation**: frozen-policy read-only evaluation, never used
+  for vector construction, hyperparameter selection, or retries.
 
-- **50 fit questions**: run baseline inference, construct positive/negative
-  teacher-forced activation pairs, and average the contrastive state differences
-  into one direction for each configured decoder layer.
-- **50 selection questions**: evaluate the baseline and configured layer /
-  strength candidates. Enable steering only if the best candidate strictly
-  improves MRA over the selection baseline.
-- **100 final-validation questions**: evaluate the frozen selected policy
-  against baseline. These questions are never used to construct vectors, select
-  a layer or strength, or change the policy.
+A reproducible random split is the default. For exact replacements,
+supply --split-manifest with fit_ids (50), selection_ids (50), validation_ids
+(100), all distinct. Use --group-column scene_name to avoid scene leakage,
+provided an exact split of whole groups is possible.
 
-By default the script reproducibly samples 200 eligible questions from the
-input JSONL. Change `--seed` to use another sample. For exact manual control,
-pass `--split-manifest` with `fit_ids` (50 IDs), `selection_ids` (50 IDs),
-and `validation_ids` (100 IDs). The manifest roles must be disjoint and all
-IDs must exist in the source JSONL.
+If benchmark test-split examples are used in adaptation, results are
+*test-adapted evaluation*, not untouched official benchmark scores.
 
-Input JSONL schema:
+### Vector construction toolkit
 
-```json
-{"id":"q1","video":"videos/scene_001.mp4","question":"How many chairs are visible?","answer":"4","question_type":"object_counting","scene_name":"scene_001"}
-```
+| Estimator | Implementation |
+| --- | --- |
+| actadd_single_pair | Single positive-minus-negative pair; ActAdd-style task-completion contrast, not an exact prompt-pair reproduction |
+| mean_contrastive | CAA-style mean paired activation differences |
+| mass_mean_shift | Positive centroid minus negative centroid; handles multiple negative completions |
+| normalized_contrastive | Mean of normalized pair differences, re-scaled to baseline vector norm |
+| robust_mean_contrastive | Huber-style sample reweighted pair differences |
+| probe_direction | L2-regularized logistic probe weight direction |
+| regularized_lda | Ridge-regularized pooled-covariance LDA, solved in the sample dimension |
+| pca_direction | Experimental top principal direction of centered pair differences |
 
-Accepted aliases are `ground_truth` for `answer`, and `video_path` for
-`video`. Rows without an explicit video path can use `dataset` plus
-`scene_name`, which resolves to `dataset/scene_name.mp4`. This first runner
-uses the existing video backend and requires numeric answers. Use
-`--question-type all` to include all question types in the file; otherwise the
-default filter is `object_counting`.
+These are engineering alternatives with different statistical assumptions.
+They are not guaranteed to improve the task.
 
-If questions from the same scene must remain together, pass
-`--group-column scene_name`. The splitter finds exact whole-group partitions
-for all three roles and fails rather than silently splitting a group when no
-exact 50 / 50 / 100 assignment exists.
+Contrast negative generation supports model_hard, near_miss, plausible, and
+multi_negative (up to three foils per fit row). A completion's answer-content
+token interval replaces the older hidden[0,-1] extraction; choose either
+answer_last_token or answer_mean_pool pooling.
 
-### Run
+Vector diagnostics include norms, projection gaps, sample agreement,
+bootstrap stability and outlier influence. A separate injection validator
+runs basic hook-contract tests (zero-strength no-op, sign symmetry, target
+position, cleanup) and teacher-forced positive-versus-negative log-probability
+margin preflight using **selection** rows, not final-validation rows.
+Only candidates that pass quality and the preflight enter generation-based
+parameter selection. If no candidate passes, the agent freezes a disabled
+steering policy and evaluates the baseline unchanged.
 
-```bash
-python scripts/run_react_adaptation.py \
-  --data-jsonl /path/to/object_counting.jsonl \
-  --video-root /path/to/videos \
-  --model /path/to/Qwen3-VL-4B-Instruct \
-  --out results/react-fewshot-run-01 \
-  --seed 42 \
-  --layers 16 24 \
-  --strengths 0.1 0.4
-```
+The injection preflight is a screening heuristic, not a proof that the
+method improves generalization or that a real Qwen3-VL GPU checkpoint has
+already passed testing.
 
-To inspect and save the split before loading the model:
+### Run on the GPU server
 
-```bash
-python scripts/run_react_adaptation.py \
-  --data-jsonl /path/to/object_counting.jsonl \
-  --video-root /path/to/videos \
-  --model /path/to/Qwen3-VL-4B-Instruct \
-  --out results/react-fewshot-run-01 \
-  --prepare-only
-```
+Use the following command with your real paths:
 
-Then start the model run in the same output directory with `--resume`. The
-script verifies that the protocol fingerprint matches before reusing any
-checkpoints. For a different data file, seed, split manifest, layer set,
-strength set, or model, use a new output directory.
+    python scripts/run_react_adaptation.py \
+      --data-jsonl /path/to/object_counting.jsonl \
+      --video-root /path/to/videos \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --out results/steering-construction-v2 \
+      --seed 42 --group-column scene_name \
+      --layers 16 24 --strengths 0.1 0.4 \
+      --vector-methods mean_contrastive mass_mean_shift probe_direction \
+          robust_mean_contrastive normalized_contrastive \
+      --negative-strategy multi_negative \
+      --activation-pooling answer_last_token \
+      --injection-validation-samples 4 \
+      --max-candidates 32 --planner-mode deterministic
 
-### Adaptation Expert architecture
+The --group-column argument is optional and requires a possible exact
+scene-disjoint 50/50/100 split. As a first real-model smoke test, use
+one decoder layer, --negative-strategy model_hard, and two methods
+before running the full default grid.
 
-The ReAct controller is now an **Adaptation Expert** with a bounded tool registry.
-It can use an LLM planner or a deterministic fallback:
+Use --prepare-only to write the split and protocol without loading the model;
+run with identical configuration and --resume to reuse fit checkpoints.
+All data, model and construction settings enter the run fingerprint.
+--planner-mode auto uses an OpenAI-compatible LLM if OPENAI_API_KEY is set,
+or a deterministic planner otherwise.
 
-- `--planner-mode auto` (default): use an OpenAI-compatible LLM when
-  `OPENAI_API_KEY` is present; otherwise use the deterministic planner.
-- `--planner-mode llm`: require `OPENAI_API_KEY` and call
-  `/chat/completions`. Configure `OPENAI_BASE_URL` and `OPENAI_MODEL` for
-  compatible providers, or pass `--planner-base-url` / `--planner-model`.
-- `--planner-mode deterministic`: never make planner API calls.
+### Agent tool flow
 
-The LLM only chooses a registered tool and JSON arguments. It cannot execute
-arbitrary Python or shell commands. `PlanValidator` rejects unknown actions,
-unknown arguments, wrong data-split roles, premature validation, and premature
-export. The expert records every Thought / Action / Observation in
-`react_trajectory.jsonl`.
+    inspect_model
+      -> analyze_task
+      -> configure_search_space
+      -> run_fit_baseline (fit)
+      -> collect_activations (fit)
+      -> build_steering_vectors (fit)
+      -> analyze_vectors
+      -> [optional] compose_vectors (same layer only)
+      -> validate_injection (selection subset)
+      -> select_parameters (selection, passing candidates)
+      -> freeze_policy
+      -> final_validation (100 independent questions)
+      -> export_adapter
 
-Registered tools:
+The default search has five methods, two layers and two strengths (20
+candidate settings; up to 24 when weighted composition is allowed).
+--max-candidates bounds the full grid. The LLM only chooses registered
+tools and JSON arguments, not arbitrary shell or Python execution.
 
-1. `inspect_model`: inspect decoder depth, hidden size, layer modules, and
-   currently supported intervention targets.
-2. `analyze_task`: summarize task distribution and fit-set target statistics.
-3. `configure_search_space`: choose candidate decoder layers, strengths, and
-   vector estimators after inspecting the model. If `--layers` is omitted,
-   the deterministic fallback starts with representative middle layers; an LLM
-   planner may choose any inspected decoder layer within the candidate budget.
-4. `run_fit_baseline`: run baseline inference and checkpoint predictions
-   for the 50 fit questions.
-5. `collect_activations`: collect positive / negative teacher-forced activations
-   from the fit questions only.
-6. `build_steering_vectors`: build each configured direction estimator from
-   the saved fit activations.
-7. `analyze_vectors`: inspect vector norms and cosine similarity between
-   strategies **within the same layer**.
-8. `compose_vectors`: optionally create a weighted sum of mean and normalized
-   contrastive vectors, only within the same layer and matching dimensions.
-9. `select_parameters`: compare method / layer / strength candidates using
-   only the 50 selection questions.
-10. `freeze_policy`: persist an immutable selection result before validation.
-11. `final_validation`: evaluate the frozen policy on the 100 final questions.
-12. `export_adapter`: export the runtime steering adapter and metadata.
+### Output files
 
-### Strategy library and intervention scope
+The run emits split.json, protocol.json, model_profile.json,
+search_space.json, fit_baseline.jsonl, fit_diagnostics.json,
+pair_manifest.jsonl, activation_metadata.json, fit_states/*.pt,
+vector_bank.pt, directions.pt, vector_bank_metadata.json,
+vector_analysis.json, vector_diagnostics.json, injection_validation.json,
+selection_predictions.jsonl, policy.json, frozen_policy.json,
+final_validation_predictions.jsonl, metrics.json, adapted_model.pt
+and react_trajectory.jsonl.
 
-Implemented direction estimators:
-
-- `mean_contrastive`: mean positive-minus-negative activation difference
-  (existing baseline estimator).
-- `normalized_contrastive`: normalize each pair difference before averaging,
-  then rescale to the mean estimator's norm.
-- `pca_direction`: first principal direction of pair differences, oriented
-  toward the mean direction (experimental).
-
-The default exposes the first two methods. Weighted composition is considered
-only when same-layer similarity suggests the two directions are not effectively
-identical. Cross-layer vectors are never combined: each decoder layer is a
-separate representation space.
-
-The model inspector discovers Decoder Block, Attention, and MLP modules, but
-the current runtime hook still intervenes at **Decoder Block Output only**.
-Attention / MLP targets are reported for future implementation; they are not
-silently treated as supported intervention points.
-
-If `--layers` is omitted, the expert initially selects two representative
-layers around one-third and two-thirds depth; the LLM planner can override this
-with any inspected decoder layer. The same bounded search-space tool can adjust
-the vector methods and strengths before activation collection.
-
-The default search has 2 vector methods × 2 layers × 2 strengths = 8 candidates.
-If the expert adds a weighted-composition candidate family, the default becomes
-12 candidates. `--max-candidates` places a hard upper bound on the selection
-grid; reduce `--vector-methods`, `--layers`, or `--strengths` if the grid is
-too large.
-
-Example with the LLM planner:
-
-```bash
-export OPENAI_API_KEY="..."
-# Optional for an OpenAI-compatible provider:
-export OPENAI_BASE_URL="https://api.openai.com/v1"
-export OPENAI_MODEL="gpt-4.1-mini"
-
-python scripts/run_react_adaptation.py \
-  --data-jsonl /path/to/object_counting.jsonl \
-  --video-root /path/to/videos \
-  --model /path/to/Qwen3-VL-4B-Instruct \
-  --out results/react-expert-run-01 \
-  --planner-mode auto \
-  --vector-methods mean_contrastive normalized_contrastive \
-  --layers 16 24 --strengths 0.1 0.4 \
-  --max-candidates 12
-```
-
-For an offline run, use `--planner-mode deterministic`; the same registered
-tools, plan validation, policy freeze, and experiment trajectory are used.
-
-Outputs additionally include `model_profile.json`, `search_space.json`,
-`vector_bank.pt`, `vector_bank_metadata.json`, `vector_analysis.json`,
-and `frozen_policy.json`. Fit checkpoints are keyed by the selected layer
-set; selection and validation prediction caches carry strategy / policy
-fingerprints so a changed search plan cannot silently reuse stale predictions.
-The base model weights
-remain unchanged; `adapted_model.pt` stores a runtime adapter.
-
-**Evaluation note:** when the 200 questions are sampled from a benchmark test
-split, this is a task-adapted evaluation on that split, not an untouched
-official benchmark score. The 100 final-validation questions are held out from
-adaptation, but the full 200-question pool is still used by the adaptation
-experiment and must be reported transparently.
+Unit tests on artificial tensors and fake runners do not constitute
+a GPU end-to-end validation. Verify answer-token alignment and injection
+effects on your actual Qwen3-VL checkpoint before the full 200-question
+campaign. Do not tune on final validation.

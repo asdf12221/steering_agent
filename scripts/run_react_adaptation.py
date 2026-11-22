@@ -40,6 +40,10 @@ from strategies.vector_composition import (  # noqa: E402
     cosine_similarity,
 )
 from strategies.vector_strategies import build_direction, strategy_catalog  # noqa: E402
+from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
+from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
+from validation.vector_validator import validate_vector  # noqa: E402
+from validation.injection_validator import validate_injection_candidates  # noqa: E402
 from tools.model_inspector import inspect_model as inspect_model_profile  # noqa: E402
 
 FIT_SIZE = 50
@@ -315,6 +319,9 @@ class AdaptationExecutor:
         fingerprint: str,
         vector_methods: list[str],
         max_candidates: int,
+        negative_strategy: str = "multi_negative",
+        activation_pooling: str = "answer_last_token",
+        injection_samples: int = 4,
     ) -> None:
         self.runner = runner
         self.parts = parts
@@ -327,9 +334,14 @@ class AdaptationExecutor:
         self.fingerprint = fingerprint
         self.vector_methods = list(vector_methods)
         self.max_candidates = max_candidates
+        self.negative_strategy = negative_strategy
+        self.activation_pooling = activation_pooling
+        self.injection_samples = injection_samples
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
         self.composition_metadata: dict[str, Any] | None = None
+        self.vector_diagnostics: dict[str, dict[str, dict[str, Any]]] = {}
+        self.injection_report: dict[str, Any] | None = None
         self.directions: dict[int, torch.Tensor] | None = None
         self.vector_bank: dict[str, dict[int, torch.Tensor]] | None = None
         self.policy: dict[str, Any] | None = None
@@ -351,7 +363,12 @@ class AdaptationExecutor:
         )
 
     def _refresh_fingerprints(self) -> None:
-        fit_payload = {"protocol": self.fingerprint, "layers": self.layers}
+        fit_payload = {
+            "protocol": self.fingerprint,
+            "layers": self.layers,
+            "negative_strategy": self.negative_strategy,
+            "activation_pooling": self.activation_pooling,
+        }
         selection_payload = {
             "protocol": self.fingerprint,
             "layers": self.layers,
@@ -374,6 +391,8 @@ class AdaptationExecutor:
     def analyze_task(self) -> dict[str, Any]:
         profile = analyze_task(self.parts)
         profile["strategy_catalog"] = strategy_catalog()
+        profile["negative_strategy_catalog"] = negative_strategy_catalog()
+        profile["activation_pooling_modes"] = ["answer_last_token", "answer_mean_pool"]
         write_json(self.out_dir / "task_profile.json", profile)
         return profile
 
@@ -382,6 +401,8 @@ class AdaptationExecutor:
         layers: list[int] | None = None,
         strengths: list[float] | None = None,
         vector_methods: list[str] | None = None,
+        negative_strategy: str | None = None,
+        activation_pooling: str | None = None,
     ) -> dict[str, Any]:
         available_count = len(self.runner.decoder_layers)
         if layers is None:
@@ -408,6 +429,13 @@ class AdaptationExecutor:
         unknown = sorted(set(selected_methods) - known_methods)
         if unknown:
             raise ValueError(f"Unknown vector methods: {unknown}")
+        selected_negative_strategy = negative_strategy or self.negative_strategy
+        known_negative_strategies = {item["name"] for item in negative_strategy_catalog()}
+        if selected_negative_strategy not in known_negative_strategies:
+            raise ValueError(f"Unknown negative strategy: {selected_negative_strategy}")
+        selected_pooling = activation_pooling or self.activation_pooling
+        if selected_pooling not in {"answer_last_token", "answer_mean_pool"}:
+            raise ValueError(f"Unknown activation pooling mode: {selected_pooling}")
         candidate_count = len(selected_layers) * len(selected_strengths) * len(selected_methods)
         if candidate_count > self.max_candidates:
             raise ValueError(
@@ -417,12 +445,16 @@ class AdaptationExecutor:
         self.layers = selected_layers
         self.strengths = [float(value) for value in selected_strengths]
         self.vector_methods = selected_methods
+        self.negative_strategy = selected_negative_strategy
+        self.activation_pooling = selected_pooling
         self.runner.layers = list(selected_layers)
         self._refresh_fingerprints()
         result = {
             "selected_layers": self.layers,
             "selected_strengths": self.strengths,
             "selected_vector_methods": self.vector_methods,
+            "negative_strategy": self.negative_strategy,
+            "activation_pooling": self.activation_pooling,
             "candidate_count_before_composition": candidate_count,
             "max_candidates": self.max_candidates,
             "intervention_target": "decoder_block_output",
@@ -487,28 +519,86 @@ class AdaptationExecutor:
         if not self.layers:
             raise RuntimeError("Configure a non-empty search space before collecting activations.")
         cache_hits = 0
+        pair_manifest = []
         for index, row in enumerate(self.parts["fit"]):
             checkpoint, record = self._load_fit_checkpoint(index, row)
             if "states" in record:
                 cache_hits += 1
+                pair_manifest.append({
+                    "id": row["id"],
+                    "positive_answer": format_number(parse_number(row["answer"]) or 0.0),
+                    "negative_answers": record.get("negative_answers", [record.get("negative_answer")]),
+                    "negative_strategy": self.negative_strategy,
+                    "activation_pooling": self.activation_pooling,
+                })
                 continue
             target = parse_number(row["answer"])
             assert target is not None
-            negative = make_negative_answer(
-                target, parse_number(record.get("baseline", "")), self.seed + index
+            negative_answers = build_negative_answers(
+                target,
+                parse_number(record.get("baseline", "")),
+                strategy=self.negative_strategy,
+                seed=self.seed + index,
             )
-            pair_states = self.runner.collect_pair_states(
-                row, format_number(target), negative
-            )
-            record["negative_answer"] = negative
-            record["states"] = pair_states
+            layer_states: dict[int, dict[str, Any]] = {}
+            for negative in negative_answers:
+                pair_states = self.runner.collect_pair_states(
+                    row, format_number(target), negative, pooling=self.activation_pooling
+                )
+                for layer, (positive_state, negative_state) in pair_states.items():
+                    if layer not in layer_states:
+                        layer_states[layer] = {"positive": positive_state, "negatives": []}
+                    layer_states[layer]["negatives"].append(negative_state)
+            record["negative_answers"] = negative_answers
+            record["negative_answer"] = negative_answers[0]
+            record["states"] = layer_states
+            record["activation_pooling"] = self.activation_pooling
+            record["negative_strategy"] = self.negative_strategy
             self._save_fit_checkpoint(checkpoint, record)
+            pair_manifest.append({
+                "id": row["id"],
+                "positive_answer": format_number(target),
+                "negative_answers": negative_answers,
+                "negative_strategy": self.negative_strategy,
+                "activation_pooling": self.activation_pooling,
+            })
+        write_jsonl(self.out_dir / "pair_manifest.jsonl", pair_manifest)
+        write_json(self.out_dir / "activation_metadata.json", {
+            "source_split": "fit",
+            "activation_pooling": self.activation_pooling,
+            "negative_strategy": self.negative_strategy,
+            "answer_token_span": "assistant answer content tokens; trailing chat special tokens excluded",
+            "layers": self.layers,
+        })
         return {
             "fit_examples": len(self.parts["fit"]),
             "activation_cache_hits": cache_hits,
             "layers": self.layers,
+            "negative_strategy": self.negative_strategy,
+            "activation_pooling": self.activation_pooling,
+            "pair_manifest": str(self.out_dir / "pair_manifest.jsonl"),
             "artifact_directory": str(self.out_dir / "fit_states"),
         }
+
+    def _fit_pair_data(
+        self, layer: int
+    ) -> tuple[list[tuple[torch.Tensor, torch.Tensor]], list[torch.Tensor], list[torch.Tensor]]:
+        pairs: list[tuple[torch.Tensor, torch.Tensor]] = []
+        positives: list[torch.Tensor] = []
+        negatives: list[torch.Tensor] = []
+        for index, row in enumerate(self.parts["fit"]):
+            _checkpoint, record = self._load_fit_checkpoint(index, row)
+            state = record["states"][layer]
+            if isinstance(state, dict):
+                positive = state["positive"]
+                row_negatives = list(state["negatives"])
+            else:
+                positive, negative = state
+                row_negatives = [negative]
+            positives.append(positive)
+            negatives.extend(row_negatives)
+            pairs.extend((positive, negative) for negative in row_negatives)
+        return pairs, positives, negatives
 
     def build_steering_vectors(self, source_split: str = "fit") -> dict[str, Any]:
         if source_split != "fit":
@@ -521,15 +611,16 @@ class AdaptationExecutor:
             if "states" not in record:
                 raise RuntimeError("Missing fit activations; run collect_activations first.")
             pair_records.append(record)
-        self.vector_bank = {
-            method: {
-                layer: build_direction(
-                    method, [record["states"][layer] for record in pair_records]
+        self.vector_bank = {}
+        for method in self.vector_methods:
+            self.vector_bank[method] = {}
+            for layer in self.layers:
+                pairs, positives, negatives = self._fit_pair_data(layer)
+                self.vector_bank[method][layer] = build_direction(
+                    method, pairs,
+                    positive_activations=positives,
+                    negative_activations=negatives,
                 )
-                for layer in self.layers
-            }
-            for method in self.vector_methods
-        }
         baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
         self.directions = self.vector_bank[baseline_method]
         torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
@@ -583,16 +674,25 @@ class AdaptationExecutor:
         self._refresh_fingerprints()
         comparisons = {}
         norms = {}
+        self.vector_diagnostics = {}
         for layer in self.layers:
             norms[str(layer)] = {
                 method: float(torch.linalg.vector_norm(vectors[layer].float()))
                 for method, vectors in self.vector_bank.items()
             }
+            pairs, _positives, _negatives = self._fit_pair_data(layer)
+            for method, vectors in self.vector_bank.items():
+                diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
+                structural = validate_vector(vectors[layer], expected_dim=pairs[0][0].numel())
+                diagnostic["structural_validation"] = structural
+                diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
+                self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
             if "mean_contrastive" in self.vector_bank and "normalized_contrastive" in self.vector_bank:
                 comparisons[str(layer)] = cosine_similarity(
                     self.vector_bank["mean_contrastive"][layer],
                     self.vector_bank["normalized_contrastive"][layer],
                 )
+        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
         composition_candidate_count = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
@@ -605,6 +705,7 @@ class AdaptationExecutor:
         result = {
             "methods": list(self.vector_bank),
             "layer_norms": norms,
+            "vector_diagnostics": self.vector_diagnostics,
             "same_layer_cosine_similarity": comparisons,
             "suggest_composition": suggest,
             "composition_rule": "Only combine vectors from the same layer and compatible dimensions.",
@@ -674,6 +775,51 @@ class AdaptationExecutor:
             "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
+    def validate_injection(self, source_split: str = "selection") -> dict[str, Any]:
+        if source_split != "selection":
+            raise ValueError("Injection preflight is restricted to the selection split.")
+        if self.vector_bank is None:
+            self.vector_bank = torch.load(
+                self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
+            )
+        if not self.vector_diagnostics:
+            diagnostics_path = self.out_dir / "vector_diagnostics.json"
+            if diagnostics_path.exists():
+                self.vector_diagnostics = json.loads(diagnostics_path.read_text(encoding="utf-8"))
+        for method, layer_vectors in self.vector_bank.items():
+            for layer, vector in layer_vectors.items():
+                if str(layer) not in self.vector_diagnostics.get(method, {}):
+                    pairs, _positives, _negatives = self._fit_pair_data(int(layer))
+                    diagnostic = diagnose_vector(vector, pairs, seed=self.seed + int(layer))
+                    structural = validate_vector(vector, expected_dim=pairs[0][0].numel())
+                    diagnostic["structural_validation"] = structural
+                    diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
+                    self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
+        reference_strengths = [value for value in self.strengths if value > 0]
+        if not reference_strengths:
+            raise ValueError("Injection preflight requires at least one positive steering strength.")
+        report = validate_injection_candidates(
+            runner=self.runner,
+            rows=self.parts["selection"],
+            vector_bank=self.vector_bank,
+            vector_diagnostics=self.vector_diagnostics,
+            negative_strategy=self.negative_strategy,
+            seed=self.seed,
+            strength=min(reference_strengths),
+            sample_limit=self.injection_samples,
+        )
+        self.injection_report = report
+        write_json(self.out_dir / "injection_validation.json", report)
+        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
+        return {
+            "hook_contract_passed": report["hook_contract"]["passed"],
+            "reference_strength": report["reference_strength"],
+            "sample_count": report["sample_count"],
+            "candidate_count": report["candidate_count"],
+            "passed_candidates": report["passed_candidates"],
+            "artifact": str(self.out_dir / "injection_validation.json"),
+        }
+
     def select_parameters(self, source_split: str = "selection") -> dict[str, Any]:
         if source_split != "selection":
             raise ValueError("Parameter search is restricted to the selection split.")
@@ -689,10 +835,21 @@ class AdaptationExecutor:
                 }
         path = self.out_dir / "selection_predictions.jsonl"
         cached = read_jsonl_by_id(path)
+        if self.injection_report is None:
+            report_path = self.out_dir / "injection_validation.json"
+            if report_path.exists():
+                self.injection_report = json.loads(report_path.read_text(encoding="utf-8"))
+        if self.injection_report is None:
+            raise RuntimeError("Run validate_injection before parameter selection.")
+        eligible_pairs = {
+            (item["method"], int(item["layer"]))
+            for item in self.injection_report.get("passed_candidates", [])
+        }
         candidate_specs = [
             (method, layer, strength)
             for method in self.vector_bank
             for layer in self.layers
+            if (method, layer) in eligible_pairs
             for strength in self.strengths
         ]
         if len(candidate_specs) > self.max_candidates:
@@ -745,8 +902,8 @@ class AdaptationExecutor:
                 item["mra"], item["exact_match"], -item["strength"],
                 -item["layer"], item["method"],
             ),
-        )
-        enabled = best["mra"] > baseline_metrics["mra"] + 1e-12
+        ) if candidates else None
+        enabled = bool(best is not None and best["mra"] > baseline_metrics["mra"] + 1e-12)
         self.policy = {
             "enabled": enabled,
             "selection_size": len(selection_rows),
@@ -756,7 +913,8 @@ class AdaptationExecutor:
             "selected_method": best["method"] if enabled else None,
             "selected_layer": best["layer"] if enabled else None,
             "selected_strength": best["strength"] if enabled else 0.0,
-            "gate": "enable only when candidate MRA is strictly greater than selection baseline MRA",
+            "injection_validation_passed": len(eligible_pairs),
+            "gate": "candidate must pass vector-quality and teacher-forced injection preflight, then strictly improve selection MRA",
             "selection_ids": [str(row["id"]) for row in self.parts["selection"]],
             "final_validation_used_for_selection": False,
             "frozen": False,
@@ -767,6 +925,7 @@ class AdaptationExecutor:
             "candidate_count": len(candidates),
             "baseline_mra": baseline_metrics["mra"],
             "best_candidate": best,
+            "injection_eligible_pairs": len(eligible_pairs),
             "policy_enabled": enabled,
             "artifact": str(self.out_dir / "policy.json"),
         }
@@ -814,9 +973,9 @@ class AdaptationExecutor:
             }, sort_keys=True, ensure_ascii=False).encode("utf-8")
         ).hexdigest()
         enabled = bool(self.policy["enabled"])
-        layer = self.policy["selected_layer"]
+        layer = self.policy.get("selected_layer")
         method = self.policy.get("selected_method") or "mean_contrastive"
-        strength = float(self.policy["selected_strength"])
+        strength = float(self.policy.get("selected_strength", 0.0))
         direction = self.vector_bank[method][int(layer)] if enabled else None
         path = self.out_dir / "final_validation_predictions.jsonl"
         cached = read_jsonl_by_id(path)
@@ -877,12 +1036,12 @@ class AdaptationExecutor:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
-        best = self.policy["best_candidate"]
+        best = self.policy.get("best_candidate") or {}
         enabled = bool(self.policy["enabled"])
-        layer = int(best["layer"])
+        layer = int(best["layer"]) if best.get("layer") is not None else None
         method = best.get("method", "mean_contrastive")
-        strength = float(best["strength"])
-        selected_direction = self.vector_bank[method][layer] if enabled else None
+        strength = float(best.get("strength", 0.0))
+        selected_direction = self.vector_bank[method][layer] if enabled and layer is not None else None
         package = {
             "method": "runtime_steering_adapter",
             "model": getattr(self.runner, "model_name", None),
@@ -1011,11 +1170,29 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--strengths", type=float, nargs="+", default=[0.1, 0.4])
     parser.add_argument(
         "--vector-methods", nargs="+",
-        choices=["mean_contrastive", "normalized_contrastive", "pca_direction"],
-        default=["mean_contrastive", "normalized_contrastive"],
+        choices=[
+            "actadd_single_pair", "mean_contrastive", "mass_mean_shift",
+            "normalized_contrastive", "robust_mean_contrastive",
+            "probe_direction", "regularized_lda", "pca_direction",
+        ],
+        default=[
+            "mean_contrastive", "mass_mean_shift", "probe_direction",
+            "robust_mean_contrastive", "normalized_contrastive",
+        ],
         help="Implemented vector estimators exposed to the adaptation expert.",
     )
-    parser.add_argument("--max-candidates", type=int, default=12)
+    parser.add_argument(
+        "--negative-strategy",
+        choices=["model_hard", "near_miss", "plausible", "multi_negative"],
+        default="multi_negative",
+    )
+    parser.add_argument(
+        "--activation-pooling",
+        choices=["answer_last_token", "answer_mean_pool"],
+        default="answer_last_token",
+    )
+    parser.add_argument("--injection-validation-samples", type=int, default=4)
+    parser.add_argument("--max-candidates", type=int, default=32)
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
     parser.add_argument("--planner-base-url", default=None)
@@ -1041,8 +1218,11 @@ def main() -> None:
         or any(not math.isfinite(x) or x < 0 for x in args.strengths)
     ):
         raise ValueError("--strengths must contain unique finite non-negative values.")
-    if args.num_frames < 1 or args.max_new_tokens < 1 or args.max_candidates < 1:
-        raise ValueError("--num-frames, --max-new-tokens, and --max-candidates must be positive.")
+    if (
+        args.num_frames < 1 or args.max_new_tokens < 1
+        or args.max_candidates < 1 or args.injection_validation_samples < 1
+    ):
+        raise ValueError("Frame, token, candidate, and injection-validation counts must be positive.")
     if not args.vector_methods or len(set(args.vector_methods)) != len(args.vector_methods):
         raise ValueError("--vector-methods must contain unique strategy names.")
 
@@ -1070,6 +1250,9 @@ def main() -> None:
         "layers": args.layers,
         "strengths": args.strengths,
         "vector_methods": args.vector_methods,
+        "negative_strategy": args.negative_strategy,
+        "activation_pooling": args.activation_pooling,
+        "injection_validation_samples": args.injection_validation_samples,
         "max_candidates": args.max_candidates,
         "planner_mode": args.planner_mode,
         "planner_backend": (
@@ -1087,7 +1270,7 @@ def main() -> None:
         "react_actions": [
             "inspect_model", "analyze_task", "configure_search_space",
             "run_fit_baseline", "collect_activations", "build_steering_vectors",
-            "analyze_vectors", "compose_vectors", "select_parameters",
+            "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
             "freeze_policy", "final_validation", "export_adapter",
         ],
     }
@@ -1132,6 +1315,9 @@ def main() -> None:
         fingerprint=fingerprint,
         vector_methods=args.vector_methods,
         max_candidates=args.max_candidates,
+        negative_strategy=args.negative_strategy,
+        activation_pooling=args.activation_pooling,
+        injection_samples=args.injection_validation_samples,
     )
     registry = ToolRegistry()
     registry.register(ToolSpec(
@@ -1150,7 +1336,7 @@ def main() -> None:
         name="configure_search_space",
         description="Choose supported decoder layers, steering strengths, and vector estimators from the inspected model.",
         handler=executor.configure_search_space,
-        optional_args=("layers", "strengths", "vector_methods"),
+        optional_args=("layers", "strengths", "vector_methods", "negative_strategy", "activation_pooling"),
         enabled_when=lambda state: (
             state.model_profile is not None
             and state.task_profile is not None
@@ -1208,12 +1394,28 @@ def main() -> None:
         ),
     ))
     registry.register(ToolSpec(
+        name="validate_injection",
+        description="Run hook-contract checks and teacher-forced answer-margin preflight on selection examples; only passing vectors proceed.",
+        handler=executor.validate_injection,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.vector_analysis is not None
+            and state.injection_validation_observation is None
+            and (
+                state.composition_observation is not None
+                or not state.vector_analysis.get("suggest_composition")
+            )
+        ),
+    ))
+    registry.register(ToolSpec(
         name="select_parameters",
         description="Evaluate method/layer/strength candidates on the 50 selection examples only.",
         handler=executor.select_parameters,
         optional_args=("source_split",),
         enabled_when=lambda state: (
-            state.vector_analysis is not None and state.selection_observation is None
+            state.vector_analysis is not None
+            and state.injection_validation_observation is not None
+            and state.selection_observation is None
         ),
     ))
     registry.register(ToolSpec(

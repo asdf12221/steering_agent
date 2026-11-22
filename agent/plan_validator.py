@@ -44,9 +44,11 @@ class PlanValidator:
         if action in {"run_fit_baseline", "collect_activations", "build_steering_vectors", "construct_vectors"}:
             if arguments.get("source_split", "fit") != "fit":
                 raise PlanValidationError("Baseline and activation construction may only use the fit split.")
-        if action == "select_parameters":
+        if action in {"select_parameters", "validate_injection"}:
             if arguments.get("source_split", "selection") != "selection":
-                raise PlanValidationError("Parameter selection may only use the selection split.")
+                raise PlanValidationError("Injection preflight and parameter selection may only use the selection split.")
+        if action == "select_parameters" and getattr(state, "injection_validation_observation", None) is None:
+            raise PlanValidationError("Parameter selection requires a completed injection preflight.")
         if action == "configure_search_space":
             layer_count = (state.model_profile or {}).get("num_decoder_layers")
             layers = arguments.get("layers")
@@ -81,6 +83,20 @@ class PlanValidator:
                     raise PlanValidationError("vector_methods must be a non-empty unique list of names.")
                 if set(methods) - known:
                     raise PlanValidationError(f"Unsupported vector methods: {sorted(set(methods) - known)}")
+        if action == "configure_search_space":
+            negative_strategy = arguments.get("negative_strategy")
+            if negative_strategy is not None:
+                known_negative = {
+                    item.get("name")
+                    for item in (state.task_profile or {}).get("negative_strategy_catalog", [])
+                }
+                if negative_strategy not in known_negative:
+                    raise PlanValidationError(f"Unsupported negative strategy: {negative_strategy}")
+            pooling = arguments.get("activation_pooling")
+            if pooling is not None and pooling not in (state.task_profile or {}).get("activation_pooling_modes", []):
+                raise PlanValidationError(f"Unsupported activation pooling mode: {pooling}")
+        if action == "validate_injection" and getattr(state, "vector_analysis", None) is None:
+            raise PlanValidationError("Injection validation requires vector diagnostics first.")
         if action == "compose_vectors":
             if arguments.get("method", "weighted_sum") != "weighted_sum":
                 raise PlanValidationError("Only weighted_sum composition is currently registered.")

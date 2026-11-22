@@ -76,11 +76,21 @@ class ExpertLoopTests(unittest.TestCase):
             and state.selection_observation is None,
         ))
         registry.register(ToolSpec(
+            "validate_injection", "preflight", lambda source_split="selection": {
+                "source_split": source_split, "passed_candidates": [{"method": "mean", "layer": 1}]
+            },
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.vector_analysis is not None
+            and state.injection_validation_observation is None
+            and (state.composition_observation is not None or not state.vector_analysis.get("suggest_composition")),
+        ))
+        registry.register(ToolSpec(
             "select_parameters", "select", lambda source_split="selection": {
                 "source_split": source_split, "best": "mean"
             },
             optional_args=("source_split",),
             enabled_when=lambda state: state.vector_analysis is not None
+            and state.injection_validation_observation is not None
             and state.selection_observation is None,
         ))
         registry.register(ToolSpec(
@@ -106,7 +116,7 @@ class ExpertLoopTests(unittest.TestCase):
                 registry=self.make_registry(),
                 planner=RuleBasedPlanner(),
                 out_dir=Path(tmp),
-                max_steps=12,
+                max_steps=13,
             )
             state = expert.run()
             self.assertTrue(state.finished)
@@ -114,14 +124,14 @@ class ExpertLoopTests(unittest.TestCase):
             self.assertEqual(state.completed_actions, [
                 "inspect_model", "analyze_task", "configure_search_space",
                 "run_fit_baseline", "collect_activations", "build_steering_vectors",
-                "analyze_vectors", "compose_vectors", "select_parameters",
+                "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
                 "freeze_policy", "final_validation", "export_adapter",
             ])
             events = [
                 json.loads(line)
                 for line in (Path(tmp) / "react_trajectory.jsonl").read_text().splitlines()
             ]
-            self.assertEqual(len(events), 12)
+            self.assertEqual(len(events), 13)
             self.assertTrue(all({"thought", "action", "observation"} <= set(row) for row in events))
 
     def test_validator_rejects_wrong_split_and_premature_validation(self):
@@ -140,6 +150,21 @@ class ExpertLoopTests(unittest.TestCase):
                 state,
                 [{"name": "final_validation", "required_arguments": [],
                   "optional_arguments": []}],
+            )
+
+    def test_validator_requires_injection_preflight_before_selection(self):
+        validator = PlanValidator()
+        state = ExpertState()
+        available = [{
+            "name": "select_parameters",
+            "required_arguments": [],
+            "optional_arguments": ["source_split"],
+        }]
+        with self.assertRaises(PlanValidationError):
+            validator.validate(
+                {"action": "select_parameters", "arguments": {}},
+                state,
+                available,
             )
 
     def test_registry_rejects_unregistered_action_and_unknown_arguments(self):
