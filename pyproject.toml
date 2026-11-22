@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steering-toolbox-research"
+version = "0.1.0"
+description = "Composable inference-time steering primitives for LLMs and VLMs"
+readme = "STEERING_LANDSCAPE.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.3"]
+
+[project.scripts]
+steering-toolbox = "steering_toolbox.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["steering_toolbox*"]
+
+[tool.setuptools.package-data]
+steering_toolbox = ["catalog.json"]

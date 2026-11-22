@@ -1,0 +1,134 @@
+import torch
+from torch import nn
+
+from steering_toolbox import (
+    ActAddEstimator, AdditiveTransform, BenefitPredictorGate, CAAEstimator,
+    RidgeDirectionEstimator, SteeringPipeline, SteeringRule,
+)
+from steering_toolbox.adapters import HuggingFaceHookAdapter
+from steering_toolbox.catalog import list_methods
+from steering_toolbox.gates import AlwaysOnGate, AndGate, ThresholdGate
+from steering_toolbox.transforms import ProjectionRemovalTransform, apply_logit_bias
+
+
+def test_caa_and_actadd_estimators():
+    positive = torch.tensor([[[2.0, 3.0], [4.0, 5.0]],
+                             [[3.0, 4.0], [5.0, 6.0]]])
+    negative = torch.zeros_like(positive)
+    direction = CAAEstimator(pooling="last").fit(positive, negative)
+    assert torch.allclose(direction, torch.tensor([4.5, 5.5]))
+    positional = ActAddEstimator().fit(positive[0], negative[0])
+    assert positional.shape == (2, 2)
+    assert torch.allclose(positional, positive[0])
+
+
+def test_ridge_direction_is_finite():
+    torch.manual_seed(4)
+    states = torch.randn(20, 8)
+    labels = (states[:, 0] > 0).float()
+    direction = RidgeDirectionEstimator(ridge=0.5).fit(states, labels)
+    assert direction.shape == (8,)
+    assert torch.isfinite(direction).all()
+    assert torch.linalg.vector_norm(direction).item() > 0.99
+
+
+def test_benefit_gate_matches_cas_v3_linear_score():
+    model = {
+        "center": torch.zeros(3),
+        "weight": torch.tensor([1.0, 0.0, 0.0]),
+        "activation_scale": torch.tensor(1.0),
+        "target_mean": torch.tensor(0.0),
+    }
+    gate = BenefitPredictorGate.from_cas_v3(model, threshold=0.2)
+    hidden = torch.tensor([[[0.1, 0.0, 0.0]], [[0.5, 0.0, 0.0]]])
+    assert gate(hidden).flatten().tolist() == [False, True]
+
+
+def test_additive_transform_and_norm_match():
+    hidden = torch.ones(1, 2, 3)
+    vector = torch.tensor([1.0, 0.0, 0.0])
+    plain = AdditiveTransform().apply(hidden, vector, 0.5)
+    assert torch.allclose(plain[0, 0], torch.tensor([1.5, 1.0, 1.0]))
+    matched = AdditiveTransform(norm_match=True).apply(hidden, vector, 0.1)
+    expected = torch.full((1, 2), torch.linalg.vector_norm(hidden[0, 0]).item() * 0.1)
+    assert torch.allclose(torch.linalg.vector_norm(matched - hidden, dim=-1), expected)
+
+
+def test_projection_removal_and_logit_bias():
+    hidden = torch.tensor([[[2.0, 3.0]]])
+    removed = ProjectionRemovalTransform().apply(hidden, torch.tensor([1.0, 0.0]), 1.0)
+    assert torch.allclose(removed, torch.tensor([[[0.0, 3.0]]]))
+    logits = torch.zeros(1, 4)
+    biased = apply_logit_bias(logits, [1, 3], 2.0)
+    assert torch.equal(biased, torch.tensor([[0.0, 2.0, 0.0, 2.0]]))
+
+
+def test_composable_gates():
+    hidden = torch.tensor([[[0.8, 0.0]], [[0.1, 0.0]]])
+    gate = AndGate([AlwaysOnGate(), ThresholdGate(torch.tensor([1.0, 0.0]), 0.5)])
+    assert gate(hidden).flatten().tolist() == [True, False]
+
+
+class _Block(nn.Module):
+    def forward(self, hidden):
+        return (hidden + 0.0,)
+
+
+class _ToyModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.layers = nn.ModuleList([_Block()])
+
+    def forward(self, hidden):
+        for layer in self.layers:
+            hidden = layer(hidden)[0]
+        return hidden
+
+
+def test_hf_adapter_only_changes_last_position_and_cleans_hooks():
+    model = _ToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    rule = SteeringRule(
+        name="test-add", target="layers.0", vector=torch.tensor([1.0, 0.0]),
+        strength=0.5, gate=AlwaysOnGate(), positions="last",
+    )
+    pipeline = SteeringPipeline([rule])
+    sample = torch.zeros(1, 3, 2)
+    with adapter.session(pipeline, request_id="unit-test"):
+        result = model(sample)
+    assert torch.equal(result[0, 0], torch.tensor([0.0, 0.0]))
+    assert torch.equal(result[0, 1], torch.tensor([0.0, 0.0]))
+    assert torch.equal(result[0, 2], torch.tensor([0.5, 0.0]))
+    baseline = model(sample)
+    assert torch.equal(baseline, sample)
+    assert len(model._forward_pre_hooks) == 0
+    assert len(model.layers[0]._forward_hooks) == 0
+
+
+def test_request_gate_is_cached_across_prefill_and_decode():
+    model = _ToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    benefit_model = {
+        "center": torch.zeros(2),
+        "weight": torch.tensor([1.0, 0.0]),
+        "activation_scale": torch.tensor(1.0),
+        "target_mean": torch.tensor(0.0),
+    }
+    rule = SteeringRule(
+        name="benefit", target="layers.0", vector=torch.tensor([0.0, 1.0]),
+        strength=1.0, gate=BenefitPredictorGate(benefit_model, threshold=0.2),
+        positions="last", gate_scope="request",
+    )
+    with adapter.session(SteeringPipeline([rule])) as state:
+        prefill = model(torch.tensor([[[0.0, 0.0], [0.5, 0.0]]]))
+        decode = model(torch.tensor([[[0.0, 0.0]]]))
+        assert state.forward_index == 2
+    assert torch.equal(prefill[0, -1], torch.tensor([0.5, 1.0]))
+    assert torch.equal(decode[0, -1], torch.tensor([0.0, 1.0]))
+
+
+def test_catalog_contains_native_llm_and_vlm_methods():
+    methods = list_methods()
+    assert len(methods) >= 15
+    assert any(item["implementation_status"] == "native" and "LLM" in item["modalities"] for item in methods)
+    assert any("VLM" in item["modalities"] for item in methods)

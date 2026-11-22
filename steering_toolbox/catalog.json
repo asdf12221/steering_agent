@@ -1,0 +1,374 @@
+[
+  {
+    "id": "actadd",
+    "name": "Activation Addition (ActAdd)",
+    "aliases": [
+      "activation-addition"
+    ],
+    "family": "contrastive residual steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "residual stream",
+    "signal": "one positive/negative prompt pair; position-wise activation difference",
+    "training": "none",
+    "artifact": "position-wise direction",
+    "controller": "static",
+    "implementation_status": "native",
+    "backend": "HuggingFaceHookAdapter + ActAddEstimator",
+    "caveats": "Prompt-position vectors require compatible token alignment; default runtime targets the final position, so use positions=all only when sequence alignment is deliberate.",
+    "source": "https://arxiv.org/abs/2308.10248"
+  },
+  {
+    "id": "caa",
+    "name": "Contrastive Activation Addition (CAA)",
+    "aliases": [
+      "contrastive-activation-addition"
+    ],
+    "family": "contrastive residual steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "residual stream",
+    "signal": "paired positive/negative examples; mean activation difference",
+    "training": "none",
+    "artifact": "one vector per selected layer",
+    "controller": "static or external gate",
+    "implementation_status": "native",
+    "backend": "CAAEstimator + AdditiveTransform",
+    "caveats": "The direction can encode answer/style/token artifacts; use pre-answer or carefully matched activations and held-out evaluation.",
+    "source": "https://arxiv.org/abs/2312.06681"
+  },
+  {
+    "id": "iti",
+    "name": "Inference-Time Intervention (ITI)",
+    "aliases": [
+      "inference-time-intervention"
+    ],
+    "family": "attention-head steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "selected attention heads",
+    "signal": "linear probes trained on contrastive truthfulness data",
+    "training": "probe fitting",
+    "artifact": "per-head direction and selected head set",
+    "controller": "top-k head selector",
+    "implementation_status": "adapter",
+    "backend": "custom attention-head adapter or pyvene",
+    "caveats": "Head tensor layouts and attention output paths are architecture-specific; current native adapter targets module outputs, not head internals.",
+    "source": "https://arxiv.org/abs/2306.03341"
+  },
+  {
+    "id": "ridge-probe",
+    "name": "Ridge / linear-probe direction",
+    "aliases": [
+      "linear-probe",
+      "ridge-direction"
+    ],
+    "family": "discriminative representation steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "chosen hidden-state site",
+    "signal": "labeled activation states",
+    "training": "small probe fit",
+    "artifact": "linear weight/direction",
+    "controller": "threshold or top-k",
+    "implementation_status": "native",
+    "backend": "RidgeDirectionEstimator + ThresholdGate",
+    "caveats": "Predictive separability is not proof that intervening along the probe improves the target metric.",
+    "source": "https://arxiv.org/abs/2310.01405"
+  },
+  {
+    "id": "cast",
+    "name": "Conditional Activation Steering (CAST)",
+    "aliases": [
+      "conditional-steering"
+    ],
+    "family": "conditional / gated steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "residual stream",
+    "signal": "condition representation plus behavior direction",
+    "training": "condition and direction estimation",
+    "artifact": "condition vector + behavior vector",
+    "controller": "threshold gate; supports logical composition",
+    "implementation_status": "adapter",
+    "backend": "ThresholdGate + composable gates; full estimator recipe pending",
+    "caveats": "The condition detector and the behavior intervention must be evaluated separately; false gate activations can create regressions.",
+    "source": "https://arxiv.org/abs/2409.05907"
+  },
+  {
+    "id": "sae-feature",
+    "name": "SAE feature steering",
+    "aliases": [
+      "sae",
+      "sparse-feature-steering"
+    ],
+    "family": "sparse feature intervention",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "SAE latent feature space",
+    "signal": "pretrained SAE matched to exact model/layer",
+    "training": "no training if a compatible pretrained SAE exists; otherwise train SAE",
+    "artifact": "SAE checkpoint + feature IDs and target activations",
+    "controller": "static or feature-activation gate",
+    "implementation_status": "native",
+    "backend": "SAEFeatureTransform + optional SAELens",
+    "caveats": "SAE dictionaries are model/layer/checkpoint-specific. A feature index is not portable across unrelated models; verify reconstruction and feature semantics.",
+    "source": "https://github.com/decoderesearch/SAELens"
+  },
+  {
+    "id": "reft",
+    "name": "Representation Fine-Tuning (ReFT / LoReFT)",
+    "aliases": [
+      "loreft",
+      "representation-finetuning"
+    ],
+    "family": "learned representation intervention",
+    "modalities": [
+      "LLM",
+      "VLM",
+      "general PyTorch"
+    ],
+    "surface": "state",
+    "intervention_site": "selected representations / subspaces",
+    "signal": "task or behavior supervision",
+    "training": "learn intervention parameters",
+    "artifact": "serializable intervention weights",
+    "controller": "fixed or composed intervention",
+    "implementation_status": "adapter",
+    "backend": "pyvene / pyreft",
+    "caveats": "Unlike train-free CAA, this learns intervention parameters and has a per-task training cost.",
+    "source": "https://arxiv.org/abs/2404.03592"
+  },
+  {
+    "id": "reps",
+    "name": "Representation Steering (RePS)",
+    "aliases": [
+      "representation-steering"
+    ],
+    "family": "representation steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "selected model representations",
+    "signal": "behavioral contrast / representation objective",
+    "training": "method-dependent calibration",
+    "artifact": "representation intervention",
+    "controller": "static or conditional",
+    "implementation_status": "adapter",
+    "backend": "EasyEdit2",
+    "caveats": "Use the upstream implementation as source of truth; keep its training and evaluation protocol with the artifact.",
+    "source": "https://github.com/zjunlp/EasyEdit"
+  },
+  {
+    "id": "vista",
+    "name": "VISTA: Visual Information Steering",
+    "aliases": [
+      "visual-information-steering"
+    ],
+    "family": "VLM visual grounding / hallucination mitigation",
+    "modalities": [
+      "VLM"
+    ],
+    "surface": "state+output",
+    "intervention_site": "visual-information activations and early-layer token logits",
+    "signal": "image-conditioned activation/logit dynamics",
+    "training": "training-free in the paper",
+    "artifact": "model-specific activation and logit intervention recipe",
+    "controller": "generation-time",
+    "implementation_status": "reference",
+    "backend": "model-specific VLM adapter required",
+    "caveats": "Not a generic residual vector; reproduce the exact layer/logit procedure and image preprocessing.",
+    "source": "https://proceedings.mlr.press/v267/li25ca.html"
+  },
+  {
+    "id": "steervlm",
+    "name": "SteerVLM",
+    "aliases": [
+      "steer-vlm"
+    ],
+    "family": "VLM activation steering",
+    "modalities": [
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "multimodal model activations",
+    "signal": "VNIA visual narrative intent alignment data and contrastive signals",
+    "training": "lightweight calibration/data construction",
+    "artifact": "VLM steering directions",
+    "controller": "inference-time activation control",
+    "implementation_status": "reference",
+    "backend": "model-specific VLM adapter required",
+    "caveats": "The paper reports a dedicated multimodal dataset; verify architecture compatibility before reusing its vectors.",
+    "source": "https://aclanthology.org/2025.findings-emnlp.1285/"
+  },
+  {
+    "id": "tlvs",
+    "name": "Token-Level Visual-Sensitivity Steering (TLVS)",
+    "aliases": [
+      "visual-sensitivity-steering"
+    ],
+    "family": "dynamic token-level VLM steering",
+    "modalities": [
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "token- and decoding-step-specific activations",
+    "signal": "visual sensitivity estimates and token-level steering vectors",
+    "training": "lightweight calibration",
+    "artifact": "token-level directions / sensitivity scores",
+    "controller": "per-token adaptive gate and strength",
+    "implementation_status": "reference",
+    "backend": "custom decoding-step VLM adapter required",
+    "caveats": "A request-level gate is not equivalent; this method requires token-step control and careful cache-aware integration.",
+    "source": "https://proceedings.mlr.press/v306/zhang26cg.html"
+  },
+  {
+    "id": "qk-product",
+    "name": "QK Product Steering",
+    "aliases": [
+      "qk-steering"
+    ],
+    "family": "structural attention steering",
+    "modalities": [
+      "VLM"
+    ],
+    "surface": "structure",
+    "intervention_site": "query-key product / attention logits",
+    "signal": "dominant singular modes of per-head QK product",
+    "training": "data-free weight edit in the paper",
+    "artifact": "edited Q/K projection weights",
+    "controller": "static structural edit",
+    "implementation_status": "reference",
+    "backend": "model-specific weight surgery",
+    "caveats": "This is a structural weight edit, not a reversible per-request activation hook; isolate it in a separate model copy and compare random-mode controls.",
+    "source": "https://aclanthology.org/2026.findings-emnlp.742/"
+  },
+  {
+    "id": "cas-v3",
+    "name": "CAS v3: Intervention-Benefit Steering",
+    "aliases": [
+      "intervention-benefit-cas",
+      "cas3"
+    ],
+    "family": "outcome-conditioned dynamic steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "selected hidden-state layer",
+    "signal": "paired baseline/intervention outcomes and pre-answer prompt states",
+    "training": "small ridge treatment-benefit predictor; cross-fitted fit data",
+    "artifact": "direction + benefit predictor + gate threshold",
+    "controller": "request-level benefit gate",
+    "implementation_status": "native",
+    "backend": "BenefitPredictorGate + AdditiveTransform",
+    "caveats": "Current repository experiments show reliable deployment gains only on VSI-Bench counting; most other tested tasks fall back to baseline. See results/cas-v3-20261122.",
+    "source": "https://github.com/asdf12221/steering_agent"
+  },
+  {
+    "id": "ids",
+    "name": "In-Distribution Steering (IDS)",
+    "aliases": [
+      "in-distribution-steering"
+    ],
+    "family": "distribution-aware activation steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "residual stream",
+    "signal": "input-dependent activation statistics",
+    "training": "calibration/statistics",
+    "artifact": "distribution-aware steering transform",
+    "controller": "input-conditioned magnitude",
+    "implementation_status": "reference",
+    "backend": "custom transform",
+    "caveats": "Validate distribution shift and side effects; not interchangeable with a simple norm-matched addition.",
+    "source": "https://arxiv.org/abs/2510.13285"
+  },
+  {
+    "id": "fine-steer",
+    "name": "FineSteer / Subspace-Guided Conditional Steering",
+    "aliases": [
+      "finesteer",
+      "mose"
+    ],
+    "family": "fine-grained conditional steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "selected subspaces / mixture of steering experts",
+    "signal": "subspace energy and expert signals",
+    "training": "method-dependent",
+    "artifact": "steering expert set + selector",
+    "controller": "conditional selector / MoE",
+    "implementation_status": "reference",
+    "backend": "custom selector and expert composition",
+    "caveats": "Recent method; independently verify paper version, code availability and reported metrics before claiming reproduction.",
+    "source": "https://arxiv.org/abs/2604.15488"
+  },
+  {
+    "id": "logit-bias",
+    "name": "Logit Bias / Decoding Constraint",
+    "aliases": [
+      "logit-steering"
+    ],
+    "family": "output-space steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "output",
+    "intervention_site": "next-token logits",
+    "signal": "token IDs, lexical constraints or task policy",
+    "training": "none",
+    "artifact": "token bias / constraint",
+    "controller": "per-step logits processor",
+    "implementation_status": "native",
+    "backend": "apply_logit_bias utility; HF LogitsProcessor wrapper can be added",
+    "caveats": "Useful for constrained output but not a substitute for internal representation steering.",
+    "source": "https://huggingface.co/docs/transformers/generation_strategies"
+  },
+  {
+    "id": "activation-patching",
+    "name": "Activation Patching / Causal Tracing",
+    "aliases": [
+      "causal-tracing",
+      "activation-patching"
+    ],
+    "family": "causal localization / analysis",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "layer/token/component activations",
+    "signal": "clean/corrupted paired runs",
+    "training": "none",
+    "artifact": "causal importance map",
+    "controller": "analysis only",
+    "implementation_status": "adapter",
+    "backend": "nnsight / pyvene / TransformerLens",
+    "caveats": "Primarily an analysis operation; a causal site is not automatically a useful steering direction.",
+    "source": "https://github.com/ndif-team/nnsight"
+  }
+]

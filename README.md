@@ -204,3 +204,22 @@ spatial, transfer, and additional task loaders through the v3 entry points.
 
 See the [completed CAS v3 replication results](results/cas-v3-20261122/README.md)
 for paired v2/v3 comparisons across all 30 runs.
+
+## Steering Toolbox (LLM + VLM)
+
+The repository now includes a reusable, research-oriented steering toolkit. Start with:
+
+- [Steering method landscape and backend comparison](STEERING_LANDSCAPE.md)
+- [Toolbox quickstart and CAS-v3 artifact reuse](docs/TOOLBOX_QUICKSTART.md)
+- [Machine-readable method catalog](steering_toolbox/catalog.json)
+
+Install and inspect the catalog:
+
+    pip install -e .
+    python -m steering_toolbox list
+    python -m steering_toolbox list --modality VLM
+    python -m steering_toolbox backends
+
+The initial native implementation includes CAA / ActAdd / ridge estimators, composable gates (including a CAS-v3 benefit gate), additive and projection transforms, an SAE feature transform interface, a logit-bias helper, and request-scoped Hugging Face hooks. PyVene, NNsight, TransformerLens, SAELens and vLLM-Lens are documented as optional external backends rather than silently vendored.
+
+The native VLM adapter requires explicit module paths and does not yet infer image/video token masks or implement head/KV-cache surgery. Check candidate_modules() and validate every intervention on the target model.
