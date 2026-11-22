@@ -1,0 +1,48 @@
+name: Steering Toolbox Tests
+
+on:
+  push:
+    paths:
+      - "steering_toolbox/**"
+      - "tests/test_steering_toolbox.py"
+      - "pyproject.toml"
+      - ".github/workflows/steering-toolbox-tests.yml"
+  pull_request:
+    paths:
+      - "steering_toolbox/**"
+      - "tests/test_steering_toolbox.py"
+      - "pyproject.toml"
+      - ".github/workflows/steering-toolbox-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest
+      - name: Run toolbox tests
+        run: pytest -q tests/test_steering_toolbox.py
+      - name: Smoke-test CLI
+        run: |
+          python -m steering_toolbox list
+          python -m steering_toolbox list --modality VLM
+          python -m steering_toolbox backends
+          python - <<'PY'
+          import json
+          with open('/tmp/steering-task.jsonl', 'w') as handle:
+              for i in range(260):
+                  handle.write(json.dumps({'id': str(i), 'question': f'q{i}', 'answer': str(i % 3)}) + '\n')
+          PY
+          python -m steering_toolbox dataset split --path /tmp/steering-task.jsonl --out /tmp/steering-split --direction-fit-size 50 --parameter-selection-size 50 --independent-validation-size 100
+          test "$(wc -l < /tmp/steering-split/direction_fit.jsonl)" -eq 50
+          test "$(wc -l < /tmp/steering-split/parameter_selection.jsonl)" -eq 50
+          test "$(wc -l < /tmp/steering-split/independent_validation.jsonl)" -eq 100
+          test "$(wc -l < /tmp/steering-split/final_test.jsonl)" -eq 60
+          python -m py_compile scripts/run_frozen_vsi.py scripts/run_vsi.py

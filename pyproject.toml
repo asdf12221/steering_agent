@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steering-toolbox-research"
+version = "0.2.0"
+description = "Composable inference-time steering primitives for LLMs and VLMs"
+readme = "STEERING_LANDSCAPE.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.3"]
+
+[project.optional-dependencies]
+hf = ["transformers>=5.0.0", "accelerate>=1.0"]
+reft = ["pyvene"]
+trace = ["nnsight"]
+transformer-lens = ["transformer-lens"]
+vllm = ["vllm-lens"]
+
+[project.scripts]
+steering-toolbox = "steering_toolbox.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["steering_toolbox*"]
+
+[tool.setuptools.package-data]
+steering_toolbox = ["catalog.json"]

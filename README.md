@@ -188,7 +188,7 @@ Run paired analysis of the saved v1 predictions without loading the model:
 - metrics.json
 
 ## Scope and next steps
-This is the first static task-level CAS baseline, not yet an instance-level dynamic controller. The next milestone is a lightweight probe/bandit that selects whether to steer and which candidate layer/direction to use based on each input's hidden state. No SAE training or SAE checkpoint is required.
+The immediate milestone is a stable task-level Frozen Steering Policy Builder: construct directions offline, select one fixed layer/strength on validation, refit on the full calibration pool, and evaluate once on held-out data. Per-example method selection and the Dynamic Steering Controller are explicitly deferred. No SAE training or SAE checkpoint is required.
 
 ## CAS v3: intervention-benefit-conditioned steering
 
@@ -204,3 +204,60 @@ spatial, transfer, and additional task loaders through the v3 entry points.
 
 See the [completed CAS v3 replication results](results/cas-v3-20261122/README.md)
 for paired v2/v3 comparisons across all 30 runs.
+
+## Steering Toolbox (LLM + VLM)
+
+The repository now includes a reusable, research-oriented steering toolkit. Start with:
+
+- [Steering method landscape and backend comparison](STEERING_LANDSCAPE.md)
+- [Toolbox quickstart and CAS-v3 artifact reuse](docs/TOOLBOX_QUICKSTART.md)
+- [Machine-readable method catalog](steering_toolbox/catalog.json)
+
+Install and inspect the catalog:
+
+    pip install -e .
+    python -m steering_toolbox list
+    python -m steering_toolbox list --modality VLM
+    python -m steering_toolbox backends
+
+The active no-SAE milestone includes CAA / ActAdd / ridge probes, CAST-style conditional steering, ITI-style per-head probes and pre-projection hooks, low-rank paired-state transforms, token-adaptive steering, norm-preserving rotation, CAS-v3 benefit gates, portable artifacts, and request-scoped Hugging Face hooks. SAE is deferred and is not required. PyVene, NNsight, TransformerLens, SAELens and vLLM-Lens are documented as optional external backends rather than silently vendored.
+
+The native VLM adapter requires explicit module paths and does not yet infer image/video token masks or implement head/KV-cache surgery. Check candidate_modules() and validate every intervention on the target model.
+
+
+## Stable task-level frozen Steering Policy
+
+This milestone is an offline Policy Builder, not a Dynamic Steering Controller. It constructs one fixed policy per task and applies it unchanged at inference time.
+
+The full input file is split into four disjoint subsets:
+
+| Split | Default size | Purpose |
+|---|---:|---|
+| Direction construction | 50 | Build CAA directions from contrastive activations |
+| Parameter selection | 50 | Select one layer and strength using paired scores |
+| Independent validation | 100 | Evaluate the frozen policy once; do not tune from these results |
+| Final test | All remaining rows | Final paired evaluation only |
+
+The CAA direction is constructed using only the first 50 examples. The 50 parameter-selection examples choose only the layer and strength; they are never used to refit the direction. The selected policy is saved before independent validation. The 100 validation examples and remaining final-test examples are never used to modify the policy.
+
+Implemented components:
+
+- JSONL / JSON / CSV task adapter with explicit field schema and optional source-group-disjoint splitting.
+- Deterministic four-way splitter that assigns every source row exactly once and reserves all remaining rows for final test.
+- Batched activation capture and CAA direction fitting on the 50-example fit split.
+- Layer/strength grid search on a separate 50-example parameter-selection split with paired, Bonferroni-adjusted bootstrap confidence intervals.
+- Frozen policy artifact with model provenance, SHA-256-protected direction tensor, and AlwaysOn runtime.
+- Separate 100-example independent-validation and remaining final-test paired reports.
+- End-to-end Qwen3-VL-4B VSI object-counting entry point.
+
+This milestone deliberately excludes per-example benefit prediction, runtime method switching, token-adaptive gates and SAE.
+
+See [Frozen Policy Agent design and quickstart](docs/FROZEN_POLICY_AGENT.md).
+
+Create the four-way split from the entire input file:
+
+    python -m steering_toolbox dataset split --path /path/to/task.jsonl --out runs/task-split --direction-fit-size 50 --parameter-selection-size 50 --independent-validation-size 100
+
+Run the Qwen3-VL VSI example:
+
+    python scripts/run_frozen_vsi.py --data-jsonl /path/to/VSI-Bench/test.jsonl --video-root /path/to/VSI-Bench/videos --model Qwen/Qwen3-VL-4B-Instruct --out results/frozen-vsi-caa
