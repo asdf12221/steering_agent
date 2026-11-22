@@ -116,9 +116,11 @@ def candidate_field(layer: int, alpha: float, quantile: float) -> str:
     return f"DYN_L{layer}_A{alpha:g}_Q{quantile:g}"
 
 
-def main() -> None:
+def main(*, datasets=("vsi", "cv"), dataset_loader=load_dataset,
+         runner_factory=FullRunner, score_pairs=paired_stats, is_correct=None,
+         task_protocol=None, splitter=split, generation_limit=MAX_NEW_TOKENS) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", choices=("vsi", "cv"), required=True)
+    parser.add_argument("--dataset", choices=datasets, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -141,8 +143,8 @@ def main() -> None:
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
-    rows, images, source, vsi_root = load_dataset(args.dataset, args.data_root)
-    parts = split(rows, args.seed)
+    rows, images, source, vsi_root = dataset_loader(args.dataset, args.data_root)
+    parts = splitter(rows, args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
 
     protocol = {
@@ -167,6 +169,8 @@ def main() -> None:
         "grouping": "whole source_group assigned to one split",
         "choices_shown": False,
     }
+    if task_protocol is not None:
+        protocol.update(task_protocol)
     protocol_path = args.out / "protocol.json"
     split_path = args.out / "split.json"
     if protocol_path.exists() and json.loads(protocol_path.read_text()) != protocol:
@@ -176,7 +180,7 @@ def main() -> None:
     write_json(protocol_path, protocol)
     write_json(split_path, parts)
 
-    runner = FullRunner(args.model, vsi_root / "videos")
+    runner = runner_factory(args.model, vsi_root / "videos")
     runner.images = images
 
     fit_cache = args.out / "fit_states"
@@ -189,10 +193,13 @@ def main() -> None:
             if record["id"] != row["id"]:
                 raise RuntimeError(f"Fit cache mismatch at {cache_path}")
         else:
-            baseline = runner.generate(row, max_new_tokens=MAX_NEW_TOKENS)
-            prediction = parse_number(baseline)
-            target = float(row["answer"])
-            label = int(prediction is not None and abs(prediction - target) < 1e-8)
+            baseline = runner.generate(row, max_new_tokens=generation_limit)
+            if is_correct is None:
+                prediction = parse_number(baseline)
+                target = float(row["answer"])
+                label = int(prediction is not None and abs(prediction - target) < 1e-8)
+            else:
+                label = int(is_correct(baseline, row))
             states = collect_prompt_states(runner, row, args.layers)
             record = {"id": row["id"], "baseline": baseline,
                       "label": label, "states": states}
@@ -245,7 +252,7 @@ def main() -> None:
         row_id = str(row["id"])
         if row_id in validation:
             continue
-        baseline = runner.generate(row, max_new_tokens=MAX_NEW_TOKENS)
+        baseline = runner.generate(row, max_new_tokens=generation_limit)
         states = collect_prompt_states(runner, row, eligible_layers) if eligible_layers else {}
         record = {**row, "baseline": baseline}
         steered_cache: dict[tuple[int, float], str] = {}
@@ -263,7 +270,7 @@ def main() -> None:
                         if cache_key not in steered_cache:
                             steered_cache[cache_key] = runner.generate(
                                 row, layer=layer, direction=probe["direction"],
-                                strength=alpha, max_new_tokens=MAX_NEW_TOKENS,
+                                strength=alpha, max_new_tokens=generation_limit,
                             )
                         record[field] = steered_cache[cache_key]
                     else:
@@ -275,7 +282,7 @@ def main() -> None:
     validation_rows = list(validation.values())
     candidate_results = []
     for index, spec in enumerate(candidate_specs):
-        stats = paired_stats(
+        stats = score_pairs(
             validation_rows, "baseline", spec["field"],
             seed=args.seed + index * 17,
             family_size=max(1, len(candidate_specs)),
@@ -283,7 +290,7 @@ def main() -> None:
         )
         candidate_results.append({**spec, **stats})
 
-    baseline_validation_stats = paired_stats(
+    baseline_validation_stats = score_pairs(
         validation_rows, "baseline", "baseline",
         seed=args.seed, n_bootstrap=args.bootstrap_samples,
     )
@@ -335,7 +342,7 @@ def main() -> None:
         row_id = str(row["id"])
         if row_id in heldout:
             continue
-        baseline = runner.generate(row, max_new_tokens=MAX_NEW_TOKENS)
+        baseline = runner.generate(row, max_new_tokens=generation_limit)
         candidate = baseline
         gate_score = None
         gate_threshold = None
@@ -350,7 +357,7 @@ def main() -> None:
             if steered:
                 candidate = runner.generate(
                     row, layer=layer, direction=probe["direction"],
-                    strength=float(best["strength"]), max_new_tokens=MAX_NEW_TOKENS,
+                    strength=float(best["strength"]), max_new_tokens=generation_limit,
                 )
         agent = candidate if enabled else baseline
         record = {
@@ -366,11 +373,11 @@ def main() -> None:
         heldout[row_id] = record
 
     heldout_rows = list(heldout.values())
-    candidate_stats = paired_stats(
+    candidate_stats = score_pairs(
         heldout_rows, "baseline", "candidate",
         seed=args.seed + 101, n_bootstrap=args.bootstrap_samples,
     )
-    agent_stats = paired_stats(
+    agent_stats = score_pairs(
         heldout_rows, "baseline", "agent",
         seed=args.seed + 202, n_bootstrap=args.bootstrap_samples,
     )

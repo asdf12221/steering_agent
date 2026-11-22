@@ -1,0 +1,37 @@
+{
+  "enabled": false,
+  "reason": "no layer produced a correctness probe above the minimum LOO AUC",
+  "fit_label_counts": {
+    "correct": 8,
+    "incorrect": 42
+  },
+  "validation_baseline": {
+    "exact_match": 0.28,
+    "mra": 0.28
+  },
+  "probe_diagnostics": {
+    "16": {
+      "loo_auc": 0.5029761904761905,
+      "eligible": false,
+      "gate_thresholds": {
+        "0.5": 0.040107131004333496,
+        "0.75": 0.0602809302508831
+      }
+    },
+    "24": {
+      "loo_auc": 0.41964285714285715,
+      "eligible": false,
+      "gate_thresholds": {
+        "0.5": 0.03959178179502487,
+        "0.75": 0.06703253090381622
+      }
+    }
+  },
+  "candidate_results": [],
+  "best_candidate": null,
+  "selection_rule": {
+    "minimum_mra_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 0
+  }
+}

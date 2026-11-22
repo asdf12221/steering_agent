@@ -1,0 +1,187 @@
+{
+  "enabled": false,
+  "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+  "fit_label_counts": {
+    "correct": 12,
+    "incorrect": 38
+  },
+  "validation_baseline": {
+    "exact_match": 0.22,
+    "mra": 0.22
+  },
+  "probe_diagnostics": {
+    "16": {
+      "loo_auc": 0.6864035087719298,
+      "eligible": true,
+      "gate_thresholds": {
+        "0.5": 0.00022962933871895075,
+        "0.75": 0.015092359855771065
+      }
+    },
+    "24": {
+      "loo_auc": 0.39035087719298245,
+      "eligible": false,
+      "gate_thresholds": {
+        "0.5": -0.0003086372744292021,
+        "0.75": 0.03332391381263733
+      }
+    }
+  },
+  "candidate_results": [
+    {
+      "layer": 16,
+      "strength": 0.05,
+      "gate_quantile": 0.5,
+      "field": "DYN_L16_A0.05_Q0.5",
+      "probe_loo_auc": 0.6864035087719298,
+      "gate_threshold": 0.00022962933871895075,
+      "n": 100,
+      "baseline_exact_match": 0.22,
+      "candidate_exact_match": 0.22,
+      "delta_exact_match": 0.0,
+      "exact_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "baseline_mra": 0.22,
+      "candidate_mra": 0.22,
+      "delta_mra": 0.0,
+      "mra_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 22,
+        "regression": 0,
+        "improvement": 0,
+        "both_wrong": 78
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.1,
+      "gate_quantile": 0.5,
+      "field": "DYN_L16_A0.1_Q0.5",
+      "probe_loo_auc": 0.6864035087719298,
+      "gate_threshold": 0.00022962933871895075,
+      "n": 100,
+      "baseline_exact_match": 0.22,
+      "candidate_exact_match": 0.22,
+      "delta_exact_match": 0.0,
+      "exact_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "baseline_mra": 0.22,
+      "candidate_mra": 0.22,
+      "delta_mra": 0.0,
+      "mra_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 22,
+        "regression": 0,
+        "improvement": 0,
+        "both_wrong": 78
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.05,
+      "gate_quantile": 0.75,
+      "field": "DYN_L16_A0.05_Q0.75",
+      "probe_loo_auc": 0.6864035087719298,
+      "gate_threshold": 0.015092359855771065,
+      "n": 100,
+      "baseline_exact_match": 0.22,
+      "candidate_exact_match": 0.22,
+      "delta_exact_match": 0.0,
+      "exact_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "baseline_mra": 0.22,
+      "candidate_mra": 0.22,
+      "delta_mra": 0.0,
+      "mra_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 22,
+        "regression": 0,
+        "improvement": 0,
+        "both_wrong": 78
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.1,
+      "gate_quantile": 0.75,
+      "field": "DYN_L16_A0.1_Q0.75",
+      "probe_loo_auc": 0.6864035087719298,
+      "gate_threshold": 0.015092359855771065,
+      "n": 100,
+      "baseline_exact_match": 0.22,
+      "candidate_exact_match": 0.21,
+      "delta_exact_match": -0.01,
+      "exact_delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "baseline_mra": 0.22,
+      "candidate_mra": 0.21,
+      "delta_mra": -0.01,
+      "mra_delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 21,
+        "regression": 1,
+        "improvement": 0,
+        "both_wrong": 78
+      },
+      "mcnemar_exact_p": 1.0
+    }
+  ],
+  "best_candidate": {
+    "layer": 16,
+    "strength": 0.05,
+    "gate_quantile": 0.5,
+    "field": "DYN_L16_A0.05_Q0.5",
+    "probe_loo_auc": 0.6864035087719298,
+    "gate_threshold": 0.00022962933871895075,
+    "n": 100,
+    "baseline_exact_match": 0.22,
+    "candidate_exact_match": 0.22,
+    "delta_exact_match": 0.0,
+    "exact_delta_ci": [
+      0.0,
+      0.0
+    ],
+    "baseline_mra": 0.22,
+    "candidate_mra": 0.22,
+    "delta_mra": 0.0,
+    "mra_delta_ci": [
+      0.0,
+      0.0
+    ],
+    "exact_transitions": {
+      "both_correct": 22,
+      "regression": 0,
+      "improvement": 0,
+      "both_wrong": 78
+    },
+    "mcnemar_exact_p": 1.0
+  },
+  "selection_rule": {
+    "minimum_mra_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 4
+  }
+}

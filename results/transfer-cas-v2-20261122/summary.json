@@ -1,0 +1,668 @@
+{
+  "flow": {
+    "runs": {
+      "42": {
+        "baseline": 0.5403726708074534,
+        "agent": 0.5403726708074534,
+        "gate": false,
+        "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+        "validation_baseline": 0.5,
+        "validation_best_candidate": {
+          "layer": 24,
+          "strength": 0.05,
+          "gate_quantile": 0.5,
+          "field": "DYN_L24_A0.05_Q0.5",
+          "probe_loo_auc": 0.637987012987013,
+          "gate_threshold": 0.007130670361220837,
+          "n": 100,
+          "baseline_exact_match": 0.5,
+          "candidate_exact_match": 0.52,
+          "delta_exact_match": 0.02,
+          "exact_delta_ci": [
+            -0.07,
+            0.11
+          ],
+          "baseline_mra": 0.5,
+          "candidate_mra": 0.52,
+          "delta_mra": 0.02,
+          "mra_delta_ci": [
+            -0.07,
+            0.11
+          ],
+          "exact_transitions": {
+            "both_correct": 45,
+            "regression": 5,
+            "improvement": 7,
+            "both_wrong": 43
+          },
+          "mcnemar_exact_p": 0.7744140625
+        },
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.45454545454545453,
+            "eligible": false,
+            "gate_thresholds": {
+              "0.5": 0.0010878160828724504,
+              "0.75": 0.01177988015115261
+            }
+          },
+          "24": {
+            "loo_auc": 0.637987012987013,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": 0.007130670361220837,
+              "0.75": 0.07262403517961502
+            }
+          }
+        },
+        "clustered": {
+          "n": 483,
+          "groups": 480,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 483,
+          "groups": 480,
+          "delta": -0.024844720496894408,
+          "ci95": [
+            -0.05186721991701245,
+            0.002066115702479339
+          ]
+        },
+        "changes": {
+          "both_correct": 261,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 222
+        }
+      },
+      "43": {
+        "baseline": 0.5362318840579711,
+        "agent": 0.5362318840579711,
+        "gate": false,
+        "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+        "validation_baseline": 0.54,
+        "validation_best_candidate": {
+          "layer": 16,
+          "strength": 0.1,
+          "gate_quantile": 0.5,
+          "field": "DYN_L16_A0.1_Q0.5",
+          "probe_loo_auc": 0.5705128205128205,
+          "gate_threshold": -0.011028832755982876,
+          "n": 100,
+          "baseline_exact_match": 0.54,
+          "candidate_exact_match": 0.56,
+          "delta_exact_match": 0.02,
+          "exact_delta_ci": [
+            0.0,
+            0.07
+          ],
+          "baseline_mra": 0.54,
+          "candidate_mra": 0.56,
+          "delta_mra": 0.02,
+          "mra_delta_ci": [
+            0.0,
+            0.07
+          ],
+          "exact_transitions": {
+            "both_correct": 54,
+            "regression": 0,
+            "improvement": 2,
+            "both_wrong": 44
+          },
+          "mcnemar_exact_p": 0.5
+        },
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.5705128205128205,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": -0.011028832755982876,
+              "0.75": 0.022822121158242226
+            }
+          },
+          "24": {
+            "loo_auc": 0.5592948717948718,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": -0.008645000867545605,
+              "0.75": 0.040158357471227646
+            }
+          }
+        },
+        "clustered": {
+          "n": 483,
+          "groups": 480,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 483,
+          "groups": 480,
+          "delta": -0.002070393374741201,
+          "ci95": [
+            -0.010309278350515464,
+            0.004158004158004158
+          ]
+        },
+        "changes": {
+          "both_correct": 259,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 224
+        }
+      }
+    },
+    "common_holdout": {
+      "n": 392,
+      "groups": 389,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "subsets": {
+      "42": {
+        "test": {
+          "agent": {
+            "n": 193,
+            "groups": 190,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "candidate": {
+            "n": 193,
+            "groups": 190,
+            "delta": -0.03626943005181347,
+            "ci95": [
+              -0.078125,
+              0.0051813471502590676
+            ]
+          }
+        },
+        "train": {
+          "agent": {
+            "n": 290,
+            "groups": 290,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "candidate": {
+            "n": 290,
+            "groups": 290,
+            "delta": -0.017241379310344827,
+            "ci95": [
+              -0.05172413793103448,
+              0.017241379310344827
+            ]
+          }
+        }
+      },
+      "43": {
+        "test": {
+          "agent": {
+            "n": 193,
+            "groups": 190,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "candidate": {
+            "n": 193,
+            "groups": 190,
+            "delta": 0.0,
+            "ci95": [
+              -0.015544041450777202,
+              0.015463917525773196
+            ]
+          }
+        },
+        "train": {
+          "agent": {
+            "n": 290,
+            "groups": 290,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "candidate": {
+            "n": 290,
+            "groups": 290,
+            "delta": -0.0034482758620689655,
+            "ci95": [
+              -0.010344827586206896,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "depth": {
+    "runs": {
+      "42": {
+        "baseline": 0.9266666666666666,
+        "agent": 0.9266666666666666,
+        "gate": false,
+        "reason": "no layer produced a correctness probe above the minimum LOO AUC",
+        "validation_baseline": 0.95,
+        "validation_best_candidate": null,
+        "fit_probe_diagnostics": {},
+        "clustered": {
+          "n": 450,
+          "groups": 116,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 450,
+          "groups": 116,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 417,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 33
+        }
+      },
+      "43": {
+        "baseline": 0.9511111111111111,
+        "agent": 0.9511111111111111,
+        "gate": false,
+        "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+        "validation_baseline": 0.91,
+        "validation_best_candidate": {
+          "layer": 16,
+          "strength": 0.05,
+          "gate_quantile": 0.5,
+          "field": "DYN_L16_A0.05_Q0.5",
+          "probe_loo_auc": 0.654485049833887,
+          "gate_threshold": -0.00707280496135354,
+          "n": 100,
+          "baseline_exact_match": 0.91,
+          "candidate_exact_match": 0.91,
+          "delta_exact_match": 0.0,
+          "exact_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "baseline_mra": 0.91,
+          "candidate_mra": 0.91,
+          "delta_mra": 0.0,
+          "mra_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "exact_transitions": {
+            "both_correct": 91,
+            "regression": 0,
+            "improvement": 0,
+            "both_wrong": 9
+          },
+          "mcnemar_exact_p": 1.0
+        },
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.654485049833887,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": -0.00707280496135354,
+              "0.75": 0.029464643448591232
+            }
+          },
+          "24": {
+            "loo_auc": 0.9003322259136213,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": -0.013660279102623463,
+              "0.75": 0.057172052562236786
+            }
+          }
+        },
+        "clustered": {
+          "n": 450,
+          "groups": 141,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 450,
+          "groups": 141,
+          "delta": -0.0022222222222222222,
+          "ci95": [
+            -0.006745647418075748,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 428,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 22
+        }
+      }
+    },
+    "common_holdout": {
+      "n": 332,
+      "groups": 93,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "distance": {
+    "runs": {
+      "42": {
+        "baseline": 0.8666666666666667,
+        "agent": 0.8666666666666667,
+        "gate": false,
+        "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+        "validation_baseline": 0.87,
+        "validation_best_candidate": {
+          "layer": 16,
+          "strength": 0.05,
+          "gate_quantile": 0.5,
+          "field": "DYN_L16_A0.05_Q0.5",
+          "probe_loo_auc": 0.9184782608695652,
+          "gate_threshold": 0.0015764546114951372,
+          "n": 100,
+          "baseline_exact_match": 0.87,
+          "candidate_exact_match": 0.88,
+          "delta_exact_match": 0.01,
+          "exact_delta_ci": [
+            0.0,
+            0.05
+          ],
+          "baseline_mra": 0.87,
+          "candidate_mra": 0.88,
+          "delta_mra": 0.01,
+          "mra_delta_ci": [
+            0.0,
+            0.043781250000001826
+          ],
+          "exact_transitions": {
+            "both_correct": 87,
+            "regression": 0,
+            "improvement": 1,
+            "both_wrong": 12
+          },
+          "mcnemar_exact_p": 1.0
+        },
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.9184782608695652,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": 0.0015764546114951372,
+              "0.75": 0.02636667899787426
+            }
+          },
+          "24": {
+            "loo_auc": 0.7119565217391305,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": 0.0023437244817614555,
+              "0.75": 0.05451969802379608
+            }
+          }
+        },
+        "clustered": {
+          "n": 450,
+          "groups": 50,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 450,
+          "groups": 50,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 390,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 60
+        }
+      },
+      "43": {
+        "baseline": 0.8777777777777778,
+        "agent": 0.8777777777777778,
+        "gate": false,
+        "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+        "validation_baseline": 0.84,
+        "validation_best_candidate": {
+          "layer": 16,
+          "strength": 0.05,
+          "gate_quantile": 0.5,
+          "field": "DYN_L16_A0.05_Q0.5",
+          "probe_loo_auc": 0.7272727272727273,
+          "gate_threshold": 0.012353938072919846,
+          "n": 100,
+          "baseline_exact_match": 0.84,
+          "candidate_exact_match": 0.84,
+          "delta_exact_match": 0.0,
+          "exact_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "baseline_mra": 0.84,
+          "candidate_mra": 0.84,
+          "delta_mra": 0.0,
+          "mra_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "exact_transitions": {
+            "both_correct": 84,
+            "regression": 0,
+            "improvement": 0,
+            "both_wrong": 16
+          },
+          "mcnemar_exact_p": 1.0
+        },
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.7272727272727273,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": 0.012353938072919846,
+              "0.75": 0.024587668478488922
+            }
+          },
+          "24": {
+            "loo_auc": 0.9090909090909091,
+            "eligible": true,
+            "gate_thresholds": {
+              "0.5": -0.01599932834506035,
+              "0.75": 0.0844108834862709
+            }
+          }
+        },
+        "clustered": {
+          "n": 450,
+          "groups": 61,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 450,
+          "groups": 61,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 395,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 55
+        }
+      }
+    },
+    "common_holdout": {
+      "n": 333,
+      "groups": 37,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "mmsi": {
+    "runs": {
+      "42": {
+        "baseline": 0.2811764705882353,
+        "agent": 0.2811764705882353,
+        "gate": false,
+        "reason": "no layer produced a correctness probe above the minimum LOO AUC",
+        "validation_baseline": 0.28,
+        "validation_best_candidate": null,
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.44571428571428573,
+            "eligible": false,
+            "gate_thresholds": {
+              "0.5": 0.027550343424081802,
+              "0.75": 0.03907523304224014
+            }
+          },
+          "24": {
+            "loo_auc": 0.4342857142857143,
+            "eligible": false,
+            "gate_thresholds": {
+              "0.5": -0.0036140051670372486,
+              "0.75": 0.03301433473825455
+            }
+          }
+        },
+        "clustered": {
+          "n": 850,
+          "groups": 649,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 850,
+          "groups": 649,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 239,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 611
+        }
+      },
+      "43": {
+        "baseline": 0.2823529411764706,
+        "agent": 0.2823529411764706,
+        "gate": false,
+        "reason": "no layer produced a correctness probe above the minimum LOO AUC",
+        "validation_baseline": 0.23,
+        "validation_best_candidate": null,
+        "fit_probe_diagnostics": {
+          "16": {
+            "loo_auc": 0.5042444821731749,
+            "eligible": false,
+            "gate_thresholds": {
+              "0.5": -0.023742754012346268,
+              "0.75": 0.05396914854645729
+            }
+          },
+          "24": {
+            "loo_auc": 0.2835314091680815,
+            "eligible": false,
+            "gate_thresholds": {
+              "0.5": 0.0004963334649801254,
+              "0.75": 0.04372132197022438
+            }
+          }
+        },
+        "clustered": {
+          "n": 850,
+          "groups": 638,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "diagnostic": {
+          "n": 850,
+          "groups": 638,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "changes": {
+          "both_correct": 240,
+          "regression": 0,
+          "improvement": 0,
+          "both_wrong": 610
+        }
+      }
+    },
+    "common_holdout": {
+      "n": 729,
+      "groups": 546,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "dataset": "perception",
+  "source": "/home/jingyue/icml2027/datasets/PerceptionBench/PerceptionBench.jsonl",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "seed": 43,
+  "split": {
+    "fit": 50,
+    "validation": 100,
+    "heldout": 1159
+  },
+  "layers": [
+    16,
+    24
+  ],
+  "relative_strengths": [
+    0.05,
+    0.1
+  ],
+  "gate_quantiles": [
+    0.5,
+    0.75
+  ],
+  "ridge": 1.0,
+  "min_probe_auc": 0.55,
+  "min_validation_gain": 0.01,
+  "bootstrap_samples": 5000,
+  "direction_method": "ridge probe on pre-answer prompt states labelled by baseline exact correctness",
+  "activation_site": "language decoder layer output, final user-prompt token, before answer tokens",
+  "direction_sign": "toward baseline-correct fit examples",
+  "gate": "steer only if out-of-fold-calibrated correctness score is below its fit quantile",
+  "strength_units": "fraction of median fit prompt-state L2 norm along a unit direction",
+  "selection": "Bonferroni-adjusted paired bootstrap CI lower bound > 0 and minimum observed MRA gain",
+  "grouping": "source item or MMVP pair, merged on exact shared image bytes",
+  "choices_shown": true,
+  "metric": "option accuracy",
+  "max_image_edge": 384,
+  "max_new_tokens": 4,
+  "ssi_templates": null
+}
