@@ -14,7 +14,11 @@ on:
   pull_request:
     paths:
       - "steering_toolbox/**"
+      - "auto_steering_agent/**"
+      - "examples/**"
+      - "scripts/run_auto_steering.py"
       - "tests/test_steering_toolbox.py"
+      - "tests/test_auto_steering_agent.py"
       - "pyproject.toml"
       - ".github/workflows/steering-toolbox-tests.yml"
 

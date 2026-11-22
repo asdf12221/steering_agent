@@ -27,6 +27,8 @@ class StrategyFit:
 class DirectionStrategy(ABC):
     method_id: str
     description: str
+    modalities: tuple[str, ...] = ("LLM", "VLM")
+    implementation_status: str = "plugin"
 
     @abstractmethod
     def fit(
@@ -148,14 +150,32 @@ class StrategyRegistry:
             "ridge-probe": RidgeProbeStrategy(),
         }
 
+    def register(self, strategy: DirectionStrategy, *, replace: bool = False) -> None:
+        """Register an executable strategy plugin with an explicit method ID."""
+        method_id = str(getattr(strategy, "method_id", "")).casefold().replace("_", "-")
+        if not method_id:
+            raise ValueError("A strategy plugin must define a non-empty method_id.")
+        if method_id in self._strategies and not replace:
+            raise ValueError(f"Strategy {method_id!r} is already registered.")
+        if not callable(getattr(strategy, "fit", None)):
+            raise TypeError("A strategy plugin must implement fit().")
+        strategy.method_id = method_id
+        self._strategies[method_id] = strategy
+
     def available(self, modality: str) -> list[DirectionStrategy]:
         available = []
         for method_id, strategy in self._strategies.items():
-            metadata = get_method(method_id)
-            if (
-                metadata.get("implementation_status") == "native"
-                and modality.upper() in metadata.get("modalities", [])
-            ):
+            try:
+                metadata = get_method(method_id)
+                status = metadata.get("implementation_status")
+                modalities = metadata.get("modalities", [])
+                executable = status == "native"
+            except KeyError:
+                # Third-party plugins are opt-in and must declare modalities.
+                status = getattr(strategy, "implementation_status", "plugin")
+                modalities = getattr(strategy, "modalities", ())
+                executable = status == "plugin"
+            if executable and modality.upper() in [str(value).upper() for value in modalities]:
                 available.append(strategy)
         return available
 

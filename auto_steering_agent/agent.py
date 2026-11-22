@@ -1,7 +1,7 @@
 """Autonomous task-level Steering search with a fixed 50/50/100/remainder protocol."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
@@ -12,7 +12,7 @@ import torch
 from steering_toolbox import __version__ as TOOLBOX_VERSION
 from steering_toolbox.construction.parameter_search import paired_bootstrap_ci
 from steering_toolbox.policy import FrozenSteeringPolicy, paired_score_report
-from steering_toolbox.task_adapter import DatasetSplits, TaskProfile, split_experiment_records
+from steering_toolbox.task_adapter import TaskProfile, split_experiment_records
 
 from .contracts import TaskAdapter
 from .planner import StrategyPlan, StrategyPlanner, TaskAnalyzer
@@ -105,6 +105,7 @@ class AutoSteeringAgent:
         direction_repeats: int = 5,
         direction_sample_fraction: float = 0.8,
         min_direction_cosine: float | None = None,
+        strategy_registry: StrategyRegistry | None = None,
     ):
         self.seed = int(seed)
         self.layers = tuple(int(value) for value in layers) if layers else None
@@ -117,6 +118,7 @@ class AutoSteeringAgent:
         self.direction_repeats = int(direction_repeats)
         self.direction_sample_fraction = float(direction_sample_fraction)
         self.min_direction_cosine = min_direction_cosine
+        self.strategy_registry = strategy_registry or StrategyRegistry()
         if not self.strengths or any(value <= 0 or not math.isfinite(value) for value in self.strengths):
             raise ValueError("strengths must be finite, positive and non-empty.")
         if self.experiment_budget < 1 or self.n_bootstrap < 100:
@@ -181,7 +183,7 @@ class AutoSteeringAgent:
         if any(not isinstance(target, str) or not target for target in target_by_layer.values()):
             raise ValueError("All target module paths must be non-empty strings.")
 
-        planner = StrategyPlanner(StrategyRegistry())
+        planner = StrategyPlanner(self.strategy_registry)
         plan = planner.plan(
             profile,
             layers,
@@ -232,9 +234,12 @@ class AutoSteeringAgent:
             layer: ([], []) for layer in layers
         }
         fit_log: list[dict[str, Any]] = []
+        fit_baseline_raw: list[float] = []
         for index, row in enumerate(splits.fit):
             row_id = str(row["id"])
             baseline = adapter.predict(row, None)
+            baseline_metric = float(adapter.score(baseline, row))
+            fit_baseline_raw.append(baseline_metric)
             positive_answer, negative_answer = adapter.contrastive_answers(
                 row, baseline, self.seed + index
             )
@@ -261,21 +266,26 @@ class AutoSteeringAgent:
             fit_log.append({
                 "id": row_id,
                 "baseline_prediction": str(baseline),
+                "baseline_metric": baseline_metric,
                 "positive_completion": str(positive_answer),
                 "negative_completion": str(negative_answer),
             })
         _write_jsonl(output / "direction_fit.jsonl", fit_log)
+        analysis["fit_baseline_mean_metric"] = _mean(fit_baseline_raw)
+        analysis["fit_baseline_metric_direction"] = (
+            "higher_is_better" if profile.higher_is_better else "lower_is_better"
+        )
+        _write_json(output / "task_analysis.json", analysis)
         pairs_by_layer = {
             layer: (torch.stack(values[0]), torch.stack(values[1]))
             for layer, values in pair_lists.items()
         }
 
         # Phase 2: fit all planned direction methods on the same 50 fit examples.
-        registry = StrategyRegistry()
         fitted: dict[str, dict[int, torch.Tensor]] = {}
         direction_diagnostics: dict[str, Any] = {}
         for method in plan.methods:
-            result = registry.get(method).fit(
+            result = self.strategy_registry.get(method).fit(
                 pairs_by_layer,
                 seed=self.seed,
                 repeats=self.direction_repeats,
@@ -379,6 +389,9 @@ class AutoSteeringAgent:
                 "improved": sum(value > 0 for value in deltas),
                 "regressed": sum(value < 0 for value in deltas),
                 "unchanged": sum(value == 0 for value in deltas),
+                "paired_utility_deltas": deltas,
+                "baseline_utility_scores": selection_baseline_utility,
+                "candidate_utility_scores": utility_scores,
                 "passed_selection": (
                     mean_delta >= self.min_selection_gain and ci[0] > 0.0
                 ),
