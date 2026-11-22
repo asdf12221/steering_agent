@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any, Iterator, Mapping
+from threading import Lock
 import torch
 from torch import nn
 from ..pipeline import SteeringPipeline
@@ -61,6 +62,7 @@ class HuggingFaceHookAdapter:
     """
     def __init__(self, model: nn.Module):
         self.model = model
+        self._session_lock = Lock()
 
     def candidate_modules(self, contains: tuple[str, ...] = ("layers", "vision", "visual", "projector", "merger")):
         """List likely hook points; the user must choose the exact path."""
@@ -69,6 +71,64 @@ class HuggingFaceHookAdapter:
             for name, module in self.model.named_modules()
             if name and any(part in name.lower() for part in contains)
         ]
+
+
+    @contextmanager
+    def capture(self, targets, *, positions: str = "last",
+                only_first_forward: bool = True, to_cpu: bool = True):
+        """Capture selected module outputs during a forward/generation call.
+
+        Returns a dict[str, list[Tensor]]. With only_first_forward=True, the
+        first root-model forward (normally generation prefill) is captured once.
+        positions may be last, mean, or all.
+        """
+        if _ACTIVE_SESSION.get() is not None:
+            raise RuntimeError("Activation capture cannot be nested inside a steering session.")
+        if positions not in {"last", "mean", "all"}:
+            raise ValueError("capture positions must be last, mean, or all.")
+        target_names = [targets] if isinstance(targets, str) else list(targets)
+        if not target_names:
+            raise ValueError("At least one capture target is required.")
+        modules = dict(self.model.named_modules())
+        missing = sorted(set(target_names) - set(modules))
+        if missing:
+            raise KeyError(f"Unknown capture target(s): {missing}. Inspect candidate_modules().")
+        if not self._session_lock.acquire(blocking=False):
+            raise RuntimeError("Only one capture or steering session may use a model instance at a time.")
+        captured = {name: [] for name in target_names}
+        forward_index = {"value": 0}
+        handles = []
+
+        def root_pre_hook(_module, _args, _kwargs):
+            forward_index["value"] += 1
+            return None
+
+        try:
+            handles.append(self.model.register_forward_pre_hook(root_pre_hook, with_kwargs=True))
+            for target in target_names:
+                def make_capture(target_name):
+                    def hook(_module, _inputs, output):
+                        if only_first_forward and forward_index["value"] > 1:
+                            return None
+                        hidden = _first_tensor(output)
+                        if positions == "last":
+                            value = hidden[:, -1, :] if hidden.ndim >= 3 else hidden
+                        elif positions == "mean":
+                            value = hidden.mean(dim=1) if hidden.ndim >= 3 else hidden
+                        else:
+                            value = hidden
+                        value = value.detach()
+                        if to_cpu:
+                            value = value.cpu()
+                        captured[target_name].append(value)
+                        return None
+                    return hook
+                handles.append(modules[target].register_forward_hook(make_capture(target)))
+            yield captured
+        finally:
+            for handle in reversed(handles):
+                handle.remove()
+            self._session_lock.release()
 
     @contextmanager
     def session(self, pipeline: SteeringPipeline, *,
@@ -86,6 +146,10 @@ class HuggingFaceHookAdapter:
                 f"sample candidate paths: {examples}"
             )
 
+        if _ACTIVE_SESSION.get() is not None:
+            raise RuntimeError("Nested steering sessions on the same execution context are unsupported.")
+        if not self._session_lock.acquire(blocking=False):
+            raise RuntimeError("Only one capture or steering session may use a model instance at a time.")
         state = _SessionState(request_id=request_id, metadata=metadata or {})
         token = _ACTIVE_SESSION.set(state)
         handles = []
@@ -127,3 +191,4 @@ class HuggingFaceHookAdapter:
             for handle in reversed(handles):
                 handle.remove()
             _ACTIVE_SESSION.reset(token)
+            self._session_lock.release()

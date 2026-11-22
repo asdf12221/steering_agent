@@ -35,6 +35,7 @@ class SteeringRule:
     positions: str = "last"  # last, all, prefill_last, decode
     phases: tuple[str, ...] = ("prefill", "decode")
     gate_scope: str = "request"  # request or token
+    selector: Callable | None = None  # optional modality/token mask callback
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
@@ -73,6 +74,9 @@ class SteeringRule:
             positions[:, -1] = True
         elif self.positions == "decode" and context.phase == "decode":
             positions[:] = True
+        if self.selector is not None:
+            selected = _mask_tensor(self.selector(x, context), batch, sequence, x.device)
+            positions = positions & selected
         if not positions.any():
             return hidden
 
@@ -122,7 +126,9 @@ class SteeringPipeline:
                 {"name": rule.name, "target": rule.target, "strength": rule.strength,
                  "positions": rule.positions, "phases": list(rule.phases),
                  "gate_scope": rule.gate_scope, "gate": type(rule.gate).__name__,
-                 "transform": type(rule.transform).__name__, "metadata": rule.metadata}
+                 "transform": type(rule.transform).__name__,
+                 "selector": type(rule.selector).__name__ if rule.selector is not None else None,
+                 "metadata": rule.metadata}
                 for rule in self.rules
             ],
         }

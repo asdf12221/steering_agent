@@ -127,6 +127,34 @@ def test_request_gate_is_cached_across_prefill_and_decode():
     assert torch.equal(decode[0, -1], torch.tensor([0.0, 1.0]))
 
 
+def test_adapter_capture_first_prefill_only():
+    model = _ToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    with adapter.capture("layers.0", positions="last", only_first_forward=True) as captured:
+        model(torch.ones(1, 2, 2))
+        model(torch.ones(1, 1, 2))
+    assert len(captured["layers.0"]) == 1
+    assert torch.equal(captured["layers.0"][0], torch.ones(1, 2))
+    assert len(model._forward_pre_hooks) == 0
+    assert len(model.layers[0]._forward_hooks) == 0
+
+
+def test_visual_token_selector_limits_intervention():
+    model = _ToyModel()
+    adapter = HuggingFaceHookAdapter(model)
+    rule = SteeringRule(
+        name="visual-only", target="layers.0", vector=torch.tensor([1.0, 0.0]),
+        strength=1.0, positions="all", gate_scope="token",
+        selector=lambda hidden, context: context.metadata["visual_mask"],
+    )
+    sample = torch.zeros(1, 3, 2)
+    with adapter.session(SteeringPipeline([rule]), metadata={
+        "visual_mask": torch.tensor([[False, True, False]])
+    }):
+        result = model(sample)
+    assert torch.equal(result, torch.tensor([[[0.0, 0.0], [1.0, 0.0], [0.0, 0.0]]]))
+
+
 def test_catalog_contains_native_llm_and_vlm_methods():
     methods = list_methods()
     assert len(methods) >= 15

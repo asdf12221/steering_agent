@@ -55,7 +55,7 @@ with adapter.session(pipeline, request_id="example-001"):
     output = model.generate(**inputs, max_new_tokens=64, do_sample=False)
 ```
 
-The first model forward is treated as prompt prefill; later forwards are treated as decode steps. A request-scoped gate is evaluated on the last prompt position once and cached for subsequent decode calls. The default positions=last modifies only the final sequence position on each forward, matching the simple generation-time residual hook used in the repository's CAS experiments.
+The first model forward is treated as prompt prefill; later forwards are treated as decode steps. Use adapter.capture(["model.language_model.layers.24"], positions="last") to collect the final prompt-token activation from the first forward. A request-scoped gate is evaluated on the last prompt position once and cached for subsequent decode calls. The default positions=last modifies only the final sequence position on each forward, matching the simple generation-time residual hook used in the repository's CAS experiments.
 
 ## Reuse a CAS-v3 benefit predictor
 
@@ -98,7 +98,7 @@ Only deploy this rule when the saved policy says enabled: true. If disabled, run
 
 ## VLM caution
 
-For Qwen3-VL, model.language_model.layers.<n> may be the appropriate decoder path in a given Transformers version, but always confirm the exact loaded model's named_modules() output. The adapter does not infer visual-token masks or distinguish image/video token spans. Do not steer the vision encoder, projector and language decoder with one vector unless the experiment explicitly validates that choice.
+For Qwen3-VL, model.language_model.layers.<n> may be the appropriate decoder path in a given Transformers version, but always confirm the exact loaded model's named_modules() output. The adapter does not infer visual-token masks or distinguish image/video token spans. You can pass a selector callback to SteeringRule that reads a precomputed visual-token mask from the session metadata; the processor/model-specific code must create that mask. Do not steer the vision encoder, projector and language decoder with one vector unless the experiment explicitly validates that choice.
 
 ## Runtime limits
 
