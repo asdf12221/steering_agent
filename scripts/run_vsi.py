@@ -8,6 +8,7 @@ import json
 import math
 import random
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,11 @@ import numpy as np
 import torch
 from tqdm import tqdm
 from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+
+# Support "python scripts/run_vsi.py" when the repository is not pip-installed.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from strategies.activation_extraction import answer_token_span, pool_answer_hidden
 from validation.hook_validator import steer_module_output
@@ -106,6 +112,9 @@ class QwenVSI:
         self.num_frames = num_frames
         self.layers = layers
         self.frame_cache: dict[str, np.ndarray] = {}
+        # Positive completion activations are identical across multiple foils.
+        # Cache them per question, layer set, completion, and pooling mode.
+        self._positive_state_cache: dict[tuple[Any, ...], dict[int, torch.Tensor]] = {}
 
         self.processor = AutoProcessor.from_pretrained(model_name)
         if torch.cuda.is_available():
@@ -304,7 +313,17 @@ class QwenVSI:
                 raise RuntimeError(f"Activation hooks did not fire for layers {missing}")
             return dict(captured)
 
-        positive = forward_completion(positive_answer)
+        cache_key = (
+            str(row.get("id", "")),
+            str(row.get("video") or row.get("video_path") or ""),
+            str(row.get("question", "")),
+            str(positive_answer),
+            tuple(self.layers),
+            pooling,
+        )
+        if cache_key not in self._positive_state_cache:
+            self._positive_state_cache[cache_key] = forward_completion(positive_answer)
+        positive = self._positive_state_cache[cache_key]
         negative = forward_completion(negative_answer)
         return {
             layer: (positive[layer], negative[layer])
