@@ -8,7 +8,6 @@ Explicitly out of scope:
 
 - Dynamic Steering Controller or per-example benefit prediction.
 - Runtime method switching, token-adaptive strengths or conditional gates.
-- SAE training, SAE checkpoints or SAELens dependency.
 - Automatic decoding of every benchmark's image/video format.
 
 ## Four-way data protocol

@@ -2,7 +2,7 @@
 
 > **Current development direction — Auto Steering Agent v1:** the active agent workflow uses 50 direction-fit / 50 parameter-selection / 100 independent-validation / all remaining rows for final test. The older 150-example commands and historical CAS results below are retained as experiment history; use the new [Auto Steering Agent quickstart](docs/AUTO_STEERING_AGENT_V1.md) for new agent runs.
 
-A no-SAE first prototype for task-adapted steering with Qwen3-VL-4B-Instruct on VSI-Bench numeric tasks.
+A first prototype for task-adapted steering with Qwen3-VL-4B-Instruct on VSI-Bench numeric tasks.
 
 ## Fixed 150-example protocol
 - Randomly sample exactly **150** examples from the selected task JSONL using a fixed seed.
@@ -190,7 +190,7 @@ Run paired analysis of the saved v1 predictions without loading the model:
 - metrics.json
 
 ## Scope and next steps
-The immediate milestone is a stable task-level Frozen Steering Policy Builder: construct directions offline, select one fixed layer/strength on validation, refit on the full calibration pool, and evaluate once on held-out data. Per-example method selection and the Dynamic Steering Controller are explicitly deferred. No SAE training or SAE checkpoint is required.
+The immediate milestone is a stable task-level Frozen Steering Policy Builder: construct directions offline, select one fixed layer/strength on validation, refit on the full calibration pool, and evaluate once on held-out data. Per-example method selection and the Dynamic Steering Controller are explicitly deferred.
 
 ## CAS v3: intervention-benefit-conditioned steering
 
@@ -222,7 +222,7 @@ Install and inspect the catalog:
     python -m steering_toolbox list --modality VLM
     python -m steering_toolbox backends
 
-The active no-SAE milestone includes CAA / ActAdd / ridge probes, CAST-style conditional steering, ITI-style per-head probes and pre-projection hooks, low-rank paired-state transforms, token-adaptive steering, norm-preserving rotation, CAS-v3 benefit gates, portable artifacts, and request-scoped Hugging Face hooks. SAE is deferred and is not required. PyVene, NNsight, TransformerLens, SAELens and vLLM-Lens are documented as optional external backends rather than silently vendored.
+The active milestone includes CAA / ActAdd / ridge probes, CAST-style conditional steering, ITI-style per-head probes and pre-projection hooks, low-rank paired-state transforms, token-adaptive steering, norm-preserving rotation, CAS-v3 benefit gates, portable artifacts, and request-scoped Hugging Face hooks. PyVene, NNsight, TransformerLens and vLLM-Lens are documented as optional external backends rather than silently vendored.
 
 The native VLM adapter requires explicit module paths and does not yet infer image/video token masks or implement head/KV-cache surgery. Check candidate_modules() and validate every intervention on the target model.
 
@@ -252,7 +252,7 @@ Implemented components:
 - Separate 100-example independent-validation and remaining final-test paired reports.
 - End-to-end Qwen3-VL-4B VSI object-counting entry point.
 
-This milestone deliberately excludes per-example benefit prediction, runtime method switching, token-adaptive gates and SAE.
+This milestone deliberately excludes per-example benefit prediction, runtime method switching and token-adaptive gates.
 
 See [Frozen Policy Agent design and quickstart](docs/FROZEN_POLICY_AGENT.md).
 
