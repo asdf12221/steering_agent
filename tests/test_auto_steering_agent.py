@@ -3,7 +3,7 @@ import json
 import pytest
 import torch
 
-from auto_steering_agent import AutoSteeringAgent, load_deployable_policy
+from auto_steering_agent import AutoSteeringAgent, StrategyPlanner, StrategyRegistry, load_deployable_policy
 from steering_toolbox.task_adapter import DatasetSchema, TaskProfile
 
 
@@ -149,3 +149,17 @@ def test_strategy_planner_enforces_experiment_budget():
             adapter.profile, (0, 1, 2, 3), (0.05, 0.1, 0.2, 0.4),
             requested="auto", experiment_budget=8,
         )
+
+
+def test_sae_is_not_in_v1_catalog_or_agent_strategy_plan():
+    adapter = ToyTaskAdapter(improves=True)
+    registry = StrategyRegistry()
+    assert [item.method_id for item in registry.available("LLM")] == ["caa", "ridge-probe"]
+    with pytest.raises(KeyError, match="not enabled"):
+        registry.get("sae-feature")
+
+    plan = StrategyPlanner(registry).plan(
+        adapter.profile, (0,), (0.1,), requested="auto", experiment_budget=2,
+    )
+    assert plan.methods == ["caa", "ridge-probe"]
+    assert "sae-feature" not in plan.skipped_methods
