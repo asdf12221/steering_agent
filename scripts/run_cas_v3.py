@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import random
 from pathlib import Path
@@ -138,6 +139,15 @@ def main(
         Path(__file__).with_name("run_counting_full.py"),
         Path(__file__).with_name("run_vsi.py"),
     ]
+    # Include task-specific adapters in the protocol fingerprint as well.
+    for callable_obj in (dataset_loader, runner_factory, score_pairs, is_correct, splitter):
+        if callable_obj is None:
+            continue
+        source_file = inspect.getsourcefile(callable_obj)
+        if source_file:
+            path = Path(source_file).resolve()
+            if path.is_file() and path not in implementation_files:
+                implementation_files.append(path)
     protocol = {
         "method": "intervention_benefit_conditioned_cas_v3",
         "dataset": args.dataset,
