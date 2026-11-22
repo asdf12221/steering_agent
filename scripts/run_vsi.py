@@ -16,6 +16,10 @@ import torch
 from tqdm import tqdm
 from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 
+from steering_toolbox.adapters import HuggingFaceHookAdapter
+from steering_toolbox.policy import FrozenSteeringPolicy
+from steering_toolbox.runtime import generate_with_frozen_policy
+
 
 NUMBER_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
@@ -100,6 +104,8 @@ class QwenVSI:
         layers: list[int],
         model_revision: str | None = None,
     ) -> None:
+        self.model_name = model_name
+        self.model_revision = model_revision
         self.video_root = video_root
         self.num_frames = num_frames
         self.layers = layers
@@ -141,6 +147,19 @@ class QwenVSI:
             raise ValueError(
                 f"Invalid decoder layers {invalid}; model has {n_layers} layers."
             )
+
+        self.steering_adapter = HuggingFaceHookAdapter(self.model)
+        names_by_identity = {
+            id(module): name for name, module in self.model.named_modules()
+        }
+        self.layer_targets: dict[int, str] = {}
+        for layer in layers:
+            target = names_by_identity.get(id(self.decoder_layers[layer]))
+            if target is None:
+                raise RuntimeError(
+                    f"Could not resolve the module path for decoder layer {layer}."
+                )
+            self.layer_targets[layer] = target
 
     def video_frames(self, row: dict[str, Any]) -> np.ndarray:
         video_value = row.get("video") or row.get("video_path")
@@ -218,30 +237,36 @@ class QwenVSI:
         max_new_tokens: int = 8,
     ) -> str:
         inputs = self.make_inputs(row)
-        handle = None
         if direction is not None and strength != 0.0 and layer is not None:
-            module = self.decoder_layers[layer]
-
-            def steering_hook(_module, _inputs, output):
-                hidden = first_hidden(output)
-                # On prefill this is the final prompt position; during cached
-                # decoding the sequence length is normally one. Steering only
-                # the final position avoids rewriting all visual/prompt tokens.
-                updated = hidden.clone()
-                updated[:, -1, :] = updated[:, -1, :] + (
-                    strength * direction.to(
-                        device=updated.device, dtype=updated.dtype
-                    )
+            if layer not in self.layer_targets:
+                raise ValueError(f"Layer {layer} was not configured when the model was loaded.")
+            policy = FrozenSteeringPolicy(
+                task_name=str(row.get("question_type") or "vsi"),
+                model_id=self.model_name,
+                model_revision=self.model_revision,
+                method="caa",
+                target=self.layer_targets[layer],
+                layer=layer,
+                strength=float(strength),
+                vector=direction,
+                enabled=True,
+                positions="last",
+                metric_name="vsi_mra",
+            )
+            with torch.inference_mode():
+                generated = generate_with_frozen_policy(
+                    self.model,
+                    self.steering_adapter,
+                    policy,
+                    model_id=self.model_name,
+                    model_revision=self.model_revision,
+                    request_id=str(row.get("id", "")) or None,
+                    **inputs,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    use_cache=True,
                 )
-                if isinstance(output, tuple):
-                    return (updated, *output[1:])
-                if isinstance(output, list):
-                    return [updated, *output[1:]]
-                return updated
-
-            handle = module.register_forward_hook(steering_hook)
-
-        try:
+        else:
             with torch.inference_mode():
                 generated = self.model.generate(
                     **inputs,
@@ -249,9 +274,6 @@ class QwenVSI:
                     do_sample=False,
                     use_cache=True,
                 )
-        finally:
-            if handle is not None:
-                handle.remove()
 
         prompt_length = inputs["input_ids"].shape[1]
         new_tokens = generated[0, prompt_length:]
@@ -267,45 +289,38 @@ class QwenVSI:
         positive_answer: str,
         negative_answer: str,
     ) -> dict[int, tuple[torch.Tensor, torch.Tensor]]:
-        """Capture each layer's final assistant-turn state under teacher forcing."""
-        captured: dict[int, torch.Tensor] = {}
-        handles = []
-
-        def make_capture_hook(layer: int):
-            def capture_hook(_module, _inputs, output):
-                hidden = first_hidden(output)
-                captured[layer] = hidden[0, -1, :].detach().float().cpu()
-                return output
-            return capture_hook
-
-        for layer in self.layers:
-            handles.append(
-                self.decoder_layers[layer].register_forward_hook(
-                    make_capture_hook(layer)
-                )
-            )
+        """Capture contrastive completion states through the toolbox adapter."""
+        targets = [self.layer_targets[layer] for layer in self.layers]
 
         def forward_completion(completion: str) -> dict[int, torch.Tensor]:
-            captured.clear()
             inputs = self.make_inputs(row, assistant_completion=completion)
-            with torch.inference_mode():
-                # Only last-token logits are needed; hooks collect hidden states.
-                try:
-                    self.model(**inputs, use_cache=False, logits_to_keep=1)
-                except TypeError:
-                    self.model(**inputs, use_cache=False)
-            missing = set(self.layers) - set(captured)
+            with self.steering_adapter.capture(
+                targets,
+                positions="last",
+                only_first_forward=True,
+                to_cpu=True,
+                source="output",
+            ) as captured:
+                with torch.inference_mode():
+                    try:
+                        # Only last-token logits are needed; the adapter captures
+                        # the final assistant-turn state from each target layer.
+                        self.model(**inputs, use_cache=False, logits_to_keep=1)
+                    except TypeError:
+                        self.model(**inputs, use_cache=False)
+
+            missing = [target for target in targets if not captured[target]]
             if missing:
-                raise RuntimeError(f"Activation hooks did not fire for layers {missing}")
-            return dict(captured)
+                raise RuntimeError(
+                    f"Activation capture did not fire for target modules: {missing}"
+                )
+            return {
+                layer: captured[self.layer_targets[layer]][0][0].detach().float().cpu()
+                for layer in self.layers
+            }
 
-        try:
-            positive = forward_completion(positive_answer)
-            negative = forward_completion(negative_answer)
-        finally:
-            for handle in handles:
-                handle.remove()
-
+        positive = forward_completion(positive_answer)
+        negative = forward_completion(negative_answer)
         return {
             layer: (positive[layer], negative[layer])
             for layer in self.layers

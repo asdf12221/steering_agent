@@ -45,4 +45,4 @@ jobs:
           test "$(wc -l < /tmp/steering-split/parameter_selection.jsonl)" -eq 50
           test "$(wc -l < /tmp/steering-split/independent_validation.jsonl)" -eq 100
           test "$(wc -l < /tmp/steering-split/final_test.jsonl)" -eq 60
-          python -m py_compile scripts/run_frozen_vsi.py scripts/run_vsi.py
+          python -m py_compile scripts/run_frozen_vsi.py scripts/run_vsi.py scripts/run_frozen_multitask.py

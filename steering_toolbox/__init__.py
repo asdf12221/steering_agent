@@ -24,7 +24,7 @@ from .construction import (
     summarize_direction_stability,
 )
 from .policy import FrozenSteeringPolicy, paired_score_report, validate_frozen_policy
-from .runtime import frozen_steering_session
+from .runtime import frozen_steering_session, generate_with_frozen_policy
 
 __all__ = [
     "SteeringArtifact", "ActAddEstimator", "CAAEstimator", "RidgeDirectionEstimator",
@@ -41,6 +41,6 @@ __all__ = [
     "summarize_direction_stability", "SteeringCandidate", "GridSearchResult",
     "grid_search_frozen_policy", "FrozenPolicyBuilder", "FrozenPolicyBuildResult",
     "FrozenSteeringPolicy", "paired_score_report", "validate_frozen_policy",
-    "frozen_steering_session",
+    "frozen_steering_session", "generate_with_frozen_policy",
 ]
 __version__ = "0.2.0"
