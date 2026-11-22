@@ -1,0 +1,16 @@
+{
+  "analysis_scope": "direction_fit_split_only",
+  "fit_baseline_mean_metric": 1.0,
+  "fit_baseline_metric_direction": "higher_is_better",
+  "fit_examples": 50,
+  "fit_source_groups": 16,
+  "fit_target_cardinality": 2,
+  "fit_target_examples": 50,
+  "group_field": "source_group",
+  "higher_is_better": true,
+  "input_field": "question",
+  "metric_name": "exact_accuracy",
+  "modality": "VLM",
+  "target_field": "answer",
+  "task_name": "depth"
+}

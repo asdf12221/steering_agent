@@ -1,0 +1,21 @@
+{
+  "baseline_mean": 0.5473441108545035,
+  "baseline_mean_metric": 0.5473441108545035,
+  "delta_ci": [
+    0.0,
+    0.0
+  ],
+  "improved": 0,
+  "mean_delta": 0.0,
+  "mean_metric_delta": 0.0,
+  "mean_utility_delta": 0.0,
+  "metric_name": "exact_accuracy",
+  "n": 433,
+  "policy_deployable": false,
+  "regressed": 0,
+  "score_direction": "higher_is_better",
+  "split": "final_test",
+  "steered_mean": 0.5473441108545035,
+  "steered_mean_metric": 0.5473441108545035,
+  "unchanged": 433
+}

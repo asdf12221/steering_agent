@@ -1,0 +1,50 @@
+{"id": "123", "prediction": "[2, 3, 1, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "234", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "264", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "27", "prediction": "[2, 3, 1]", "metric": 0.0, "utility": 0.0}
+{"id": "297", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "316", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "318", "prediction": "[2, 1, 4, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "319", "prediction": "[2, 1, 4, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "342", "prediction": "[2, 1, 4, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "357", "prediction": "[2, 1, 4, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "368", "prediction": "[1, 2, 3, 4]", "metric": 1.0, "utility": 1.0}
+{"id": "393", "prediction": "[4, 3, 2, 1]", "metric": 0.0, "utility": 0.0}
+{"id": "395", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "399", "prediction": "[3, 4, 1, 2]", "metric": 0.0, "utility": 0.0}
+{"id": "430", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "431", "prediction": "[2, 1, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "477", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "479", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "135", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "484", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "507", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "52", "prediction": "[2, 1, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "546", "prediction": "[2, 1, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "561", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "610", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "725", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "732", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "747", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "760", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "780", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "784", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "80", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "812", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "813", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "817", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "820", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "85", "prediction": "[2, 3, 1]", "metric": 0.0, "utility": 0.0}
+{"id": "886", "prediction": "[2, 1, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "930", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "360", "prediction": "[4, 3, 2, 1]", "metric": 0.0, "utility": 0.0}
+{"id": "931", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "948", "prediction": "[2, 1, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "950", "prediction": "[2, 1, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "965", "prediction": "[1, 2, 3]", "metric": 1.0, "utility": 1.0}
+{"id": "359", "prediction": "[2, 3, 1, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "976", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "975", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "353", "prediction": "[1, 2, 3, 4]", "metric": 0.0, "utility": 0.0}
+{"id": "772", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}
+{"id": "999", "prediction": "[1, 2, 3]", "metric": 0.0, "utility": 0.0}

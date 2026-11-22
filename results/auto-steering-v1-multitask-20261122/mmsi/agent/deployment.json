@@ -1,0 +1,7 @@
+{
+  "deployable": false,
+  "policy_enabled": false,
+  "policy_mutated_after_validation": false,
+  "reason": "policy is not deployable: selection fallback or independent validation did not pass",
+  "validation_metrics_file": "independent_validation_metrics.json"
+}

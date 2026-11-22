@@ -1,0 +1,22 @@
+{
+  "accepted_for_deployment": false,
+  "baseline_mean": 0.32,
+  "baseline_mean_metric": 0.32,
+  "delta_ci": [
+    0.0,
+    0.0
+  ],
+  "improved": 0,
+  "mean_delta": 0.0,
+  "mean_metric_delta": 0.0,
+  "mean_utility_delta": 0.0,
+  "metric_name": "exact_accuracy",
+  "n": 100,
+  "policy_mutated": false,
+  "regressed": 0,
+  "score_direction": "higher_is_better",
+  "split": "independent_validation",
+  "steered_mean": 0.32,
+  "steered_mean_metric": 0.32,
+  "unchanged": 100
+}

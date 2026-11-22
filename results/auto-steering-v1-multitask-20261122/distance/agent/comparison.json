@@ -1,0 +1,20 @@
+{
+  "baseline": 0.88,
+  "baseline_text_matches": 400,
+  "candidate": 0.88,
+  "candidate_enabled": false,
+  "deployable": false,
+  "deployed": 0.88,
+  "exact": {
+    "baseline": 0.88,
+    "candidate": 0.88,
+    "deployed": 0.88,
+    "prior_policy": 0.88
+  },
+  "metric": "exact_accuracy",
+  "n": 400,
+  "prior_policy": 0.88,
+  "runner_sha256": "5a07ec0a71b712d55d16a522fc4d6e190b2b9b37fcb18af93a47c162a65d82a5",
+  "task": "distance",
+  "upstream": "8b92cb2de81afaab06c364d7e206933305777c27"
+}

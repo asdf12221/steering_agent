@@ -1,0 +1,100 @@
+{"id": "2046", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2104", "baseline_prediction": "(A) table", "steered_prediction": "(A) table", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2153", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2177", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2267", "baseline_prediction": "(B) chair", "steered_prediction": "(B) chair", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2269", "baseline_prediction": "(A) tray", "steered_prediction": "(A) tray", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2367", "baseline_prediction": "(A) tray", "steered_prediction": "(A) tray", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2401", "baseline_prediction": "(A) chair", "steered_prediction": "(A) chair", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2238", "baseline_prediction": "(A) keyboard", "steered_prediction": "(A) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2239", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2248", "baseline_prediction": "(B) keyboard", "steered_prediction": "(B) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2273", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2291", "baseline_prediction": "(A) mouse", "steered_prediction": "(A) mouse", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2338", "baseline_prediction": "(B) keyboard", "steered_prediction": "(B) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2371", "baseline_prediction": "(B) mouse", "steered_prediction": "(B) mouse", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2396", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2416", "baseline_prediction": "(B) keyboard", "steered_prediction": "(B) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2429", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2394", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2415", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2243", "baseline_prediction": "(A) electronics", "steered_prediction": "(A) electronics", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2313", "baseline_prediction": "(A) printer", "steered_prediction": "(A) printer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2369", "baseline_prediction": "(B) printer", "steered_prediction": "(B) printer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2380", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2319", "baseline_prediction": "(A) night stand", "steered_prediction": "(A) night stand", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2349", "baseline_prediction": "(B) night stand", "steered_prediction": "(B) night stand", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2310", "baseline_prediction": "(A) chair", "steered_prediction": "(A) chair", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2368", "baseline_prediction": "(A) chair", "steered_prediction": "(A) chair", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2363", "baseline_prediction": "(B) table", "steered_prediction": "(B) table", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2388", "baseline_prediction": "(B) printer", "steered_prediction": "(B) printer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2404", "baseline_prediction": "(B) table", "steered_prediction": "(B) table", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2406", "baseline_prediction": "(B) printer", "steered_prediction": "(B) printer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2298", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2331", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2260", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2383", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2329", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2407", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2261", "baseline_prediction": "(A) monitor", "steered_prediction": "(A) monitor", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2293", "baseline_prediction": "(A) keyboard", "steered_prediction": "(A) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2312", "baseline_prediction": "(A) keyboard", "steered_prediction": "(A) keyboard", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2328", "baseline_prediction": "(B) monitor", "steered_prediction": "(B) monitor", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2308", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2341", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2454", "baseline_prediction": "(B) trailer", "steered_prediction": "(B) trailer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2456", "baseline_prediction": "(B) traffic cone", "steered_prediction": "(B) traffic cone", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2462", "baseline_prediction": "(B) trailer", "steered_prediction": "(B) trailer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2468", "baseline_prediction": "(B) trailer", "steered_prediction": "(B) trailer", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2486", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2497", "baseline_prediction": "(A) car", "steered_prediction": "(A) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2503", "baseline_prediction": "(B) traffic cone", "steered_prediction": "(B) traffic cone", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2510", "baseline_prediction": "(A) trailer", "steered_prediction": "(A) trailer", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2515", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2533", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2548", "baseline_prediction": "(B) truck", "steered_prediction": "(B) truck", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2562", "baseline_prediction": "(A) trailer", "steered_prediction": "(A) trailer", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2623", "baseline_prediction": "(A) traffic cone", "steered_prediction": "(A) traffic cone", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2438", "baseline_prediction": "(A) pedestrian", "steered_prediction": "(A) pedestrian", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2566", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2451", "baseline_prediction": "(B) car", "steered_prediction": "(B) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2457", "baseline_prediction": "(B) car", "steered_prediction": "(B) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2463", "baseline_prediction": "(A) barrier", "steered_prediction": "(A) barrier", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2464", "baseline_prediction": "(A) motorcycle", "steered_prediction": "(A) motorcycle", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2477", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2480", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2487", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2489", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2490", "baseline_prediction": "(A) barrier", "steered_prediction": "(A) barrier", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2499", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2502", "baseline_prediction": "(A) traffic cone", "steered_prediction": "(A) traffic cone", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2505", "baseline_prediction": "(B) pedestrian", "steered_prediction": "(B) pedestrian", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2506", "baseline_prediction": "(B) car", "steered_prediction": "(B) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2507", "baseline_prediction": "(A) car", "steered_prediction": "(A) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2509", "baseline_prediction": "(A) motorcycle", "steered_prediction": "(A) motorcycle", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2511", "baseline_prediction": "(B) bus", "steered_prediction": "(B) bus", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2517", "baseline_prediction": "(A) traffic cone", "steered_prediction": "(A) traffic cone", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2519", "baseline_prediction": "(B) bus", "steered_prediction": "(B) bus", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2531", "baseline_prediction": "(B) traffic cone", "steered_prediction": "(B) traffic cone", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2532", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2537", "baseline_prediction": "(A) motorcycle", "steered_prediction": "(A) motorcycle", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2539", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2541", "baseline_prediction": "(B) pedestrian", "steered_prediction": "(B) pedestrian", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2545", "baseline_prediction": "(B) traffic cone", "steered_prediction": "(B) traffic cone", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2547", "baseline_prediction": "(B) bus", "steered_prediction": "(B) bus", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2550", "baseline_prediction": "(A) motorcycle", "steered_prediction": "(A) motorcycle", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2554", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2556", "baseline_prediction": "(A) motorcycle", "steered_prediction": "(A) motorcycle", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2561", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2563", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2571", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2572", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2582", "baseline_prediction": "(B) car", "steered_prediction": "(B) car", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2588", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2590", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2591", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2612", "baseline_prediction": "B", "steered_prediction": "B", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2617", "baseline_prediction": "(A) bus", "steered_prediction": "(A) bus", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2637", "baseline_prediction": "A", "steered_prediction": "A", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2500", "baseline_prediction": "(A) barrier", "steered_prediction": "(A) barrier", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2514", "baseline_prediction": "(B) car", "steered_prediction": "(B) car", "baseline_metric": 0.0, "steered_metric": 0.0}

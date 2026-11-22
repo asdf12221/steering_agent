@@ -1,0 +1,50 @@
+{"id": "3517", "baseline_prediction": "(a) wall clock", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3011", "baseline_prediction": "(b) tennis ball", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3155", "baseline_prediction": "(b) living room", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3543", "baseline_prediction": "(a) plate with", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2998", "baseline_prediction": "(b) front egg", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3683", "baseline_prediction": "(d)", "baseline_metric": 1.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "4114", "baseline_prediction": "(d) green plate", "baseline_metric": 1.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "3480", "baseline_prediction": "(a)", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3089", "baseline_prediction": "(c) spoon", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3294", "baseline_prediction": "(a) table with", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3344", "baseline_prediction": "(b) picture frame", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3028", "baseline_prediction": "(d) desk clock", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3600", "baseline_prediction": "(a) laptop", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "4056", "baseline_prediction": "(c) spring notebook", "baseline_metric": 1.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3780", "baseline_prediction": "(b) pepper sh", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3165", "baseline_prediction": "(d) iMac", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2840", "baseline_prediction": "(b) stacked cup", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3461", "baseline_prediction": "(c) coaster", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3514", "baseline_prediction": "(a) clock", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3603", "baseline_prediction": "(b) oven", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3998", "baseline_prediction": "(a) cutting board", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2848", "baseline_prediction": "(c) man", "baseline_metric": 0.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "3445", "baseline_prediction": "(c) straw glass", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "4450", "baseline_prediction": "(b) yellow bowl", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3789", "baseline_prediction": "(b) picture frame", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3790", "baseline_prediction": "(c)", "baseline_metric": 0.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "3566", "baseline_prediction": "(b) travel suitcase", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3400", "baseline_prediction": "(c) refrigerator", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3802", "baseline_prediction": "(b) cup with", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2912", "baseline_prediction": "(b) coffee cup", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3912", "baseline_prediction": "(d) flowerpot", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "2799", "baseline_prediction": "(d) purple flower", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3819", "baseline_prediction": "(d) black laptop", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3541", "baseline_prediction": "(d) plate with", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3573", "baseline_prediction": "(d) pizza plate", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2916", "baseline_prediction": "(a) bag", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "2923", "baseline_prediction": "(a) water bottle", "baseline_metric": 0.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "3836", "baseline_prediction": "(b) soy sauce", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3420", "baseline_prediction": "(a) TV", "baseline_metric": 0.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "2857", "baseline_prediction": "(c) white plant", "baseline_metric": 1.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3845", "baseline_prediction": "(a) HP sauce", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "4470", "baseline_prediction": "(b) refrigerator", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "3315", "baseline_prediction": "(c) black headphone", "baseline_metric": 0.0, "positive_completion": "D", "negative_completion": "A"}
+{"id": "3132", "baseline_prediction": "(c) monitor", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2979", "baseline_prediction": "(b) tv", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3863", "baseline_prediction": "(b) ham bowl", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3322", "baseline_prediction": "(c) microwave", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "4204", "baseline_prediction": "(c) microwave", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "3488", "baseline_prediction": "(d) yellow truck", "baseline_metric": 0.0, "positive_completion": "C", "negative_completion": "A"}
+{"id": "3327", "baseline_prediction": "(a) refrigerator", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}

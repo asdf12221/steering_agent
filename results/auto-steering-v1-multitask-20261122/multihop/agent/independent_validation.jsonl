@@ -1,0 +1,100 @@
+{"id": "2794", "baseline_prediction": "(a)", "steered_prediction": "(a)", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3765", "baseline_prediction": "(b) water cup", "steered_prediction": "(b) water cup", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3015", "baseline_prediction": "(d) vase", "steered_prediction": "(d) vase", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3017", "baseline_prediction": "(a) sink", "steered_prediction": "(a) sink", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3018", "baseline_prediction": "(c) hair dryer", "steered_prediction": "(c) hair dryer", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3216", "baseline_prediction": "(d) door", "steered_prediction": "(d) door", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3289", "baseline_prediction": "(a) microwave", "steered_prediction": "(a) microwave", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3161", "baseline_prediction": "(a) bottle with", "steered_prediction": "(a) bottle with", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3091", "baseline_prediction": "(b) round table", "steered_prediction": "(b) round table", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3092", "baseline_prediction": "(b) white plate", "steered_prediction": "(b) white plate", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3524", "baseline_prediction": "(d) placemat", "steered_prediction": "(d) placemat", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3027", "baseline_prediction": "(d) floor lamp", "steered_prediction": "(d) floor lamp", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3001", "baseline_prediction": "(c) mouse", "steered_prediction": "(c) mouse", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3032", "baseline_prediction": "(b) red paras", "steered_prediction": "(b) red paras", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3460", "baseline_prediction": "(c) pink top", "steered_prediction": "(c) pink top", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3782", "baseline_prediction": "(d) fork", "steered_prediction": "(d) fork", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3055", "baseline_prediction": "(b) printer's", "steered_prediction": "(b) printer's", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3519", "baseline_prediction": "(d) cup", "steered_prediction": "(d) cup", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4419", "baseline_prediction": "(b) silver car", "steered_prediction": "(b) silver car", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3057", "baseline_prediction": "(a) water glass", "steered_prediction": "(a) water glass", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3039", "baseline_prediction": "(b) black top", "steered_prediction": "(b) black top", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2842", "baseline_prediction": "(d) fork", "steered_prediction": "(d) fork", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2844", "baseline_prediction": "(a) mouse", "steered_prediction": "(a) mouse", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3166", "baseline_prediction": "(a) paper towel", "steered_prediction": "(a) paper towel", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3602", "baseline_prediction": "(c) refrigerator", "steered_prediction": "(c) refrigerator", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3692", "baseline_prediction": "(b) dog cushion", "steered_prediction": "(b) dog cushion", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3787", "baseline_prediction": "(b) radiator", "steered_prediction": "(b) radiator", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2856", "baseline_prediction": "(b) oven", "steered_prediction": "(b) oven", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4000", "baseline_prediction": "(d) induction cook", "steered_prediction": "(d) induction cook", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3534", "baseline_prediction": "(b) mug", "steered_prediction": "(b) mug", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2864", "baseline_prediction": "(b) purple dress", "steered_prediction": "(b) purple dress", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3901", "baseline_prediction": "(a) computer tower", "steered_prediction": "(a) computer tower", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3191", "baseline_prediction": "(c) person holding", "steered_prediction": "(c) person holding", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3192", "baseline_prediction": "(c) bed", "steered_prediction": "(c) bed", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2898", "baseline_prediction": "(d) laptop", "steered_prediction": "(d) laptop", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3045", "baseline_prediction": "(c) TV", "steered_prediction": "(c) TV", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3337", "baseline_prediction": "(a) television", "steered_prediction": "(a) television", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4458", "baseline_prediction": "(d) knife block", "steered_prediction": "(d) knife block", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2807", "baseline_prediction": "(a) sofa", "steered_prediction": "(a) sofa", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3803", "baseline_prediction": "(d) lit mood", "steered_prediction": "(d) lit mood", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3806", "baseline_prediction": "(b) person wearing", "steered_prediction": "(b) person wearing", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4118", "baseline_prediction": "(c) gray clothes", "steered_prediction": "(c) gray clothes", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2915", "baseline_prediction": "(b) frame", "steered_prediction": "(b) frame", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2917", "baseline_prediction": "(c) traffic light", "steered_prediction": "(c) traffic light", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4410", "baseline_prediction": "(b) green dress", "steered_prediction": "(b) green dress", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3528", "baseline_prediction": "(d) plate with", "steered_prediction": "(d) plate with", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4050", "baseline_prediction": "(a) black-fr", "steered_prediction": "(a) black-fr", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2892", "baseline_prediction": "(a) french fry", "steered_prediction": "(a) french fry", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3130", "baseline_prediction": "(b) coke bottle", "steered_prediction": "(b) coke bottle", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3673", "baseline_prediction": "(a) mirror", "steered_prediction": "(a) mirror", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3823", "baseline_prediction": "(a) mirror", "steered_prediction": "(a) mirror", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3572", "baseline_prediction": "(b) toilet", "steered_prediction": "(b) toilet", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2926", "baseline_prediction": "(b) coffee maker", "steered_prediction": "(b) coffee maker", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3173", "baseline_prediction": "(a)", "steered_prediction": "(a)", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4466", "baseline_prediction": "(d) blender", "steered_prediction": "(d) blender", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3824", "baseline_prediction": "(b) window", "steered_prediction": "(b) window", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3501", "baseline_prediction": "(d) trash can", "steered_prediction": "(d) trash can", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2934", "baseline_prediction": "(b) motorbike", "steered_prediction": "(b) motorbike", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2836", "baseline_prediction": "(a) vegetable bowl", "steered_prediction": "(a) vegetable bowl", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3229", "baseline_prediction": "(c) microwave", "steered_prediction": "(c) microwave", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3451", "baseline_prediction": "(d) bag", "steered_prediction": "(d) bag", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3076", "baseline_prediction": "(a)", "steered_prediction": "(a)", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4189", "baseline_prediction": "(a) double-de", "steered_prediction": "(a) double-de", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3312", "baseline_prediction": "(d) coffee machine", "steered_prediction": "(d) coffee machine", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2953", "baseline_prediction": "(c) stove", "steered_prediction": "(c) stove", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4475", "baseline_prediction": "(a) chair nearby", "steered_prediction": "(a) chair nearby", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "4476", "baseline_prediction": "(a)", "steered_prediction": "(a)", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3933", "baseline_prediction": "(b) table", "steered_prediction": "(b) table", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3662", "baseline_prediction": "(a)", "steered_prediction": "(a)", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3578", "baseline_prediction": "(d)", "steered_prediction": "(d)", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3936", "baseline_prediction": "(b) water pur", "steered_prediction": "(b) water pur", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4098", "baseline_prediction": "(a) sink", "steered_prediction": "(a) sink", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3200", "baseline_prediction": "(b) framed picture", "steered_prediction": "(b) framed picture", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3854", "baseline_prediction": "(c) napkin", "steered_prediction": "(c) napkin", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2981", "baseline_prediction": "(c) table lamp", "steered_prediction": "(c) table lamp", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2942", "baseline_prediction": "(b) keyboard", "steered_prediction": "(b) keyboard", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2871", "baseline_prediction": "(d) microwave", "steered_prediction": "(d) microwave", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3372", "baseline_prediction": "(c) air conditioner", "steered_prediction": "(c) air conditioner", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3374", "baseline_prediction": "(d) pig figur", "steered_prediction": "(d) pig figur", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4155", "baseline_prediction": "(d) mini refrigerator", "steered_prediction": "(d) mini refrigerator", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3666", "baseline_prediction": "(c) cat", "steered_prediction": "(c) cat", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3269", "baseline_prediction": "(a) television", "steered_prediction": "(a) television", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3496", "baseline_prediction": "(c) red sedan", "steered_prediction": "(c) red sedan", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3355", "baseline_prediction": "(b) light switch", "steered_prediction": "(b) light switch", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4030", "baseline_prediction": "(d) flowerpot", "steered_prediction": "(d) flowerpot", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3112", "baseline_prediction": "(a) plantpot", "steered_prediction": "(a) plantpot", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3533", "baseline_prediction": "(b) single-se", "steered_prediction": "(b) single-se", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3720", "baseline_prediction": "(a) refrigerator", "steered_prediction": "(a) refrigerator", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3873", "baseline_prediction": "(a) refrigerator", "steered_prediction": "(a) refrigerator", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2946", "baseline_prediction": "(b) radiator", "steered_prediction": "(b) radiator", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2987", "baseline_prediction": "(c) headset", "steered_prediction": "(c) headset", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "4170", "baseline_prediction": "(c) refrigerator", "steered_prediction": "(c) refrigerator", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "4485", "baseline_prediction": "(a) washing machine", "steered_prediction": "(a) washing machine", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "2990", "baseline_prediction": "(d) banner", "steered_prediction": "(d) banner", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "2992", "baseline_prediction": "(a) glove", "steered_prediction": "(a) glove", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3987", "baseline_prediction": "(c) microwave", "steered_prediction": "(c) microwave", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3248", "baseline_prediction": "(d) oven", "steered_prediction": "(d) oven", "baseline_metric": 0.0, "steered_metric": 0.0}
+{"id": "3993", "baseline_prediction": "(a) microwave", "steered_prediction": "(a) microwave", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "4184", "baseline_prediction": "(b) microwave", "steered_prediction": "(b) microwave", "baseline_metric": 1.0, "steered_metric": 1.0}
+{"id": "3213", "baseline_prediction": "(c) yellow picture", "steered_prediction": "(c) yellow picture", "baseline_metric": 0.0, "steered_metric": 0.0}

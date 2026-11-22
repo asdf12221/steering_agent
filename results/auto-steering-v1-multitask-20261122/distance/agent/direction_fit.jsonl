@@ -1,0 +1,50 @@
+{"id": "2072", "baseline_prediction": "B", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2106", "baseline_prediction": "B", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2117", "baseline_prediction": "(A) lamp", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2232", "baseline_prediction": "(A) pillow", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2236", "baseline_prediction": "B", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2240", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2345", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2350", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2428", "baseline_prediction": "B", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2432", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2258", "baseline_prediction": "(A) stationery", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2274", "baseline_prediction": "(B) bin", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2280", "baseline_prediction": "(A) books", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2299", "baseline_prediction": "(A) stationery", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2311", "baseline_prediction": "(B) bin", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2316", "baseline_prediction": "(B) table", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2342", "baseline_prediction": "(B) table", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2343", "baseline_prediction": "(A) table", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2348", "baseline_prediction": "(B) bin", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2387", "baseline_prediction": "(A) books", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2420", "baseline_prediction": "(A) bin", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2426", "baseline_prediction": "(A) table", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2283", "baseline_prediction": "(A) table", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2354", "baseline_prediction": "(B) table", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2321", "baseline_prediction": "(B) toys", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2424", "baseline_prediction": "(B) toys", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2352", "baseline_prediction": "(B) night stand", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2421", "baseline_prediction": "(B) night stand", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2302", "baseline_prediction": "(B) table", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2320", "baseline_prediction": "(A) bin", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2351", "baseline_prediction": "(A) bin", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2400", "baseline_prediction": "(A) table", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2301", "baseline_prediction": "(B) printer", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2365", "baseline_prediction": "(B) printer", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2398", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2263", "baseline_prediction": "(B) chair", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2361", "baseline_prediction": "(B) bag", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2374", "baseline_prediction": "(B) bag", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2410", "baseline_prediction": "(B) chair", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2443", "baseline_prediction": "(B) trailer", "baseline_metric": 0.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2552", "baseline_prediction": "(A) trailer", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2568", "baseline_prediction": "A", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2575", "baseline_prediction": "(A) trailer", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2592", "baseline_prediction": "(A) trailer", "baseline_metric": 0.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2607", "baseline_prediction": "(B) trailer", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2610", "baseline_prediction": "(A) barrier", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2619", "baseline_prediction": "(A) traffic cone", "baseline_metric": 1.0, "positive_completion": "A", "negative_completion": "B"}
+{"id": "2622", "baseline_prediction": "(B) pedestrian", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2629", "baseline_prediction": "(B) traffic cone", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}
+{"id": "2630", "baseline_prediction": "(B) trailer", "baseline_metric": 1.0, "positive_completion": "B", "negative_completion": "A"}

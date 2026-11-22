@@ -1,0 +1,50 @@
+{"id": "115", "prediction": "(b)", "metric": 0.0, "utility": 0.0}
+{"id": "116", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "117", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "118", "prediction": "(a)", "metric": 0.0, "utility": 0.0}
+{"id": "119", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "120", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "121", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "122", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "123", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "124", "prediction": "(b) Right", "metric": 1.0, "utility": 1.0}
+{"id": "13", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "14", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "131", "prediction": "(b) Carpet", "metric": 0.0, "utility": 0.0}
+{"id": "132", "prediction": "(b) Carpet", "metric": 1.0, "utility": 1.0}
+{"id": "139", "prediction": "(b)", "metric": 0.0, "utility": 0.0}
+{"id": "140", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "15", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "16", "prediction": "(a)", "metric": 0.0, "utility": 0.0}
+{"id": "157", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "158", "prediction": "(b) Black", "metric": 1.0, "utility": 1.0}
+{"id": "171", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "172", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "179", "prediction": "a", "metric": 1.0, "utility": 1.0}
+{"id": "180", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "207", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "208", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "209", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "210", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "21", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "22", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "25", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "26", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "251", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "252", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "283", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "284", "prediction": "(a)", "metric": 0.0, "utility": 0.0}
+{"id": "287", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "288", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "41", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "42", "prediction": "(a)", "metric": 0.0, "utility": 0.0}
+{"id": "43", "prediction": "(b)", "metric": 0.0, "utility": 0.0}
+{"id": "44", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "55", "prediction": "(b)", "metric": 0.0, "utility": 0.0}
+{"id": "56", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "59", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "60", "prediction": "(a)", "metric": 0.0, "utility": 0.0}
+{"id": "69", "prediction": "(b)", "metric": 0.0, "utility": 0.0}
+{"id": "70", "prediction": "(b)", "metric": 1.0, "utility": 1.0}
+{"id": "71", "prediction": "(a)", "metric": 1.0, "utility": 1.0}
+{"id": "72", "prediction": "(a)", "metric": 0.0, "utility": 0.0}

@@ -1,0 +1,47 @@
+{
+  "candidate_count": 32,
+  "candidate_layers": [
+    8,
+    16,
+    24,
+    30
+  ],
+  "experiment_budget": 32,
+  "methods": [
+    "caa",
+    "ridge-probe"
+  ],
+  "modality": "VLM",
+  "rationale": [
+    "Use deterministic planning; no external LLM or generated code is required.",
+    "Compare all candidate methods in one family-wise corrected selection.",
+    "Fit directions only on the 50-example direction-fit split.",
+    "Select method/layer/strength only on the separate 50-example selection split.",
+    "Do not tune on the 100-example independent-validation or final-test splits."
+  ],
+  "skipped_methods": {
+    "actadd": "not registered as a complete native v1 strategy",
+    "cast": "not registered as a complete native v1 strategy",
+    "iti": "not registered as a complete native v1 strategy",
+    "reft": "not registered as a complete native v1 strategy"
+  },
+  "strengths": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "task_name": "vsi",
+  "tools": [
+    "task_analysis",
+    "model_module_inspection",
+    "activation_capture",
+    "direction_estimation",
+    "direction_stability_diagnostics",
+    "paired_candidate_evaluation",
+    "familywise_bootstrap_selection",
+    "frozen_policy_compilation",
+    "independent_validation",
+    "final_test"
+  ]
+}

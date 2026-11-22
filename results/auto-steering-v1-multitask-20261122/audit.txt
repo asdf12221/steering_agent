@@ -1,0 +1,13 @@
+vsi: top selection caa gain=+2.00 pp (corrected CI [0.0, 0.1]); enabled=False; deployable=False
+cv: top selection caa gain=+0.40 pp (corrected CI [0.0, 0.013999999999999999]); enabled=False; deployable=False
+3dsr: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+spacecast: top selection caa gain=+4.00 pp (corrected CI [0.0, 0.14]); enabled=False; deployable=False
+flow: top selection caa gain=+2.00 pp (corrected CI [0.0, 0.1]); enabled=False; deployable=False
+depth: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+distance: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+mmsi: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+ssi: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+mmvp: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+perception: top selection caa gain=+2.00 pp (corrected CI [0.0, 0.10876562500000092]); enabled=False; deployable=False
+multihop: top selection caa gain=+0.00 pp (corrected CI [0.0, 0.0]); enabled=False; deployable=False
+{"baseline_text_matches": 11014, "deployable": 0, "evaluated_candidates": 384, "final_examples": 11014, "selected": 0}

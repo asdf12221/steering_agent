@@ -1,0 +1,50 @@
+{"id": "2142", "prediction": "(A) mirror", "metric": 1.0, "utility": 1.0}
+{"id": "2172", "prediction": "(B) mirror", "metric": 1.0, "utility": 1.0}
+{"id": "2199", "prediction": "(B) mirror", "metric": 1.0, "utility": 1.0}
+{"id": "2058", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2068", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2080", "prediction": "(A) table", "metric": 1.0, "utility": 1.0}
+{"id": "2083", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "2103", "prediction": "(B) table", "metric": 1.0, "utility": 1.0}
+{"id": "2107", "prediction": "(B) bookcase", "metric": 0.0, "utility": 0.0}
+{"id": "2110", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "2111", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "2136", "prediction": "(A) table", "metric": 1.0, "utility": 1.0}
+{"id": "2140", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2141", "prediction": "(A) books", "metric": 1.0, "utility": 1.0}
+{"id": "2156", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "2163", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "2170", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2173", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2175", "prediction": "(A) table", "metric": 1.0, "utility": 1.0}
+{"id": "2184", "prediction": "(B) table", "metric": 1.0, "utility": 1.0}
+{"id": "2203", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "2212", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2213", "prediction": "(B) table", "metric": 1.0, "utility": 1.0}
+{"id": "2228", "prediction": "(B) bookcase", "metric": 0.0, "utility": 0.0}
+{"id": "2235", "prediction": "(A) books", "metric": 1.0, "utility": 1.0}
+{"id": "2317", "prediction": "(B) chair", "metric": 1.0, "utility": 1.0}
+{"id": "2325", "prediction": "(B) chair", "metric": 1.0, "utility": 1.0}
+{"id": "2254", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2272", "prediction": "(A) stationery", "metric": 1.0, "utility": 1.0}
+{"id": "2279", "prediction": "(B) stationery", "metric": 1.0, "utility": 1.0}
+{"id": "2353", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "2355", "prediction": "(A) stationery", "metric": 1.0, "utility": 1.0}
+{"id": "2377", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2384", "prediction": "(B) stationery", "metric": 1.0, "utility": 1.0}
+{"id": "2390", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2412", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2436", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2294", "prediction": "(A) tissues", "metric": 1.0, "utility": 1.0}
+{"id": "2356", "prediction": "(B) tissues", "metric": 1.0, "utility": 1.0}
+{"id": "2459", "prediction": "(B) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "2523", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "2525", "prediction": "(A) motorcycle", "metric": 1.0, "utility": 1.0}
+{"id": "2542", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2544", "prediction": "(B) bicycle", "metric": 1.0, "utility": 1.0}
+{"id": "2558", "prediction": "(A) bicycle", "metric": 1.0, "utility": 1.0}
+{"id": "2602", "prediction": "(A) bicycle", "metric": 1.0, "utility": 1.0}
+{"id": "2603", "prediction": "(A) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "2618", "prediction": "(B) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "2453", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "2584", "prediction": "(A) motorcycle", "metric": 1.0, "utility": 1.0}

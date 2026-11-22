@@ -1,0 +1,21 @@
+{
+  "baseline_mean": 0.304931506849315,
+  "baseline_mean_metric": 0.304931506849315,
+  "delta_ci": [
+    0.0,
+    0.0
+  ],
+  "improved": 0,
+  "mean_delta": 0.0,
+  "mean_metric_delta": 0.0,
+  "mean_utility_delta": 0.0,
+  "metric_name": "MRA",
+  "n": 365,
+  "policy_deployable": false,
+  "regressed": 0,
+  "score_direction": "higher_is_better",
+  "split": "final_test",
+  "steered_mean": 0.304931506849315,
+  "steered_mean_metric": 0.304931506849315,
+  "unchanged": 365
+}

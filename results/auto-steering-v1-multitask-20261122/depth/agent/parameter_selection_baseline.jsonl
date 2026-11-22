@@ -1,0 +1,50 @@
+{"id": "1689", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1721", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1766", "prediction": "(A) books", "metric": 1.0, "utility": 1.0}
+{"id": "1771", "prediction": "(B) books", "metric": 1.0, "utility": 1.0}
+{"id": "1844", "prediction": "(A) truck", "metric": 1.0, "utility": 1.0}
+{"id": "1848", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1864", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "1879", "prediction": "(A) truck", "metric": 1.0, "utility": 1.0}
+{"id": "1889", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "1895", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "1898", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1912", "prediction": "(B) bus", "metric": 1.0, "utility": 1.0}
+{"id": "1915", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1930", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "1933", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1936", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1945", "prediction": "(A) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "1958", "prediction": "(A) trailer", "metric": 1.0, "utility": 1.0}
+{"id": "1960", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1963", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1968", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1976", "prediction": "B", "metric": 0.0, "utility": 0.0}
+{"id": "1982", "prediction": "(B)", "metric": 1.0, "utility": 1.0}
+{"id": "1989", "prediction": "(A) car", "metric": 1.0, "utility": 1.0}
+{"id": "1992", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1993", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2006", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "2013", "prediction": "(A) truck", "metric": 1.0, "utility": 1.0}
+{"id": "2015", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2020", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2023", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "2031", "prediction": "A", "metric": 0.0, "utility": 0.0}
+{"id": "2033", "prediction": "B", "metric": 0.0, "utility": 0.0}
+{"id": "2035", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1855", "prediction": "(A) car", "metric": 1.0, "utility": 1.0}
+{"id": "1866", "prediction": "(A) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "1876", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1878", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1900", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1905", "prediction": "(A)", "metric": 1.0, "utility": 1.0}
+{"id": "1918", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1920", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "1983", "prediction": "A", "metric": 1.0, "utility": 1.0}
+{"id": "1985", "prediction": "(B) car", "metric": 1.0, "utility": 1.0}
+{"id": "1988", "prediction": "(A) car", "metric": 1.0, "utility": 1.0}
+{"id": "1996", "prediction": "(A) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "2011", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2026", "prediction": "(A) pedestrian", "metric": 1.0, "utility": 1.0}
+{"id": "2028", "prediction": "B", "metric": 1.0, "utility": 1.0}
+{"id": "2037", "prediction": "A", "metric": 1.0, "utility": 1.0}

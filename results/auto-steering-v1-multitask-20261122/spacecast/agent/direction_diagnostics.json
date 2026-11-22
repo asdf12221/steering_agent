@@ -1,0 +1,78 @@
+{
+  "caa": {
+    "16": {
+      "direction_norm": 7.560555934906006,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.982615077495575,
+      "min_pairwise_cosine": 0.9558002948760986,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.012918447144329548
+    },
+    "24": {
+      "direction_norm": 13.573559761047363,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.9573587298393249,
+      "min_pairwise_cosine": 0.8958107233047485,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.03038238175213337
+    },
+    "30": {
+      "direction_norm": 23.12645149230957,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.981615298986435,
+      "min_pairwise_cosine": 0.9588146209716797,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.010176148265600204
+    },
+    "8": {
+      "direction_norm": 6.62453556060791,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.9958206117153168,
+      "min_pairwise_cosine": 0.9916266202926636,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.0021240455098450184
+    }
+  },
+  "ridge-probe": {
+    "16": {
+      "direction_norm": 0.9999999403953552,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.6994469851255417,
+      "min_pairwise_cosine": 0.4842376410961151,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.09470189362764359
+    },
+    "24": {
+      "direction_norm": 1.0000001192092896,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.600803154706955,
+      "min_pairwise_cosine": 0.42077866196632385,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.11506160348653793
+    },
+    "30": {
+      "direction_norm": 1.0000001192092896,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.7112390697002411,
+      "min_pairwise_cosine": 0.5741352438926697,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.10174579918384552
+    },
+    "8": {
+      "direction_norm": 0.9999999403953552,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.8921629250049591,
+      "min_pairwise_cosine": 0.8669874668121338,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.01961466670036316
+    }
+  }
+}
