@@ -1,0 +1,39 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "<|image_1|>Given the normalized coordinates [0.552, 0.885], which body part of the person in the image grid does the coordinate point fall on?\nA. Head\nB. Arm\nC. Leg\nD. Foot",
+    "<|image_1|>Observe the two cartoon characters on the left and right in the image. Which person's palm is visible?\nA. Only the person on the left\nB. Only the person on the right\nC. Both the person on the left and the person on the right\nD. Cannot be determined",
+    "<|image_1|>Observe the two cartoon characters on the left and right in the image. Which of them can see the fist?\nA. Only the person on the left\nB. Only the person on the right\nC. Both people can see it\nD. Neither person can see it"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "Mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging; preserve baseline direction scale."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "First principal direction of pair differences, oriented toward their mean."
+    }
+  ],
+  "task": "perception",
+  "metric": "exact_accuracy"
+}

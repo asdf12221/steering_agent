@@ -1,0 +1,39 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "What does the center button say?\n(a) OK/SELECT (b) OK",
+    "What does the center button say?\n(a) OK/SELECT (b) OK",
+    "In the picture, how is the snake primarily positioned?\n(a) Coiled (b) Head extended"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "Mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging; preserve baseline direction scale."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "First principal direction of pair differences, oriented toward their mean."
+    }
+  ],
+  "task": "mmvp",
+  "metric": "exact_accuracy"
+}

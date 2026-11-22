@@ -1,0 +1,39 @@
+{
+  "task_type_counts": {
+    "object_counting": 200
+  },
+  "fit_target_count": 50,
+  "fit_target_min": 2.0,
+  "fit_target_max": 36.0,
+  "fit_target_mean": 4.3,
+  "fit_target_unique_values": 10,
+  "question_examples": [
+    "How many sofa(s) are in this room?",
+    "How many table(s) are in this room?",
+    "How many chair(s) are in this room?"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "Mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging; preserve baseline direction scale."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "First principal direction of pair differences, oriented toward their mean."
+    }
+  ],
+  "task": "vsi",
+  "metric": "MRA"
+}

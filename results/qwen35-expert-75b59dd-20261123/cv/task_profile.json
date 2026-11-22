@@ -1,0 +1,39 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 50,
+  "fit_target_min": 1.0,
+  "fit_target_max": 9.0,
+  "fit_target_mean": 2.22,
+  "fit_target_unique_values": 7,
+  "question_examples": [
+    "How many beds are in the image?",
+    "How many walls are in the image?",
+    "How many pendant lamps are in the image?"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "Mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging; preserve baseline direction scale."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "First principal direction of pair differences, oriented toward their mean."
+    }
+  ],
+  "task": "cv",
+  "metric": "MRA"
+}

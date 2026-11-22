@@ -1,0 +1,39 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "Consider the real-world 3D location of the objects. Which object is closer to the camera?",
+    "Consider the real-world 3D location of the objects. Which object is further away from the camera?",
+    "Consider the real-world 3D locations of the objects. Which is closer to the woman with red hair, the lady in blue or the window?"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "Mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging; preserve baseline direction scale."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "First principal direction of pair differences, oriented toward their mean."
+    }
+  ],
+  "task": "3dsr",
+  "metric": "exact_accuracy"
+}

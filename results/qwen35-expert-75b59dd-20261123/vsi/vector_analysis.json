@@ -1,0 +1,22 @@
+{
+  "methods": [
+    "mean_contrastive",
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "8": {
+      "mean_contrastive": 7.617970943450928,
+      "normalized_contrastive": 7.617971420288086
+    },
+    "16": {
+      "mean_contrastive": 12.29295539855957,
+      "normalized_contrastive": 12.29295539855957
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "8": 0.9846377968788147,
+    "16": 0.9900045394897461
+  },
+  "suggest_composition": true,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

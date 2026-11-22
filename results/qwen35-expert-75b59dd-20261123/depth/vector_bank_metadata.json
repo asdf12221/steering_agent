@@ -1,0 +1,22 @@
+{
+  "layers": [
+    8,
+    16
+  ],
+  "methods": [
+    "mean_contrastive",
+    "normalized_contrastive",
+    "weighted_sum"
+  ],
+  "composition": {
+    "method": "weighted_sum",
+    "source_methods": [
+      "mean_contrastive",
+      "normalized_contrastive"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ]
+  }
+}

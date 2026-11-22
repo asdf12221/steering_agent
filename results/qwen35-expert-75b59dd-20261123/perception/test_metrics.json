@@ -1,0 +1,16 @@
+{
+  "n": 1109,
+  "metric": "exact_accuracy",
+  "baseline": {
+    "n": 1109,
+    "exact_match": 0.3083859332732191,
+    "mra": 0.3083859332732191
+  },
+  "agent": {
+    "n": 1109,
+    "exact_match": 0.3083859332732191,
+    "mra": 0.3083859332732191
+  },
+  "delta_pp": 0.0,
+  "selected": true
+}

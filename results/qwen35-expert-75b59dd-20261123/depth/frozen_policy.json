@@ -1,0 +1,295 @@
+{
+  "enabled": false,
+  "selection_size": 50,
+  "selection_baseline": {
+    "n": 50,
+    "exact_match": 0.9,
+    "mra": 0.9
+  },
+  "candidates": [
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.05,
+      "field": "mean_contrastive__layer_8__strength_0.05",
+      "n": 50,
+      "exact_match": 0.88,
+      "mra": 0.88
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.1,
+      "field": "mean_contrastive__layer_8__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.2,
+      "field": "mean_contrastive__layer_8__strength_0.2",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.4,
+      "field": "mean_contrastive__layer_8__strength_0.4",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.05,
+      "field": "mean_contrastive__layer_16__strength_0.05",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "mean_contrastive__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.2,
+      "field": "mean_contrastive__layer_16__strength_0.2",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.4,
+      "field": "mean_contrastive__layer_16__strength_0.4",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.05,
+      "field": "normalized_contrastive__layer_8__strength_0.05",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_8__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.2,
+      "field": "normalized_contrastive__layer_8__strength_0.2",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.4,
+      "field": "normalized_contrastive__layer_8__strength_0.4",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.05,
+      "field": "normalized_contrastive__layer_16__strength_0.05",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.2,
+      "field": "normalized_contrastive__layer_16__strength_0.2",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.4,
+      "field": "normalized_contrastive__layer_16__strength_0.4",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 8,
+      "strength": 0.05,
+      "field": "weighted_sum__layer_8__strength_0.05",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 8,
+      "strength": 0.1,
+      "field": "weighted_sum__layer_8__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 8,
+      "strength": 0.2,
+      "field": "weighted_sum__layer_8__strength_0.2",
+      "n": 50,
+      "exact_match": 0.88,
+      "mra": 0.88
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 8,
+      "strength": 0.4,
+      "field": "weighted_sum__layer_8__strength_0.4",
+      "n": 50,
+      "exact_match": 0.88,
+      "mra": 0.88
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 16,
+      "strength": 0.05,
+      "field": "weighted_sum__layer_16__strength_0.05",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "weighted_sum__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.9,
+      "mra": 0.9
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 16,
+      "strength": 0.2,
+      "field": "weighted_sum__layer_16__strength_0.2",
+      "n": 50,
+      "exact_match": 0.88,
+      "mra": 0.88
+    },
+    {
+      "method": "weighted_sum",
+      "layer": 16,
+      "strength": 0.4,
+      "field": "weighted_sum__layer_16__strength_0.4",
+      "n": 50,
+      "exact_match": 0.88,
+      "mra": 0.88
+    }
+  ],
+  "best_candidate": {
+    "method": "weighted_sum",
+    "layer": 8,
+    "strength": 0.05,
+    "field": "weighted_sum__layer_8__strength_0.05",
+    "n": 50,
+    "exact_match": 0.9,
+    "mra": 0.9
+  },
+  "selected_method": null,
+  "selected_layer": null,
+  "selected_strength": 0.0,
+  "gate": "enable only when candidate MRA is strictly greater than selection baseline MRA",
+  "selection_ids": [
+    "1689",
+    "1721",
+    "1766",
+    "1771",
+    "1844",
+    "1848",
+    "1864",
+    "1879",
+    "1889",
+    "1895",
+    "1898",
+    "1912",
+    "1915",
+    "1930",
+    "1933",
+    "1936",
+    "1945",
+    "1958",
+    "1960",
+    "1963",
+    "1968",
+    "1976",
+    "1982",
+    "1989",
+    "1992",
+    "1993",
+    "2006",
+    "2013",
+    "2015",
+    "2020",
+    "2023",
+    "2031",
+    "2033",
+    "2035",
+    "1855",
+    "1866",
+    "1876",
+    "1878",
+    "1900",
+    "1905",
+    "1918",
+    "1920",
+    "1983",
+    "1985",
+    "1988",
+    "1996",
+    "2011",
+    "2026",
+    "2028",
+    "2037"
+  ],
+  "final_validation_used_for_selection": false,
+  "frozen": true,
+  "selection_fingerprint": "5a2df7500d0ce91517a7494847aaa4ab83859000da8ff868f4705faa32ab5401"
+}

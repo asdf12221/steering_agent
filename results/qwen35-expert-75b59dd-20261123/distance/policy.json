@@ -1,0 +1,222 @@
+{
+  "enabled": false,
+  "selection_size": 50,
+  "selection_baseline": {
+    "n": 50,
+    "exact_match": 0.86,
+    "mra": 0.86
+  },
+  "candidates": [
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.05,
+      "field": "mean_contrastive__layer_8__strength_0.05",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.1,
+      "field": "mean_contrastive__layer_8__strength_0.1",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.2,
+      "field": "mean_contrastive__layer_8__strength_0.2",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 8,
+      "strength": 0.4,
+      "field": "mean_contrastive__layer_8__strength_0.4",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.05,
+      "field": "mean_contrastive__layer_16__strength_0.05",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "mean_contrastive__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.2,
+      "field": "mean_contrastive__layer_16__strength_0.2",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "strength": 0.4,
+      "field": "mean_contrastive__layer_16__strength_0.4",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.05,
+      "field": "normalized_contrastive__layer_8__strength_0.05",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_8__strength_0.1",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.2,
+      "field": "normalized_contrastive__layer_8__strength_0.2",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "strength": 0.4,
+      "field": "normalized_contrastive__layer_8__strength_0.4",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.05,
+      "field": "normalized_contrastive__layer_16__strength_0.05",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.2,
+      "field": "normalized_contrastive__layer_16__strength_0.2",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "strength": 0.4,
+      "field": "normalized_contrastive__layer_16__strength_0.4",
+      "n": 50,
+      "exact_match": 0.86,
+      "mra": 0.86
+    }
+  ],
+  "best_candidate": {
+    "method": "normalized_contrastive",
+    "layer": 8,
+    "strength": 0.05,
+    "field": "normalized_contrastive__layer_8__strength_0.05",
+    "n": 50,
+    "exact_match": 0.86,
+    "mra": 0.86
+  },
+  "selected_method": null,
+  "selected_layer": null,
+  "selected_strength": 0.0,
+  "gate": "enable only when candidate MRA is strictly greater than selection baseline MRA",
+  "selection_ids": [
+    "2142",
+    "2172",
+    "2199",
+    "2058",
+    "2068",
+    "2080",
+    "2083",
+    "2103",
+    "2107",
+    "2110",
+    "2111",
+    "2136",
+    "2140",
+    "2141",
+    "2156",
+    "2163",
+    "2170",
+    "2173",
+    "2175",
+    "2184",
+    "2203",
+    "2212",
+    "2213",
+    "2228",
+    "2235",
+    "2317",
+    "2325",
+    "2254",
+    "2272",
+    "2279",
+    "2353",
+    "2355",
+    "2377",
+    "2384",
+    "2390",
+    "2412",
+    "2436",
+    "2294",
+    "2356",
+    "2459",
+    "2523",
+    "2525",
+    "2542",
+    "2544",
+    "2558",
+    "2602",
+    "2603",
+    "2618",
+    "2453",
+    "2584"
+  ],
+  "final_validation_used_for_selection": false,
+  "frozen": false
+}
