@@ -79,3 +79,23 @@ class OrGate:
         for gate in self.gates:
             result = result | torch.as_tensor(gate(hidden, context), device=hidden.device, dtype=torch.bool)
         return result
+
+
+@dataclass
+class LinearProbeGate:
+    """Gate when a fitted binary probe score crosses its calibrated threshold."""
+    weight: torch.Tensor
+    bias: torch.Tensor
+    threshold: float
+    greater_is_open: bool = True
+
+    def score(self, hidden: torch.Tensor) -> torch.Tensor:
+        values = hidden.float()
+        weight = self.weight.to(device=hidden.device, dtype=torch.float32).reshape(-1)
+        bias = self.bias.to(device=hidden.device, dtype=torch.float32)
+        scores = torch.matmul(values, weight) + bias
+        return scores
+
+    def __call__(self, hidden: torch.Tensor, context=None) -> torch.Tensor:
+        scores = self.score(hidden)
+        return scores >= self.threshold if self.greater_is_open else scores <= self.threshold

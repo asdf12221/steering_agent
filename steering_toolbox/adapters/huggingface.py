@@ -53,6 +53,26 @@ def _replace_first(output: Any, hidden: torch.Tensor):
         return [hidden, *output[1:]]
     raise TypeError("Unsupported module output container.")
 
+
+def _first_input(args: tuple, kwargs: Mapping[str, Any]) -> torch.Tensor:
+    if args and isinstance(args[0], torch.Tensor):
+        return args[0]
+    for value in kwargs.values():
+        if isinstance(value, torch.Tensor):
+            return value
+    raise TypeError("Target module must receive a Tensor as its first positional or keyword input.")
+
+
+def _replace_first_input(args: tuple, kwargs: Mapping[str, Any], hidden: torch.Tensor):
+    if args and isinstance(args[0], torch.Tensor):
+        return (hidden, *args[1:]), kwargs
+    updated = dict(kwargs)
+    for key, value in updated.items():
+        if isinstance(value, torch.Tensor):
+            updated[key] = hidden
+            return args, updated
+    raise TypeError("Could not locate a Tensor input to replace.")
+
 class HuggingFaceHookAdapter:
     """Apply a SteeringPipeline during one model.generate() call.
 
@@ -75,17 +95,20 @@ class HuggingFaceHookAdapter:
 
     @contextmanager
     def capture(self, targets, *, positions: str = "last",
-                only_first_forward: bool = True, to_cpu: bool = True):
-        """Capture selected module outputs during a forward/generation call.
+                only_first_forward: bool = True, to_cpu: bool = True,
+                source: str = "output"):
+        """Capture module inputs or outputs during forward/generation.
 
-        Returns a dict[str, list[Tensor]]. With only_first_forward=True, the
-        first root-model forward (normally generation prefill) is captured once.
-        positions may be last, mean, or all.
+        Returns dict[path, list[Tensor]]. For ITI-style head analysis, capture
+        source="input" on an attention output projection such as o_proj and
+        positions="all"; these are the concatenated pre-projection head states.
         """
         if _ACTIVE_SESSION.get() is not None:
             raise RuntimeError("Activation capture cannot be nested inside a steering session.")
         if positions not in {"last", "mean", "all"}:
             raise ValueError("capture positions must be last, mean, or all.")
+        if source not in {"input", "output"}:
+            raise ValueError("source must be input or output.")
         target_names = [targets] if isinstance(targets, str) else list(targets)
         if not target_names:
             raise ValueError("At least one capture target is required.")
@@ -103,27 +126,41 @@ class HuggingFaceHookAdapter:
             forward_index["value"] += 1
             return None
 
+        def store(target_name, hidden):
+            if positions == "last":
+                value = hidden[:, -1, :] if hidden.ndim >= 3 else hidden
+            elif positions == "mean":
+                value = hidden.mean(dim=1) if hidden.ndim >= 3 else hidden
+            else:
+                value = hidden
+            value = value.detach()
+            if to_cpu:
+                value = value.cpu()
+            captured[target_name].append(value)
+
         try:
             handles.append(self.model.register_forward_pre_hook(root_pre_hook, with_kwargs=True))
             for target in target_names:
-                def make_capture(target_name):
-                    def hook(_module, _inputs, output):
-                        if only_first_forward and forward_index["value"] > 1:
+                if source == "output":
+                    def make_capture(target_name):
+                        def hook(_module, _inputs, output):
+                            if only_first_forward and forward_index["value"] > 1:
+                                return None
+                            store(target_name, _first_tensor(output))
                             return None
-                        hidden = _first_tensor(output)
-                        if positions == "last":
-                            value = hidden[:, -1, :] if hidden.ndim >= 3 else hidden
-                        elif positions == "mean":
-                            value = hidden.mean(dim=1) if hidden.ndim >= 3 else hidden
-                        else:
-                            value = hidden
-                        value = value.detach()
-                        if to_cpu:
-                            value = value.cpu()
-                        captured[target_name].append(value)
-                        return None
-                    return hook
-                handles.append(modules[target].register_forward_hook(make_capture(target)))
+                        return hook
+                    handles.append(modules[target].register_forward_hook(make_capture(target)))
+                else:
+                    def make_capture_input(target_name):
+                        def hook(_module, args, kwargs):
+                            if only_first_forward and forward_index["value"] > 1:
+                                return None
+                            store(target_name, _first_input(args, kwargs))
+                            return None
+                        return hook
+                    handles.append(modules[target].register_forward_pre_hook(
+                        make_capture_input(target), with_kwargs=True
+                    ))
             yield captured
         finally:
             for handle in reversed(handles):
@@ -170,21 +207,44 @@ class HuggingFaceHookAdapter:
 
             for target, rules in grouped.items():
                 module = modules[target]
-                def make_hook(target_rules):
-                    def hook(_module, _inputs, output):
-                        active = _ACTIVE_SESSION.get()
-                        if active is None:
-                            return None
-                        hidden = _first_tensor(output)
-                        updated = hidden
-                        context = active.context()
-                        for rule in target_rules:
-                            updated = rule.apply(updated, context, active.gate_cache)
-                        if updated is hidden:
-                            return None
-                        return _replace_first(output, updated)
-                    return hook
-                handles.append(module.register_forward_hook(make_hook(rules)))
+                output_rules = [rule for rule in rules if rule.hook_type == "output"]
+                input_rules = [rule for rule in rules if rule.hook_type == "input"]
+
+                if output_rules:
+                    def make_output_hook(target_rules):
+                        def hook(_module, _inputs, output):
+                            active = _ACTIVE_SESSION.get()
+                            if active is None:
+                                return None
+                            hidden = _first_tensor(output)
+                            updated = hidden
+                            context = active.context()
+                            for rule in target_rules:
+                                updated = rule.apply(updated, context, active.gate_cache)
+                            if updated is hidden:
+                                return None
+                            return _replace_first(output, updated)
+                        return hook
+                    handles.append(module.register_forward_hook(make_output_hook(output_rules)))
+
+                if input_rules:
+                    def make_input_hook(target_rules):
+                        def hook(_module, args, kwargs):
+                            active = _ACTIVE_SESSION.get()
+                            if active is None:
+                                return None
+                            hidden = _first_input(args, kwargs)
+                            updated = hidden
+                            context = active.context()
+                            for rule in target_rules:
+                                updated = rule.apply(updated, context, active.gate_cache)
+                            if updated is hidden:
+                                return None
+                            return _replace_first_input(args, kwargs, updated)
+                        return hook
+                    handles.append(module.register_forward_pre_hook(
+                        make_input_hook(input_rules), with_kwargs=True
+                    ))
 
             yield state
         finally:

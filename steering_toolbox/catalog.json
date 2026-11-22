@@ -59,9 +59,9 @@
     "training": "probe fitting",
     "artifact": "per-head direction and selected head set",
     "controller": "top-k head selector",
-    "implementation_status": "adapter",
+    "implementation_status": "native_core",
     "backend": "custom attention-head adapter or pyvene",
-    "caveats": "Head tensor layouts and attention output paths are architecture-specific; current native adapter targets module outputs, not head internals.",
+    "caveats": "Per-head ridge probes are ranked on a disjoint validation split; headwise steering is applied through a pre-hook on the attention output projection input. Verify that the selected module receives concatenated pre-projection head states for the target architecture.",
     "source": "https://arxiv.org/abs/2306.03341"
   },
   {
@@ -103,9 +103,9 @@
     "training": "condition and direction estimation",
     "artifact": "condition vector + behavior vector",
     "controller": "threshold gate; supports logical composition",
-    "implementation_status": "adapter",
+    "implementation_status": "native_core",
     "backend": "ThresholdGate + composable gates; full estimator recipe pending",
-    "caveats": "The condition detector and the behavior intervention must be evaluated separately; false gate activations can create regressions.",
+    "caveats": "The repository implements a CAST-style linear condition probe plus a separately fitted CAA behavior direction. This is a composable core, not a claim of exact reproduction of every CAST paper variant.",
     "source": "https://arxiv.org/abs/2409.05907"
   },
   {
@@ -126,9 +126,9 @@
     "training": "no training if a compatible pretrained SAE exists; otherwise train SAE",
     "artifact": "SAE checkpoint + feature IDs and target activations",
     "controller": "static or feature-activation gate",
-    "implementation_status": "native",
+    "implementation_status": "deferred",
     "backend": "SAEFeatureTransform + optional SAELens",
-    "caveats": "SAE dictionaries are model/layer/checkpoint-specific. A feature index is not portable across unrelated models; verify reconstruction and feature semantics.",
+    "caveats": "Deferred in the current milestone by design. No SAE checkpoint, SAELens install or SAE-specific path is required for the active toolbox.",
     "source": "https://github.com/decoderesearch/SAELens"
   },
   {
@@ -436,5 +436,73 @@
     "backend": "custom cache-aware generation backend",
     "caveats": "Cache layouts, RoPE positions, grouped-query attention and cache policies are architecture-specific; not supported by the native residual hook adapter.",
     "source": "https://arxiv.org/abs/2605.06225"
+  },
+  {
+    "id": "token-adaptive-steering",
+    "name": "Token-Adaptive Additive Steering",
+    "aliases": [
+      "TLVS-style token sensitivity control",
+      "visual-token adaptive steering"
+    ],
+    "family": "fine-grained dynamic activation steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "selected token positions in a residual or pre-projection activation",
+    "signal": "user-supplied per-token sensitivity map and optional modality mask",
+    "training": "sensitivity estimation is model-specific; transform itself is training-free",
+    "artifact": "base steering direction plus sensitivity metadata",
+    "controller": "token selector and per-token strength scaling",
+    "implementation_status": "native_core",
+    "backend": "Hugging Face hooks",
+    "caveats": "This is a reusable TLVS-style runtime primitive, not a reproduction of the paper's visual-sensitivity estimator. The caller must compute and validate token sensitivity and visual masks.",
+    "source": "https://proceedings.mlr.press/v306/zhang26cg.html"
+  },
+  {
+    "id": "norm-preserving-rotation",
+    "name": "Norm-Preserving Rotation Transform",
+    "aliases": [
+      "Selective Steering building block"
+    ],
+    "family": "geometry-aware steering",
+    "modalities": [
+      "LLM",
+      "VLM"
+    ],
+    "surface": "state",
+    "intervention_site": "residual activation vectors",
+    "signal": "target steering direction and per-token activation geometry",
+    "training": "none",
+    "artifact": "target direction",
+    "controller": "rotation fraction in [0,1]",
+    "implementation_status": "native_core",
+    "backend": "Hugging Face hooks",
+    "caveats": "Generic norm-preserving geometric transform inspired by this family; not an exact implementation of the Selective Steering paper's layer-selection procedure.",
+    "source": "https://arxiv.org/abs/2601.19375"
+  },
+  {
+    "id": "low-rank-paired-state-map",
+    "name": "Low-Rank Paired-State Intervention",
+    "aliases": [
+      "ReFT-style paired representation map"
+    ],
+    "family": "learned low-rank representation intervention",
+    "modalities": [
+      "LLM",
+      "VLM",
+      "general PyTorch"
+    ],
+    "surface": "state",
+    "intervention_site": "selected hidden representation",
+    "signal": "paired source and target hidden states",
+    "training": "ridge-fitted linear map with truncated SVD",
+    "artifact": "low-rank affine residual map",
+    "controller": "layer / token selection and intervention strength",
+    "implementation_status": "native_core",
+    "backend": "Hugging Face hooks",
+    "caveats": "A generic paired-state low-rank map, not a reproduction of canonical ReFT/LoReFT task-loss optimization.",
+    "source": "https://arxiv.org/abs/2404.03592"
   }
 ]

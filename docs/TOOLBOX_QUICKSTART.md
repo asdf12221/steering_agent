@@ -7,7 +7,7 @@ From the repository root:
 ```bash
 pip install -e ".[hf]"
 # Optional integrations can be installed separately, for example:
-# pip install -e ".[sae]" or pip install -e ".[trace]"
+# pip install -e ".[trace]" or pip install -e ".[reft]"
 python -m steering_toolbox list
 python -m steering_toolbox list --modality VLM
 python -m steering_toolbox backends
@@ -109,3 +109,131 @@ For Qwen3-VL, model.language_model.layers.<n> may be the appropriate decoder pat
 - Module output must be a tensor or tuple/list with a tensor first.
 - Request-scoped gates require a prefill forward in the same session.
 - For high-throughput serving, prefer a backend designed for serving such as vLLM-Lens and benchmark hook overhead.
+
+
+## CAST-style conditional steering (no SAE required)
+
+Fit the condition detector and behavior direction from separate activation sets. Keep a disjoint validation set for the condition probe.
+
+```python
+from steering_toolbox import CASTEstimator, SteeringPipeline
+from steering_toolbox.adapters import HuggingFaceHookAdapter
+
+cast = CASTEstimator(ridge=1.0).fit(
+    condition_states, condition_labels,       # [n, hidden], labels 0/1
+    behavior_positive, behavior_negative,     # matched behavior examples
+    validation_states=condition_valid_states,
+    validation_labels=condition_valid_labels,
+)
+rule = cast.to_rule(
+    name="cast-condition",
+    target="model.layers.18",
+    strength=0.08,
+    positions="last",
+    gate_scope="request",
+)
+adapter = HuggingFaceHookAdapter(model)
+with adapter.session(SteeringPipeline([rule]), request_id="cast-example"):
+    output = model.generate(**inputs, max_new_tokens=64, do_sample=False)
+```
+
+This implements the reusable CAST-style core: a linear condition probe gates a separately estimated CAA behavior direction. It does not claim exact reproduction of every published CAST variant.
+
+## ITI-style head steering
+
+Capture the input to the attention output projection. For common decoder architectures this is the concatenated per-head context before the output projection; verify the target module and shape for the loaded model.
+
+```python
+with adapter.capture(
+    "model.layers.18.self_attn.o_proj",
+    source="input",
+    positions="all",
+) as captured:
+    model(**prompt_inputs)
+
+# Convert captured [batch, sequence, heads * head_dim] states into
+# [examples, heads, head_dim], using your chosen prompt token pooling.
+train_heads = ...
+valid_heads = ...
+
+from steering_toolbox import ITIHeadEstimator, SteeringPipeline
+iti = ITIHeadEstimator(ridge=1.0).fit(
+    train_heads, train_labels, valid_heads, valid_labels, top_k=8
+)
+rule = iti.to_rule(
+    name="iti-heads",
+    target="model.layers.18.self_attn.o_proj",
+    strength=0.05,
+)
+with adapter.session(SteeringPipeline([rule])):
+    output = model.generate(**inputs, max_new_tokens=64, do_sample=False)
+```
+
+The ITI estimator requires a disjoint validation split to rank heads. The generated rule uses an input pre-hook on the output projection; this is not interchangeable with steering the already-projected attention output.
+
+## Token-adaptive VLM steering
+
+The runtime can apply different steering strengths at each token. Supply the visual-token mask and sensitivity scores from model-specific preprocessing or a validated sensitivity estimator.
+
+```python
+from steering_toolbox import TokenAdaptiveAdditiveTransform, SteeringPipeline, SteeringRule
+
+rule = SteeringRule(
+    name="visual-token-adaptive",
+    target="model.language_model.layers.24",
+    vector=visual_direction,
+    strength=0.1,
+    transform=TokenAdaptiveAdditiveTransform(
+        sensitivity_key="token_sensitivity",
+        min_scale=0.0,
+        max_scale=1.0,
+    ),
+    selector=lambda hidden, ctx: ctx.metadata["visual_mask"],
+    positions="all",
+    gate_scope="token",
+)
+metadata = {
+    "visual_mask": visual_token_mask,        # [batch, sequence]
+    "token_sensitivity": sensitivity_scores, # [batch, sequence], scaled to [0, 1]
+}
+with adapter.session(SteeringPipeline([rule]), metadata=metadata):
+    output = model.generate(**inputs, max_new_tokens=64, do_sample=False)
+```
+
+This is a TLVS-style runtime primitive, not an implementation of TLVS's sensitivity estimator. Do not treat all multimodal token IDs as visual tokens without checking the model processor and attention mask.
+
+## Low-rank paired-state intervention
+
+For a lightweight learned representation map, fit a low-rank residual transform from paired source/target activations. This is a ReFT-style building block, not canonical LoReFT training.
+
+```python
+from steering_toolbox import PairedStateMapEstimator, SteeringPipeline, SteeringRule
+
+transform = PairedStateMapEstimator(ridge=1.0).fit(
+    source_states, target_states, rank=4
+)
+rule = SteeringRule(
+    name="paired-low-rank",
+    target="model.layers.20",
+    vector=None,
+    transform=transform,
+    strength=0.2,
+    positions="last",
+)
+```
+
+## Geometry-aware steering
+
+```python
+from steering_toolbox import NormPreservingRotationTransform, SteeringPipeline, SteeringRule
+
+rule = SteeringRule(
+    name="norm-preserving",
+    target="model.layers.20",
+    vector=direction,
+    transform=NormPreservingRotationTransform(),
+    strength=0.25,  # fraction of the angle toward the target direction, in [0, 1]
+)
+```
+
+The rotation preserves each activation's L2 norm. It is a reusable geometric primitive, not the full layer-selection algorithm from Selective Steering.

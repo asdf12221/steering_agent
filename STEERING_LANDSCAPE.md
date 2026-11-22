@@ -24,7 +24,7 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 | Probe / head steering | ITI, ridge probe | Linear probe and selected heads/directions | Head / layer | Labeled activation probes |
 | Conditional steering | CAST, threshold gates, CAS v2/v3 | Condition detector + behavior vector | Request / token | Small calibration set |
 | Distribution-aware steering | IDS and norm-/subspace-aware variants | Scale or projection rule | Input / layer | Activation statistics |
-| Sparse feature steering | SAE feature addition, suppression or clamping | SAE checkpoint + feature IDs | Feature / token | Compatible pretrained SAE or SAE training |
+| Sparse feature steering (deferred) | SAE feature addition, suppression or clamping | SAE checkpoint + feature IDs | Feature / token | Compatible pretrained SAE or SAE training |
 | Learned representation intervention | ReFT, LoReFT, DAS, RePS | Learned intervention parameters | Subspace / token / layer | Optimization or task calibration |
 | Attention / KV / decoding-site | ITI, QK-product edits, KV interventions | Head scores, QK update, cache operation | Head / token / step | Method-dependent |
 | VLM visual grounding | VISTA, SteerVLM | Vision-sensitive activations and/or logits | Modality path / layer / token | Some are training-free; others calibrate data |
@@ -35,13 +35,13 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 
 - **ActAdd** is a single-pair, positional activation difference. It is not identical to CAA's average over multiple contrastive pairs.
 - **CAA** averages positive-minus-negative activations. The activation capture position matters: answer-completion states can accidentally encode answer-token identity. For reasoning tasks, pre-answer or carefully matched states are safer hypotheses to test.
-- **ITI** steers selected attention heads using truthfulness-related probes. A residual-stream hook alone does not reproduce ITI; head-level tensor access is required.
-- **CAST** separates a condition signal from a behavior direction and gates the behavior vector. A detector with high AUC is not evidence that the intervention helps.
-- **SAE feature steering** operates in a learned sparse feature basis. A pretrained SAE must match the base model, layer, activation convention and dimensionality. Feature IDs do not transfer automatically between models.
-- **ReFT / LoReFT / DAS** are learned representation interventions. They are useful options, but their training cost and artifact lifecycle differ from train-free activation addition.
+- **ITI** steers selected attention heads using truthfulness-related probes. The toolbox now includes a per-head ridge-probe estimator with disjoint validation ranking and an input pre-hook for the attention output projection. Verify that the chosen module receives concatenated pre-projection head states; a residual-stream hook alone does not reproduce ITI.
+- **CAST** separates a condition signal from a behavior direction and gates the behavior vector. The toolbox includes a CAST-style linear condition probe plus an independent CAA behavior direction. A detector with high AUC is not evidence that the intervention helps.
+- **SAE feature steering** is catalogued but deferred from the current milestone. No SAE checkpoint or SAELens dependency is required for the active methods.
+- **ReFT / LoReFT / DAS** are learned representation interventions. The toolbox includes a generic low-rank paired-state map primitive, but does not claim canonical ReFT/LoReFT task-loss optimization.
 - **VISTA** combines activation-space visual information reinforcement with early-layer token-logit information. It is not a generic single-vector recipe. The paper reports training-free inference-time intervention and evaluates hallucination benchmarks: [PMLR 2025](https://proceedings.mlr.press/v267/li25ca.html).
 - **SteerVLM** studies lightweight activation steering for VLM control and hallucination mitigation, and introduces the VNIA dataset: [Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1285/).
-- **TLVS** argues visual conditioning is sparse and local across decoding steps, and uses token-level visual-sensitivity-adaptive steering: [ICML 2026 / PMLR](https://proceedings.mlr.press/v306/zhang26cg.html).
+- **TLVS** argues visual conditioning is sparse and local across decoding steps, and uses token-level visual-sensitivity-adaptive steering: [ICML 2026 / PMLR](https://proceedings.mlr.press/v306/zhang26cg.html). The toolbox provides a token-adaptive transform and selector interface, but the sensitivity estimator remains model-specific.
 - **QK Product Steering** is a structural QK-weight edit, not a reversible per-request residual hook. Keep it in a separate model copy and evaluate weight-edit side effects: [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.742/).
 - **Selective Steering** is a geometry-aware, norm-preserving layer-selection method; treat the 2026 paper/code as a separate transform family rather than ordinary vector addition: [arXiv:2601.19375](https://arxiv.org/abs/2601.19375).
 - **KV-cache interventions** such as Memory Inception manipulate cache state rather than the residual stream. They require cache-layout and position-aware runtime support, which the native hook adapter does not provide: [arXiv:2605.06225](https://arxiv.org/abs/2605.06225).
@@ -82,14 +82,14 @@ The library intentionally does not vendor these projects. Their release cadence,
 
 The first toolbox slice is deliberately small and testable:
 
-- **Estimators:** CAA mean-difference, ActAdd positional difference, dual-ridge discriminative direction.
-- **Gates:** always-on, linear threshold, CAS-v3 benefit predictor, callable, AND/OR composition.
-- **Transforms:** additive residual update, projection removal, user-supplied SAE encode/edit/decode, logit bias helper.
+- **Estimators:** CAA mean-difference, ActAdd positional difference, dual-ridge discriminative direction, binary ridge probes, CAST-style condition/behavior decomposition, ITI-style per-head probe ranking, paired-state low-rank map fitting.
+- **Gates:** always-on, linear threshold, binary linear-probe gate, CAS-v3 benefit predictor, callable, AND/OR composition.
+- **Transforms:** additive residual update, projection removal, per-head additive steering, token-adaptive strength, norm-preserving rotation, low-rank paired-state map, logit bias helper. SAE is deferred.
 - **Pipeline:** compose rules by module path; choose token/request gate scope, phase and positions.
-- **Runtime:** a request-scoped Hugging Face/PyTorch forward-hook adapter for Tensor outputs and tuple/list outputs whose first item is the hidden state.
+- **Runtime:** request-scoped Hugging Face/PyTorch output hooks and input pre-hooks, including capture of pre-output-projection attention head activations.
 - **Discovery:** JSON method catalog and optional backend availability check.
 
-The native adapter is intentionally not a universal hook engine. It does not promise beam reordering, speculative decoding, tensor-parallel serving, arbitrary attention-head layouts, every VLM architecture, or concurrent sessions sharing one model object. For those cases, use a supported serving backend or write a model-specific adapter.
+The native adapter is intentionally not a universal hook engine. ITI-style input hooks only work when the selected module input is actually the concatenated pre-output-projection head tensor. It does not promise beam reordering, speculative decoding, tensor-parallel serving, arbitrary attention-head layouts, every VLM architecture, or concurrent sessions sharing one model object. For those cases, use a supported serving backend or write a model-specific adapter.
 
 ## 5. VLM design: target the modality path deliberately
 

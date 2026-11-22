@@ -220,6 +220,6 @@ Install and inspect the catalog:
     python -m steering_toolbox list --modality VLM
     python -m steering_toolbox backends
 
-The initial native implementation includes CAA / ActAdd / ridge estimators, composable gates (including a CAS-v3 benefit gate), additive and projection transforms, an SAE feature transform interface, a logit-bias helper, portable provenance-aware steering artifacts, prompt activation capture, user-supplied token/modality selectors, and request-scoped Hugging Face hooks. PyVene, NNsight, TransformerLens, SAELens and vLLM-Lens are documented as optional external backends rather than silently vendored.
+The active no-SAE milestone includes CAA / ActAdd / ridge probes, CAST-style conditional steering, ITI-style per-head probes and pre-projection hooks, low-rank paired-state transforms, token-adaptive steering, norm-preserving rotation, CAS-v3 benefit gates, portable artifacts, and request-scoped Hugging Face hooks. SAE is deferred and is not required. PyVene, NNsight, TransformerLens, SAELens and vLLM-Lens are documented as optional external backends rather than silently vendored.
 
 The native VLM adapter requires explicit module paths and does not yet infer image/video token masks or implement head/KV-cache surgery. Check candidate_modules() and validate every intervention on the target model.

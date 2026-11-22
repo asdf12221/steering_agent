@@ -14,7 +14,6 @@ dependencies = ["torch>=2.3"]
 hf = ["transformers>=5.0.0", "accelerate>=1.0"]
 reft = ["pyvene"]
 trace = ["nnsight"]
-sae = ["sae-lens"]
 transformer-lens = ["transformer-lens"]
 vllm = ["vllm-lens"]
 

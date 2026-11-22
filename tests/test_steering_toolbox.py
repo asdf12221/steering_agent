@@ -5,12 +5,16 @@ from steering_toolbox.artifacts import SteeringArtifact
 
 from steering_toolbox import (
     ActAddEstimator, AdditiveTransform, BenefitPredictorGate, CAAEstimator,
-    RidgeDirectionEstimator, SteeringPipeline, SteeringRule,
+    CASTEstimator, HeadwiseAdditiveTransform, ITIHeadEstimator,
+    NormPreservingRotationTransform, PairedStateMapEstimator,
+    RidgeDirectionEstimator, RidgeProbeEstimator, SteeringPipeline, SteeringRule,
+    TokenAdaptiveAdditiveTransform,
 )
 from steering_toolbox.adapters import HuggingFaceHookAdapter
 from steering_toolbox.catalog import list_methods
 from steering_toolbox.gates import AlwaysOnGate, AndGate, ThresholdGate
 from steering_toolbox.transforms import ProjectionRemovalTransform, apply_logit_bias
+from steering_toolbox.types import SteeringContext
 
 
 def test_caa_and_actadd_estimators():
@@ -171,6 +175,136 @@ def test_artifact_roundtrip_and_rule_provenance(tmp_path):
     rule = loaded.to_rule(strength=0.2)
     assert rule.metadata["model_revision"] == "abc123"
     assert rule.strength == 0.2
+
+
+
+
+def test_cast_estimator_separates_condition_probe_from_behavior_direction():
+    states = torch.tensor([[-2.0, 0.0], [-1.0, 0.0], [-0.5, 0.0],
+                           [0.5, 0.0], [1.0, 0.0], [2.0, 0.0]])
+    labels = torch.tensor([0, 0, 0, 1, 1, 1])
+    behavior_positive = torch.tensor([[0.0, 2.0], [0.0, 3.0], [0.0, 4.0]])
+    behavior_negative = torch.zeros_like(behavior_positive)
+    artifact = CASTEstimator(ridge=0.1).fit(
+        states, labels, behavior_positive, behavior_negative,
+        validation_states=states, validation_labels=labels,
+    )
+    rule = artifact.to_rule(name="cast", target="layers.0")
+    assert torch.allclose(artifact.behavior_direction, torch.tensor([0.0, 3.0]))
+    assert rule.gate(torch.tensor([[[2.0, 0.0], [-2.0, 0.0]]])).flatten().tolist() == [True, False]
+    assert rule.metadata["method"] == "CAST-style"
+
+
+def test_iti_head_estimator_selects_heads_on_validation_and_builds_input_rule():
+    torch.manual_seed(7)
+    train_labels = torch.tensor([0.0] * 12 + [1.0] * 12)
+    valid_labels = torch.tensor([0.0] * 6 + [1.0] * 6)
+    train = torch.randn(24, 3, 4) * 0.05
+    valid = torch.randn(12, 3, 4) * 0.05
+    train[:, 2, 0] += (train_labels * 2 - 1) * 2
+    valid[:, 2, 0] += (valid_labels * 2 - 1) * 2
+    artifact = ITIHeadEstimator(ridge=0.1).fit(
+        train, train_labels, valid, valid_labels, top_k=1
+    )
+    assert artifact.selected_heads == (2,)
+    rule = artifact.to_rule(name="iti", target="attn.o_proj")
+    assert rule.hook_type == "input"
+    assert isinstance(rule.transform, HeadwiseAdditiveTransform)
+
+
+def test_headwise_pre_projection_hook_changes_only_selected_head():
+    class _Projection(nn.Module):
+        def forward(self, hidden):
+            return hidden
+
+    class _Attention(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.o_proj = _Projection()
+
+        def forward(self, hidden):
+            return self.o_proj(hidden)
+
+    class _AttentionModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.attn = _Attention()
+
+        def forward(self, hidden):
+            return self.attn(hidden)
+
+    model = _AttentionModel()
+    adapter = HuggingFaceHookAdapter(model)
+    rule = SteeringRule(
+        name="iti-head", target="attn.o_proj",
+        vector=torch.tensor([[1.0, 0.0], [0.0, 1.0]]),
+        strength=0.5,
+        transform=HeadwiseAdditiveTransform(num_heads=2, selected_heads=(1,)),
+        positions="all", gate_scope="token", hook_type="input",
+    )
+    with adapter.session(SteeringPipeline([rule])):
+        output = model(torch.zeros(1, 2, 4))
+    assert torch.equal(output, torch.tensor([[[0.0, 0.0, 0.0, 0.5],
+                                               [0.0, 0.0, 0.0, 0.5]]]))
+
+
+def test_capture_can_read_attention_projection_inputs():
+    class _Projection(nn.Module):
+        def forward(self, hidden):
+            return hidden
+
+    class _Attention(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.o_proj = _Projection()
+
+        def forward(self, hidden):
+            return self.o_proj(hidden)
+
+    class _AttentionModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.attn = _Attention()
+
+        def forward(self, hidden):
+            return self.attn(hidden)
+
+    model = _AttentionModel()
+    adapter = HuggingFaceHookAdapter(model)
+    sample = torch.arange(8.0).reshape(1, 2, 4)
+    with adapter.capture("attn.o_proj", source="input", positions="all") as captured:
+        model(sample)
+    assert torch.equal(captured["attn.o_proj"][0], sample)
+
+
+def test_token_adaptive_transform_scales_each_token():
+    hidden = torch.zeros(1, 3, 2)
+    context = SteeringContext(metadata={"token_sensitivity": torch.tensor([[0.0, 0.5, 1.0]])})
+    result = TokenAdaptiveAdditiveTransform().apply(
+        hidden, torch.tensor([1.0, 0.0]), 1.0, context
+    )
+    assert torch.allclose(result[0, :, 0], torch.tensor([0.0, 0.5, 1.0]))
+
+
+def test_norm_preserving_rotation_preserves_norm_and_reaches_target():
+    hidden = torch.tensor([[[3.0, 4.0]]])
+    target = torch.tensor([0.0, 1.0])
+    result = NormPreservingRotationTransform().apply(hidden, target, 1.0)
+    assert torch.allclose(torch.linalg.vector_norm(result, dim=-1),
+                          torch.linalg.vector_norm(hidden, dim=-1))
+    assert torch.allclose(result, torch.tensor([[[0.0, 5.0]]]), atol=1e-5)
+
+
+def test_paired_state_map_estimator_returns_low_rank_transform():
+    torch.manual_seed(11)
+    source = torch.randn(32, 6)
+    target = source.clone()
+    target[:, 0] += 0.25 * source[:, 1]
+    transform = PairedStateMapEstimator(ridge=0.01).fit(source, target, rank=2)
+    result = transform.apply(source, None, 1.0)
+    assert result.shape == source.shape
+    assert transform.left_factor.shape[1] <= 2
+    assert transform.explained_energy > 0.9
 
 
 def test_catalog_contains_native_llm_and_vlm_methods():

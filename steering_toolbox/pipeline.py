@@ -36,6 +36,7 @@ class SteeringRule:
     phases: tuple[str, ...] = ("prefill", "decode")
     gate_scope: str = "request"  # request or token
     selector: Callable | None = None  # optional modality/token mask callback
+    hook_type: str = "output"  # output or input (e.g. pre-o_proj head intervention)
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
@@ -45,13 +46,15 @@ class SteeringRule:
             raise ValueError("positions must be last, all, prefill_last, or decode.")
         if self.gate_scope not in {"request", "token"}:
             raise ValueError("gate_scope must be request or token.")
+        if self.hook_type not in {"input", "output"}:
+            raise ValueError("hook_type must be input or output.")
         if self.gate_scope == "request" and "prefill" not in self.phases:
             raise ValueError("A request-scoped gate must include the prefill phase.")
         if self.gate_scope == "request" and self.positions == "decode":
             raise ValueError("A decode-only rule must use gate_scope='token'.")
         if self.strength < 0:
             raise ValueError("strength must be non-negative.")
-        if self.vector is None and not hasattr(self.transform, "feature_indices"):
+        if self.vector is None and not getattr(self.transform, "owns_parameters", False) and not hasattr(self.transform, "feature_indices"):
             raise ValueError("A vector is required unless the transform owns its steering features.")
 
     def apply(self, hidden: torch.Tensor, context: SteeringContext, gate_cache: dict[str, torch.Tensor]):
@@ -126,7 +129,7 @@ class SteeringPipeline:
                 {"name": rule.name, "target": rule.target, "strength": rule.strength,
                  "positions": rule.positions, "phases": list(rule.phases),
                  "gate_scope": rule.gate_scope, "gate": type(rule.gate).__name__,
-                 "transform": type(rule.transform).__name__,
+                 "transform": type(rule.transform).__name__, "hook_type": rule.hook_type,
                  "selector": type(rule.selector).__name__ if rule.selector is not None else None,
                  "metadata": rule.metadata}
                 for rule in self.rules
