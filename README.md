@@ -283,3 +283,83 @@ Unit tests on artificial tensors and fake runners do not constitute
 a GPU end-to-end validation. Verify answer-token alignment and injection
 effects on your actual Qwen3-VL checkpoint before the full 200-question
 campaign. Do not tune on final validation.
+
+
+## Long-horizon VSI-Bench research agent: history, planning and repeated trials
+
+The new scripts/run_iterative_adaptation.py runs multiple development-only
+adaptation experiments, remembering both failures and successes. It **does not
+stop** when a small gain is found or after a few unproductive trials.
+The stopping boundary is an explicit cumulative max-trials budget, exhaustion
+of supported configurations, a persistent infrastructure blocker, or the user.
+Increase max-trials on a later invocation to continue from disk.
+
+A versioned hypothesis seed in research/history/vsi_count_comparison_20261123.json
+records the historical CAS v2 versus Adaptation Expert comparison: a
+pre-answer correctness ridge-probe steering experiment showed +6.92 pp
+held-out MRA on its 415 questions, whereas an answer-contrastive robust mean
+experiment reported +0.41 pp on a different 365-question split. Those
+experiments also changed activation position, injected norm and per-question
+gating, so the scores are confounded **hypothesis context, not comparable
+selection rewards**.
+
+Agent modules:
+- agent/research_memory.py: fsync-backed append-only trial events, recovery,
+  duplicate-signature avoidance, failure taxonomy, strategy coverage, grouped
+  development evidence, best selection trial, and a regenerable summary.
+- agent/research_planner.py: proposes untried controlled experiments from
+  history. It explores alternative estimators, layers, negative sampling,
+  activation pooling, calibrated direction norms, strength, and per-question
+  correctness gating; exploits neighboring configurations if development
+  results justify it. An optional LLM can select only from an allow-listed
+  proposal library, never execute arbitrary Python or shell.
+- strategies/prompt_correctness.py: CAS-v2-style correctness ridge probe
+  trained on pre-answer prompt states labelled by baseline correctness,
+  calibrated with fit leave-one-out scores.
+- scripts/run_react_adaptation.py: new selection-only and finalize-only stages
+  so the 100 final questions are not used during iterative search.
+
+The same 200 unique questions are partitioned into a 100-question
+development pool and a reserved 100-question final pool. Each trial uses
+50 fit / 50 selection. With crossfit-rounds=2, a second complementary
+50/50 rotation checks whether gains replicate. Both development rotations
+never touch the final 100. Repeated experimentation on the development pool
+still induces model-selection bias. Previously inspected benchmark test
+questions cannot count as untouched final evaluation.
+
+Preview the next experiment without GPU execution:
+
+    python scripts/run_iterative_adaptation.py \
+      --data-jsonl /path/to/object_counting.jsonl \
+      --video-root /path/to/videos \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --out results/vsi-iterative-research \
+      --seed 42 --group-column scene_name \
+      --max-trials 12 --crossfit-rounds 2 \
+      --research-planner-mode deterministic
+
+Execute just the first experiment as a complete smoke test by adding
+--execute --one-trial to the command. Remove --one-trial to continue until
+the explicit budget. Increase --max-trials to 24 or 40 on a later call with
+the same output directory to continue, without discarding historical memory.
+
+The memory files are memory/experiment_events.jsonl and
+memory/memory_summary.json. Trial artifacts live under
+trials/trial-NNNN/fold-0 and optionally fold-1. A stopped process with an
+incomplete trial resumes that same trial, rather than falsely counting it
+as completed.
+
+Only once the campaign is intentionally finished, explicitly run the same
+command with --finalize-trial best instead of --execute. This evaluates the
+frozen winner (fold-0) on the reserved 100 exactly once; it never chooses a
+fold post hoc by its selection score, and it locks the session thereafter.
+Use truly fresh data if prior experiments have already examined any of
+those final questions.
+
+The lower-level adaptation runner additionally accepts
+--selection-only, --finalize-only --resume,
+--vector-methods prompt_correctness_probe, --prompt-gate and
+--target-vector-norm. These are research treatments, not guaranteed
+performance improvements. The pre-answer correctness approach is motivated
+by CAS v2 but has **not** yet been validated as an exact reproduction on the
+same checkpoint and same questions.

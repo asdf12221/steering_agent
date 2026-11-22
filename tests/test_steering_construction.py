@@ -37,6 +37,12 @@ class ConstructionTests(unittest.TestCase):
             "normalized_contrastive", "robust_mean_contrastive",
             "probe_direction", "regularized_lda", "pca_direction",
         }.issubset(set(names)))
+        prompt_states = [
+            torch.tensor([2.0 + 0.1 * i, 0.1]) for i in range(5)
+        ] + [
+            torch.tensor([-2.0 - 0.1 * i, -0.1]) for i in range(5)
+        ]
+        correctness_labels = [1] * 5 + [0] * 5
         for name in names:
             with self.subTest(method=name):
                 vector = build_direction(
@@ -44,6 +50,8 @@ class ConstructionTests(unittest.TestCase):
                     self.pairs,
                     positive_activations=self.positives,
                     negative_activations=self.negatives,
+                    prompt_states=prompt_states,
+                    correctness_labels=correctness_labels,
                 )
                 self.assertEqual(tuple(vector.shape), (2,))
                 self.assertTrue(torch.isfinite(vector).all())
@@ -66,6 +74,23 @@ class ConstructionTests(unittest.TestCase):
         self.assertGreater(report["projection_gap"], 0)
         self.assertTrue(validate_vector(vector, expected_dim=2)["passed"])
         self.assertFalse(validate_vector(torch.tensor([float("nan")]), 1)["passed"])
+
+    def test_correctness_probe_separates_pre_answer_classes(self):
+        from strategies.prompt_correctness import (
+            fit_correctness_probe, leave_one_out_scores, binary_auc,
+            quantile_threshold,
+        )
+        states = [torch.tensor([2.0 + 0.1 * i, 0.1]) for i in range(5)] + [
+            torch.tensor([-2.0 - 0.1 * i, -0.1]) for i in range(5)
+        ]
+        labels = [1] * 5 + [0] * 5
+        probe = fit_correctness_probe(states, labels)
+        self.assertIsNotNone(probe)
+        self.assertGreater(float(probe["direction"][0]), 0.0)
+        scores = leave_one_out_scores(states, labels)
+        self.assertIsNotNone(scores)
+        self.assertGreater(binary_auc(labels, scores), 0.9)
+        self.assertIsInstance(quantile_threshold(scores), float)
 
     def test_negative_builder_returns_distinct_plausible_foils(self):
         negatives = build_negative_answers(

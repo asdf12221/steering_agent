@@ -162,6 +162,24 @@ def probe_direction(
     return _match_reference_norm(direction, reference)
 
 
+def prompt_correctness_probe(
+    pairs: list[Pair],
+    prompt_states: list[torch.Tensor] | torch.Tensor | None = None,
+    correctness_labels: list[int] | torch.Tensor | None = None,
+    ridge: float = 1.0,
+    **_: object,
+) -> torch.Tensor:
+    """Ridge probe from pre-answer prompts labelled by baseline correctness."""
+    if prompt_states is None or correctness_labels is None:
+        raise ValueError("prompt_correctness_probe needs prompt_states and correctness_labels.")
+    from strategies.prompt_correctness import fit_correctness_probe
+
+    probe = fit_correctness_probe(prompt_states, correctness_labels, ridge)
+    if probe is None:
+        raise ValueError("Need at least two correct and two incorrect fit examples for a prompt probe.")
+    return probe["direction"]
+
+
 def regularized_lda(
     pairs: list[Pair],
     positive_activations: list[torch.Tensor] | None = None,
@@ -195,6 +213,7 @@ STRATEGIES: dict[str, Callable[..., torch.Tensor]] = {
     "normalized_contrastive": normalized_contrastive,
     "robust_mean_contrastive": robust_mean_contrastive,
     "probe_direction": probe_direction,
+    "prompt_correctness_probe": prompt_correctness_probe,
     "regularized_lda": regularized_lda,
     "pca_direction": pca_direction,
 }
@@ -219,6 +238,7 @@ def strategy_catalog() -> list[dict[str, str]]:
         "normalized_contrastive": "Normalize each pair difference before averaging and preserve the mean-difference norm.",
         "robust_mean_contrastive": "Huber-reweighted mean difference to reduce outlier-pair influence.",
         "probe_direction": "L2-regularized logistic-probe normal vector mapped back to activation coordinates.",
+        "prompt_correctness_probe": "CAS-v2-style pre-answer correctness-labelled ridge probe; requires prompt-state capture and baseline correctness labels.",
         "regularized_lda": "Ridge-regularized pooled-covariance LDA direction using a low-rank solve.",
         "pca_direction": "Experimental first principal direction of pair differences, oriented toward the mean.",
     }

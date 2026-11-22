@@ -72,12 +72,16 @@ class AdaptationExpert:
         out_dir: Path,
         max_steps: int = 16,
         validator: PlanValidator | None = None,
+        stop_after: str = "export_adapter",
     ) -> None:
         self.registry = registry
         self.planner = planner
         self.out_dir = out_dir
         self.max_steps = max_steps
         self.validator = validator or PlanValidator()
+        self.stop_after = stop_after
+        if stop_after not in {"freeze_policy", "export_adapter"}:
+            raise ValueError("stop_after must be freeze_policy or export_adapter.")
         self.state = ExpertState()
         self.trajectory_path = out_dir / "react_trajectory.jsonl"
 
@@ -122,6 +126,8 @@ class AdaptationExpert:
             plan = self.validator.validate(raw_plan, self.state, available)
             result = self.registry.call(plan["action"], plan["arguments"], self.state)
             self.state.observe(plan["action"], result)
+            if plan["action"] == self.stop_after:
+                self.state.finished = True
             event = {
                 "step": self.state.step + 1,
                 "planner": self.planner.name,
@@ -135,6 +141,6 @@ class AdaptationExpert:
             self.state.step += 1
         if not self.state.finished:
             raise RuntimeError(
-                f"Adaptation expert reached max_steps={self.max_steps} before adapter export."
+                f"Adaptation expert reached max_steps={self.max_steps} before {self.stop_after}."
             )
         return self.state

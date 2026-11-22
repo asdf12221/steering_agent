@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "experiment_id": "vsi-count-cas-comparison-20261123",
+  "task_key": "vsi_bench_object_counting",
+  "source_ref": "results/vsi-count-cas-comparison-20261123",
+  "source_report": "results/vsi-count-90a22a6-20261123/comparison-cas-v2.md",
+  "source_commit": "58778d7a7d8b922b37df9da7806be38ac04b5c04",
+  "model": "Qwen3-VL-4B-Instruct",
+  "role": "hypothesis_seed_only_not_optimization_reward",
+  "hypotheses": [
+    "Try pre-answer correctness-probe vectors, as distinct from answer-token contrastive vectors.",
+    "Separately test per-example low-correctness gating instead of conflating it with vector direction.",
+    "Calibrate vector norm: prior CAS v2 direction L2 was ~106.155 vs contrastive L2 ~14.147.",
+    "Use identical 50/50 data rotations and matched generation settings to isolate factors."
+  ],
+  "observed_comparison": {
+    "cas_v2": {
+      "estimator": "ridge_correctness_probe",
+      "activation_site": "pre_answer_last_prompt_token",
+      "direction_norm": 106.155,
+      "injection_norm": 10.615,
+      "steering_strength": 0.1,
+      "gating": "probe_score_below_fit_quantile_0.75",
+      "heldout_n": 415,
+      "heldout_mra_delta_pp": 6.92,
+      "heldout_exact_delta_pp": 6.75
+    },
+    "prior_adaptation_expert": {
+      "estimator": "robust_mean_contrastive",
+      "activation_site": "teacher_forced_last_answer_token",
+      "direction_norm": 14.147,
+      "injection_norm": 1.415,
+      "steering_strength": 0.1,
+      "gating": "always_on",
+      "heldout_n": 365,
+      "heldout_mra_delta_pp": 0.41,
+      "heldout_exact_delta_pp": 0.27
+    },
+    "common_heldout_n": 293,
+    "matching_baseline_prediction_n": 282,
+    "vector_cosine": 0.0941,
+    "vector_injection_norm_ratio": 7.5,
+    "warning": "These are different splits, different vector estimators, different activation sites, different amplitudes and different gating rules. They do not establish a causal winner."
+  },
+  "dataset_leakage_warning": "Historical held-out predictions have already been inspected. If their question IDs are reused, the later 100-question final validation is not genuinely untouched."
+}

@@ -10,8 +10,10 @@ on:
       - "scripts/run_vsi.py"
       - "scripts/smoke_steering_injection.py"
       - "scripts/run_react_adaptation.py"
+      - "scripts/run_iterative_adaptation.py"
       - "tests/test_adaptation_expert.py"
       - "tests/test_steering_construction.py"
+      - "tests/test_research_memory.py"
       - ".github/workflows/adaptation-expert-tests.yml"
   pull_request:
     paths:
@@ -22,8 +24,10 @@ on:
       - "scripts/run_vsi.py"
       - "scripts/smoke_steering_injection.py"
       - "scripts/run_react_adaptation.py"
+      - "scripts/run_iterative_adaptation.py"
       - "tests/test_adaptation_expert.py"
       - "tests/test_steering_construction.py"
+      - "tests/test_research_memory.py"
       - ".github/workflows/adaptation-expert-tests.yml"
 
 jobs:
@@ -40,10 +44,11 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Compile Python modules
         run: |
-          python -m py_compile scripts/run_vsi.py scripts/run_react_adaptation.py scripts/smoke_steering_injection.py
+          python -m py_compile scripts/run_vsi.py scripts/run_react_adaptation.py scripts/run_iterative_adaptation.py scripts/smoke_steering_injection.py
           python -m py_compile agent/*.py strategies/*.py validation/*.py tools/*.py
           python -m py_compile tests/test_adaptation_expert.py tests/test_steering_construction.py
       - name: Run expert and vector-construction tests
         run: |
           python -m unittest discover -s tests -p "test_adaptation_expert.py" -v
           python -m unittest discover -s tests -p "test_steering_construction.py" -v
+          python -m unittest discover -s tests -p "test_research_memory.py" -v

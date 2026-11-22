@@ -257,6 +257,42 @@ class QwenVSI:
             clean_up_tokenization_spaces=False,
         ).strip()
 
+    def collect_prompt_states(
+        self, row: dict[str, Any], layers: list[int] | None = None
+    ) -> dict[int, torch.Tensor]:
+        """Get the pre-answer final prompt state for each selected decoder layer."""
+        selected = list(self.layers if layers is None else layers)
+        if not selected:
+            raise ValueError("Prompt-state capture needs one or more decoder layers.")
+        captured: dict[int, torch.Tensor] = {}
+        handles = []
+
+        def make_hook(index: int):
+            def hook(_module, _inputs, output):
+                hidden = first_hidden(output)
+                captured[index] = hidden[0, -1, :].detach().float().cpu()
+                return output
+            return hook
+
+        try:
+            for index in selected:
+                if index < 0 or index >= len(self.decoder_layers):
+                    raise ValueError(f"Invalid decoder layer: {index}")
+                handles.append(self.decoder_layers[index].register_forward_hook(make_hook(index)))
+            inputs = self.make_inputs(row)
+            with torch.inference_mode():
+                try:
+                    self.model(**inputs, use_cache=False, logits_to_keep=1)
+                except TypeError:
+                    self.model(**inputs, use_cache=False)
+        finally:
+            for handle in handles:
+                handle.remove()
+        missing = set(selected) - set(captured)
+        if missing:
+            raise RuntimeError(f"Prompt-state capture missing layers: {sorted(missing)}")
+        return captured
+
     def _answer_span(
         self, row: dict[str, Any], inputs: dict[str, Any], completion: str
     ) -> tuple[int, int]:

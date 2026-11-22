@@ -40,6 +40,10 @@ from strategies.vector_composition import (  # noqa: E402
     cosine_similarity,
 )
 from strategies.vector_strategies import build_direction, strategy_catalog  # noqa: E402
+from strategies.prompt_correctness import (  # noqa: E402
+    fit_correctness_probe, leave_one_out_scores, score_prompt_state,
+    quantile_threshold, binary_auc,
+)
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
@@ -322,6 +326,8 @@ class AdaptationExecutor:
         negative_strategy: str = "multi_negative",
         activation_pooling: str = "answer_last_token",
         injection_samples: int = 4,
+        prompt_gate: bool = False,
+        target_vector_norm: float | None = None,
     ) -> None:
         self.runner = runner
         self.parts = parts
@@ -337,6 +343,9 @@ class AdaptationExecutor:
         self.negative_strategy = negative_strategy
         self.activation_pooling = activation_pooling
         self.injection_samples = injection_samples
+        self.prompt_gate = bool(prompt_gate)
+        self.target_vector_norm = target_vector_norm
+        self.prompt_probe_bank: dict[int, dict[str, torch.Tensor]] = {}
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
         self.composition_metadata: dict[str, Any] | None = None
@@ -353,7 +362,18 @@ class AdaptationExecutor:
         layer: int | None = None,
         direction: torch.Tensor | None = None,
         strength: float = 0.0,
+        method: str | None = None,
     ) -> str:
+        if method == "prompt_correctness_probe" and self.prompt_gate and layer is not None:
+            if not self.prompt_probe_bank:
+                probe_path = self.out_dir / "prompt_probe_bank.pt"
+                self.prompt_probe_bank = torch.load(
+                    probe_path, map_location="cpu", weights_only=True
+                )
+            probe = self.prompt_probe_bank[int(layer)]
+            state = self.runner.collect_prompt_states(row, [int(layer)])[int(layer)]
+            if score_prompt_state(state, probe) > float(probe["gate_threshold"]):
+                return self.runner.generate(row, max_new_tokens=self.max_new_tokens)
         return self.runner.generate(
             row,
             layer=layer,
@@ -375,6 +395,8 @@ class AdaptationExecutor:
             "strengths": self.strengths,
             "vector_methods": list(self.vector_bank) if self.vector_bank is not None else self.vector_methods,
             "composition": self.composition_metadata,
+            "prompt_gate": self.prompt_gate,
+            "target_vector_norm": self.target_vector_norm,
         }
         self.fit_fingerprint = hashlib.sha256(
             json.dumps(fit_payload, sort_keys=True).encode("utf-8")
@@ -429,6 +451,8 @@ class AdaptationExecutor:
         unknown = sorted(set(selected_methods) - known_methods)
         if unknown:
             raise ValueError(f"Unknown vector methods: {unknown}")
+        if self.prompt_gate and "prompt_correctness_probe" not in selected_methods:
+            raise ValueError("prompt_gate requires prompt_correctness_probe in the method list.")
         selected_negative_strategy = negative_strategy or self.negative_strategy
         known_negative_strategies = {item["name"] for item in negative_strategy_catalog()}
         if selected_negative_strategy not in known_negative_strategies:
@@ -522,7 +546,8 @@ class AdaptationExecutor:
         pair_manifest = []
         for index, row in enumerate(self.parts["fit"]):
             checkpoint, record = self._load_fit_checkpoint(index, row)
-            if "states" in record:
+            needs_prompt = "prompt_correctness_probe" in self.vector_methods
+            if "states" in record and (not needs_prompt or "prompt_states" in record):
                 cache_hits += 1
                 pair_manifest.append({
                     "id": row["id"],
@@ -549,6 +574,8 @@ class AdaptationExecutor:
                     if layer not in layer_states:
                         layer_states[layer] = {"positive": positive_state, "negatives": []}
                     layer_states[layer]["negatives"].append(negative_state)
+            if needs_prompt and "prompt_states" not in record:
+                record["prompt_states"] = self.runner.collect_prompt_states(row, self.layers)
             record["negative_answers"] = negative_answers
             record["negative_answer"] = negative_answers[0]
             record["states"] = layer_states
@@ -600,6 +627,23 @@ class AdaptationExecutor:
             pairs.extend((positive, negative) for negative in row_negatives)
         return pairs, positives, negatives
 
+    def _fit_prompt_data(self, layer: int) -> tuple[list[torch.Tensor], list[int]]:
+        states: list[torch.Tensor] = []
+        labels: list[int] = []
+        for index, row in enumerate(self.parts["fit"]):
+            _checkpoint, record = self._load_fit_checkpoint(index, row)
+            if "prompt_states" not in record:
+                raise RuntimeError("Missing pre-answer prompt states for correctness probe.")
+            states.append(record["prompt_states"][layer])
+            prediction = parse_number(record.get("baseline", ""))
+            target = parse_number(row["answer"])
+            labels.append(int(
+                prediction is not None
+                and target is not None
+                and abs(prediction - target) <= 1e-8
+            ))
+        return states, labels
+
     def build_steering_vectors(self, source_split: str = "fit") -> dict[str, Any]:
         if source_split != "fit":
             raise ValueError("Steering-vector construction is restricted to the fit split.")
@@ -612,15 +656,39 @@ class AdaptationExecutor:
                 raise RuntimeError("Missing fit activations; run collect_activations first.")
             pair_records.append(record)
         self.vector_bank = {}
+        self.prompt_probe_bank = {}
         for method in self.vector_methods:
             self.vector_bank[method] = {}
             for layer in self.layers:
                 pairs, positives, negatives = self._fit_pair_data(layer)
-                self.vector_bank[method][layer] = build_direction(
-                    method, pairs,
-                    positive_activations=positives,
-                    negative_activations=negatives,
-                )
+                if method == "prompt_correctness_probe":
+                    states, labels = self._fit_prompt_data(layer)
+                    probe = fit_correctness_probe(states, labels)
+                    if probe is None:
+                        raise ValueError(
+                            f"Cannot train correctness probe at layer {layer}: "
+                            "need at least 2 baseline-correct and 2 baseline-incorrect fit questions."
+                        )
+                    loo = leave_one_out_scores(states, labels)
+                    if loo is None:
+                        raise ValueError("Leave-one-out correctness threshold unavailable.")
+                    probe["gate_threshold"] = torch.tensor(quantile_threshold(loo, 0.75))
+                    self.prompt_probe_bank[layer] = probe
+                    direction = probe["direction"]
+                else:
+                    direction = build_direction(
+                        method, pairs,
+                        positive_activations=positives,
+                        negative_activations=negatives,
+                    )
+                if self.target_vector_norm is not None:
+                    norm = torch.linalg.vector_norm(direction.float())
+                    if float(norm) <= 1e-12:
+                        raise ValueError("Cannot rescale a near-zero steering direction.")
+                    direction = direction.float() * (self.target_vector_norm / norm)
+                self.vector_bank[method][layer] = direction
+        if self.prompt_probe_bank:
+            torch.save(self.prompt_probe_bank, self.out_dir / "prompt_probe_bank.pt")
         baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
         self.directions = self.vector_bank[baseline_method]
         torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
@@ -682,8 +750,29 @@ class AdaptationExecutor:
             }
             pairs, _positives, _negatives = self._fit_pair_data(layer)
             for method, vectors in self.vector_bank.items():
-                diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
                 structural = validate_vector(vectors[layer], expected_dim=pairs[0][0].numel())
+                if method == "prompt_correctness_probe":
+                    states, labels = self._fit_prompt_data(layer)
+                    positives = torch.stack([x.float() for x, correct in zip(states, labels) if correct])
+                    negatives = torch.stack([x.float() for x, correct in zip(states, labels) if not correct])
+                    gap = float(torch.dot(
+                        positives.mean(0) - negatives.mean(0), vectors[layer].float()
+                    ))
+                    loo = leave_one_out_scores(states, labels)
+                    diagnostic = {
+                        "finite": structural["finite"],
+                        "norm": structural["norm"],
+                        "projection_gap": gap,
+                        "fit_correct_count": sum(labels),
+                        "fit_incorrect_count": len(labels) - sum(labels),
+                        "leave_one_out_correctness_auc": (
+                            binary_auc(labels, loo) if loo is not None else None
+                        ),
+                        "method": "correctness_conditioned_prompt",
+                        "eligible": gap > 0 and bool(structural["passed"]),
+                    }
+                else:
+                    diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
                 diagnostic["structural_validation"] = structural
                 diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
                 self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
@@ -790,6 +879,8 @@ class AdaptationExecutor:
             for layer, vector in layer_vectors.items():
                 if str(layer) not in self.vector_diagnostics.get(method, {}):
                     pairs, _positives, _negatives = self._fit_pair_data(int(layer))
+                    if method == "prompt_correctness_probe":
+                        raise RuntimeError("Correctness probe diagnostics must be computed by analyze_vectors.")
                     diagnostic = diagnose_vector(vector, pairs, seed=self.seed + int(layer))
                     structural = validate_vector(vector, expected_dim=pairs[0][0].numel())
                     diagnostic["structural_validation"] = structural
@@ -880,7 +971,8 @@ class AdaptationExecutor:
             }
             for (method, layer, strength), field_name in candidate_fields.items():
                 record[field_name] = self._predict(
-                    row, layer, self.vector_bank[method][layer], strength
+                    row, layer, self.vector_bank[method][layer], strength,
+                    method=method,
                 )
             cached[row_id] = record
             append_jsonl(path, record)
@@ -913,6 +1005,8 @@ class AdaptationExecutor:
             "selected_method": best["method"] if enabled else None,
             "selected_layer": best["layer"] if enabled else None,
             "selected_strength": best["strength"] if enabled else 0.0,
+            "prompt_gate": bool(self.prompt_gate and best is not None and best.get("method") == "prompt_correctness_probe"),
+            "target_vector_norm": self.target_vector_norm,
             "injection_validation_passed": len(eligible_pairs),
             "gate": "candidate must pass vector-quality and teacher-forced injection preflight, then strictly improve selection MRA",
             "selection_ids": [str(row["id"]) for row in self.parts["selection"]],
@@ -991,7 +1085,7 @@ class AdaptationExecutor:
                 continue
             baseline = self._predict(row)
             agent_prediction = (
-                self._predict(row, int(layer), direction, strength)
+                self._predict(row, int(layer), direction, strength, method=method)
                 if enabled else baseline
             )
             cached[row_id] = {
@@ -1049,8 +1143,11 @@ class AdaptationExecutor:
             "selected_method": method if enabled else None,
             "selected_layer": layer if enabled else None,
             "selected_strength": strength if enabled else 0.0,
+            "prompt_gate": bool(self.policy.get("prompt_gate")),
+            "target_vector_norm": self.policy.get("target_vector_norm"),
             "selected_direction": selected_direction,
             "directions_by_method_and_layer": self.vector_bank,
+            "prompt_probe_bank": self.prompt_probe_bank,
             "policy": self.policy,
             "strategy_catalog": strategy_catalog(),
             "protocol": {"fit": 50, "selection": 50, "final_validation": 100},
@@ -1173,7 +1270,7 @@ def parse_args() -> argparse.Namespace:
         choices=[
             "actadd_single_pair", "mean_contrastive", "mass_mean_shift",
             "normalized_contrastive", "robust_mean_contrastive",
-            "probe_direction", "regularized_lda", "pca_direction",
+            "probe_direction", "prompt_correctness_probe", "regularized_lda", "pca_direction",
         ],
         default=[
             "mean_contrastive", "mass_mean_shift", "probe_direction",
@@ -1192,6 +1289,10 @@ def parse_args() -> argparse.Namespace:
         default="answer_last_token",
     )
     parser.add_argument("--injection-validation-samples", type=int, default=4)
+    parser.add_argument("--prompt-gate", action="store_true",
+                        help="Use a fit-calibrated per-question correctness gate for prompt_correctness_probe.")
+    parser.add_argument("--target-vector-norm", type=float, default=None,
+                        help="Optionally rescale each candidate direction to this exact L2 norm.")
     parser.add_argument("--max-candidates", type=int, default=32)
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
@@ -1203,6 +1304,11 @@ def parse_args() -> argparse.Namespace:
                         help="Validate and save the 200-question split without loading the model.")
     parser.add_argument("--resume", action="store_true",
                         help="Reuse checkpoints only when the saved protocol fingerprint matches.")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--selection-only", action="store_true",
+                       help="Stop after frozen selection policy; never access the 100 final-validation questions.")
+    stage.add_argument("--finalize-only", action="store_true",
+                       help="Evaluate the already-frozen policy on final validation, then export, without re-planning.")
     return parser.parse_args()
 
 
@@ -1225,6 +1331,14 @@ def main() -> None:
         raise ValueError("Frame, token, candidate, and injection-validation counts must be positive.")
     if not args.vector_methods or len(set(args.vector_methods)) != len(args.vector_methods):
         raise ValueError("--vector-methods must contain unique strategy names.")
+    if args.prompt_gate and "prompt_correctness_probe" not in args.vector_methods:
+        raise ValueError("--prompt-gate requires --vector-methods prompt_correctness_probe.")
+    if args.target_vector_norm is not None and (
+        not math.isfinite(args.target_vector_norm) or args.target_vector_norm <= 0
+    ):
+        raise ValueError("--target-vector-norm must be finite and greater than zero.")
+    if args.finalize_only and not args.resume:
+        raise ValueError("--finalize-only requires --resume and a frozen policy.")
 
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -1253,6 +1367,8 @@ def main() -> None:
         "negative_strategy": args.negative_strategy,
         "activation_pooling": args.activation_pooling,
         "injection_validation_samples": args.injection_validation_samples,
+        "prompt_gate": args.prompt_gate,
+        "target_vector_norm": args.target_vector_norm,
         "max_candidates": args.max_candidates,
         "planner_mode": args.planner_mode,
         "planner_backend": (
@@ -1318,7 +1434,29 @@ def main() -> None:
         negative_strategy=args.negative_strategy,
         activation_pooling=args.activation_pooling,
         injection_samples=args.injection_validation_samples,
+        prompt_gate=args.prompt_gate,
+        target_vector_norm=args.target_vector_norm,
     )
+    if args.finalize_only:
+        policy_path = args.out / "frozen_policy.json"
+        if not policy_path.exists():
+            raise RuntimeError("Cannot finalize: no frozen_policy.json in the selected trial directory.")
+        if (args.out / "metrics.json").exists():
+            raise RuntimeError("Final evaluation has already been completed in this directory.")
+        frozen = json.loads(policy_path.read_text(encoding="utf-8"))
+        if not frozen.get("frozen"):
+            raise RuntimeError("Refusing final evaluation of an unfrozen policy.")
+        executor.selection_fingerprint = frozen["selection_fingerprint"]
+        report = executor.final_validation()
+        exported = executor.export_adapted_model()
+        write_json(args.out / "finalization_receipt.json", {
+            "frozen_policy_sha256": hashlib.sha256(policy_path.read_bytes()).hexdigest(),
+            "final_metrics": report, "adapter": exported,
+        })
+        print(json.dumps({
+            "finalization_completed": True, "metrics": report, "adapter": exported,
+        }, ensure_ascii=False, indent=2), flush=True)
+        return
     registry = ToolRegistry()
     registry.register(ToolSpec(
         name="inspect_model",
@@ -1447,10 +1585,12 @@ def main() -> None:
         planner=planner,
         out_dir=args.out,
         max_steps=args.max_agent_steps,
+        stop_after="freeze_policy" if args.selection_only else "export_adapter",
     )
     state = agent.run()
     print(json.dumps({
         "completed": state.finished,
+        "stage": "selection_only" if args.selection_only else "full",
         "steps": state.step,
         "selection": state.selection_observation,
         "final_validation": state.validation_observation,
