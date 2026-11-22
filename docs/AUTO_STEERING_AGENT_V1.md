@@ -64,8 +64,7 @@ An optional prepare_records(records) method may normalize or filter rows before 
 Install the project and optional Hugging Face dependencies:
 
 ~~~bash
-pip install -e ".[hf]"
-pip install decord
+pip install -e ".[vsi]"
 ~~~
 
 Run on a JSONL file with question, answer, video (or video_path) and id fields:
