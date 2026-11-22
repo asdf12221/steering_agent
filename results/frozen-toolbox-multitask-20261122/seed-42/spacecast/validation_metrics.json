@@ -1,0 +1,32 @@
+{
+  "acceptance": {
+    "accepted_on_heldout": false,
+    "accepted_on_independent_validation": false,
+    "baseline_mean": 0.34,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "mean_delta": 0.0,
+    "n": 100,
+    "policy_enabled": false,
+    "policy_mutated": false,
+    "regressed": 0,
+    "steered_mean": 0.34,
+    "unchanged": 100
+  },
+  "baseline_exact": 0.34,
+  "baseline_mean": 0.34,
+  "delta_ci": [
+    0.0,
+    0.0
+  ],
+  "improved": 0,
+  "mean_delta": 0.0,
+  "n": 100,
+  "regressed": 0,
+  "steered_exact": 0.34,
+  "steered_mean": 0.34,
+  "unchanged": 100
+}

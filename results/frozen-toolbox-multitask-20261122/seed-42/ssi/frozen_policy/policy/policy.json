@@ -1,0 +1,51 @@
+{
+  "enabled": false,
+  "format_version": 1,
+  "gate": "always_on",
+  "layer": 8,
+  "metadata": {
+    "direction_fit_pairs": 50,
+    "direction_refit_after_selection": false,
+    "direction_stability": {
+      "direction_norm": 0.7790780067443848,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.8383110344409943,
+      "min_pairwise_cosine": 0.6995432376861572,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.0806909054517746
+    },
+    "gate": "disabled_baseline_fallback",
+    "parameter_selection_examples": 50,
+    "runtime_controller": false,
+    "seed": 42,
+    "strengths_searched": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ]
+  },
+  "method": "caa",
+  "metric_name": "exact_accuracy",
+  "model_id": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "model_revision": null,
+  "positions": "last",
+  "selection_metrics": {
+    "acceptance_reason": "no candidate passed the selection acceptance rule; deploy the baseline",
+    "baseline_mean": 0.28,
+    "candidate_mean": 0.28,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "mean_delta": 0.0,
+    "n_selection": 50
+  },
+  "strength": 0.05,
+  "target": "model.language_model.layers.8",
+  "task_name": "ssi",
+  "transform": "additive",
+  "vector_file": "direction.pt",
+  "vector_sha256": "b51e8c9ebe29c2f24a4c7cf38673738e87150e3d718137fe88a588f296806170"
+}

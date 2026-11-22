@@ -1,0 +1,51 @@
+{
+  "enabled": false,
+  "format_version": 1,
+  "gate": "always_on",
+  "layer": 8,
+  "metadata": {
+    "direction_fit_pairs": 50,
+    "direction_refit_after_selection": false,
+    "direction_stability": {
+      "direction_norm": 4.045592308044434,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.8594969213008881,
+      "min_pairwise_cosine": 0.6161824464797974,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.11845600605010986
+    },
+    "gate": "disabled_baseline_fallback",
+    "parameter_selection_examples": 50,
+    "runtime_controller": false,
+    "seed": 42,
+    "strengths_searched": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ]
+  },
+  "method": "caa",
+  "metric_name": "exact_accuracy",
+  "model_id": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "model_revision": null,
+  "positions": "last",
+  "selection_metrics": {
+    "acceptance_reason": "no candidate passed the selection acceptance rule; deploy the baseline",
+    "baseline_mean": 0.3,
+    "candidate_mean": 0.32,
+    "delta_ci": [
+      0.0,
+      0.1
+    ],
+    "mean_delta": 0.02,
+    "n_selection": 50
+  },
+  "strength": 0.05,
+  "target": "model.language_model.layers.8",
+  "task_name": "perception",
+  "transform": "additive",
+  "vector_file": "direction.pt",
+  "vector_sha256": "7dde6aaebdce567fec0e83f00a5b32d16b2dde12ac59685f301fa4797a701c2b"
+}

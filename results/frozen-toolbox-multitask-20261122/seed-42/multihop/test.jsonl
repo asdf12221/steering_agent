@@ -1,0 +1,1300 @@
+{"id": "3639", "answer": "A", "baseline": "(b) yellow container", "steered": "(b) yellow container"}
+{"id": "3479", "answer": "A", "baseline": "(b) pizza", "steered": "(b) pizza"}
+{"id": "3677", "answer": "A", "baseline": "(d) ceiling lamp", "steered": "(d) ceiling lamp"}
+{"id": "4112", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3214", "answer": "D", "baseline": "(a) cake", "steered": "(a) cake"}
+{"id": "3593", "answer": "B", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3725", "answer": "A", "baseline": "(c) bald person", "steered": "(c) bald person"}
+{"id": "2805", "answer": "A", "baseline": "(b) roof", "steered": "(b) roof"}
+{"id": "2964", "answer": "A", "baseline": "(b) white board", "steered": "(b) white board"}
+{"id": "3594", "answer": "D", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3334", "answer": "C", "baseline": "(d) pencil holder", "steered": "(d) pencil holder"}
+{"id": "3377", "answer": "B", "baseline": "(d) wall-mounted", "steered": "(d) wall-mounted"}
+{"id": "3253", "answer": "B", "baseline": "(c) door", "steered": "(c) door"}
+{"id": "2795", "answer": "A", "baseline": "(d) brown storage", "steered": "(d) brown storage"}
+{"id": "2796", "answer": "B", "baseline": "(d) framed picture", "steered": "(d) framed picture"}
+{"id": "3766", "answer": "B", "baseline": "(b) wine bottle", "steered": "(b) wine bottle"}
+{"id": "3012", "answer": "A", "baseline": "(b) wheel", "steered": "(b) wheel"}
+{"id": "3883", "answer": "A", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3013", "answer": "B", "baseline": "(c) dresser", "steered": "(c) dresser"}
+{"id": "4172", "answer": "D", "baseline": "(d) drawer unit", "steered": "(d) drawer unit"}
+{"id": "3726", "answer": "A", "baseline": "(a) coffee maker", "steered": "(a) coffee maker"}
+{"id": "3215", "answer": "A", "baseline": "(c) map", "steered": "(c) map"}
+{"id": "3287", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "2814", "answer": "D", "baseline": "(c) fireplace", "steered": "(c) fireplace"}
+{"id": "3014", "answer": "A", "baseline": "(b) kettle", "steered": "(b) kettle"}
+{"id": "3767", "answer": "D", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "3727", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "4007", "answer": "C", "baseline": "(a) calendar", "steered": "(a) calendar"}
+{"id": "3367", "answer": "B", "baseline": "(c) baby bottle", "steered": "(c) baby bottle"}
+{"id": "4416", "answer": "D", "baseline": "(d) man wearing", "steered": "(d) man wearing"}
+{"id": "4429", "answer": "D", "baseline": "(c) trash can", "steered": "(c) trash can"}
+{"id": "3288", "answer": "D", "baseline": "(c) chocolate cake", "steered": "(c) chocolate cake"}
+{"id": "3336", "answer": "C", "baseline": "(a) cutting board", "steered": "(a) cutting board"}
+{"id": "3135", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "3678", "answer": "B", "baseline": "(d) chair in", "steered": "(d) chair in"}
+{"id": "4126", "answer": "B", "baseline": "(a) cup with", "steered": "(a) cup with"}
+{"id": "4486", "answer": "A", "baseline": "(c) red paras", "steered": "(c) red paras"}
+{"id": "3424", "answer": "D", "baseline": "(a) gas oven", "steered": "(a) gas oven"}
+{"id": "3884", "answer": "D", "baseline": "(a) fan", "steered": "(a) fan"}
+{"id": "3679", "answer": "A", "baseline": "(b) black lid", "steered": "(b) black lid"}
+{"id": "4113", "answer": "A", "baseline": "(a) yellow basket", "steered": "(a) yellow basket"}
+{"id": "4127", "answer": "A", "baseline": "(a) yellow basket", "steered": "(a) yellow basket"}
+{"id": "3493", "answer": "C", "baseline": "(c) small speaker", "steered": "(c) small speaker"}
+{"id": "4173", "answer": "D", "baseline": "(d) mouse", "steered": "(d) mouse"}
+{"id": "3156", "answer": "B", "baseline": "(c) white door", "steered": "(c) white door"}
+{"id": "4086", "answer": "D", "baseline": "(d) mouse pad", "steered": "(d) mouse pad"}
+{"id": "3378", "answer": "B", "baseline": "(d) white pot", "steered": "(d) white pot"}
+{"id": "4174", "answer": "B", "baseline": "(b) fork", "steered": "(b) fork"}
+{"id": "3680", "answer": "A", "baseline": "(b) cup held", "steered": "(b) cup held"}
+{"id": "4185", "answer": "D", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3048", "answer": "B", "baseline": "(a) ball", "steered": "(a) ball"}
+{"id": "3885", "answer": "D", "baseline": "(d) container with", "steered": "(d) container with"}
+{"id": "3254", "answer": "D", "baseline": "(c) plate", "steered": "(c) plate"}
+{"id": "3136", "answer": "A", "baseline": "(d) SECURITY t", "steered": "(d) SECURITY t"}
+{"id": "3484", "answer": "D", "baseline": "(d) white mug", "steered": "(d) white mug"}
+{"id": "3379", "answer": "B", "baseline": "(a) CLOSED sign", "steered": "(a) CLOSED sign"}
+{"id": "3518", "answer": "A", "baseline": "(d) champagne glass", "steered": "(d) champagne glass"}
+{"id": "3539", "answer": "C", "baseline": "(b) gold plate", "steered": "(b) gold plate"}
+{"id": "3544", "answer": "C", "baseline": "(b) gold plate", "steered": "(b) gold plate"}
+{"id": "4087", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "3728", "answer": "D", "baseline": "(c) bottle with", "steered": "(c) bottle with"}
+{"id": "3595", "answer": "B", "baseline": "(a) monitor", "steered": "(a) monitor"}
+{"id": "4428", "answer": "D", "baseline": "(c) three-comp", "steered": "(c) three-comp"}
+{"id": "4054", "answer": "B", "baseline": "(c) floor lamp", "steered": "(c) floor lamp"}
+{"id": "3052", "answer": "A", "baseline": "(b) black sedan", "steered": "(b) black sedan"}
+{"id": "4176", "answer": "A", "baseline": "(a) mailbox", "steered": "(a) mailbox"}
+{"id": "3768", "answer": "B", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3137", "answer": "A", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "4088", "answer": "B", "baseline": "(a) black remote", "steered": "(a) black remote"}
+{"id": "4177", "answer": "D", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "3545", "answer": "D", "baseline": "(d) tissue dispenser", "steered": "(d) tissue dispenser"}
+{"id": "3157", "answer": "A", "baseline": "(b) napkin", "steered": "(b) napkin"}
+{"id": "3681", "answer": "C", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3016", "answer": "A", "baseline": "(b) green laptop", "steered": "(b) green laptop"}
+{"id": "3670", "answer": "A", "baseline": "(a) gray clothes", "steered": "(a) gray clothes"}
+{"id": "4128", "answer": "C", "baseline": "(c) glass bottle", "steered": "(c) glass bottle"}
+{"id": "3729", "answer": "D", "baseline": "(c) laptop on", "steered": "(c) laptop on"}
+{"id": "3442", "answer": "A", "baseline": "(d) oven", "steered": "(d) oven"}
+{"id": "3730", "answer": "B", "baseline": "(a) ceiling cabinet", "steered": "(a) ceiling cabinet"}
+{"id": "2810", "answer": "C", "baseline": "(b) back-most", "steered": "(b) back-most"}
+{"id": "3682", "answer": "A", "baseline": "(d) label of", "steered": "(d) label of"}
+{"id": "3158", "answer": "A", "baseline": "(d)", "steered": "(d)"}
+{"id": "3073", "answer": "C", "baseline": "(c) baseball on", "steered": "(c) baseball on"}
+{"id": "3505", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3487", "answer": "C", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3769", "answer": "D", "baseline": "(d) brown paper", "steered": "(d) brown paper"}
+{"id": "4077", "answer": "C", "baseline": "(a) table with", "steered": "(a) table with"}
+{"id": "3380", "answer": "A", "baseline": "(d) empty chair", "steered": "(d) empty chair"}
+{"id": "3118", "answer": "B", "baseline": "(a) tv", "steered": "(a) tv"}
+{"id": "3886", "answer": "A", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "3174", "answer": "B", "baseline": "(d) white refrigerator", "steered": "(d) white refrigerator"}
+{"id": "3019", "answer": "C", "baseline": "(a) chair", "steered": "(a) chair"}
+{"id": "3684", "answer": "A", "baseline": "(c) light switch", "steered": "(c) light switch"}
+{"id": "3159", "answer": "B", "baseline": "(a) cake", "steered": "(a) cake"}
+{"id": "3160", "answer": "B", "baseline": "(d) empty plate", "steered": "(d) empty plate"}
+{"id": "3255", "answer": "A", "baseline": "(d)", "steered": "(d)"}
+{"id": "2792", "answer": "A", "baseline": "(b) pink carrier", "steered": "(b) pink carrier"}
+{"id": "3020", "answer": "A", "baseline": "(c) cat", "steered": "(c) cat"}
+{"id": "3138", "answer": "B", "baseline": "(b) apple laptop", "steered": "(b) apple laptop"}
+{"id": "3359", "answer": "A", "baseline": "(d) chair with", "steered": "(d) chair with"}
+{"id": "3770", "answer": "D", "baseline": "(a) monitor", "steered": "(a) monitor"}
+{"id": "3731", "answer": "D", "baseline": "(a) table", "steered": "(a) table"}
+{"id": "4115", "answer": "D", "baseline": "(c) container on", "steered": "(c) container on"}
+{"id": "3425", "answer": "B", "baseline": "(d) keyboard", "steered": "(d) keyboard"}
+{"id": "3640", "answer": "C", "baseline": "(b) black chair", "steered": "(b) black chair"}
+{"id": "3887", "answer": "C", "baseline": "(b) corded", "steered": "(b) corded"}
+{"id": "4055", "answer": "C", "baseline": "(a) monitor", "steered": "(a) monitor"}
+{"id": "3888", "answer": "B", "baseline": "(c) picture frame", "steered": "(c) picture frame"}
+{"id": "2999", "answer": "A", "baseline": "(d) green bag", "steered": "(d) green bag"}
+{"id": "3021", "answer": "D", "baseline": "(a) pen", "steered": "(a) pen"}
+{"id": "3217", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "4437", "answer": "B", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "3139", "answer": "A", "baseline": "(b) light pink", "steered": "(b) light pink"}
+{"id": "3426", "answer": "C", "baseline": "(d) glass bottle", "steered": "(d) glass bottle"}
+{"id": "4008", "answer": "C", "baseline": "(d) laptop", "steered": "(d) laptop"}
+{"id": "3685", "answer": "C", "baseline": "(c) man's", "steered": "(c) man's"}
+{"id": "4116", "answer": "C", "baseline": "(c) man's", "steered": "(c) man's"}
+{"id": "3022", "answer": "C", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "2822", "answer": "D", "baseline": "(c) mouse", "steered": "(c) mouse"}
+{"id": "2823", "answer": "C", "baseline": "(d) fork", "steered": "(d) fork"}
+{"id": "3996", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3343", "answer": "A", "baseline": "(b) clock", "steered": "(b) clock"}
+{"id": "4049", "answer": "B", "baseline": "(d) yellow cup", "steered": "(d) yellow cup"}
+{"id": "3771", "answer": "C", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "4129", "answer": "B", "baseline": "(b) desk clock", "steered": "(b) desk clock"}
+{"id": "3459", "answer": "A", "baseline": "(c) jeans person", "steered": "(c) jeans person"}
+{"id": "2894", "answer": "D", "baseline": "(c) white phone", "steered": "(c) white phone"}
+{"id": "3427", "answer": "D", "baseline": "(b) cup with", "steered": "(b) cup with"}
+{"id": "4130", "answer": "A", "baseline": "(b) monitor with", "steered": "(b) monitor with"}
+{"id": "4438", "answer": "A", "baseline": "(b) monitor with", "steered": "(b) monitor with"}
+{"id": "4439", "answer": "C", "baseline": "(b) mirror", "steered": "(b) mirror"}
+{"id": "3732", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3290", "answer": "A", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "2963", "answer": "A", "baseline": "(c) cake", "steered": "(c) cake"}
+{"id": "3596", "answer": "D", "baseline": "(a) ocher", "steered": "(a) ocher"}
+{"id": "3291", "answer": "B", "baseline": "(d) roller blind", "steered": "(d) roller blind"}
+{"id": "3088", "answer": "A", "baseline": "(d) brown cat", "steered": "(d) brown cat"}
+{"id": "3428", "answer": "A", "baseline": "(d) plate the", "steered": "(d) plate the"}
+{"id": "3292", "answer": "A", "baseline": "(d) brown-fr", "steered": "(d) brown-fr"}
+{"id": "3597", "answer": "A", "baseline": "(c) toaster", "steered": "(c) toaster"}
+{"id": "3686", "answer": "C", "baseline": "(d) table", "steered": "(d) table"}
+{"id": "3090", "answer": "A", "baseline": "(b) spoon", "steered": "(b) spoon"}
+{"id": "4426", "answer": "B", "baseline": "(c) water bottle", "steered": "(c) water bottle"}
+{"id": "3513", "answer": "C", "baseline": "(c) checkered", "steered": "(c) checkered"}
+{"id": "4131", "answer": "C", "baseline": "(c) blue cup", "steered": "(c) blue cup"}
+{"id": "3293", "answer": "C", "baseline": "(c) mouse", "steered": "(c) mouse"}
+{"id": "3557", "answer": "D", "baseline": "(c) laptop", "steered": "(c) laptop"}
+{"id": "3772", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "3773", "answer": "B", "baseline": "(b) sink", "steered": "(b) sink"}
+{"id": "4440", "answer": "B", "baseline": "(d) sink", "steered": "(d) sink"}
+{"id": "3025", "answer": "A", "baseline": "(b) black keyboard", "steered": "(b) black keyboard"}
+{"id": "3889", "answer": "A", "baseline": "(d) wine glass", "steered": "(d) wine glass"}
+{"id": "4441", "answer": "A", "baseline": "(c) cutting board", "steered": "(c) cutting board"}
+{"id": "3026", "answer": "A", "baseline": "(b) pepsi", "steered": "(b) pepsi"}
+{"id": "3140", "answer": "A", "baseline": "(d) bed", "steered": "(d) bed"}
+{"id": "3558", "answer": "B", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "4009", "answer": "A", "baseline": "(b) red chair", "steered": "(b) red chair"}
+{"id": "3295", "answer": "A", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "3652", "answer": "A", "baseline": "(a) flowerpot", "steered": "(a) flowerpot"}
+{"id": "3774", "answer": "A", "baseline": "(d) gray cushion", "steered": "(d) gray cushion"}
+{"id": "3175", "answer": "B", "baseline": "(d) person with", "steered": "(d) person with"}
+{"id": "3176", "answer": "A", "baseline": "(c) stained glass", "steered": "(c) stained glass"}
+{"id": "3368", "answer": "A", "baseline": "(b)", "steered": "(b)"}
+{"id": "4132", "answer": "D", "baseline": "(d) goblet", "steered": "(d) goblet"}
+{"id": "3890", "answer": "A", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3054", "answer": "A", "baseline": "(b) green bottle", "steered": "(b) green bottle"}
+{"id": "3141", "answer": "A", "baseline": "(d) wine bottle", "steered": "(d) wine bottle"}
+{"id": "3497", "answer": "B", "baseline": "(d) printer", "steered": "(d) printer"}
+{"id": "3162", "answer": "B", "baseline": "(d) oven", "steered": "(d) oven"}
+{"id": "3891", "answer": "D", "baseline": "(c) floor lamp", "steered": "(c) floor lamp"}
+{"id": "3598", "answer": "A", "baseline": "(c) gray top", "steered": "(c) gray top"}
+{"id": "4186", "answer": "B", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3177", "answer": "D", "baseline": "(d) woman in", "steered": "(d) woman in"}
+{"id": "3178", "answer": "C", "baseline": "(a) sink", "steered": "(a) sink"}
+{"id": "3296", "answer": "B", "baseline": "(c) fan", "steered": "(c) fan"}
+{"id": "2825", "answer": "A", "baseline": "(c) water bottle", "steered": "(c) water bottle"}
+{"id": "3179", "answer": "A", "baseline": "(c) bathtub faucet", "steered": "(c) bathtub faucet"}
+{"id": "3297", "answer": "C", "baseline": "(d) water pur", "steered": "(d) water pur"}
+{"id": "2826", "answer": "A", "baseline": "(b) white clothes", "steered": "(b) white clothes"}
+{"id": "3775", "answer": "A", "baseline": "(b) picture frame", "steered": "(b) picture frame"}
+{"id": "3181", "answer": "C", "baseline": "(a) window", "steered": "(a) window"}
+{"id": "3298", "answer": "D", "baseline": "(a) fan", "steered": "(a) fan"}
+{"id": "3733", "answer": "B", "baseline": "(b) speaker", "steered": "(b) speaker"}
+{"id": "3734", "answer": "D", "baseline": "(c) dining table", "steered": "(c) dining table"}
+{"id": "3182", "answer": "B", "baseline": "(d) curtain", "steered": "(d) curtain"}
+{"id": "3281", "answer": "B", "baseline": "(c) wall outlet", "steered": "(c) wall outlet"}
+{"id": "3735", "answer": "A", "baseline": "(d) gray chair", "steered": "(d) gray chair"}
+{"id": "3599", "answer": "A", "baseline": "(d) table with", "steered": "(d) table with"}
+{"id": "3688", "answer": "A", "baseline": "(c) white mug", "steered": "(c) white mug"}
+{"id": "4089", "answer": "C", "baseline": "(c) kettle with", "steered": "(c) kettle with"}
+{"id": "3776", "answer": "A", "baseline": "(b) tanger", "steered": "(b) tanger"}
+{"id": "3509", "answer": "D", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "4442", "answer": "A", "baseline": "(a) chair with", "steered": "(a) chair with"}
+{"id": "2829", "answer": "A", "baseline": "(d) fork", "steered": "(d) fork"}
+{"id": "3002", "answer": "A", "baseline": "(b) cup", "steered": "(b) cup"}
+{"id": "3565", "answer": "B", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3892", "answer": "A", "baseline": "(a) black wallet", "steered": "(a) black wallet"}
+{"id": "4010", "answer": "A", "baseline": "(d) laptop", "steered": "(d) laptop"}
+{"id": "2831", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "4090", "answer": "D", "baseline": "(d) brown flower", "steered": "(d) brown flower"}
+{"id": "3736", "answer": "C", "baseline": "(c) truck", "steered": "(c) truck"}
+{"id": "3197", "answer": "D", "baseline": "(d) TV stand", "steered": "(d) TV stand"}
+{"id": "2833", "answer": "C", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3163", "answer": "A", "baseline": "(c) water bottle", "steered": "(c) water bottle"}
+{"id": "3029", "answer": "A", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3000", "answer": "A", "baseline": "(c) white car", "steered": "(c) white car"}
+{"id": "3183", "answer": "A", "baseline": "(c) plate with", "steered": "(c) plate with"}
+{"id": "2834", "answer": "A", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "3381", "answer": "C", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4134", "answer": "C", "baseline": "(c) striped t", "steered": "(c) striped t"}
+{"id": "3434", "answer": "B", "baseline": "(a) storage cabinet", "steered": "(a) storage cabinet"}
+{"id": "3893", "answer": "C", "baseline": "(c) Cheet", "steered": "(c) Cheet"}
+{"id": "3635", "answer": "B", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "4135", "answer": "B", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "4187", "answer": "B", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "4443", "answer": "A", "baseline": "(b) silver laptop", "steered": "(b) silver laptop"}
+{"id": "3778", "answer": "D", "baseline": "(d) three-tier", "steered": "(d) three-tier"}
+{"id": "3429", "answer": "A", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "2812", "answer": "B", "baseline": "(d) floor lamp", "steered": "(d) floor lamp"}
+{"id": "2806", "answer": "A", "baseline": "(c) radiator", "steered": "(c) radiator"}
+{"id": "3561", "answer": "B", "baseline": "(c) mirror", "steered": "(c) mirror"}
+{"id": "2813", "answer": "C", "baseline": "(c) picture", "steered": "(c) picture"}
+{"id": "3164", "answer": "B", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "4444", "answer": "A", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3507", "answer": "B", "baseline": "(c) orange-l", "steered": "(c) orange-l"}
+{"id": "4136", "answer": "C", "baseline": "(c) blue can", "steered": "(c) blue can"}
+{"id": "3345", "answer": "D", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3779", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "4091", "answer": "A", "baseline": "(c) bottle with", "steered": "(c) bottle with"}
+{"id": "3218", "answer": "D", "baseline": "(d) wooden tray", "steered": "(d) wooden tray"}
+{"id": "3737", "answer": "C", "baseline": "(c) mirror", "steered": "(c) mirror"}
+{"id": "3997", "answer": "A", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3546", "answer": "D", "baseline": "(a) green bottle", "steered": "(a) green bottle"}
+{"id": "3444", "answer": "C", "baseline": "(b) flower pattern", "steered": "(b) flower pattern"}
+{"id": "3502", "answer": "C", "baseline": "(d) cushion", "steered": "(d) cushion"}
+{"id": "3430", "answer": "A", "baseline": "(d) black sofa", "steered": "(d) black sofa"}
+{"id": "3299", "answer": "D", "baseline": "(b) cup", "steered": "(b) cup"}
+{"id": "4445", "answer": "A", "baseline": "d", "steered": "d"}
+{"id": "2817", "answer": "A", "baseline": "(d) microwave", "steered": "(d) microwave"}
+{"id": "3738", "answer": "A", "baseline": "(a) light green", "steered": "(a) light green"}
+{"id": "3781", "answer": "A", "baseline": "(c) blender", "steered": "(c) blender"}
+{"id": "3498", "answer": "A", "baseline": "(a) red cushion", "steered": "(a) red cushion"}
+{"id": "2818", "answer": "A", "baseline": "(d) bicycle", "steered": "(d) bicycle"}
+{"id": "2837", "answer": "B", "baseline": "(b) printer", "steered": "(b) printer"}
+{"id": "3562", "answer": "C", "baseline": "(d) wooden cutting", "steered": "(d) wooden cutting"}
+{"id": "2815", "answer": "A", "baseline": "(c) bus", "steered": "(c) bus"}
+{"id": "4434", "answer": "D", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "4078", "answer": "C", "baseline": "(b) long-haired", "steered": "(b) long-haired"}
+{"id": "3249", "answer": "D", "baseline": "(c) trash can", "steered": "(c) trash can"}
+{"id": "4178", "answer": "B", "baseline": "(d) power outlet", "steered": "(d) power outlet"}
+{"id": "3035", "answer": "A", "baseline": "(b) black car", "steered": "(b) black car"}
+{"id": "3689", "answer": "B", "baseline": "(c) cake", "steered": "(c) cake"}
+{"id": "4117", "answer": "A", "baseline": "(b) pink picture", "steered": "(b) pink picture"}
+{"id": "2839", "answer": "B", "baseline": "(b) long red", "steered": "(b) long red"}
+{"id": "4137", "answer": "B", "baseline": "(b) hair dryer", "steered": "(b) hair dryer"}
+{"id": "3739", "answer": "A", "baseline": "(a) stool on", "steered": "(a) stool on"}
+{"id": "3894", "answer": "A", "baseline": "(a) stainless square", "steered": "(a) stainless square"}
+{"id": "3740", "answer": "A", "baseline": "(b) plate holding", "steered": "(b) plate holding"}
+{"id": "3300", "answer": "A", "baseline": "(d) mirror", "steered": "(d) mirror"}
+{"id": "3601", "answer": "C", "baseline": "(d) chestnut", "steered": "(d) chestnut"}
+{"id": "3056", "answer": "A", "baseline": "(c) trailer", "steered": "(c) trailer"}
+{"id": "4420", "answer": "A", "baseline": "(c) trash bin", "steered": "(c) trash bin"}
+{"id": "3346", "answer": "B", "baseline": "(a) poster with", "steered": "(a) poster with"}
+{"id": "3435", "answer": "D", "baseline": "(b) radiator", "steered": "(b) radiator"}
+{"id": "3058", "answer": "A", "baseline": "(b) white mini", "steered": "(b) white mini"}
+{"id": "4138", "answer": "C", "baseline": "(c) telephone", "steered": "(c) telephone"}
+{"id": "3895", "answer": "C", "baseline": "(c) green table", "steered": "(c) green table"}
+{"id": "3485", "answer": "A", "baseline": "(d) trailer", "steered": "(d) trailer"}
+{"id": "3059", "answer": "A", "baseline": "(b) door", "steered": "(b) door"}
+{"id": "4139", "answer": "A", "baseline": "(a) sedan", "steered": "(a) sedan"}
+{"id": "3690", "answer": "B", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3301", "answer": "D", "baseline": "(b) gas stove", "steered": "(b) gas stove"}
+{"id": "3198", "answer": "D", "baseline": "(a) electric kettle", "steered": "(a) electric kettle"}
+{"id": "3060", "answer": "A", "baseline": "(c) beige rug", "steered": "(c) beige rug"}
+{"id": "3741", "answer": "A", "baseline": "(a) silver pizza", "steered": "(a) silver pizza"}
+{"id": "2895", "answer": "D", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "3742", "answer": "B", "baseline": "(d) drink cup", "steered": "(d) drink cup"}
+{"id": "2841", "answer": "B", "baseline": "(c) black bowl", "steered": "(c) black bowl"}
+{"id": "3219", "answer": "A", "baseline": "(d) transparent pot", "steered": "(d) transparent pot"}
+{"id": "4140", "answer": "C", "baseline": "(d) gray sedan", "steered": "(d) gray sedan"}
+{"id": "3302", "answer": "D", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "3462", "answer": "C", "baseline": "(d) transparent container", "steered": "(d) transparent container"}
+{"id": "4079", "answer": "C", "baseline": "(c) keyboard", "steered": "(c) keyboard"}
+{"id": "2843", "answer": "A", "baseline": "(b) green jacket", "steered": "(b) green jacket"}
+{"id": "3256", "answer": "D", "baseline": "(a) stool with", "steered": "(a) stool with"}
+{"id": "3347", "answer": "B", "baseline": "(d) wooden shelf", "steered": "(d) wooden shelf"}
+{"id": "4446", "answer": "C", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "4092", "answer": "C", "baseline": "(b) turned-off", "steered": "(b) turned-off"}
+{"id": "3128", "answer": "A", "baseline": "(c) closet", "steered": "(c) closet"}
+{"id": "3525", "answer": "A", "baseline": "(b) person in", "steered": "(b) person in"}
+{"id": "3167", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "4141", "answer": "B", "baseline": "(b) transparent empty", "steered": "(b) transparent empty"}
+{"id": "3168", "answer": "D", "baseline": "(c) dark sky", "steered": "(c) dark sky"}
+{"id": "2845", "answer": "D", "baseline": "(a) fish tank", "steered": "(a) fish tank"}
+{"id": "3896", "answer": "C", "baseline": "(c) brown-j", "steered": "(c) brown-j"}
+{"id": "3360", "answer": "A", "baseline": "(c) whiteboard", "steered": "(c) whiteboard"}
+{"id": "3783", "answer": "D", "baseline": "(d) silver kettle", "steered": "(d) silver kettle"}
+{"id": "3004", "answer": "B", "baseline": "(d) bicycle", "steered": "(d) bicycle"}
+{"id": "3520", "answer": "A", "baseline": "(c) yellow truck", "steered": "(c) yellow truck"}
+{"id": "4142", "answer": "D", "baseline": "(a) yellow truck", "steered": "(a) yellow truck"}
+{"id": "3005", "answer": "B", "baseline": "(b) brown piano", "steered": "(b) brown piano"}
+{"id": "3169", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3743", "answer": "A", "baseline": "(b) ketchup", "steered": "(b) ketchup"}
+{"id": "4143", "answer": "D", "baseline": "(d)", "steered": "(d)"}
+{"id": "3006", "answer": "B", "baseline": "(a) corona", "steered": "(a) corona"}
+{"id": "4447", "answer": "B", "baseline": "(a) vase", "steered": "(a) vase"}
+{"id": "3282", "answer": "B", "baseline": "(c) document with", "steered": "(c) document with"}
+{"id": "3691", "answer": "C", "baseline": "(c) brown cabinet", "steered": "(c) brown cabinet"}
+{"id": "3897", "answer": "B", "baseline": "(d) sterilizer", "steered": "(d) sterilizer"}
+{"id": "3559", "answer": "A", "baseline": "(d) black sauce", "steered": "(d) black sauce"}
+{"id": "3185", "answer": "A", "baseline": "(c) window", "steered": "(c) window"}
+{"id": "2846", "answer": "D", "baseline": "(a) blue cup", "steered": "(a) blue cup"}
+{"id": "3007", "answer": "D", "baseline": "(a) black car", "steered": "(a) black car"}
+{"id": "3008", "answer": "A", "baseline": "(b)", "steered": "(b)"}
+{"id": "2847", "answer": "A", "baseline": "(c) butter plate", "steered": "(c) butter plate"}
+{"id": "3744", "answer": "A", "baseline": "(d) glass bottle", "steered": "(d) glass bottle"}
+{"id": "3348", "answer": "A", "baseline": "(c) vase", "steered": "(c) vase"}
+{"id": "3745", "answer": "A", "baseline": "(a) vase", "steered": "(a) vase"}
+{"id": "3746", "answer": "A", "baseline": "(d) memo board", "steered": "(d) memo board"}
+{"id": "4179", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "2849", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3482", "answer": "C", "baseline": "(a) motorcycle", "steered": "(a) motorcycle"}
+{"id": "3483", "answer": "B", "baseline": "(a) empty white", "steered": "(a) empty white"}
+{"id": "4448", "answer": "D", "baseline": "(c) desktop", "steered": "(c) desktop"}
+{"id": "3443", "answer": "A", "baseline": "(c) wheelchair", "steered": "(c) wheelchair"}
+{"id": "3040", "answer": "C", "baseline": "(d) menu", "steered": "(d) menu"}
+{"id": "3450", "answer": "A", "baseline": "(c) wood arm", "steered": "(c) wood arm"}
+{"id": "2850", "answer": "A", "baseline": "(a) water cup", "steered": "(a) water cup"}
+{"id": "2819", "answer": "C", "baseline": "(c) electric kettle", "steered": "(c) electric kettle"}
+{"id": "3604", "answer": "D", "baseline": "(c) cola bottle", "steered": "(c) cola bottle"}
+{"id": "2820", "answer": "A", "baseline": "(c) grey SUV", "steered": "(c) grey SUV"}
+{"id": "2821", "answer": "D", "baseline": "(b) brown frame", "steered": "(b) brown frame"}
+{"id": "3693", "answer": "D", "baseline": "(d) door", "steered": "(d) door"}
+{"id": "2851", "answer": "A", "baseline": "(d) refrigerator", "steered": "(d) refrigerator"}
+{"id": "3898", "answer": "A", "baseline": "(a) office phone", "steered": "(a) office phone"}
+{"id": "3747", "answer": "A", "baseline": "(d) black chair", "steered": "(d) black chair"}
+{"id": "2801", "answer": "D", "baseline": "(b) bread basket", "steered": "(b) bread basket"}
+{"id": "3446", "answer": "A", "baseline": "(b) wall frame", "steered": "(b) wall frame"}
+{"id": "4144", "answer": "A", "baseline": "(a) black plate", "steered": "(a) black plate"}
+{"id": "3999", "answer": "C", "baseline": "(d) mirror", "steered": "(d) mirror"}
+{"id": "4418", "answer": "B", "baseline": "(b) rocking chair", "steered": "(b) rocking chair"}
+{"id": "2852", "answer": "B", "baseline": "(a) toast plate", "steered": "(a) toast plate"}
+{"id": "3447", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3563", "answer": "C", "baseline": "(d) table with", "steered": "(d) table with"}
+{"id": "3694", "answer": "C", "baseline": "(b) bed runner", "steered": "(b) bed runner"}
+{"id": "2853", "answer": "A", "baseline": "(d) bold man", "steered": "(d) bold man"}
+{"id": "4145", "answer": "D", "baseline": "(d) jug with", "steered": "(d) jug with"}
+{"id": "3784", "answer": "A", "baseline": "(a) dishwasher", "steered": "(a) dishwasher"}
+{"id": "2824", "answer": "C", "baseline": "(d) green trash", "steered": "(d) green trash"}
+{"id": "4146", "answer": "A", "baseline": "(b) gold tray", "steered": "(b) gold tray"}
+{"id": "3695", "answer": "C", "baseline": "(d) red clothes", "steered": "(d) red clothes"}
+{"id": "3748", "answer": "A", "baseline": "(a) white cup", "steered": "(a) white cup"}
+{"id": "3696", "answer": "D", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "3899", "answer": "C", "baseline": "(c) mouse pad", "steered": "(c) mouse pad"}
+{"id": "3749", "answer": "A", "baseline": "(a) green bottle", "steered": "(a) green bottle"}
+{"id": "2827", "answer": "A", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "3564", "answer": "A", "baseline": "(a) folded laptop", "steered": "(a) folded laptop"}
+{"id": "2858", "answer": "B", "baseline": "(b) coffee machine", "steered": "(b) coffee machine"}
+{"id": "3785", "answer": "B", "baseline": "(c) plate", "steered": "(c) plate"}
+{"id": "4449", "answer": "B", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3515", "answer": "A", "baseline": "(d) checkered", "steered": "(d) checkered"}
+{"id": "3750", "answer": "B", "baseline": "(d) memo board", "steered": "(d) memo board"}
+{"id": "3186", "answer": "C", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "2859", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3382", "answer": "B", "baseline": "(d) book on", "steered": "(d) book on"}
+{"id": "2860", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "2861", "answer": "A", "baseline": "(b) blue t", "steered": "(b) blue t"}
+{"id": "3900", "answer": "D", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3436", "answer": "A", "baseline": "(b) red mixer", "steered": "(b) red mixer"}
+{"id": "2862", "answer": "A", "baseline": "(b) striped clothes", "steered": "(b) striped clothes"}
+{"id": "3041", "answer": "A", "baseline": "(b) milk tea", "steered": "(b) milk tea"}
+{"id": "3250", "answer": "B", "baseline": "(c) bed", "steered": "(c) bed"}
+{"id": "4451", "answer": "B", "baseline": "(c) vanity", "steered": "(c) vanity"}
+{"id": "3187", "answer": "C", "baseline": "(b) closed door", "steered": "(b) closed door"}
+{"id": "4057", "answer": "D", "baseline": "(d) toilet paper", "steered": "(d) toilet paper"}
+{"id": "3383", "answer": "C", "baseline": "(a) green cushion", "steered": "(a) green cushion"}
+{"id": "3605", "answer": "C", "baseline": "(c) fruit basket", "steered": "(c) fruit basket"}
+{"id": "2967", "answer": "A", "baseline": "(c) chair", "steered": "(c) chair"}
+{"id": "2865", "answer": "A", "baseline": "(b) pink shirt", "steered": "(b) pink shirt"}
+{"id": "4423", "answer": "A", "baseline": "(a) grey pillow", "steered": "(a) grey pillow"}
+{"id": "3489", "answer": "A", "baseline": "(c) bench", "steered": "(c) bench"}
+{"id": "2866", "answer": "A", "baseline": "(b) book", "steered": "(b) book"}
+{"id": "3093", "answer": "A", "baseline": "(d) laptop", "steered": "(d) laptop"}
+{"id": "3791", "answer": "C", "baseline": "(b) orange juice", "steered": "(b) orange juice"}
+{"id": "3349", "answer": "A", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "3384", "answer": "B", "baseline": "(c) coffee maker", "steered": "(c) coffee maker"}
+{"id": "4058", "answer": "A", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3361", "answer": "C", "baseline": "(d) flowerpot", "steered": "(d) flowerpot"}
+{"id": "3792", "answer": "C", "baseline": "(d) newspaper", "steered": "(d) newspaper"}
+{"id": "3303", "answer": "A", "baseline": "(c) cart covering", "steered": "(c) cart covering"}
+{"id": "3188", "answer": "D", "baseline": "(c) yellow school", "steered": "(c) yellow school"}
+{"id": "3751", "answer": "C", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3094", "answer": "A", "baseline": "(b) green bottle", "steered": "(b) green bottle"}
+{"id": "2870", "answer": "A", "baseline": "(d) plate", "steered": "(d) plate"}
+{"id": "2968", "answer": "A", "baseline": "(c) backpack", "steered": "(c) backpack"}
+{"id": "3257", "answer": "D", "baseline": "(d) table closest", "steered": "(d) table closest"}
+{"id": "2969", "answer": "A", "baseline": "(a) plate", "steered": "(a) plate"}
+{"id": "3043", "answer": "A", "baseline": "(d) yellow chair", "steered": "(d) yellow chair"}
+{"id": "2970", "answer": "A", "baseline": "(a) van", "steered": "(a) van"}
+{"id": "4069", "answer": "C", "baseline": "(c) brown book", "steered": "(c) brown book"}
+{"id": "2971", "answer": "A", "baseline": "(d) brown clothes", "steered": "(d) brown clothes"}
+{"id": "3095", "answer": "A", "baseline": "(d) red bag", "steered": "(d) red bag"}
+{"id": "3793", "answer": "C", "baseline": "(c) cup coaster", "steered": "(c) cup coaster"}
+{"id": "3170", "answer": "C", "baseline": "(b) silver remote", "steered": "(b) silver remote"}
+{"id": "2959", "answer": "A", "baseline": "(d) table", "steered": "(d) table"}
+{"id": "2872", "answer": "D", "baseline": "(a) orange trash", "steered": "(a) orange trash"}
+{"id": "3606", "answer": "D", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "3220", "answer": "D", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "2873", "answer": "D", "baseline": "(d) knife block", "steered": "(d) knife block"}
+{"id": "4076", "answer": "C", "baseline": "(b) white flower", "steered": "(b) white flower"}
+{"id": "2874", "answer": "A", "baseline": "(a) blue dress", "steered": "(a) blue dress"}
+{"id": "3189", "answer": "B", "baseline": "(c) child not", "steered": "(c) child not"}
+{"id": "3304", "answer": "A", "baseline": "(d) telescope", "steered": "(d) telescope"}
+{"id": "2875", "answer": "C", "baseline": "(d) striped top", "steered": "(d) striped top"}
+{"id": "3385", "answer": "A", "baseline": "(b) boll", "steered": "(b) boll"}
+{"id": "3386", "answer": "A", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "2877", "answer": "A", "baseline": "(b) bow tie", "steered": "(b) bow tie"}
+{"id": "3508", "answer": "A", "baseline": "(d) black food", "steered": "(d) black food"}
+{"id": "3794", "answer": "B", "baseline": "(a) wooden chair", "steered": "(a) wooden chair"}
+{"id": "3190", "answer": "B", "baseline": "(d)", "steered": "(d)"}
+{"id": "4093", "answer": "D", "baseline": "(a) gray laptop", "steered": "(a) gray laptop"}
+{"id": "3902", "answer": "A", "baseline": "(a) fluorescent vest", "steered": "(a) fluorescent vest"}
+{"id": "2878", "answer": "C", "baseline": "(d) blue shirt", "steered": "(d) blue shirt"}
+{"id": "3786", "answer": "C", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3258", "answer": "B", "baseline": "(c) calendar", "steered": "(c) calendar"}
+{"id": "3387", "answer": "D", "baseline": "(b) dish rack", "steered": "(b) dish rack"}
+{"id": "3510", "answer": "C", "baseline": "(c) ivory cushion", "steered": "(c) ivory cushion"}
+{"id": "3903", "answer": "B", "baseline": "(b) ocher", "steered": "(b) ocher"}
+{"id": "3753", "answer": "C", "baseline": "(a) plain black", "steered": "(a) plain black"}
+{"id": "3388", "answer": "A", "baseline": "(d) black laptop", "steered": "(d) black laptop"}
+{"id": "4452", "answer": "A", "baseline": "(c) cup with", "steered": "(c) cup with"}
+{"id": "3754", "answer": "B", "baseline": "(b) silver oven", "steered": "(b) silver oven"}
+{"id": "2880", "answer": "C", "baseline": "(d) paper towel", "steered": "(d) paper towel"}
+{"id": "3389", "answer": "A", "baseline": "(c) bicycle", "steered": "(c) bicycle"}
+{"id": "2882", "answer": "D", "baseline": "(b) bench chair", "steered": "(b) bench chair"}
+{"id": "3795", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "2883", "answer": "A", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3305", "answer": "D", "baseline": "(b) black laptop", "steered": "(b) black laptop"}
+{"id": "3904", "answer": "A", "baseline": "(b) phone", "steered": "(b) phone"}
+{"id": "4081", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3142", "answer": "A", "baseline": "(a) printer", "steered": "(a) printer"}
+{"id": "3755", "answer": "C", "baseline": "(a) onion", "steered": "(a) onion"}
+{"id": "3756", "answer": "C", "baseline": "(d) clock pillar", "steered": "(d) clock pillar"}
+{"id": "2884", "answer": "B", "baseline": "(b) emergency box", "steered": "(b) emergency box"}
+{"id": "3697", "answer": "A", "baseline": "(c) green t", "steered": "(c) green t"}
+{"id": "3905", "answer": "A", "baseline": "(d) tumb", "steered": "(d) tumb"}
+{"id": "4059", "answer": "B", "baseline": "(c) dishwasher", "steered": "(c) dishwasher"}
+{"id": "3906", "answer": "B", "baseline": "(d)", "steered": "(d)"}
+{"id": "3698", "answer": "B", "baseline": "(b) sink bowl", "steered": "(b) sink bowl"}
+{"id": "3390", "answer": "A", "baseline": "(d) refrigerator", "steered": "(d) refrigerator"}
+{"id": "4198", "answer": "D", "baseline": "(d) purple box", "steered": "(d) purple box"}
+{"id": "4147", "answer": "A", "baseline": "(d) black book", "steered": "(d) black book"}
+{"id": "2888", "answer": "A", "baseline": "(c) beer bottle", "steered": "(c) beer bottle"}
+{"id": "3221", "answer": "A", "baseline": "(d) blue plastic", "steered": "(d) blue plastic"}
+{"id": "3391", "answer": "C", "baseline": "(d) white truck", "steered": "(d) white truck"}
+{"id": "3547", "answer": "A", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "3335", "answer": "D", "baseline": "(d) wine glass", "steered": "(d) wine glass"}
+{"id": "2889", "answer": "C", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3548", "answer": "B", "baseline": "(a) frame on", "steered": "(a) frame on"}
+{"id": "2890", "answer": "C", "baseline": "(a) basket", "steered": "(a) basket"}
+{"id": "4082", "answer": "D", "baseline": "(c) water bottle", "steered": "(c) water bottle"}
+{"id": "3699", "answer": "A", "baseline": "(d) microwave", "steered": "(d) microwave"}
+{"id": "3907", "answer": "D", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "4454", "answer": "B", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "2891", "answer": "C", "baseline": "(b) white cup", "steered": "(b) white cup"}
+{"id": "4148", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3350", "answer": "B", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "4455", "answer": "A", "baseline": "(b) black plate", "steered": "(b) black plate"}
+{"id": "3567", "answer": "A", "baseline": "(a) container holding", "steered": "(a) container holding"}
+{"id": "4149", "answer": "A", "baseline": "(a) wardrobe", "steered": "(a) wardrobe"}
+{"id": "3568", "answer": "C", "baseline": "(d) piano", "steered": "(d) piano"}
+{"id": "2798", "answer": "C", "baseline": "(a) bookshelf", "steered": "(a) bookshelf"}
+{"id": "3796", "answer": "A", "baseline": "(a) power outlet", "steered": "(a) power outlet"}
+{"id": "4456", "answer": "C", "baseline": "(d) purple pot", "steered": "(d) purple pot"}
+{"id": "3306", "answer": "C", "baseline": "(a) roll blind", "steered": "(a) roll blind"}
+{"id": "3560", "answer": "B", "baseline": "(d) white tray", "steered": "(d) white tray"}
+{"id": "4457", "answer": "D", "baseline": "(a) seasoning bottle", "steered": "(a) seasoning bottle"}
+{"id": "3392", "answer": "B", "baseline": "(d) door", "steered": "(d) door"}
+{"id": "2893", "answer": "C", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3700", "answer": "D", "baseline": "(b) wine glass", "steered": "(b) wine glass"}
+{"id": "3607", "answer": "B", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3393", "answer": "A", "baseline": "(d) flower vase", "steered": "(d) flower vase"}
+{"id": "3259", "answer": "C", "baseline": "(a) kettle", "steered": "(a) kettle"}
+{"id": "2896", "answer": "C", "baseline": "(a) brown chair", "steered": "(a) brown chair"}
+{"id": "3171", "answer": "A", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3394", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3437", "answer": "A", "baseline": "(d) bowl with", "steered": "(d) bowl with"}
+{"id": "3757", "answer": "A", "baseline": "(b) dishwasher", "steered": "(b) dishwasher"}
+{"id": "2897", "answer": "A", "baseline": "(c) napkin", "steered": "(c) napkin"}
+{"id": "3549", "answer": "D", "baseline": "(c)", "steered": "(c)"}
+{"id": "4070", "answer": "D", "baseline": "(a) keyboard", "steered": "(a) keyboard"}
+{"id": "2899", "answer": "C", "baseline": "(a) USA flag", "steered": "(a) USA flag"}
+{"id": "3701", "answer": "D", "baseline": "(d) airplane wheel", "steered": "(d) airplane wheel"}
+{"id": "3758", "answer": "A", "baseline": "(d) checkered", "steered": "(d) checkered"}
+{"id": "2901", "answer": "B", "baseline": "(d) sunflower", "steered": "(d) sunflower"}
+{"id": "4188", "answer": "D", "baseline": "(d) white lantern", "steered": "(d) white lantern"}
+{"id": "2902", "answer": "B", "baseline": "(c) keyboard", "steered": "(c) keyboard"}
+{"id": "3657", "answer": "B", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "3172", "answer": "A", "baseline": "(c) living room", "steered": "(c) living room"}
+{"id": "4150", "answer": "B", "baseline": "(c) refrigerator with", "steered": "(c) refrigerator with"}
+{"id": "3909", "answer": "B", "baseline": "(d) brown box", "steered": "(d) brown box"}
+{"id": "2904", "answer": "A", "baseline": "(c) paper towel", "steered": "(c) paper towel"}
+{"id": "3671", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3395", "answer": "C", "baseline": "(d) window", "steered": "(d) window"}
+{"id": "2811", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3396", "answer": "B", "baseline": "(c) teal pendant", "steered": "(c) teal pendant"}
+{"id": "2907", "answer": "C", "baseline": "(a) flower vase", "steered": "(a) flower vase"}
+{"id": "3797", "answer": "D", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "3044", "answer": "A", "baseline": "(a) front plate", "steered": "(a) front plate"}
+{"id": "2908", "answer": "B", "baseline": "(d) cushion", "steered": "(d) cushion"}
+{"id": "3608", "answer": "A", "baseline": "(d) sauce container", "steered": "(d) sauce container"}
+{"id": "3798", "answer": "B", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3307", "answer": "D", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "3042", "answer": "A", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "2909", "answer": "B", "baseline": "(b) back pizza", "steered": "(b) back pizza"}
+{"id": "4487", "answer": "D", "baseline": "(a) double-de", "steered": "(a) double-de"}
+{"id": "3516", "answer": "A", "baseline": "(d) chair", "steered": "(d) chair"}
+{"id": "3569", "answer": "D", "baseline": "(b) wine glass", "steered": "(b) wine glass"}
+{"id": "3799", "answer": "C", "baseline": "(a) red car", "steered": "(a) red car"}
+{"id": "3351", "answer": "A", "baseline": "(d) light green", "steered": "(d) light green"}
+{"id": "3910", "answer": "B", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3397", "answer": "A", "baseline": "(b) plate with", "steered": "(b) plate with"}
+{"id": "4072", "answer": "B", "baseline": "(b) suitcase with", "steered": "(b) suitcase with"}
+{"id": "4001", "answer": "D", "baseline": "(c) red cushion", "steered": "(c) red cushion"}
+{"id": "3570", "answer": "A", "baseline": "(b) white laptop", "steered": "(b) white laptop"}
+{"id": "4459", "answer": "B", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3800", "answer": "A", "baseline": "(c) window", "steered": "(c) window"}
+{"id": "3911", "answer": "B", "baseline": "(b) printer", "steered": "(b) printer"}
+{"id": "4180", "answer": "B", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3535", "answer": "C", "baseline": "(c) salad plate", "steered": "(c) salad plate"}
+{"id": "3260", "answer": "A", "baseline": "(c) cup with", "steered": "(c) cup with"}
+{"id": "3261", "answer": "C", "baseline": "(a) mirror", "steered": "(a) mirror"}
+{"id": "3801", "answer": "C", "baseline": "(c) cell phone", "steered": "(c) cell phone"}
+{"id": "4011", "answer": "D", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "3438", "answer": "A", "baseline": "(c) POS terminal", "steered": "(c) POS terminal"}
+{"id": "3398", "answer": "C", "baseline": "(c)", "steered": "(c)"}
+{"id": "3222", "answer": "B", "baseline": "(d) microwave oven", "steered": "(d) microwave oven"}
+{"id": "3399", "answer": "D", "baseline": "(a) turned-on", "steered": "(a) turned-on"}
+{"id": "3494", "answer": "A", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "2911", "answer": "A", "baseline": "(b) black clothes", "steered": "(b) black clothes"}
+{"id": "3490", "answer": "C", "baseline": "(d) table", "steered": "(d) table"}
+{"id": "3401", "answer": "D", "baseline": "(a) parasol", "steered": "(a) parasol"}
+{"id": "4460", "answer": "A", "baseline": "(a) salad plate", "steered": "(a) salad plate"}
+{"id": "3804", "answer": "C", "baseline": "(b) utensil", "steered": "(b) utensil"}
+{"id": "3805", "answer": "D", "baseline": "(d) glasses case", "steered": "(d) glasses case"}
+{"id": "4461", "answer": "A", "baseline": "(c) plate with", "steered": "(c) plate with"}
+{"id": "4012", "answer": "C", "baseline": "(c) white cushion", "steered": "(c) white cushion"}
+{"id": "3807", "answer": "C", "baseline": "(c) cell phone", "steered": "(c) cell phone"}
+{"id": "3808", "answer": "B", "baseline": "(b) table with", "steered": "(b) table with"}
+{"id": "2913", "answer": "A", "baseline": "(d) dishwasher", "steered": "(d) dishwasher"}
+{"id": "3809", "answer": "A", "baseline": "(d) beige flower", "steered": "(d) beige flower"}
+{"id": "4462", "answer": "C", "baseline": "(c) pendant light", "steered": "(c) pendant light"}
+{"id": "3810", "answer": "B", "baseline": "(b) desktop computer", "steered": "(b) desktop computer"}
+{"id": "3811", "answer": "D", "baseline": "(d) remote control", "steered": "(d) remote control"}
+{"id": "3223", "answer": "C", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "2914", "answer": "C", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3540", "answer": "C", "baseline": "(c) salt container", "steered": "(c) salt container"}
+{"id": "3812", "answer": "C", "baseline": "(c) salt sh", "steered": "(c) salt sh"}
+{"id": "3813", "answer": "B", "baseline": "(b) cup with", "steered": "(b) cup with"}
+{"id": "3402", "answer": "A", "baseline": "(c) tissue box", "steered": "(c) tissue box"}
+{"id": "4463", "answer": "D", "baseline": "(d) oven", "steered": "(d) oven"}
+{"id": "3609", "answer": "B", "baseline": "(a) oven", "steered": "(a) oven"}
+{"id": "3404", "answer": "D", "baseline": "(b) chest of", "steered": "(b) chest of"}
+{"id": "3759", "answer": "B", "baseline": "(b) red cup", "steered": "(b) red cup"}
+{"id": "4199", "answer": "A", "baseline": "(b) scrub sponge", "steered": "(b) scrub sponge"}
+{"id": "3814", "answer": "C", "baseline": "(c) pink cushion", "steered": "(c) pink cushion"}
+{"id": "3760", "answer": "A", "baseline": "(d) monitor without", "steered": "(d) monitor without"}
+{"id": "3046", "answer": "A", "baseline": "(b) guitar person", "steered": "(b) guitar person"}
+{"id": "3405", "answer": "A", "baseline": "(d) light", "steered": "(d) light"}
+{"id": "3815", "answer": "A", "baseline": "(d) person in", "steered": "(d) person in"}
+{"id": "3913", "answer": "D", "baseline": "(b) red sauce", "steered": "(b) red sauce"}
+{"id": "3527", "answer": "A", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "4464", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3406", "answer": "D", "baseline": "(b) pizza", "steered": "(b) pizza"}
+{"id": "3407", "answer": "C", "baseline": "(d) blender", "steered": "(d) blender"}
+{"id": "4422", "answer": "A", "baseline": "(d) paper bag", "steered": "(d) paper bag"}
+{"id": "2919", "answer": "A", "baseline": "(b) beige dress", "steered": "(b) beige dress"}
+{"id": "2920", "answer": "A", "baseline": "(c) white book", "steered": "(c) white book"}
+{"id": "3352", "answer": "B", "baseline": "(c) speaker", "steered": "(c) speaker"}
+{"id": "3761", "answer": "B", "baseline": "(c) white door", "steered": "(c) white door"}
+{"id": "3762", "answer": "B", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3408", "answer": "A", "baseline": "(c) rug", "steered": "(c) rug"}
+{"id": "3763", "answer": "D", "baseline": "(d) power cord", "steered": "(d) power cord"}
+{"id": "3409", "answer": "A", "baseline": "(b) remote control", "steered": "(b) remote control"}
+{"id": "2921", "answer": "C", "baseline": "(d) black door", "steered": "(d) black door"}
+{"id": "3672", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3816", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "3571", "answer": "A", "baseline": "(c) airplane with", "steered": "(c) airplane with"}
+{"id": "3193", "answer": "B", "baseline": "(c) picture frame", "steered": "(c) picture frame"}
+{"id": "3194", "answer": "B", "baseline": "(d) laptop with", "steered": "(d) laptop with"}
+{"id": "4465", "answer": "D", "baseline": "(d) cutting board", "steered": "(d) cutting board"}
+{"id": "3643", "answer": "C", "baseline": "(c) cell phone", "steered": "(c) cell phone"}
+{"id": "4060", "answer": "A", "baseline": "(b)", "steered": "(b)"}
+{"id": "3500", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3817", "answer": "C", "baseline": "(b) green photo", "steered": "(b) green photo"}
+{"id": "2791", "answer": "B", "baseline": "(c) pizza tray", "steered": "(c) pizza tray"}
+{"id": "3818", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "4013", "answer": "A", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "2922", "answer": "B", "baseline": "(a) stripe top", "steered": "(a) stripe top"}
+{"id": "4051", "answer": "D", "baseline": "(d) multi-se", "steered": "(d) multi-se"}
+{"id": "3129", "answer": "C", "baseline": "(d) cola glass", "steered": "(d) cola glass"}
+{"id": "3914", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "3410", "answer": "C", "baseline": "(d) mirror reflecting", "steered": "(d) mirror reflecting"}
+{"id": "3764", "answer": "C", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "4431", "answer": "A", "baseline": "(b) mouse", "steered": "(b) mouse"}
+{"id": "3411", "answer": "D", "baseline": "(b)", "steered": "(b)"}
+{"id": "4002", "answer": "D", "baseline": "(d) black table", "steered": "(d) black table"}
+{"id": "3820", "answer": "B", "baseline": "(b) frying pan", "steered": "(b) frying pan"}
+{"id": "3531", "answer": "D", "baseline": "(c) poster", "steered": "(c) poster"}
+{"id": "3412", "answer": "D", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "3224", "answer": "A", "baseline": "(d) oven", "steered": "(d) oven"}
+{"id": "3610", "answer": "C", "baseline": "(d) plastic pump", "steered": "(d) plastic pump"}
+{"id": "3821", "answer": "C", "baseline": "(c) paper towel", "steered": "(c) paper towel"}
+{"id": "3822", "answer": "A", "baseline": "(a) mouse pad", "steered": "(a) mouse pad"}
+{"id": "3915", "answer": "C", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3916", "answer": "A", "baseline": "(d) window", "steered": "(d) window"}
+{"id": "3413", "answer": "C", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "2800", "answer": "B", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "3003", "answer": "D", "baseline": "(a) paper towel", "steered": "(a) paper towel"}
+{"id": "2927", "answer": "B", "baseline": "(d) back water", "steered": "(d) back water"}
+{"id": "2928", "answer": "B", "baseline": "(a) prune", "steered": "(a) prune"}
+{"id": "3917", "answer": "A", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "3225", "answer": "A", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "3414", "answer": "B", "baseline": "(a) 3", "steered": "(a) 3"}
+{"id": "3521", "answer": "B", "baseline": "(a) blender", "steered": "(a) blender"}
+{"id": "3674", "answer": "C", "baseline": "(a) door", "steered": "(a) door"}
+{"id": "2830", "answer": "A", "baseline": "(b) unused bottle", "steered": "(b) unused bottle"}
+{"id": "4119", "answer": "C", "baseline": "(c) mouse", "steered": "(c) mouse"}
+{"id": "3226", "answer": "A", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "3415", "answer": "D", "baseline": "(b) red don", "steered": "(b) red don"}
+{"id": "2930", "answer": "B", "baseline": "(b) back cock", "steered": "(b) back cock"}
+{"id": "3448", "answer": "C", "baseline": "(c) black hair", "steered": "(c) black hair"}
+{"id": "3416", "answer": "C", "baseline": "(d) motorcycle", "steered": "(d) motorcycle"}
+{"id": "3481", "answer": "A", "baseline": "(a) front pizza", "steered": "(a) front pizza"}
+{"id": "3417", "answer": "A", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "3195", "answer": "C", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "4083", "answer": "C", "baseline": "(c) beverage bottle", "steered": "(c) beverage bottle"}
+{"id": "2997", "answer": "B", "baseline": "(b) red tablet", "steered": "(b) red tablet"}
+{"id": "3825", "answer": "C", "baseline": "(b) taxi with", "steered": "(b) taxi with"}
+{"id": "3308", "answer": "C", "baseline": "(a) wooden chair", "steered": "(a) wooden chair"}
+{"id": "2832", "answer": "C", "baseline": "(a) bread", "steered": "(a) bread"}
+{"id": "2932", "answer": "C", "baseline": "(b) yellow hat", "steered": "(b) yellow hat"}
+{"id": "3143", "answer": "B", "baseline": "(c) white chair", "steered": "(c) white chair"}
+{"id": "2835", "answer": "B", "baseline": "(b) potato fry", "steered": "(b) potato fry"}
+{"id": "3309", "answer": "D", "baseline": "(a) lamp", "steered": "(a) lamp"}
+{"id": "3918", "answer": "C", "baseline": "(a) keyboard", "steered": "(a) keyboard"}
+{"id": "3262", "answer": "C", "baseline": "(d) orange bag", "steered": "(d) orange bag"}
+{"id": "3196", "answer": "A", "baseline": "(c) person in", "steered": "(c) person in"}
+{"id": "4003", "answer": "A", "baseline": "(a) bald person", "steered": "(a) bald person"}
+{"id": "3826", "answer": "B", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3227", "answer": "B", "baseline": "(d) silver laptop", "steered": "(d) silver laptop"}
+{"id": "3827", "answer": "B", "baseline": "(b) pot with", "steered": "(b) pot with"}
+{"id": "2935", "answer": "B", "baseline": "(c) plate stack", "steered": "(c) plate stack"}
+{"id": "3263", "answer": "C", "baseline": "(b) trash can", "steered": "(b) trash can"}
+{"id": "2937", "answer": "D", "baseline": "(a) pizza", "steered": "(a) pizza"}
+{"id": "3338", "answer": "A", "baseline": "(b) white hat", "steered": "(b) white hat"}
+{"id": "3919", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "2938", "answer": "A", "baseline": "(b) bicycle rider", "steered": "(b) bicycle rider"}
+{"id": "2940", "answer": "B", "baseline": "(d) ketchup", "steered": "(d) ketchup"}
+{"id": "2905", "answer": "B", "baseline": "(c) cake", "steered": "(c) cake"}
+{"id": "2900", "answer": "C", "baseline": "(d) stove", "steered": "(d) stove"}
+{"id": "2941", "answer": "B", "baseline": "(a) white mouse", "steered": "(a) white mouse"}
+{"id": "3228", "answer": "B", "baseline": "(d) light brown", "steered": "(d) light brown"}
+{"id": "3463", "answer": "B", "baseline": "(d) 3", "steered": "(d) 3"}
+{"id": "3464", "answer": "A", "baseline": "(b) stove", "steered": "(b) stove"}
+{"id": "3658", "answer": "B", "baseline": "(b) black pot", "steered": "(b) black pot"}
+{"id": "4151", "answer": "C", "baseline": "(c) remote", "steered": "(c) remote"}
+{"id": "3465", "answer": "D", "baseline": "(d) yellow bowl", "steered": "(d) yellow bowl"}
+{"id": "3702", "answer": "A", "baseline": "(c) cutting board", "steered": "(c) cutting board"}
+{"id": "3466", "answer": "C", "baseline": "(d) stove", "steered": "(d) stove"}
+{"id": "3369", "answer": "B", "baseline": "(c) sink with", "steered": "(c) sink with"}
+{"id": "2910", "answer": "C", "baseline": "(a) gold fireplace", "steered": "(a) gold fireplace"}
+{"id": "3644", "answer": "A", "baseline": "(a) remote control", "steered": "(a) remote control"}
+{"id": "3467", "answer": "C", "baseline": "(a) chair", "steered": "(a) chair"}
+{"id": "3264", "answer": "D", "baseline": "(a) paper cup", "steered": "(a) paper cup"}
+{"id": "3703", "answer": "A", "baseline": "(b) gray jumper", "steered": "(b) gray jumper"}
+{"id": "3920", "answer": "A", "baseline": "(a) green book", "steered": "(a) green book"}
+{"id": "4467", "answer": "D", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3828", "answer": "B", "baseline": "(b) ketchup", "steered": "(b) ketchup"}
+{"id": "2918", "answer": "C", "baseline": "(a) wine bottle", "steered": "(a) wine bottle"}
+{"id": "3921", "answer": "D", "baseline": "(d) keyboard", "steered": "(d) keyboard"}
+{"id": "4414", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "4409", "answer": "A", "baseline": "(b) coffee table", "steered": "(b) coffee table"}
+{"id": "3468", "answer": "D", "baseline": "(d) front pizza", "steered": "(d) front pizza"}
+{"id": "3922", "answer": "A", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "3550", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3469", "answer": "C", "baseline": "(b) hot dog", "steered": "(b) hot dog"}
+{"id": "3704", "answer": "C", "baseline": "(a) laptop in", "steered": "(a) laptop in"}
+{"id": "2924", "answer": "A", "baseline": "(c) orange bag", "steered": "(c) orange bag"}
+{"id": "4152", "answer": "C", "baseline": "(d) napkin", "steered": "(d) napkin"}
+{"id": "3923", "answer": "B", "baseline": "(d) clock", "steered": "(d) clock"}
+{"id": "3470", "answer": "C", "baseline": "(b) ceiling fan", "steered": "(b) ceiling fan"}
+{"id": "2925", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "3362", "answer": "A", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "3009", "answer": "A", "baseline": "(d) plate", "steered": "(d) plate"}
+{"id": "4153", "answer": "A", "baseline": "(c) square iron", "steered": "(c) square iron"}
+{"id": "3010", "answer": "B", "baseline": "(c) exit sign", "steered": "(c) exit sign"}
+{"id": "3924", "answer": "D", "baseline": "(a) mug", "steered": "(a) mug"}
+{"id": "3551", "answer": "B", "baseline": "(a) coffee pot", "steered": "(a) coffee pot"}
+{"id": "3925", "answer": "B", "baseline": "(c) toaster", "steered": "(c) toaster"}
+{"id": "3418", "answer": "B", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3283", "answer": "C", "baseline": "(b) silver sedan", "steered": "(b) silver sedan"}
+{"id": "3705", "answer": "B", "baseline": "(c) red-l", "steered": "(c) red-l"}
+{"id": "4094", "answer": "D", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "3829", "answer": "C", "baseline": "(b) blender", "steered": "(b) blender"}
+{"id": "4435", "answer": "C", "baseline": "(a) black dress", "steered": "(a) black dress"}
+{"id": "3830", "answer": "D", "baseline": "(c) chicken-shaped", "steered": "(c) chicken-shaped"}
+{"id": "4120", "answer": "C", "baseline": "(c) salt sh", "steered": "(c) salt sh"}
+{"id": "4014", "answer": "A", "baseline": "(b) gold frame", "steered": "(b) gold frame"}
+{"id": "3023", "answer": "B", "baseline": "(b) sandwich", "steered": "(b) sandwich"}
+{"id": "3024", "answer": "A", "baseline": "(c) fork", "steered": "(c) fork"}
+{"id": "3265", "answer": "A", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "3831", "answer": "D", "baseline": "(c) DFS sign", "steered": "(c) DFS sign"}
+{"id": "3542", "answer": "A", "baseline": "(a) sofa", "steered": "(a) sofa"}
+{"id": "3575", "answer": "A", "baseline": "(b) turtle doll", "steered": "(b) turtle doll"}
+{"id": "3832", "answer": "A", "baseline": "(b) black laptop", "steered": "(b) black laptop"}
+{"id": "3833", "answer": "A", "baseline": "(a) lemon", "steered": "(a) lemon"}
+{"id": "3834", "answer": "D", "baseline": "(c) gray remote", "steered": "(c) gray remote"}
+{"id": "3835", "answer": "C", "baseline": "(d) pumpkin", "steered": "(d) pumpkin"}
+{"id": "3230", "answer": "A", "baseline": "(d) knife holder", "steered": "(d) knife holder"}
+{"id": "3266", "answer": "C", "baseline": "(b) brown-fr", "steered": "(b) brown-fr"}
+{"id": "3031", "answer": "A", "baseline": "(c) white picture", "steered": "(c) white picture"}
+{"id": "3119", "answer": "C", "baseline": "(d) bread", "steered": "(d) bread"}
+{"id": "2816", "answer": "A", "baseline": "(a) cardboard box", "steered": "(a) cardboard box"}
+{"id": "4209", "answer": "D", "baseline": "(b) pot lid", "steered": "(b) pot lid"}
+{"id": "2944", "answer": "A", "baseline": "(d) wine glass", "steered": "(d) wine glass"}
+{"id": "3061", "answer": "C", "baseline": "(d) monitor", "steered": "(d) monitor"}
+{"id": "2945", "answer": "A", "baseline": "(c) plastic cup", "steered": "(c) plastic cup"}
+{"id": "3199", "answer": "A", "baseline": "(b) cup with", "steered": "(b) cup with"}
+{"id": "4015", "answer": "B", "baseline": "(b) alcohol bucket", "steered": "(b) alcohol bucket"}
+{"id": "3047", "answer": "A", "baseline": "(d) faucet", "steered": "(d) faucet"}
+{"id": "3231", "answer": "A", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "4412", "answer": "D", "baseline": "(c) blue pot", "steered": "(c) blue pot"}
+{"id": "2838", "answer": "A", "baseline": "(c) white car", "steered": "(c) white car"}
+{"id": "4205", "answer": "B", "baseline": "(b) white vehicle", "steered": "(b) white vehicle"}
+{"id": "3232", "answer": "B", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3419", "answer": "A", "baseline": "(c) broom", "steered": "(c) broom"}
+{"id": "3449", "answer": "B", "baseline": "(c) skateboard", "steered": "(c) skateboard"}
+{"id": "2854", "answer": "C", "baseline": "(d) beer bottle", "steered": "(d) beer bottle"}
+{"id": "3452", "answer": "A", "baseline": "(b) front white", "steered": "(b) front white"}
+{"id": "3074", "answer": "A", "baseline": "(b) dishwasher", "steered": "(b) dishwasher"}
+{"id": "3421", "answer": "A", "baseline": "(b) square container", "steered": "(b) square container"}
+{"id": "3837", "answer": "D", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "4121", "answer": "D", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "2947", "answer": "A", "baseline": "(c) vase", "steered": "(c) vase"}
+{"id": "3065", "answer": "D", "baseline": "(a) baseball", "steered": "(a) baseball"}
+{"id": "3659", "answer": "D", "baseline": "(c) light green", "steered": "(c) light green"}
+{"id": "3422", "answer": "C", "baseline": "(d) black dining", "steered": "(d) black dining"}
+{"id": "3636", "answer": "B", "baseline": "(b) phone", "steered": "(b) phone"}
+{"id": "4415", "answer": "D", "baseline": "(c) window sill", "steered": "(c) window sill"}
+{"id": "3075", "answer": "A", "baseline": "(b) King's", "steered": "(b) King's"}
+{"id": "3838", "answer": "C", "baseline": "(b) pot", "steered": "(b) pot"}
+{"id": "4095", "answer": "C", "baseline": "(b) pot", "steered": "(b) pot"}
+{"id": "4468", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "2949", "answer": "A", "baseline": "(c) white bowl", "steered": "(c) white bowl"}
+{"id": "3311", "answer": "B", "baseline": "(b) picture frame", "steered": "(b) picture frame"}
+{"id": "3267", "answer": "D", "baseline": "(c) towel", "steered": "(c) towel"}
+{"id": "4190", "answer": "C", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3049", "answer": "A", "baseline": "(c) tv", "steered": "(c) tv"}
+{"id": "3839", "answer": "D", "baseline": "(a) plate", "steered": "(a) plate"}
+{"id": "4004", "answer": "C", "baseline": "(c) laptop", "steered": "(c) laptop"}
+{"id": "3096", "answer": "A", "baseline": "(d) motorcycle", "steered": "(d) motorcycle"}
+{"id": "2950", "answer": "C", "baseline": "(c) plaid", "steered": "(c) plaid"}
+{"id": "3339", "answer": "C", "baseline": "(a) calendar", "steered": "(a) calendar"}
+{"id": "4016", "answer": "D", "baseline": "(a) book", "steered": "(a) book"}
+{"id": "4052", "answer": "C", "baseline": "(c)", "steered": "(c)"}
+{"id": "3233", "answer": "C", "baseline": "(b) black laptop", "steered": "(b) black laptop"}
+{"id": "3840", "answer": "B", "baseline": "(b) white notebook", "steered": "(b) white notebook"}
+{"id": "4411", "answer": "C", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "2929", "answer": "B", "baseline": "(a) soda can", "steered": "(a) soda can"}
+{"id": "3611", "answer": "D", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "4073", "answer": "C", "baseline": "(b) oven", "steered": "(b) oven"}
+{"id": "2952", "answer": "A", "baseline": "(b) toaster", "steered": "(b) toaster"}
+{"id": "4191", "answer": "C", "baseline": "(d) towel", "steered": "(d) towel"}
+{"id": "3842", "answer": "B", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "4017", "answer": "B", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3234", "answer": "A", "baseline": "(d) sink", "steered": "(d) sink"}
+{"id": "3612", "answer": "A", "baseline": "(d) trash can", "steered": "(d) trash can"}
+{"id": "3843", "answer": "D", "baseline": "(c) white cushion", "steered": "(c) white cushion"}
+{"id": "3576", "answer": "C", "baseline": "(d) vase with", "steered": "(d) vase with"}
+{"id": "4436", "answer": "D", "baseline": "(a) radiator", "steered": "(a) radiator"}
+{"id": "2957", "answer": "A", "baseline": "(a) armchair", "steered": "(a) armchair"}
+{"id": "3613", "answer": "C", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3926", "answer": "D", "baseline": "(d) container with", "steered": "(d) container with"}
+{"id": "3927", "answer": "D", "baseline": "(d) range hood", "steered": "(d) range hood"}
+{"id": "3928", "answer": "D", "baseline": "(a) wooden cutting", "steered": "(a) wooden cutting"}
+{"id": "3097", "answer": "A", "baseline": "(b) bench", "steered": "(b) bench"}
+{"id": "2972", "answer": "A", "baseline": "(d) person", "steered": "(d) person"}
+{"id": "2965", "answer": "A", "baseline": "(d) black car", "steered": "(d) black car"}
+{"id": "3929", "answer": "B", "baseline": "(a) wine bottle", "steered": "(a) wine bottle"}
+{"id": "3098", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3844", "answer": "D", "baseline": "(c) car visible", "steered": "(c) car visible"}
+{"id": "2954", "answer": "C", "baseline": "(d) red top", "steered": "(d) red top"}
+{"id": "3473", "answer": "A", "baseline": "(c) table lamp", "steered": "(c) table lamp"}
+{"id": "3577", "answer": "B", "baseline": "(b) white cake", "steered": "(b) white cake"}
+{"id": "4071", "answer": "A", "baseline": "(d) gas stove", "steered": "(d) gas stove"}
+{"id": "2973", "answer": "A", "baseline": "(b) sandwich plate", "steered": "(b) sandwich plate"}
+{"id": "3051", "answer": "D", "baseline": "(c) dishwasher", "steered": "(c) dishwasher"}
+{"id": "3099", "answer": "A", "baseline": "(d) black tank", "steered": "(d) black tank"}
+{"id": "3474", "answer": "A", "baseline": "(b) table mat", "steered": "(b) table mat"}
+{"id": "3235", "answer": "A", "baseline": "(c) dining table", "steered": "(c) dining table"}
+{"id": "3930", "answer": "C", "baseline": "(a) cola can", "steered": "(a) cola can"}
+{"id": "4096", "answer": "D", "baseline": "(a) bottle with", "steered": "(a) bottle with"}
+{"id": "3100", "answer": "A", "baseline": "(d) brown chair", "steered": "(d) brown chair"}
+{"id": "4018", "answer": "D", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "3101", "answer": "A", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4122", "answer": "C", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "4424", "answer": "A", "baseline": "(b) baby", "steered": "(b) baby"}
+{"id": "3614", "answer": "B", "baseline": "(d) black picture", "steered": "(d) black picture"}
+{"id": "2966", "answer": "A", "baseline": "(d) tree", "steered": "(d) tree"}
+{"id": "3615", "answer": "A", "baseline": "(a) tv", "steered": "(a) tv"}
+{"id": "4097", "answer": "B", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "3053", "answer": "B", "baseline": "(a) white head", "steered": "(a) white head"}
+{"id": "3475", "answer": "A", "baseline": "(d) Christmas tree", "steered": "(d) Christmas tree"}
+{"id": "3236", "answer": "D", "baseline": "(c) window blind", "steered": "(c) window blind"}
+{"id": "2975", "answer": "A", "baseline": "(a) front wine", "steered": "(a) front wine"}
+{"id": "3313", "answer": "A", "baseline": "(c) multi-se", "steered": "(c) multi-se"}
+{"id": "3439", "answer": "B", "baseline": "(d) keyboard", "steered": "(d) keyboard"}
+{"id": "4181", "answer": "A", "baseline": "(b) white mug", "steered": "(b) white mug"}
+{"id": "4469", "answer": "B", "baseline": "(d) pink dress", "steered": "(d) pink dress"}
+{"id": "3931", "answer": "C", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "4123", "answer": "B", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3675", "answer": "A", "baseline": "(d) bench", "steered": "(d) bench"}
+{"id": "3846", "answer": "A", "baseline": "(d) bench", "steered": "(d) bench"}
+{"id": "4471", "answer": "B", "baseline": "(b) toaster", "steered": "(b) toaster"}
+{"id": "4124", "answer": "B", "baseline": "(c) cup", "steered": "(c) cup"}
+{"id": "3645", "answer": "B", "baseline": "(a) headset", "steered": "(a) headset"}
+{"id": "3847", "answer": "A", "baseline": "(b) roof", "steered": "(b) roof"}
+{"id": "4472", "answer": "B", "baseline": "(a) mug plate", "steered": "(a) mug plate"}
+{"id": "4473", "answer": "C", "baseline": "(b) frame", "steered": "(b) frame"}
+{"id": "3637", "answer": "A", "baseline": "(b)", "steered": "(b)"}
+{"id": "4474", "answer": "A", "baseline": "(d) wall clock", "steered": "(d) wall clock"}
+{"id": "4200", "answer": "B", "baseline": "(d) green bottle", "steered": "(d) green bottle"}
+{"id": "3314", "answer": "B", "baseline": "(c) 3", "steered": "(c) 3"}
+{"id": "4433", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3616", "answer": "A", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "4477", "answer": "A", "baseline": "(b) salad bowl", "steered": "(b) salad bowl"}
+{"id": "4478", "answer": "B", "baseline": "(c) bus", "steered": "(c) bus"}
+{"id": "4479", "answer": "A", "baseline": "(a) napkin", "steered": "(a) napkin"}
+{"id": "3932", "answer": "A", "baseline": "(b) oven", "steered": "(b) oven"}
+{"id": "3617", "answer": "A", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "4208", "answer": "C", "baseline": "(d) single-se", "steered": "(d) single-se"}
+{"id": "3848", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "3934", "answer": "C", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3935", "answer": "D", "baseline": "(d) gas stove", "steered": "(d) gas stove"}
+{"id": "3618", "answer": "D", "baseline": "(d) white plastic", "steered": "(d) white plastic"}
+{"id": "4019", "answer": "C", "baseline": "(c) dishwasher", "steered": "(c) dishwasher"}
+{"id": "3237", "answer": "D", "baseline": "(a) door with", "steered": "(a) door with"}
+{"id": "3646", "answer": "B", "baseline": "(a) MacBook", "steered": "(a) MacBook"}
+{"id": "3849", "answer": "A", "baseline": "(c) cake", "steered": "(c) cake"}
+{"id": "3363", "answer": "B", "baseline": "(c) white door", "steered": "(c) white door"}
+{"id": "4125", "answer": "C", "baseline": "(c) laptop", "steered": "(c) laptop"}
+{"id": "3353", "answer": "A", "baseline": "(c) washing machine", "steered": "(c) washing machine"}
+{"id": "3619", "answer": "C", "baseline": "(d) desktop computer", "steered": "(d) desktop computer"}
+{"id": "3620", "answer": "D", "baseline": "(c) refrigerator", "steered": "(c) refrigerator"}
+{"id": "3937", "answer": "A", "baseline": "(b) paper on", "steered": "(b) paper on"}
+{"id": "3364", "answer": "A", "baseline": "(b) tray with", "steered": "(b) tray with"}
+{"id": "3440", "answer": "A", "baseline": "(d) computer", "steered": "(d) computer"}
+{"id": "3238", "answer": "B", "baseline": "(c) sink", "steered": "(c) sink"}
+{"id": "3850", "answer": "B", "baseline": "(b) peanut butter", "steered": "(b) peanut butter"}
+{"id": "4020", "answer": "A", "baseline": "(b) striped-c", "steered": "(b) striped-c"}
+{"id": "3851", "answer": "A", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3579", "answer": "D", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3852", "answer": "A", "baseline": "(b) wine glass", "steered": "(b) wine glass"}
+{"id": "2955", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3580", "answer": "C", "baseline": "(b) bag", "steered": "(b) bag"}
+{"id": "3581", "answer": "D", "baseline": "(a) red can", "steered": "(a) red can"}
+{"id": "3676", "answer": "D", "baseline": "(d) radiator", "steered": "(d) radiator"}
+{"id": "3938", "answer": "B", "baseline": "(a) white pillow", "steered": "(a) white pillow"}
+{"id": "3939", "answer": "B", "baseline": "(b) heart picture", "steered": "(b) heart picture"}
+{"id": "3940", "answer": "D", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3086", "answer": "D", "baseline": "(d) blue screen", "steered": "(d) blue screen"}
+{"id": "2956", "answer": "B", "baseline": "(d) hamburger", "steered": "(d) hamburger"}
+{"id": "3239", "answer": "C", "baseline": "(b) trash can", "steered": "(b) trash can"}
+{"id": "3853", "answer": "C", "baseline": "(b) cup with", "steered": "(b) cup with"}
+{"id": "3621", "answer": "D", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3125", "answer": "A", "baseline": "(c) camera", "steered": "(c) camera"}
+{"id": "4099", "answer": "B", "baseline": "(d)", "steered": "(d)"}
+{"id": "3240", "answer": "A", "baseline": "(b) curtain", "steered": "(b) curtain"}
+{"id": "3126", "answer": "C", "baseline": "(a) spoon", "steered": "(a) spoon"}
+{"id": "3127", "answer": "D", "baseline": "(a) coffee cup", "steered": "(a) coffee cup"}
+{"id": "3370", "answer": "A", "baseline": "(a) remote control", "steered": "(a) remote control"}
+{"id": "3582", "answer": "A", "baseline": "(b) laptop with", "steered": "(b) laptop with"}
+{"id": "2793", "answer": "B", "baseline": "(d) bed", "steered": "(d) bed"}
+{"id": "4021", "answer": "D", "baseline": "(d) phone", "steered": "(d) phone"}
+{"id": "3144", "answer": "C", "baseline": "(c) toaster", "steered": "(c) toaster"}
+{"id": "4192", "answer": "B", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3941", "answer": "D", "baseline": "(a) paper towel", "steered": "(a) paper towel"}
+{"id": "3536", "answer": "D", "baseline": "(a) clock", "steered": "(a) clock"}
+{"id": "3942", "answer": "B", "baseline": "(c) pink box", "steered": "(c) pink box"}
+{"id": "3623", "answer": "B", "baseline": "(d) blender", "steered": "(d) blender"}
+{"id": "2958", "answer": "A", "baseline": "(b) backpack", "steered": "(b) backpack"}
+{"id": "2974", "answer": "A", "baseline": "(d) bench", "steered": "(d) bench"}
+{"id": "2977", "answer": "A", "baseline": "(a) front plate", "steered": "(a) front plate"}
+{"id": "3943", "answer": "C", "baseline": "(c)", "steered": "(c)"}
+{"id": "3476", "answer": "A", "baseline": "(b) fork", "steered": "(b) fork"}
+{"id": "3202", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "2978", "answer": "A", "baseline": "(c) knife", "steered": "(c) knife"}
+{"id": "3855", "answer": "B", "baseline": "(a) wine glass", "steered": "(a) wine glass"}
+{"id": "3087", "answer": "A", "baseline": "(a) keyboard", "steered": "(a) keyboard"}
+{"id": "3944", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3477", "answer": "A", "baseline": "(c) square plate", "steered": "(c) square plate"}
+{"id": "3856", "answer": "C", "baseline": "(c) drawer-style", "steered": "(c) drawer-style"}
+{"id": "3945", "answer": "C", "baseline": "(b) computer tower", "steered": "(b) computer tower"}
+{"id": "3946", "answer": "C", "baseline": "(d) plastic container", "steered": "(d) plastic container"}
+{"id": "3478", "answer": "A", "baseline": "(b) glass cup", "steered": "(b) glass cup"}
+{"id": "4182", "answer": "B", "baseline": "(c) flowerpot", "steered": "(c) flowerpot"}
+{"id": "3472", "answer": "A", "baseline": "(d) TV", "steered": "(d) TV"}
+{"id": "2980", "answer": "A", "baseline": "(c) french fries", "steered": "(c) french fries"}
+{"id": "2976", "answer": "A", "baseline": "(c) black bag", "steered": "(c) black bag"}
+{"id": "4488", "answer": "D", "baseline": "(a) purple sedan", "steered": "(a) purple sedan"}
+{"id": "2982", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3647", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "2983", "answer": "A", "baseline": "(c) spoon", "steered": "(c) spoon"}
+{"id": "2984", "answer": "A", "baseline": "(c) knife", "steered": "(c) knife"}
+{"id": "2960", "answer": "A", "baseline": "(b) transparent jar", "steered": "(b) transparent jar"}
+{"id": "3203", "answer": "B", "baseline": "(d) portrait frame", "steered": "(d) portrait frame"}
+{"id": "3268", "answer": "B", "baseline": "(c) camera lens", "steered": "(c) camera lens"}
+{"id": "3857", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "2961", "answer": "A", "baseline": "(b) knife", "steered": "(b) knife"}
+{"id": "4061", "answer": "D", "baseline": "(d) wooden cutting", "steered": "(d) wooden cutting"}
+{"id": "3491", "answer": "A", "baseline": "(b) black table", "steered": "(b) black table"}
+{"id": "3316", "answer": "C", "baseline": "(a) picture frame", "steered": "(a) picture frame"}
+{"id": "3102", "answer": "A", "baseline": "(d) black shirt", "steered": "(d) black shirt"}
+{"id": "2985", "answer": "A", "baseline": "(c) black door", "steered": "(c) black door"}
+{"id": "3858", "answer": "D", "baseline": "(d) wooden plan", "steered": "(d) wooden plan"}
+{"id": "2962", "answer": "A", "baseline": "(a) rectangular bowl", "steered": "(a) rectangular bowl"}
+{"id": "3651", "answer": "A", "baseline": "(c) hamster", "steered": "(c) hamster"}
+{"id": "3145", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "2933", "answer": "A", "baseline": "(b) cake", "steered": "(b) cake"}
+{"id": "2936", "answer": "A", "baseline": "(c) drum set", "steered": "(c) drum set"}
+{"id": "3947", "answer": "A", "baseline": "(a) blender", "steered": "(a) blender"}
+{"id": "4022", "answer": "C", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3495", "answer": "D", "baseline": "(c) hood", "steered": "(c) hood"}
+{"id": "4023", "answer": "D", "baseline": "(d) laptop", "steered": "(d) laptop"}
+{"id": "2939", "answer": "C", "baseline": "(c) food plate", "steered": "(c) food plate"}
+{"id": "4201", "answer": "D", "baseline": "(c) cell phone", "steered": "(c) cell phone"}
+{"id": "3241", "answer": "C", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "3080", "answer": "A", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3081", "answer": "C", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "3317", "answer": "A", "baseline": "(d) table", "steered": "(d) table"}
+{"id": "3663", "answer": "C", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3062", "answer": "D", "baseline": "(c) grey car", "steered": "(c) grey car"}
+{"id": "3948", "answer": "A", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4024", "answer": "D", "baseline": "(c) laptop", "steered": "(c) laptop"}
+{"id": "4100", "answer": "D", "baseline": "(c) sink", "steered": "(c) sink"}
+{"id": "3066", "answer": "A", "baseline": "(b) lime cup", "steered": "(b) lime cup"}
+{"id": "3859", "answer": "A", "baseline": "(a) cake", "steered": "(a) cake"}
+{"id": "4480", "answer": "A", "baseline": "(d) mouse", "steered": "(d) mouse"}
+{"id": "3860", "answer": "A", "baseline": "(d) desk lamp", "steered": "(d) desk lamp"}
+{"id": "4025", "answer": "D", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "2863", "answer": "B", "baseline": "(c) white card", "steered": "(c) white card"}
+{"id": "3453", "answer": "D", "baseline": "(a) her bottle", "steered": "(a) her bottle"}
+{"id": "2867", "answer": "C", "baseline": "(c) front plate", "steered": "(c) front plate"}
+{"id": "4193", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4062", "answer": "B", "baseline": "(b) black monitor", "steered": "(b) black monitor"}
+{"id": "2868", "answer": "C", "baseline": "(c)", "steered": "(c)"}
+{"id": "2869", "answer": "C", "baseline": "(a) landscape photo", "steered": "(a) landscape photo"}
+{"id": "3949", "answer": "D", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "3431", "answer": "D", "baseline": "(a) red box", "steered": "(a) red box"}
+{"id": "3454", "answer": "D", "baseline": "(d) bicycle", "steered": "(d) bicycle"}
+{"id": "2876", "answer": "C", "baseline": "(b) landscape photo", "steered": "(b) landscape photo"}
+{"id": "3318", "answer": "A", "baseline": "(c) yellow-fr", "steered": "(c) yellow-fr"}
+{"id": "3455", "answer": "A", "baseline": "(b) back black", "steered": "(b) back black"}
+{"id": "2879", "answer": "A", "baseline": "(d) checker sofa", "steered": "(d) checker sofa"}
+{"id": "2881", "answer": "A", "baseline": "(c) mouse", "steered": "(c) mouse"}
+{"id": "3064", "answer": "D", "baseline": "(d) plate", "steered": "(d) plate"}
+{"id": "3033", "answer": "B", "baseline": "(d) green hose", "steered": "(d) green hose"}
+{"id": "3120", "answer": "C", "baseline": "(c) brown picture", "steered": "(c) brown picture"}
+{"id": "3034", "answer": "C", "baseline": "(d) spoon", "steered": "(d) spoon"}
+{"id": "3624", "answer": "B", "baseline": "(b) white shorts", "steered": "(b) white shorts"}
+{"id": "4481", "answer": "B", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "3036", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "4482", "answer": "D", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "3664", "answer": "A", "baseline": "(c) green banana", "steered": "(c) green banana"}
+{"id": "3037", "answer": "A", "baseline": "(d) cup", "steered": "(d) cup"}
+{"id": "4084", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3038", "answer": "D", "baseline": "(b)", "steered": "(b)"}
+{"id": "3950", "answer": "B", "baseline": "(a) keyboard without", "steered": "(a) keyboard without"}
+{"id": "4026", "answer": "C", "baseline": "(c) computer tower", "steered": "(c) computer tower"}
+{"id": "3121", "answer": "A", "baseline": "(c) ceiling lamp", "steered": "(c) ceiling lamp"}
+{"id": "3951", "answer": "D", "baseline": "(b) cup with", "steered": "(b) cup with"}
+{"id": "3122", "answer": "C", "baseline": "(b) parrot", "steered": "(b) parrot"}
+{"id": "3371", "answer": "C", "baseline": "(a) picture frame", "steered": "(a) picture frame"}
+{"id": "3133", "answer": "C", "baseline": "(d) bag on", "steered": "(d) bag on"}
+{"id": "3952", "answer": "C", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3861", "answer": "D", "baseline": "(d) brown vase", "steered": "(d) brown vase"}
+{"id": "4202", "answer": "A", "baseline": "(d) white candle", "steered": "(d) white candle"}
+{"id": "3953", "answer": "C", "baseline": "(c) book on", "steered": "(c) book on"}
+{"id": "3285", "answer": "D", "baseline": "(b) cellphone", "steered": "(b) cellphone"}
+{"id": "3665", "answer": "A", "baseline": "(d) television", "steered": "(d) television"}
+{"id": "3373", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3954", "answer": "D", "baseline": "(c) flowerpot", "steered": "(c) flowerpot"}
+{"id": "3319", "answer": "A", "baseline": "(b) calendar", "steered": "(b) calendar"}
+{"id": "3955", "answer": "C", "baseline": "(d) calendar with", "steered": "(d) calendar with"}
+{"id": "4085", "answer": "A", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "3956", "answer": "D", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3625", "answer": "B", "baseline": "(a) red box", "steered": "(a) red box"}
+{"id": "3957", "answer": "B", "baseline": "(a) spiral notebook", "steered": "(a) spiral notebook"}
+{"id": "4027", "answer": "A", "baseline": "(c) flowerpot", "steered": "(c) flowerpot"}
+{"id": "3332", "answer": "B", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3333", "answer": "B", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "3862", "answer": "D", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "4154", "answer": "A", "baseline": "(c) water cup", "steered": "(c) water cup"}
+{"id": "3123", "answer": "B", "baseline": "(a) bus", "steered": "(a) bus"}
+{"id": "3706", "answer": "A", "baseline": "(c) smile figure", "steered": "(c) smile figure"}
+{"id": "2802", "answer": "D", "baseline": "(a) child wearing", "steered": "(a) child wearing"}
+{"id": "3958", "answer": "A", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "3124", "answer": "A", "baseline": "(c) mug", "steered": "(c) mug"}
+{"id": "3959", "answer": "B", "baseline": "(a) monitor", "steered": "(a) monitor"}
+{"id": "3146", "answer": "D", "baseline": "(d) cake", "steered": "(d) cake"}
+{"id": "3583", "answer": "A", "baseline": "(c) cup with", "steered": "(c) cup with"}
+{"id": "4105", "answer": "C", "baseline": "(b) silver sauce", "steered": "(b) silver sauce"}
+{"id": "3537", "answer": "B", "baseline": "(a) floral table", "steered": "(a) floral table"}
+{"id": "3626", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3707", "answer": "B", "baseline": "(b) red chair", "steered": "(b) red chair"}
+{"id": "3320", "answer": "D", "baseline": "(c) picture frame", "steered": "(c) picture frame"}
+{"id": "3204", "answer": "D", "baseline": "(c)", "steered": "(c)"}
+{"id": "3708", "answer": "A", "baseline": "(a) sandwich plate", "steered": "(a) sandwich plate"}
+{"id": "4483", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4489", "answer": "A", "baseline": "(c) gray-c", "steered": "(c) gray-c"}
+{"id": "3340", "answer": "A", "baseline": "(b) bed", "steered": "(b) bed"}
+{"id": "2808", "answer": "C", "baseline": "(d) toaster", "steered": "(d) toaster"}
+{"id": "3864", "answer": "A", "baseline": "(a) vase in", "steered": "(a) vase in"}
+{"id": "3667", "answer": "B", "baseline": "(b) water bottle", "steered": "(b) water bottle"}
+{"id": "3206", "answer": "B", "baseline": "(a) lamp", "steered": "(a) lamp"}
+{"id": "3865", "answer": "D", "baseline": "(c) bowl with", "steered": "(c) bowl with"}
+{"id": "4156", "answer": "D", "baseline": "(d) mug with", "steered": "(d) mug with"}
+{"id": "4157", "answer": "D", "baseline": "(d) milk pack", "steered": "(d) milk pack"}
+{"id": "3648", "answer": "A", "baseline": "(a) sinkhole", "steered": "(a) sinkhole"}
+{"id": "4484", "answer": "B", "baseline": "(b) red cushion", "steered": "(b) red cushion"}
+{"id": "3207", "answer": "D", "baseline": "(b) black book", "steered": "(b) black book"}
+{"id": "4432", "answer": "A", "baseline": "(d) black gas", "steered": "(d) black gas"}
+{"id": "3660", "answer": "C", "baseline": "(d) desk lamp", "steered": "(d) desk lamp"}
+{"id": "3552", "answer": "A", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "3661", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3710", "answer": "A", "baseline": "(c) comb", "steered": "(c) comb"}
+{"id": "3654", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3354", "answer": "D", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "3960", "answer": "C", "baseline": "(c) computer tower", "steered": "(c) computer tower"}
+{"id": "3432", "answer": "D", "baseline": "(b) beige sofa", "steered": "(b) beige sofa"}
+{"id": "3627", "answer": "A", "baseline": "(d) flowerpot", "steered": "(d) flowerpot"}
+{"id": "3711", "answer": "A", "baseline": "(b) woman in", "steered": "(b) woman in"}
+{"id": "4106", "answer": "D", "baseline": "(d) summer free", "steered": "(d) summer free"}
+{"id": "4194", "answer": "A", "baseline": "(a) gas stove", "steered": "(a) gas stove"}
+{"id": "3961", "answer": "A", "baseline": "(a) electric kettle", "steered": "(a) electric kettle"}
+{"id": "3341", "answer": "A", "baseline": "(d) laptop", "steered": "(d) laptop"}
+{"id": "3962", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3584", "answer": "C", "baseline": "(b) white refrigerator", "steered": "(b) white refrigerator"}
+{"id": "3649", "answer": "C", "baseline": "(a) whiteboard", "steered": "(a) whiteboard"}
+{"id": "3147", "answer": "B", "baseline": "(d) sofa", "steered": "(d) sofa"}
+{"id": "3286", "answer": "A", "baseline": "(a) mirror", "steered": "(a) mirror"}
+{"id": "3712", "answer": "B", "baseline": "(d)", "steered": "(d)"}
+{"id": "3668", "answer": "A", "baseline": "(d) white bowl", "steered": "(d) white bowl"}
+{"id": "3713", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "2803", "answer": "A", "baseline": "(c) TV", "steered": "(c) TV"}
+{"id": "3585", "answer": "A", "baseline": "(b) gold-fr", "steered": "(b) gold-fr"}
+{"id": "3963", "answer": "B", "baseline": "(c)", "steered": "(c)"}
+{"id": "4158", "answer": "A", "baseline": "(b) purple flower", "steered": "(b) purple flower"}
+{"id": "3323", "answer": "A", "baseline": "(c) microwave", "steered": "(c) microwave"}
+{"id": "4028", "answer": "C", "baseline": "(c) printer", "steered": "(c) printer"}
+{"id": "3866", "answer": "C", "baseline": "(a) calculator", "steered": "(a) calculator"}
+{"id": "3964", "answer": "B", "baseline": "(d) calculator", "steered": "(d) calculator"}
+{"id": "4159", "answer": "B", "baseline": "(c) iPhone box", "steered": "(c) iPhone box"}
+{"id": "3867", "answer": "C", "baseline": "(a) oven", "steered": "(a) oven"}
+{"id": "4029", "answer": "D", "baseline": "(b) oven", "steered": "(b) oven"}
+{"id": "4063", "answer": "C", "baseline": "(d) trash can", "steered": "(d) trash can"}
+{"id": "3270", "answer": "A", "baseline": "(d) white not", "steered": "(d) white not"}
+{"id": "4068", "answer": "A", "baseline": "(b) flowerpot", "steered": "(b) flowerpot"}
+{"id": "3208", "answer": "A", "baseline": "(d) bowl with", "steered": "(d) bowl with"}
+{"id": "3868", "answer": "B", "baseline": "(c) 2", "steered": "(c) 2"}
+{"id": "3148", "answer": "A", "baseline": "(a) wine bottle", "steered": "(a) wine bottle"}
+{"id": "3553", "answer": "A", "baseline": "(d) towel hanging", "steered": "(d) towel hanging"}
+{"id": "3149", "answer": "B", "baseline": "(d) beer glass", "steered": "(d) beer glass"}
+{"id": "2804", "answer": "B", "baseline": "(c) person wearing", "steered": "(c) person wearing"}
+{"id": "3966", "answer": "A", "baseline": "(d) metal case", "steered": "(d) metal case"}
+{"id": "3628", "answer": "D", "baseline": "(b) earthen", "steered": "(b) earthen"}
+{"id": "4031", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3150", "answer": "A", "baseline": "(d) sink", "steered": "(d) sink"}
+{"id": "3967", "answer": "A", "baseline": "(b) gray telephone", "steered": "(b) gray telephone"}
+{"id": "3151", "answer": "A", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "3324", "answer": "B", "baseline": "(a) picture frame", "steered": "(a) picture frame"}
+{"id": "3968", "answer": "D", "baseline": "(c) knife block", "steered": "(c) knife block"}
+{"id": "3554", "answer": "B", "baseline": "(d) white mouse", "steered": "(d) white mouse"}
+{"id": "4005", "answer": "A", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3555", "answer": "C", "baseline": "(a) roll tissue", "steered": "(a) roll tissue"}
+{"id": "3433", "answer": "C", "baseline": "(b) box with", "steered": "(b) box with"}
+{"id": "4032", "answer": "B", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "3103", "answer": "A", "baseline": "(d) black table", "steered": "(d) black table"}
+{"id": "3629", "answer": "A", "baseline": "(c) lidd", "steered": "(c) lidd"}
+{"id": "4160", "answer": "C", "baseline": "(a) desk lamp", "steered": "(a) desk lamp"}
+{"id": "3105", "answer": "A", "baseline": "(b) apple monitor", "steered": "(b) apple monitor"}
+{"id": "3106", "answer": "A", "baseline": "(d) armchair", "steered": "(d) armchair"}
+{"id": "3107", "answer": "A", "baseline": "(d) telephone", "steered": "(d) telephone"}
+{"id": "3492", "answer": "A", "baseline": "(b) spoon", "steered": "(b) spoon"}
+{"id": "3630", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "4161", "answer": "D", "baseline": "(d) table frame", "steered": "(d) table frame"}
+{"id": "3108", "answer": "A", "baseline": "(c) toilet", "steered": "(c) toilet"}
+{"id": "3356", "answer": "A", "baseline": "(d) potted", "steered": "(d) potted"}
+{"id": "3109", "answer": "A", "baseline": "(d) door", "steered": "(d) door"}
+{"id": "3714", "answer": "B", "baseline": "(b) display cabinet", "steered": "(b) display cabinet"}
+{"id": "3969", "answer": "C", "baseline": "(b) plate with", "steered": "(b) plate with"}
+{"id": "3110", "answer": "A", "baseline": "(b) sofa", "steered": "(b) sofa"}
+{"id": "3251", "answer": "B", "baseline": "(b) suitcase", "steered": "(b) suitcase"}
+{"id": "3111", "answer": "A", "baseline": "(c) car", "steered": "(c) car"}
+{"id": "3970", "answer": "B", "baseline": "(c) blender", "steered": "(c) blender"}
+{"id": "3529", "answer": "C", "baseline": "(b) white refrigerator", "steered": "(b) white refrigerator"}
+{"id": "3715", "answer": "D", "baseline": "(b) dishwasher", "steered": "(b) dishwasher"}
+{"id": "3971", "answer": "A", "baseline": "(d) floral cushion", "steered": "(d) floral cushion"}
+{"id": "3972", "answer": "B", "baseline": "(c) lidd", "steered": "(c) lidd"}
+{"id": "3113", "answer": "A", "baseline": "(d) plant", "steered": "(d) plant"}
+{"id": "3973", "answer": "B", "baseline": "(b)", "steered": "(b)"}
+{"id": "3655", "answer": "B", "baseline": "(d) mood lamp", "steered": "(d) mood lamp"}
+{"id": "4064", "answer": "A", "baseline": "(b) orange flower", "steered": "(b) orange flower"}
+{"id": "3716", "answer": "A", "baseline": "(a) white plate", "steered": "(a) white plate"}
+{"id": "3242", "answer": "D", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3375", "answer": "D", "baseline": "(a) three-tier", "steered": "(a) three-tier"}
+{"id": "3869", "answer": "D", "baseline": "(c) person wearing", "steered": "(c) person wearing"}
+{"id": "3974", "answer": "A", "baseline": "(d) banana h", "steered": "(d) banana h"}
+{"id": "3152", "answer": "A", "baseline": "(b) wall clock", "steered": "(b) wall clock"}
+{"id": "4101", "answer": "C", "baseline": "(d) door", "steered": "(d) door"}
+{"id": "4162", "answer": "B", "baseline": "(b) toilet", "steered": "(b) toilet"}
+{"id": "3423", "answer": "C", "baseline": "(a) basket", "steered": "(a) basket"}
+{"id": "3503", "answer": "A", "baseline": "(b) brown basket", "steered": "(b) brown basket"}
+{"id": "4163", "answer": "D", "baseline": "(d) laptop in", "steered": "(d) laptop in"}
+{"id": "4033", "answer": "A", "baseline": "(d) brown flower", "steered": "(d) brown flower"}
+{"id": "3717", "answer": "B", "baseline": "(d) towel", "steered": "(d) towel"}
+{"id": "3631", "answer": "A", "baseline": "(c) clock", "steered": "(c) clock"}
+{"id": "3522", "answer": "D", "baseline": "(a) pizza", "steered": "(a) pizza"}
+{"id": "3243", "answer": "C", "baseline": "(d) blind", "steered": "(d) blind"}
+{"id": "4053", "answer": "A", "baseline": "(a) TV", "steered": "(a) TV"}
+{"id": "3504", "answer": "B", "baseline": "(d)", "steered": "(d)"}
+{"id": "3975", "answer": "B", "baseline": "(a) cutting board", "steered": "(a) cutting board"}
+{"id": "3134", "answer": "D", "baseline": "(b) bottle", "steered": "(b) bottle"}
+{"id": "4195", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "3870", "answer": "A", "baseline": "(c) vase", "steered": "(c) vase"}
+{"id": "3976", "answer": "B", "baseline": "(a) pot", "steered": "(a) pot"}
+{"id": "3357", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "4034", "answer": "D", "baseline": "(d) black chair", "steered": "(d) black chair"}
+{"id": "3656", "answer": "A", "baseline": "(d) apron", "steered": "(d) apron"}
+{"id": "4035", "answer": "C", "baseline": "(c) coffee dri", "steered": "(c) coffee dri"}
+{"id": "3325", "answer": "D", "baseline": "(a) black television", "steered": "(a) black television"}
+{"id": "3326", "answer": "A", "baseline": "(d) fire extingu", "steered": "(d) fire extingu"}
+{"id": "4065", "answer": "B", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "4427", "answer": "A", "baseline": "(a) frame above", "steered": "(a) frame above"}
+{"id": "3871", "answer": "B", "baseline": "(a) backpack", "steered": "(a) backpack"}
+{"id": "3530", "answer": "D", "baseline": "(c) flowerpot", "steered": "(c) flowerpot"}
+{"id": "3718", "answer": "D", "baseline": "(c) juice bottle", "steered": "(c) juice bottle"}
+{"id": "3977", "answer": "B", "baseline": "(a) juice glass", "steered": "(a) juice glass"}
+{"id": "4107", "answer": "D", "baseline": "(c) gray monitor", "steered": "(c) gray monitor"}
+{"id": "3719", "answer": "C", "baseline": "(c) mug cup", "steered": "(c) mug cup"}
+{"id": "4036", "answer": "D", "baseline": "(c) laptop", "steered": "(c) laptop"}
+{"id": "4164", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "4207", "answer": "A", "baseline": "(c) orange box", "steered": "(c) orange box"}
+{"id": "4165", "answer": "C", "baseline": "(c) glass bottle", "steered": "(c) glass bottle"}
+{"id": "3376", "answer": "B", "baseline": "(d) picture frame", "steered": "(d) picture frame"}
+{"id": "4203", "answer": "B", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "4074", "answer": "C", "baseline": "(d) gray monitor", "steered": "(d) gray monitor"}
+{"id": "3271", "answer": "A", "baseline": "(d) person in", "steered": "(d) person in"}
+{"id": "4037", "answer": "B", "baseline": "(c) trash can", "steered": "(c) trash can"}
+{"id": "3512", "answer": "D", "baseline": "(c) closed laptop", "steered": "(c) closed laptop"}
+{"id": "3978", "answer": "B", "baseline": "(b) black helmet", "steered": "(b) black helmet"}
+{"id": "3587", "answer": "C", "baseline": "(b) yellow container", "steered": "(b) yellow container"}
+{"id": "3979", "answer": "A", "baseline": "(b) green cup", "steered": "(b) green cup"}
+{"id": "3506", "answer": "C", "baseline": "(c) coffee pot", "steered": "(c) coffee pot"}
+{"id": "4166", "answer": "A", "baseline": "(d) sofa table", "steered": "(d) sofa table"}
+{"id": "3272", "answer": "C", "baseline": "(d) menu", "steered": "(d) menu"}
+{"id": "4196", "answer": "A", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "4108", "answer": "A", "baseline": "(b) chocolate pastry", "steered": "(b) chocolate pastry"}
+{"id": "4430", "answer": "A", "baseline": "(b) black cane", "steered": "(b) black cane"}
+{"id": "4038", "answer": "C", "baseline": "(c) fireplace", "steered": "(c) fireplace"}
+{"id": "4109", "answer": "A", "baseline": "(c) hamburger on", "steered": "(c) hamburger on"}
+{"id": "3153", "answer": "C", "baseline": "(d)", "steered": "(d)"}
+{"id": "3209", "answer": "C", "baseline": "(d) framed photo", "steered": "(d) framed photo"}
+{"id": "3486", "answer": "A", "baseline": "(a) lamp table", "steered": "(a) lamp table"}
+{"id": "3980", "answer": "A", "baseline": "(a) mouse pad", "steered": "(a) mouse pad"}
+{"id": "3067", "answer": "A", "baseline": "(a) coffee table", "steered": "(a) coffee table"}
+{"id": "4039", "answer": "D", "baseline": "(c) sink", "steered": "(c) sink"}
+{"id": "3070", "answer": "A", "baseline": "(b) marshmallow", "steered": "(b) marshmallow"}
+{"id": "4040", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3068", "answer": "A", "baseline": "(d) sofa", "steered": "(d) sofa"}
+{"id": "3538", "answer": "B", "baseline": "(c) sky blue", "steered": "(c) sky blue"}
+{"id": "3069", "answer": "D", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "3588", "answer": "A", "baseline": "(b) bookshelf", "steered": "(b) bookshelf"}
+{"id": "3556", "answer": "A", "baseline": "(d) trape", "steered": "(d) trape"}
+{"id": "4041", "answer": "B", "baseline": "(d) phone near", "steered": "(d) phone near"}
+{"id": "3721", "answer": "C", "baseline": "(b) gray sofa", "steered": "(b) gray sofa"}
+{"id": "3669", "answer": "D", "baseline": "(b) Fanta", "steered": "(b) Fanta"}
+{"id": "3071", "answer": "A", "baseline": "(d) yellow box", "steered": "(d) yellow box"}
+{"id": "3072", "answer": "B", "baseline": "(d) umbrella", "steered": "(d) umbrella"}
+{"id": "3872", "answer": "B", "baseline": "(a)", "steered": "(a)"}
+{"id": "3131", "answer": "A", "baseline": "(d) cross bag", "steered": "(d) cross bag"}
+{"id": "3082", "answer": "B", "baseline": "(d) plant basket", "steered": "(d) plant basket"}
+{"id": "3083", "answer": "A", "baseline": "(d) wall calendar", "steered": "(d) wall calendar"}
+{"id": "3981", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "2943", "answer": "B", "baseline": "(b) blue flag", "steered": "(b) blue flag"}
+{"id": "4042", "answer": "B", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "3982", "answer": "B", "baseline": "(b) dishwasher", "steered": "(b) dishwasher"}
+{"id": "3983", "answer": "C", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "4167", "answer": "B", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3874", "answer": "B", "baseline": "(b) red sedan", "steered": "(b) red sedan"}
+{"id": "3211", "answer": "B", "baseline": "(c) kettle", "steered": "(c) kettle"}
+{"id": "4168", "answer": "A", "baseline": "(a) tomato salad", "steered": "(a) tomato salad"}
+{"id": "3342", "answer": "A", "baseline": "(b) black monitor", "steered": "(b) black monitor"}
+{"id": "3114", "answer": "A", "baseline": "(d) teddy", "steered": "(d) teddy"}
+{"id": "4169", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3115", "answer": "A", "baseline": "(b) table", "steered": "(b) table"}
+{"id": "3116", "answer": "A", "baseline": "(d) cart", "steered": "(d) cart"}
+{"id": "3274", "answer": "B", "baseline": "(d) dark brown", "steered": "(d) dark brown"}
+{"id": "3275", "answer": "D", "baseline": "(b) brown box", "steered": "(b) brown box"}
+{"id": "2986", "answer": "A", "baseline": "(c) child", "steered": "(c) child"}
+{"id": "3523", "answer": "A", "baseline": "(b) TV", "steered": "(b) TV"}
+{"id": "4043", "answer": "B", "baseline": "(a) light green", "steered": "(a) light green"}
+{"id": "2988", "answer": "A", "baseline": "(b) black table", "steered": "(b) black table"}
+{"id": "3276", "answer": "B", "baseline": "(d) kettle", "steered": "(d) kettle"}
+{"id": "4425", "answer": "C", "baseline": "(c) television", "steered": "(c) television"}
+{"id": "3875", "answer": "C", "baseline": "(d) water bottle", "steered": "(d) water bottle"}
+{"id": "3722", "answer": "D", "baseline": "(c) jam pot", "steered": "(c) jam pot"}
+{"id": "2989", "answer": "A", "baseline": "(c) person", "steered": "(c) person"}
+{"id": "3589", "answer": "C", "baseline": "(c) white door", "steered": "(c) white door"}
+{"id": "4066", "answer": "C", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3632", "answer": "B", "baseline": "(d) refrigerator", "steered": "(d) refrigerator"}
+{"id": "2991", "answer": "A", "baseline": "(b) front empty", "steered": "(b) front empty"}
+{"id": "3590", "answer": "A", "baseline": "(d) cup", "steered": "(d) cup"}
+{"id": "3277", "answer": "D", "baseline": "(c) black storage", "steered": "(c) black storage"}
+{"id": "3633", "answer": "B", "baseline": "(c) mug", "steered": "(c) mug"}
+{"id": "3245", "answer": "D", "baseline": "(c) cup with", "steered": "(c) cup with"}
+{"id": "4067", "answer": "B", "baseline": "(a) laptop", "steered": "(a) laptop"}
+{"id": "2993", "answer": "A", "baseline": "(d) umbrella", "steered": "(d) umbrella"}
+{"id": "2994", "answer": "A", "baseline": "(d) traffic light", "steered": "(d) traffic light"}
+{"id": "2995", "answer": "A", "baseline": "(a)", "steered": "(a)"}
+{"id": "2996", "answer": "A", "baseline": "(c) coffee table", "steered": "(c) coffee table"}
+{"id": "4044", "answer": "A", "baseline": "(d) kitchen hood", "steered": "(d) kitchen hood"}
+{"id": "4045", "answer": "B", "baseline": "(a) whiteboard", "steered": "(a) whiteboard"}
+{"id": "3592", "answer": "A", "baseline": "(d) fallen bicycle", "steered": "(d) fallen bicycle"}
+{"id": "3331", "answer": "A", "baseline": "(b) cake", "steered": "(b) cake"}
+{"id": "3984", "answer": "D", "baseline": "(b) keyboard", "steered": "(b) keyboard"}
+{"id": "4046", "answer": "C", "baseline": "(d) sponge scrub", "steered": "(d) sponge scrub"}
+{"id": "3985", "answer": "B", "baseline": "(d) plate", "steered": "(d) plate"}
+{"id": "3876", "answer": "D", "baseline": "(c) person holding", "steered": "(c) person holding"}
+{"id": "3328", "answer": "B", "baseline": "(d) refrigerator", "steered": "(d) refrigerator"}
+{"id": "3278", "answer": "A", "baseline": "(d) bowl with", "steered": "(d) bowl with"}
+{"id": "3441", "answer": "D", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3986", "answer": "B", "baseline": "(b) television", "steered": "(b) television"}
+{"id": "3877", "answer": "D", "baseline": "(c) knife block", "steered": "(c) knife block"}
+{"id": "4075", "answer": "A", "baseline": "(c) coffee pot", "steered": "(c) coffee pot"}
+{"id": "4110", "answer": "A", "baseline": "(a) beige socks", "steered": "(a) beige socks"}
+{"id": "3154", "answer": "A", "baseline": "(c) monitor", "steered": "(c) monitor"}
+{"id": "4102", "answer": "D", "baseline": "(d) telephone", "steered": "(d) telephone"}
+{"id": "3723", "answer": "B", "baseline": "(b) monitor with", "steered": "(b) monitor with"}
+{"id": "3724", "answer": "B", "baseline": "(c) cordless", "steered": "(c) cordless"}
+{"id": "3457", "answer": "A", "baseline": "(d) dog", "steered": "(d) dog"}
+{"id": "3458", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "4047", "answer": "A", "baseline": "(a) wooden table", "steered": "(a) wooden table"}
+{"id": "3878", "answer": "D", "baseline": "(d) monitor", "steered": "(d) monitor"}
+{"id": "4103", "answer": "B", "baseline": "(a) picture frame", "steered": "(a) picture frame"}
+{"id": "3988", "answer": "C", "baseline": "(c) tray with", "steered": "(c) tray with"}
+{"id": "4048", "answer": "A", "baseline": "(b) radiator", "steered": "(b) radiator"}
+{"id": "3077", "answer": "C", "baseline": "(b) open book", "steered": "(b) open book"}
+{"id": "3511", "answer": "B", "baseline": "(a) television", "steered": "(a) television"}
+{"id": "3279", "answer": "A", "baseline": "(c) white book", "steered": "(c) white book"}
+{"id": "4111", "answer": "A", "baseline": "(b) camera person", "steered": "(b) camera person"}
+{"id": "2885", "answer": "C", "baseline": "(a) mug", "steered": "(a) mug"}
+{"id": "3078", "answer": "C", "baseline": "(d) blue bottle", "steered": "(d) blue bottle"}
+{"id": "3989", "answer": "C", "baseline": "(a) shower drain", "steered": "(a) shower drain"}
+{"id": "3079", "answer": "C", "baseline": "(b) fork", "steered": "(b) fork"}
+{"id": "2887", "answer": "C", "baseline": "(b) glass cup", "steered": "(b) glass cup"}
+{"id": "3084", "answer": "D", "baseline": "(b) cat", "steered": "(b) cat"}
+{"id": "3085", "answer": "C", "baseline": "(b) mouse", "steered": "(b) mouse"}
+{"id": "3246", "answer": "A", "baseline": "(c) keyboard", "steered": "(c) keyboard"}
+{"id": "3329", "answer": "D", "baseline": "(b) plate with", "steered": "(b) plate with"}
+{"id": "2948", "answer": "B", "baseline": "(b) sandwich plate", "steered": "(b) sandwich plate"}
+{"id": "3990", "answer": "C", "baseline": "(a)", "steered": "(a)"}
+{"id": "3330", "answer": "C", "baseline": "(b) microwave", "steered": "(b) microwave"}
+{"id": "4183", "answer": "B", "baseline": "(d) mint-colored", "steered": "(d) mint-colored"}
+{"id": "3247", "answer": "C", "baseline": "(d) door", "steered": "(d) door"}
+{"id": "3471", "answer": "D", "baseline": "(c) pizza", "steered": "(c) pizza"}
+{"id": "4171", "answer": "D", "baseline": "(d) tissue box", "steered": "(d) tissue box"}
+{"id": "2951", "answer": "D", "baseline": "(c) keyboard", "steered": "(c) keyboard"}
+{"id": "3879", "answer": "A", "baseline": "(a) man in", "steered": "(a) man in"}
+{"id": "3634", "answer": "A", "baseline": "(a) white oven", "steered": "(a) white oven"}
+{"id": "3991", "answer": "A", "baseline": "(a) refrigerator", "steered": "(a) refrigerator"}
+{"id": "3280", "answer": "D", "baseline": "(a) range hood", "steered": "(a) range hood"}
+{"id": "3880", "answer": "C", "baseline": "(c) cell phone", "steered": "(c) cell phone"}
+{"id": "3365", "answer": "C", "baseline": "(a) window", "steered": "(a) window"}
+{"id": "4490", "answer": "C", "baseline": "(d) induction cook", "steered": "(d) induction cook"}
+{"id": "4197", "answer": "C", "baseline": "(c) sink", "steered": "(c) sink"}
+{"id": "3992", "answer": "B", "baseline": "(c) whiteboard", "steered": "(c) whiteboard"}
+{"id": "3212", "answer": "D", "baseline": "(c) oven", "steered": "(c) oven"}
+{"id": "3994", "answer": "A", "baseline": "(d) fan", "steered": "(d) fan"}
+{"id": "3995", "answer": "A", "baseline": "(b) laptop", "steered": "(b) laptop"}
+{"id": "3366", "answer": "D", "baseline": "(a)", "steered": "(a)"}
+{"id": "3882", "answer": "D", "baseline": "(a) plate with", "steered": "(a) plate with"}
+{"id": "4006", "answer": "B", "baseline": "(d) telephone", "steered": "(d) telephone"}
+{"id": "3358", "answer": "D", "baseline": "(c) person wearing", "steered": "(c) person wearing"}
+{"id": "3881", "answer": "B", "baseline": "(b) refrigerator", "steered": "(b) refrigerator"}
+{"id": "3638", "answer": "D", "baseline": "(b) monitor", "steered": "(b) monitor"}
+{"id": "3252", "answer": "B", "baseline": "(d) blue water", "steered": "(d) blue water"}
+{"id": "4206", "answer": "D", "baseline": "(a) microwave", "steered": "(a) microwave"}
+{"id": "3532", "answer": "D", "baseline": "(c) document holder", "steered": "(c) document holder"}

@@ -1,0 +1,271 @@
+{
+  "enabled": false,
+  "reason": "no candidate passed the selection acceptance rule; deploy the baseline",
+  "baseline_mean": 0.20199999999999996,
+  "n_selection": 50,
+  "metric_name": "MRA",
+  "best_candidate": {
+    "method": "caa",
+    "layer": 24,
+    "target": "model.language_model.layers.24",
+    "strength": 0.2
+  },
+  "candidate_results": [
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.05,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.1,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.2,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.4,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.05,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.1,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.2,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.4,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.05,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.1,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.2,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.222,
+      "mean_delta": 0.02,
+      "delta_ci": [
+        0.0,
+        0.1
+      ],
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.4,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.222,
+      "mean_delta": 0.02,
+      "delta_ci": [
+        0.0,
+        0.08
+      ],
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.05,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.20199999999999996,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.1,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.2,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.0390125,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.4,
+      "baseline_mean": 0.20199999999999996,
+      "candidate_mean": 0.19399999999999995,
+      "mean_delta": -0.008,
+      "delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 49
+    }
+  ]
+}

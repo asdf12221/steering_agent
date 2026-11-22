@@ -1,0 +1,800 @@
+{"id": "1", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "10", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "100", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "614", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "1000", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "101", "answer": [4, 1, 3, 2], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "102", "answer": [2, 3, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "103", "answer": [2, 3, 4, 1], "baseline": "[3, 4, 1, 2]", "steered": "[3, 4, 1, 2]"}
+{"id": "104", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "107", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "108", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "11", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "110", "answer": [3, 1, 2, 4], "baseline": "[3, 2, 1, 4]", "steered": "[3, 2, 1, 4]"}
+{"id": "111", "answer": [1, 2, 4, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "112", "answer": [3, 4, 1, 2], "baseline": "[3, 2, 1, 4]", "steered": "[3, 2, 1, 4]"}
+{"id": "113", "answer": [3, 2, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "114", "answer": [3, 1, 2, 4], "baseline": "[3, 1, 2, 4]", "steered": "[3, 1, 2, 4]"}
+{"id": "115", "answer": [1, 2, 3, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "116", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "117", "answer": [1, 3, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "12", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "120", "answer": [1, 4, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "121", "answer": [3, 1, 2, 4], "baseline": "[3, 2, 1, 4]", "steered": "[3, 2, 1, 4]"}
+{"id": "124", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "125", "answer": [4, 3, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "126", "answer": [3, 2, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "127", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "128", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "129", "answer": [1, 4, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "13", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "131", "answer": [3, 2, 1, 4], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "132", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "133", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "137", "answer": [3, 1, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "138", "answer": [3, 2, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "139", "answer": [3, 4, 1, 2], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "141", "answer": [3, 4, 2, 1], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "144", "answer": [1, 2, 3, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "145", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "146", "answer": [1, 2, 3, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "147", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "148", "answer": [2, 4, 1, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "149", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "150", "answer": [3, 4, 1, 2], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "151", "answer": [1, 3, 2, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "152", "answer": [2, 1, 4, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "153", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "154", "answer": [3, 4, 2, 1], "baseline": "[2, 3, 4, 1]", "steered": "[2, 3, 4, 1]"}
+{"id": "156", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "157", "answer": [4, 1, 3, 2], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "159", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "16", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "161", "answer": [2, 3, 4, 1], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "163", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 4, 3]", "steered": "[1, 2, 4, 3]"}
+{"id": "164", "answer": [1, 2, 3, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "165", "answer": [4, 1, 2, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "166", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "167", "answer": [3, 1, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "169", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "17", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "170", "answer": [2, 1, 4, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "171", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "172", "answer": [4, 3, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "173", "answer": [2, 3, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "175", "answer": [1, 2, 4, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "176", "answer": [3, 2, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "177", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "178", "answer": [1, 2, 4, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "179", "answer": [2, 4, 1, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "18", "answer": [1, 2, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "181", "answer": [2, 3, 4, 1], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "182", "answer": [3, 1, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "183", "answer": [1, 2, 3, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "184", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "185", "answer": [1, 3, 4, 2], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "186", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "188", "answer": [1, 4, 2, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "189", "answer": [2, 1, 4, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "19", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "190", "answer": [3, 2, 4, 1], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "191", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "192", "answer": [4, 1, 2, 3], "baseline": "[2, 3, 4, 1]", "steered": "[2, 3, 4, 1]"}
+{"id": "194", "answer": [2, 4, 1, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "195", "answer": [1, 2, 3, 4], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "196", "answer": [4, 3, 1, 2], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "197", "answer": [2, 3, 4, 1], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "198", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "2", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "201", "answer": [1, 4, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "202", "answer": [2, 4, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "203", "answer": [3, 1, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "204", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "205", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "207", "answer": [1, 3, 4, 2], "baseline": "[3, 4, 1, 2]", "steered": "[3, 4, 1, 2]"}
+{"id": "208", "answer": [4, 3, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "209", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "210", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "211", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "212", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "213", "answer": [2, 4, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "216", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "217", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "218", "answer": [3, 2, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "219", "answer": [3, 2, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "220", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "221", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "222", "answer": [2, 4, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "223", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "224", "answer": [3, 1, 2, 4], "baseline": "[3, 4, 2, 1]", "steered": "[3, 4, 2, 1]"}
+{"id": "225", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "227", "answer": [2, 3, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "228", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 4, 3]", "steered": "[1, 2, 4, 3]"}
+{"id": "229", "answer": [3, 1, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "23", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "232", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "235", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "236", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "237", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "24", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "240", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "241", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "242", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 4, 3]", "steered": "[1, 2, 4, 3]"}
+{"id": "243", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "244", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "245", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "246", "answer": [4, 2, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "247", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "248", "answer": [4, 3, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "249", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "25", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "250", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "251", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "252", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "253", "answer": [1, 4, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "254", "answer": [2, 1, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "255", "answer": [2, 1, 3, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "257", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "258", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "259", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "260", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "261", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "262", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "263", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "265", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "268", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "269", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "270", "answer": [3, 1, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "273", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "274", "answer": [3, 1, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "276", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "277", "answer": [3, 2, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "279", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 4, 3]", "steered": "[1, 2, 4, 3]"}
+{"id": "28", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "280", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "281", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "282", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "283", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "284", "answer": [3, 2, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "285", "answer": [4, 3, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "286", "answer": [2, 3, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "288", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "289", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "29", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "290", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "291", "answer": [3, 4, 1, 2], "baseline": "[4, 3, 2, 1]", "steered": "[4, 3, 2, 1]"}
+{"id": "292", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "293", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "294", "answer": [3, 2, 4, 1], "baseline": "[1, 4, 2, 3]", "steered": "[1, 4, 2, 3]"}
+{"id": "295", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "296", "answer": [2, 1, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "298", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "299", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "30", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "300", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "301", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "302", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "304", "answer": [4, 1, 3, 2], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "305", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "306", "answer": [2, 3, 1, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "307", "answer": [1, 3, 2, 4], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "308", "answer": [2, 1, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "310", "answer": [2, 4, 3, 1], "baseline": "[4, 3, 2, 1]", "steered": "[4, 3, 2, 1]"}
+{"id": "311", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "312", "answer": [1, 2, 3, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "313", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "315", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "317", "answer": [4, 2, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "32", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "320", "answer": [4, 2, 1, 3], "baseline": "[4, 1, 2, 3]", "steered": "[4, 1, 2, 3]"}
+{"id": "321", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "322", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "323", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "324", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "325", "answer": [3, 1, 2, 4], "baseline": "[4, 3, 2, 1]", "steered": "[4, 3, 2, 1]"}
+{"id": "326", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "327", "answer": [3, 4, 1, 2], "baseline": "[4, 1, 2, 3]", "steered": "[4, 1, 2, 3]"}
+{"id": "33", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "330", "answer": [1, 2, 3, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "331", "answer": [1, 3, 2, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "332", "answer": [4, 1, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "333", "answer": [3, 4, 1, 2], "baseline": "[4, 3, 2, 1]", "steered": "[4, 3, 2, 1]"}
+{"id": "334", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "337", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "338", "answer": [3, 4, 1, 2], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "339", "answer": [1, 4, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "340", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "341", "answer": [4, 2, 3, 1], "baseline": "[4, 1, 2, 3]", "steered": "[4, 1, 2, 3]"}
+{"id": "344", "answer": [1, 3, 4, 2], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "345", "answer": [3, 2, 1, 4], "baseline": "[3, 4, 1, 2]", "steered": "[3, 4, 1, 2]"}
+{"id": "347", "answer": [3, 2, 4, 1], "baseline": "[3, 4, 1, 2]", "steered": "[3, 4, 1, 2]"}
+{"id": "348", "answer": [2, 4, 1, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "349", "answer": [2, 4, 3, 1], "baseline": "[2, 4, 3, 1]", "steered": "[2, 4, 3, 1]"}
+{"id": "35", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "350", "answer": [4, 1, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "351", "answer": [1, 4, 2, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "352", "answer": [2, 3, 4, 1], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "356", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "361", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "362", "answer": [1, 4, 2, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "363", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "364", "answer": [4, 3, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "365", "answer": [4, 1, 2, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "37", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "370", "answer": [3, 2, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "371", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "372", "answer": [1, 4, 2, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "375", "answer": [1, 4, 2, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "378", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "379", "answer": [1, 3, 4, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "38", "answer": [1, 2, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "380", "answer": [2, 4, 1, 3], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "381", "answer": [4, 1, 3, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "382", "answer": [3, 1, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "383", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "384", "answer": [2, 1, 3, 4], "baseline": "[2, 3, 4, 1]", "steered": "[2, 3, 4, 1]"}
+{"id": "386", "answer": [4, 2, 1, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "388", "answer": [1, 2, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "389", "answer": [3, 4, 1, 2], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "39", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "391", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "392", "answer": [2, 4, 1, 3], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "394", "answer": [3, 1, 4, 2], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "396", "answer": [2, 3, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "397", "answer": [1, 3, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "398", "answer": [2, 3, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "4", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "401", "answer": [2, 4, 1, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "402", "answer": [2, 1, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "404", "answer": [4, 2, 1, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "405", "answer": [2, 1, 4, 3], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "406", "answer": [1, 3, 2, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "5", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "407", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "408", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "9", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "419", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "410", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "409", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "41", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "15", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "631", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "411", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "20", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "21", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "412", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "414", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "22", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "413", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "415", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "34", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "416", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "418", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "42", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "421", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "422", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "424", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "158", "answer": [3, 2, 1, 4], "baseline": "[2, 3, 4, 1]", "steered": "[2, 3, 4, 1]"}
+{"id": "425", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "685", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "684", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "426", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "427", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "429", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "193", "answer": [3, 4, 1, 2], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "433", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "200", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "434", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "328", "answer": [4, 3, 2, 1], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "329", "answer": [2, 1, 3, 4], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "435", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "390", "answer": [2, 4, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "436", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "437", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "438", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "452", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "439", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "446", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "45", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "451", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "456", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "457", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "458", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "459", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "46", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "442", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "441", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "460", "answer": [3, 2, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "461", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "462", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "464", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "465", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "466", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "467", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "468", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "469", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "47", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "470", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "474", "answer": [3, 2, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "475", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "51", "answer": [1, 2, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "478", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "48", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "480", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "487", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "489", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "49", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "490", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "491", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "494", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "495", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "498", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "499", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "566", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "500", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "162", "answer": [1, 3, 4, 2], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "502", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "503", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "505", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "506", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "508", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "400", "answer": [1, 3, 2, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "187", "answer": [2, 3, 4, 1], "baseline": "[3, 4, 2, 1]", "steered": "[3, 4, 2, 1]"}
+{"id": "510", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "511", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "512", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "513", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "514", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "515", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "516", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "517", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "518", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "520", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "521", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "523", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "525", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "526", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "527", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "528", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "53", "answer": [1, 2, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "530", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "531", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "532", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "533", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "534", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "536", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "537", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "539", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "540", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "542", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "543", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "544", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "545", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "547", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "549", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "55", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "550", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "551", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "552", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "553", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "554", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "555", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "557", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "559", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "56", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "560", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "562", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "563", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "564", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "565", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "568", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "569", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "57", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "570", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "572", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "573", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "574", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "575", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "578", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "579", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "580", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "581", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "583", "answer": [3, 1, 2], "baseline": "[3, 2, 1]", "steered": "[3, 2, 1]"}
+{"id": "584", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "585", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "586", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "587", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "588", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "589", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "59", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "590", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "591", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "592", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "595", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "596", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "597", "answer": [3, 2, 1], "baseline": "[1, 3, 2]", "steered": "[1, 3, 2]"}
+{"id": "599", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "6", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "60", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "600", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "601", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "602", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "603", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "604", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "607", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "609", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "61", "answer": [3, 2, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "611", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "612", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "613", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "615", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "616", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "617", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "618", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "619", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "62", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "620", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "621", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "623", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "624", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "625", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "626", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "627", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "628", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "629", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "63", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "632", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "633", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "634", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "635", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "636", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "637", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "639", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "64", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "640", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "641", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "642", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "643", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "645", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "646", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "647", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "649", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "65", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "653", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "654", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "655", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "657", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "658", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "659", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "66", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "660", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "663", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "664", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "666", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "667", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "668", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "669", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "671", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "672", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "674", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "675", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "676", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "677", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "678", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "680", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "683", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "687", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "688", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "689", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "691", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "692", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "693", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "694", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "695", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "696", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "697", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "698", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "699", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "7", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "70", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "700", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "703", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "704", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "705", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "707", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "708", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "71", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "711", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "712", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "713", "answer": [1, 3, 2], "baseline": "[1, 3, 2]", "steered": "[1, 3, 2]"}
+{"id": "714", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "715", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "716", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "717", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "718", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "719", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "72", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "721", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "723", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "724", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "726", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "727", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "73", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "730", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "731", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "733", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "734", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "735", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "736", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "737", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "739", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "74", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "740", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "742", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "651", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "476", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "743", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "744", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "745", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "746", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "748", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "75", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "750", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "751", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "753", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "754", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "755", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "757", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "481", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "759", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "76", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "761", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "762", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "763", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "764", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "765", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "766", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "767", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "768", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "769", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "77", "answer": [1, 2, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "770", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "771", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "773", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "775", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "776", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "777", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "778", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "779", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "78", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "783", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "786", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "787", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "788", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "789", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "79", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "790", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "791", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "792", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "793", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "794", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "795", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "796", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "797", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "798", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "799", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "8", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "800", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "801", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "802", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "803", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "804", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "805", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "807", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "808", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "81", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "810", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "811", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "814", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "815", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "816", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "818", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "819", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "82", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "821", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "822", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "824", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "825", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "826", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "828", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "829", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "83", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "830", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "831", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "832", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "833", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "834", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "835", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "836", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "837", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "838", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "839", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "840", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "842", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "843", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "844", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "845", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "847", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "848", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "849", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "851", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "852", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "853", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "854", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "855", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "856", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "857", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "858", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "860", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "861", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "862", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "865", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "866", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "868", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "869", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "870", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "871", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "872", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "873", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "874", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "876", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "878", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "88", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "881", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "882", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "883", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "884", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "885", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "887", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "889", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "89", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "891", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "892", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "893", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "894", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "895", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "896", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "898", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "899", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "900", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "902", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "904", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "423", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "905", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "906", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "366", "answer": [2, 4, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "367", "answer": [4, 1, 3, 2], "baseline": "[2, 1, 3, 4]", "steered": "[2, 1, 3, 4]"}
+{"id": "907", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "373", "answer": [4, 2, 3, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "374", "answer": [3, 2, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "909", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "91", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "577", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "576", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "910", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "912", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "440", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "911", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "913", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "914", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "444", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "915", "answer": [3, 1, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "453", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "454", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "916", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "448", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "472", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "933", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "918", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "919", "answer": [3, 2, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "92", "answer": [2, 3, 1], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "921", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "923", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "924", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "925", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "622", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "928", "answer": [3, 2, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "929", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "93", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "932", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "850", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "729", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "934", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "935", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "26", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "44", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "936", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "937", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "738", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "938", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "94", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "644", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "940", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "941", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "864", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "942", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "943", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "946", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "945", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "846", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "947", "answer": [3, 2, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "949", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "95", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "343", "answer": [3, 2, 4, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "927", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "951", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "538", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "758", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "952", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "482", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "483", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "953", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "140", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "954", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "486", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "485", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "955", "answer": [3, 1, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "355", "answer": [2, 3, 1, 4], "baseline": "[2, 3, 1, 4]", "steered": "[2, 3, 1, 4]"}
+{"id": "956", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "959", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "96", "answer": [2, 1, 3], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "239", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "238", "answer": [1, 2, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "961", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "962", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "960", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "963", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "964", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "966", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "492", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "493", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "967", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "968", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "969", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "97", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "168", "answer": [1, 4, 3, 2], "baseline": "[4, 3, 2, 1]", "steered": "[4, 3, 2, 1]"}
+{"id": "155", "answer": [4, 1, 2, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "970", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "971", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "67", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "972", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "358", "answer": [2, 1, 3, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "973", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "974", "answer": [3, 1, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "69", "answer": [1, 3, 2], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "686", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "978", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "98", "answer": [1, 3, 2], "baseline": "[2, 3, 1]", "steered": "[2, 3, 1]"}
+{"id": "160", "answer": [3, 1, 2, 4], "baseline": "[2, 1, 4, 3]", "steered": "[2, 1, 4, 3]"}
+{"id": "981", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "690", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "982", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "275", "answer": [3, 4, 2, 1], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "985", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "986", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "501", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "877", "answer": [2, 3, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "983", "answer": [1, 2, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "988", "answer": [2, 1, 3], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "984", "answer": [2, 1, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "989", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "99", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "990", "answer": [2, 3, 1], "baseline": "[2, 1, 3]", "steered": "[2, 1, 3]"}
+{"id": "782", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "991", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "84", "answer": [1, 2, 3], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "993", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "994", "answer": [3, 2, 1], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}
+{"id": "314", "answer": [2, 3, 1, 4], "baseline": "[1, 2, 3, 4]", "steered": "[1, 2, 3, 4]"}
+{"id": "109", "answer": [1, 4, 2, 3], "baseline": "[2, 4, 1, 3]", "steered": "[2, 4, 1, 3]"}
+{"id": "998", "answer": [1, 3, 2], "baseline": "[1, 2, 3]", "steered": "[1, 2, 3]"}

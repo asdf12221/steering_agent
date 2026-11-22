@@ -1,0 +1,50 @@
+{"id": "2072", "baseline": "B", "positive": "B", "negative": "A"}
+{"id": "2106", "baseline": "B", "positive": "A", "negative": "B"}
+{"id": "2117", "baseline": "(A) lamp", "positive": "A", "negative": "B"}
+{"id": "2232", "baseline": "(A) pillow", "positive": "A", "negative": "B"}
+{"id": "2236", "baseline": "B", "positive": "B", "negative": "A"}
+{"id": "2240", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2345", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2350", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2428", "baseline": "B", "positive": "B", "negative": "A"}
+{"id": "2432", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2258", "baseline": "(A) stationery", "positive": "A", "negative": "B"}
+{"id": "2274", "baseline": "(B) bin", "positive": "B", "negative": "A"}
+{"id": "2280", "baseline": "(A) books", "positive": "A", "negative": "B"}
+{"id": "2299", "baseline": "(A) stationery", "positive": "A", "negative": "B"}
+{"id": "2311", "baseline": "(B) bin", "positive": "B", "negative": "A"}
+{"id": "2316", "baseline": "(B) table", "positive": "B", "negative": "A"}
+{"id": "2342", "baseline": "(B) table", "positive": "B", "negative": "A"}
+{"id": "2343", "baseline": "(A) table", "positive": "A", "negative": "B"}
+{"id": "2348", "baseline": "(B) bin", "positive": "B", "negative": "A"}
+{"id": "2387", "baseline": "(A) books", "positive": "A", "negative": "B"}
+{"id": "2420", "baseline": "(A) bin", "positive": "A", "negative": "B"}
+{"id": "2426", "baseline": "(A) table", "positive": "A", "negative": "B"}
+{"id": "2283", "baseline": "(A) table", "positive": "A", "negative": "B"}
+{"id": "2354", "baseline": "(B) table", "positive": "B", "negative": "A"}
+{"id": "2321", "baseline": "(B) toys", "positive": "B", "negative": "A"}
+{"id": "2424", "baseline": "(B) toys", "positive": "B", "negative": "A"}
+{"id": "2352", "baseline": "(B) night stand", "positive": "B", "negative": "A"}
+{"id": "2421", "baseline": "(B) night stand", "positive": "B", "negative": "A"}
+{"id": "2302", "baseline": "(B) table", "positive": "B", "negative": "A"}
+{"id": "2320", "baseline": "(A) bin", "positive": "A", "negative": "B"}
+{"id": "2351", "baseline": "(A) bin", "positive": "A", "negative": "B"}
+{"id": "2400", "baseline": "(A) table", "positive": "A", "negative": "B"}
+{"id": "2301", "baseline": "(B) printer", "positive": "B", "negative": "A"}
+{"id": "2365", "baseline": "(B) printer", "positive": "B", "negative": "A"}
+{"id": "2398", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2263", "baseline": "(B) chair", "positive": "B", "negative": "A"}
+{"id": "2361", "baseline": "(B) bag", "positive": "B", "negative": "A"}
+{"id": "2374", "baseline": "(B) bag", "positive": "B", "negative": "A"}
+{"id": "2410", "baseline": "(B) chair", "positive": "B", "negative": "A"}
+{"id": "2443", "baseline": "(B) trailer", "positive": "A", "negative": "B"}
+{"id": "2552", "baseline": "(A) trailer", "positive": "A", "negative": "B"}
+{"id": "2568", "baseline": "A", "positive": "A", "negative": "B"}
+{"id": "2575", "baseline": "(A) trailer", "positive": "B", "negative": "A"}
+{"id": "2592", "baseline": "(A) trailer", "positive": "B", "negative": "A"}
+{"id": "2607", "baseline": "(B) trailer", "positive": "B", "negative": "A"}
+{"id": "2610", "baseline": "(A) barrier", "positive": "A", "negative": "B"}
+{"id": "2619", "baseline": "(A) traffic cone", "positive": "A", "negative": "B"}
+{"id": "2622", "baseline": "(B) pedestrian", "positive": "B", "negative": "A"}
+{"id": "2629", "baseline": "(B) traffic cone", "positive": "B", "negative": "A"}
+{"id": "2630", "baseline": "(B) trailer", "positive": "B", "negative": "A"}

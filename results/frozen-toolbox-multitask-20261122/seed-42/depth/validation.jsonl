@@ -1,0 +1,100 @@
+{"id": "1444", "answer": "B", "baseline": "(B) chair", "steered": "(B) chair"}
+{"id": "1459", "answer": "B", "baseline": "(B) books", "steered": "(B) books"}
+{"id": "1483", "answer": "A", "baseline": "(A) table", "steered": "(A) table"}
+{"id": "1503", "answer": "A", "baseline": "(A) box", "steered": "(A) box"}
+{"id": "1519", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1537", "answer": "A", "baseline": "(A) books", "steered": "(A) books"}
+{"id": "1597", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1605", "answer": "A", "baseline": "(A) books", "steered": "(A) books"}
+{"id": "1615", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1633", "answer": "A", "baseline": "(A) books", "steered": "(A) books"}
+{"id": "1456", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1481", "answer": "A", "baseline": "(A) lamp", "steered": "(A) lamp"}
+{"id": "1510", "answer": "B", "baseline": "(B) towel", "steered": "(B) towel"}
+{"id": "1525", "answer": "A", "baseline": "(A) lamp", "steered": "(A) lamp"}
+{"id": "1552", "answer": "B", "baseline": "(B) towel", "steered": "(B) towel"}
+{"id": "1555", "answer": "B", "baseline": "(B) towel", "steered": "(B) towel"}
+{"id": "1644", "answer": "A", "baseline": "(A) sofa", "steered": "(A) sofa"}
+{"id": "1663", "answer": "B", "baseline": "(B)", "steered": "(B)"}
+{"id": "1792", "answer": "A", "baseline": "(A) bag", "steered": "(A) bag"}
+{"id": "1703", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1673", "answer": "B", "baseline": "(B)", "steered": "(B)"}
+{"id": "1731", "answer": "A", "baseline": "(A) sofa", "steered": "(A) sofa"}
+{"id": "1776", "answer": "B", "baseline": "(B) chair", "steered": "(B) chair"}
+{"id": "1640", "answer": "A", "baseline": "(A) chair", "steered": "(A) chair"}
+{"id": "1654", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1678", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1723", "answer": "B", "baseline": "(B)", "steered": "(B)"}
+{"id": "1790", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1810", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1684", "answer": "B", "baseline": "(B) faucet", "steered": "(B) faucet"}
+{"id": "1814", "answer": "B", "baseline": "(B) tray", "steered": "(B) tray"}
+{"id": "1646", "answer": "A", "baseline": "(A) towel", "steered": "(A) towel"}
+{"id": "1817", "answer": "B", "baseline": "(B) clothes", "steered": "(B) clothes"}
+{"id": "1757", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1694", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1765", "answer": "B", "baseline": "(B) table", "steered": "(B) table"}
+{"id": "1788", "answer": "A", "baseline": "(A) table", "steered": "(A) table"}
+{"id": "1797", "answer": "A", "baseline": "(A) printer", "steered": "(A) printer"}
+{"id": "1649", "answer": "A", "baseline": "(A) bin", "steered": "(A) bin"}
+{"id": "1787", "answer": "A", "baseline": "(A) bin", "steered": "(A) bin"}
+{"id": "1798", "answer": "B", "baseline": "(B) bin", "steered": "(B) bin"}
+{"id": "1702", "answer": "A", "baseline": "(A) table", "steered": "(A) table"}
+{"id": "1720", "answer": "B", "baseline": "(B) sofa", "steered": "(B) sofa"}
+{"id": "1813", "answer": "A", "baseline": "(A) chair", "steered": "(A) chair"}
+{"id": "1833", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1671", "answer": "B", "baseline": "(B) bin", "steered": "(B) bin"}
+{"id": "1826", "answer": "B", "baseline": "(B) table", "steered": "(B) table"}
+{"id": "1713", "answer": "B", "baseline": "(B) pillow", "steered": "(B) pillow"}
+{"id": "1824", "answer": "A", "baseline": "(A) blanket", "steered": "(A) blanket"}
+{"id": "1759", "answer": "A", "baseline": "(A) keyboard", "steered": "(A) keyboard"}
+{"id": "1804", "answer": "A", "baseline": "(A) monitor", "steered": "(A) monitor"}
+{"id": "1687", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1719", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1789", "answer": "A", "baseline": "(A) chair", "steered": "(A) chair"}
+{"id": "1656", "answer": "B", "baseline": "(B) television", "steered": "(B) television"}
+{"id": "1801", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1840", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "1886", "answer": "A", "baseline": "(A) trailer", "steered": "(A) trailer"}
+{"id": "1921", "answer": "A", "baseline": "(A) car", "steered": "(A) car"}
+{"id": "1929", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "1938", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "1953", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "2022", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1838", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1861", "answer": "A", "baseline": "B", "steered": "B"}
+{"id": "1875", "answer": "A", "baseline": "(A) bus", "steered": "(A) bus"}
+{"id": "1877", "answer": "A", "baseline": "(A) pedestrian", "steered": "(A) pedestrian"}
+{"id": "1893", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1907", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1919", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1926", "answer": "B", "baseline": "(A) truck", "steered": "(A) truck"}
+{"id": "1932", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1940", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1946", "answer": "A", "baseline": "B", "steered": "B"}
+{"id": "1961", "answer": "B", "baseline": "(B) car", "steered": "(B) car"}
+{"id": "1965", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "2008", "answer": "B", "baseline": "(B) bus", "steered": "(B) bus"}
+{"id": "2030", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "2034", "answer": "B", "baseline": "(B) bus", "steered": "(B) bus"}
+{"id": "1841", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1858", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1862", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1867", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "1885", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1916", "answer": "A", "baseline": "(A) trailer", "steered": "(A) trailer"}
+{"id": "1925", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1927", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1934", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1939", "answer": "A", "baseline": "(A) truck", "steered": "(A) truck"}
+{"id": "1950", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1969", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1973", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "1979", "answer": "B", "baseline": "(B) car", "steered": "(B) car"}
+{"id": "1984", "answer": "B", "baseline": "B", "steered": "B"}
+{"id": "1986", "answer": "A", "baseline": "(A)", "steered": "(A)"}
+{"id": "1987", "answer": "B", "baseline": "A", "steered": "A"}
+{"id": "1997", "answer": "A", "baseline": "A", "steered": "A"}
+{"id": "2001", "answer": "A", "baseline": "(A) barrier", "steered": "(A) barrier"}
+{"id": "2004", "answer": "A", "baseline": "(A) traffic cone", "steered": "(A) traffic cone"}
+{"id": "2032", "answer": "B", "baseline": "(B) truck", "steered": "(B) truck"}

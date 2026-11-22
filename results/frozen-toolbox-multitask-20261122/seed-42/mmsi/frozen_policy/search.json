@@ -1,0 +1,271 @@
+{
+  "enabled": false,
+  "reason": "no candidate passed the selection acceptance rule; deploy the baseline",
+  "baseline_mean": 0.18,
+  "n_selection": 50,
+  "metric_name": "exact_accuracy",
+  "best_candidate": {
+    "method": "caa",
+    "layer": 8,
+    "target": "model.language_model.layers.8",
+    "strength": 0.05
+  },
+  "candidate_results": [
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.05,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.1,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.2,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 8,
+      "target": "model.language_model.layers.8",
+      "strength": 0.4,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.05,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.1,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.2,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 16,
+      "target": "model.language_model.layers.16",
+      "strength": 0.4,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.05,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.1,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.2,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 24,
+      "target": "model.language_model.layers.24",
+      "strength": 0.4,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.05,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.1,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.2,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    },
+    {
+      "method": "caa",
+      "layer": 30,
+      "target": "model.language_model.layers.30",
+      "strength": 0.4,
+      "baseline_mean": 0.18,
+      "candidate_mean": 0.18,
+      "mean_delta": 0.0,
+      "delta_ci": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 50
+    }
+  ]
+}

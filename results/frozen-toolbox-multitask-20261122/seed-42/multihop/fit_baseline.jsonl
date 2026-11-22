@@ -1,0 +1,50 @@
+{"id": "3517", "baseline": "(a) wall clock", "positive": "B", "negative": "A"}
+{"id": "3011", "baseline": "(b) tennis ball", "positive": "A", "negative": "B"}
+{"id": "3155", "baseline": "(b) living room", "positive": "B", "negative": "A"}
+{"id": "3543", "baseline": "(a) plate with", "positive": "A", "negative": "B"}
+{"id": "2998", "baseline": "(b) front egg", "positive": "C", "negative": "A"}
+{"id": "3683", "baseline": "(d)", "positive": "D", "negative": "A"}
+{"id": "4114", "baseline": "(d) green plate", "positive": "D", "negative": "A"}
+{"id": "3480", "baseline": "(a)", "positive": "A", "negative": "B"}
+{"id": "3089", "baseline": "(c) spoon", "positive": "A", "negative": "B"}
+{"id": "3294", "baseline": "(a) table with", "positive": "C", "negative": "A"}
+{"id": "3344", "baseline": "(b) picture frame", "positive": "A", "negative": "B"}
+{"id": "3028", "baseline": "(d) desk clock", "positive": "B", "negative": "A"}
+{"id": "3600", "baseline": "(a) laptop", "positive": "B", "negative": "A"}
+{"id": "4056", "baseline": "(c) spring notebook", "positive": "C", "negative": "A"}
+{"id": "3780", "baseline": "(b) pepper sh", "positive": "C", "negative": "A"}
+{"id": "3165", "baseline": "(d) iMac", "positive": "A", "negative": "B"}
+{"id": "2840", "baseline": "(b) stacked cup", "positive": "A", "negative": "B"}
+{"id": "3461", "baseline": "(c) coaster", "positive": "A", "negative": "B"}
+{"id": "3514", "baseline": "(a) clock", "positive": "B", "negative": "A"}
+{"id": "3603", "baseline": "(b) oven", "positive": "A", "negative": "B"}
+{"id": "3998", "baseline": "(a) cutting board", "positive": "A", "negative": "B"}
+{"id": "2848", "baseline": "(c) man", "positive": "D", "negative": "A"}
+{"id": "3445", "baseline": "(c) straw glass", "positive": "A", "negative": "B"}
+{"id": "4450", "baseline": "(b) yellow bowl", "positive": "B", "negative": "A"}
+{"id": "3789", "baseline": "(b) picture frame", "positive": "B", "negative": "A"}
+{"id": "3790", "baseline": "(c)", "positive": "D", "negative": "A"}
+{"id": "3566", "baseline": "(b) travel suitcase", "positive": "A", "negative": "B"}
+{"id": "3400", "baseline": "(c) refrigerator", "positive": "B", "negative": "A"}
+{"id": "3802", "baseline": "(b) cup with", "positive": "B", "negative": "A"}
+{"id": "2912", "baseline": "(b) coffee cup", "positive": "A", "negative": "B"}
+{"id": "3912", "baseline": "(d) flowerpot", "positive": "C", "negative": "A"}
+{"id": "2799", "baseline": "(d) purple flower", "positive": "B", "negative": "A"}
+{"id": "3819", "baseline": "(d) black laptop", "positive": "B", "negative": "A"}
+{"id": "3541", "baseline": "(d) plate with", "positive": "A", "negative": "B"}
+{"id": "3573", "baseline": "(d) pizza plate", "positive": "A", "negative": "B"}
+{"id": "2916", "baseline": "(a) bag", "positive": "C", "negative": "A"}
+{"id": "2923", "baseline": "(a) water bottle", "positive": "D", "negative": "A"}
+{"id": "3836", "baseline": "(b) soy sauce", "positive": "A", "negative": "B"}
+{"id": "3420", "baseline": "(a) TV", "positive": "D", "negative": "A"}
+{"id": "2857", "baseline": "(c) white plant", "positive": "C", "negative": "A"}
+{"id": "3845", "baseline": "(a) HP sauce", "positive": "B", "negative": "A"}
+{"id": "4470", "baseline": "(b) refrigerator", "positive": "B", "negative": "A"}
+{"id": "3315", "baseline": "(c) black headphone", "positive": "D", "negative": "A"}
+{"id": "3132", "baseline": "(c) monitor", "positive": "A", "negative": "B"}
+{"id": "2979", "baseline": "(b) tv", "positive": "A", "negative": "B"}
+{"id": "3863", "baseline": "(b) ham bowl", "positive": "C", "negative": "A"}
+{"id": "3322", "baseline": "(c) microwave", "positive": "A", "negative": "B"}
+{"id": "4204", "baseline": "(c) microwave", "positive": "A", "negative": "B"}
+{"id": "3488", "baseline": "(d) yellow truck", "positive": "C", "negative": "A"}
+{"id": "3327", "baseline": "(a) refrigerator", "positive": "B", "negative": "A"}

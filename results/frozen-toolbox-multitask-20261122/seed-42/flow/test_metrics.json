@@ -1,0 +1,15 @@
+{
+  "baseline_exact": 0.5473441108545035,
+  "baseline_mean": 0.5473441108545035,
+  "delta_ci": [
+    0.0,
+    0.0
+  ],
+  "improved": 0,
+  "mean_delta": 0.0,
+  "n": 433,
+  "regressed": 0,
+  "steered_exact": 0.5473441108545035,
+  "steered_mean": 0.5473441108545035,
+  "unchanged": 433
+}

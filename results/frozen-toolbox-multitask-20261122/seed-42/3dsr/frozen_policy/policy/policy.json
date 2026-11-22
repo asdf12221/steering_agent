@@ -1,0 +1,51 @@
+{
+  "enabled": false,
+  "format_version": 1,
+  "gate": "always_on",
+  "layer": 16,
+  "metadata": {
+    "direction_fit_pairs": 50,
+    "direction_refit_after_selection": false,
+    "direction_stability": {
+      "direction_norm": 4.1697492599487305,
+      "eligible": true,
+      "fit_pairs": 50,
+      "mean_pairwise_cosine": 0.9753014981746674,
+      "min_pairwise_cosine": 0.9501843452453613,
+      "n_replicates": 5,
+      "std_pairwise_cosine": 0.015068111941218376
+    },
+    "gate": "disabled_baseline_fallback",
+    "parameter_selection_examples": 50,
+    "runtime_controller": false,
+    "seed": 42,
+    "strengths_searched": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ]
+  },
+  "method": "caa",
+  "metric_name": "exact_accuracy",
+  "model_id": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+  "model_revision": null,
+  "positions": "last",
+  "selection_metrics": {
+    "acceptance_reason": "no candidate passed the selection acceptance rule; deploy the baseline",
+    "baseline_mean": 0.54,
+    "candidate_mean": 0.54,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "mean_delta": 0.0,
+    "n_selection": 50
+  },
+  "strength": 0.05,
+  "target": "model.language_model.layers.16",
+  "task_name": "3dsr",
+  "transform": "additive",
+  "vector_file": "direction.pt",
+  "vector_sha256": "14461645f2300af1ddacef34fd43a0b6d1d8c6aa4e2364ef83b367b651543ca1"
+}

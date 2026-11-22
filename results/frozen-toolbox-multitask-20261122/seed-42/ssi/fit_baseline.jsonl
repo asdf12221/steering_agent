@@ -1,0 +1,50 @@
+{"id": "118", "baseline": "[1, 2, 3, 4]", "positive": [2, 1, 3, 4], "negative": [1, 3, 4, 2]}
+{"id": "134", "baseline": "[2, 3, 4, 1]", "positive": [3, 2, 4, 1], "negative": [2, 4, 1, 3]}
+{"id": "136", "baseline": "[2, 4, 1, 3]", "positive": [2, 4, 1, 3], "negative": [4, 1, 3, 2]}
+{"id": "142", "baseline": "[2, 3, 4, 1]", "positive": [2, 3, 1, 4], "negative": [3, 1, 4, 2]}
+{"id": "174", "baseline": "[2, 4, 1, 3]", "positive": [2, 1, 4, 3], "negative": [1, 4, 3, 2]}
+{"id": "215", "baseline": "[1, 2, 3, 4]", "positive": [4, 1, 3, 2], "negative": [1, 3, 2, 4]}
+{"id": "267", "baseline": "[1, 2, 3, 4]", "positive": [2, 4, 1, 3], "negative": [4, 1, 3, 2]}
+{"id": "278", "baseline": "[3, 2, 1, 4]", "positive": [1, 3, 4, 2], "negative": [3, 4, 2, 1]}
+{"id": "303", "baseline": "[1, 2, 3, 4]", "positive": [3, 4, 1, 2], "negative": [4, 1, 2, 3]}
+{"id": "36", "baseline": "[2, 1, 3]", "positive": [1, 3, 2], "negative": [3, 2, 1]}
+{"id": "908", "baseline": "[2, 1, 3]", "positive": [2, 1, 3], "negative": [1, 3, 2]}
+{"id": "387", "baseline": "[2, 1, 4, 3]", "positive": [1, 2, 4, 3], "negative": [2, 4, 3, 1]}
+{"id": "199", "baseline": "[2, 3, 4, 1]", "positive": [4, 3, 1, 2], "negative": [3, 1, 2, 4]}
+{"id": "417", "baseline": "[1, 2, 3]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "443", "baseline": "[1, 2, 3]", "positive": [1, 3, 2], "negative": [3, 2, 1]}
+{"id": "473", "baseline": "[1, 2, 3]", "positive": [1, 3, 2], "negative": [3, 2, 1]}
+{"id": "488", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "50", "baseline": "[2, 3, 1]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "529", "baseline": "[1, 2, 3]", "positive": [3, 2, 1], "negative": [2, 1, 3]}
+{"id": "54", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "548", "baseline": "[2, 3, 1]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "556", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "558", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "567", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "58", "baseline": "[1, 2, 3]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "598", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "661", "baseline": "[1, 2, 3]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "673", "baseline": "[1, 2, 3]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "681", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "682", "baseline": "[1, 2, 3]", "positive": [3, 2, 1], "negative": [2, 1, 3]}
+{"id": "756", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "774", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "823", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "827", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "841", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "867", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "879", "baseline": "[1, 2, 3]", "positive": [1, 3, 2], "negative": [3, 2, 1]}
+{"id": "901", "baseline": "[1, 2, 3]", "positive": [3, 2, 1], "negative": [2, 1, 3]}
+{"id": "903", "baseline": "[1, 2, 3]", "positive": [3, 2, 1], "negative": [2, 1, 3]}
+{"id": "741", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "939", "baseline": "[1, 2, 3]", "positive": [2, 3, 1], "negative": [3, 1, 2]}
+{"id": "68", "baseline": "[3, 1, 2]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "977", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "875", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "980", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "979", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "710", "baseline": "[1, 2, 3]", "positive": [3, 1, 2], "negative": [1, 2, 3]}
+{"id": "997", "baseline": "[1, 2, 3]", "positive": [1, 2, 3], "negative": [2, 3, 1]}
+{"id": "996", "baseline": "[2, 1, 3]", "positive": [1, 3, 2], "negative": [3, 2, 1]}
+{"id": "995", "baseline": "[1, 2, 3]", "positive": [3, 2, 1], "negative": [2, 1, 3]}
