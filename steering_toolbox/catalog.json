@@ -370,5 +370,71 @@
     "backend": "nnsight / pyvene / TransformerLens",
     "caveats": "Primarily an analysis operation; a causal site is not automatically a useful steering direction.",
     "source": "https://github.com/ndif-team/nnsight"
+  },
+  {
+    "id": "das",
+    "name": "Distributed Alignment Search (DAS)",
+    "aliases": [
+      "distributed-alignment-search"
+    ],
+    "family": "learned representation intervention",
+    "modalities": [
+      "LLM",
+      "VLM",
+      "general PyTorch"
+    ],
+    "surface": "state",
+    "intervention_site": "distributed representations / subspaces",
+    "signal": "alignment objective over candidate interchange/intervention sites",
+    "training": "optimization-based search",
+    "artifact": "learned subspace or intervention parameters",
+    "controller": "site selection plus learned intervention",
+    "implementation_status": "adapter",
+    "backend": "PyVene",
+    "caveats": "Requires an explicit causal interchange setup and optimization; not a train-free steering vector.",
+    "source": "https://github.com/stanfordnlp/pyvene"
+  },
+  {
+    "id": "selective-steering",
+    "name": "Selective Steering",
+    "aliases": [
+      "norm-preserving-selective-steering"
+    ],
+    "family": "geometry-aware layer-selective steering",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "discriminative residual layers",
+    "signal": "positive/negative representation geometry",
+    "training": "contrastive calibration",
+    "artifact": "norm-preserving rotation and selected layer set",
+    "controller": "layer selector",
+    "implementation_status": "reference",
+    "backend": "custom geometry-aware transform",
+    "caveats": "Recent 2026 method; verify the current paper/code and reproduce norm-preservation controls before use.",
+    "source": "https://arxiv.org/abs/2601.19375"
+  },
+  {
+    "id": "kv-cache-steering",
+    "name": "Memory Inception / KV-cache steering",
+    "aliases": [
+      "memory-inception",
+      "kv-steering"
+    ],
+    "family": "KV-cache intervention",
+    "modalities": [
+      "LLM"
+    ],
+    "surface": "state",
+    "intervention_site": "key/value cache entries",
+    "signal": "latent reminder or memory representation",
+    "training": "method-specific; Memory Inception reports training-free encoding",
+    "artifact": "KV vectors / cache edit recipe",
+    "controller": "insertion or consolidation schedule",
+    "implementation_status": "reference",
+    "backend": "custom cache-aware generation backend",
+    "caveats": "Cache layouts, RoPE positions, grouped-query attention and cache policies are architecture-specific; not supported by the native residual hook adapter.",
+    "source": "https://arxiv.org/abs/2605.06225"
   }
 ]

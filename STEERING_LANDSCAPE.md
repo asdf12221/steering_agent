@@ -43,7 +43,24 @@ This follows the useful component decomposition in AI Steerability 360 (estimato
 - **SteerVLM** studies lightweight activation steering for VLM control and hallucination mitigation, and introduces the VNIA dataset: [Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1285/).
 - **TLVS** argues visual conditioning is sparse and local across decoding steps, and uses token-level visual-sensitivity-adaptive steering: [ICML 2026 / PMLR](https://proceedings.mlr.press/v306/zhang26cg.html).
 - **QK Product Steering** is a structural QK-weight edit, not a reversible per-request residual hook. Keep it in a separate model copy and evaluate weight-edit side effects: [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.742/).
+- **Selective Steering** is a geometry-aware, norm-preserving layer-selection method; treat the 2026 paper/code as a separate transform family rather than ordinary vector addition: [arXiv:2601.19375](https://arxiv.org/abs/2601.19375).
+- **KV-cache interventions** such as Memory Inception manipulate cache state rather than the residual stream. They require cache-layout and position-aware runtime support, which the native hook adapter does not provide: [arXiv:2605.06225](https://arxiv.org/abs/2605.06225).
 - **CAS v3** predicts paired intervention benefit rather than baseline correctness. The repository's completed replication campaign reports deployed gains only on VSI-Bench counting (4/5 seeds; average +4.67 MRA points including the fallback seed); 25 other task/seed runs fell back to baseline. It is a useful benchmark-specific result, not evidence of general VLM transfer. See `results/cas-v3-20261122/README.md`.
+
+
+
+## 2.1 Choose a method by the problem
+
+| Goal | First methods to compare | Why / caution |
+|---|---|---|
+| Simple behavior or style control | ActAdd, CAA | Fast baseline; monitor coherence and unrelated capability drift |
+| Conditional refusal / behavior policy | CAST, probe gate + CAA | Separate condition-detection errors from intervention failures |
+| Truthfulness / factuality | ITI, SAE feature steering, CAA | ITI needs head-level access; a truthfulness probe is not a causal guarantee |
+| VLM object hallucination | VISTA, SteerVLM, TLVS | Prefer visual-evidence-aware and decode-step methods; validate image-token handling |
+| Task-specific visual reasoning | CAA/CAS v3, ReFT/LoReFT | Current CAS v3 positive evidence is concentrated on VSI counting; do not assume transfer |
+| Feature-level interpretability | SAE feature steering | Requires a compatible SAE and feature validation |
+| Causal localization | Activation patching with NNsight / PyVene | Analysis first; causal importance does not guarantee a useful control direction |
+| High-throughput inference | vLLM-Lens or AISteer360 integrations | Benchmark per-request hook overhead and serving compatibility |
 
 ## 3. Engineering backend map
 
