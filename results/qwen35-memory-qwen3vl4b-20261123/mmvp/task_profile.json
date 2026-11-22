@@ -1,0 +1,15 @@
+{
+  "task": "mmvp",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 100
+  },
+  "fit_questions": [
+    "What does the center button say?\n(a) OK/SELECT (b) OK",
+    "What does the center button say?\n(a) OK/SELECT (b) OK",
+    "In the picture, how is the snake primarily positioned?\n(a) Coiled (b) Head extended"
+  ]
+}

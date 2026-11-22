@@ -1,0 +1,15 @@
+{
+  "task": "flow",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 433
+  },
+  "fit_questions": [
+    "For scale, the object marked green is about 11 cm across at its widest point. If the robot arm moves the object marked yellow so that, from the camera's perspective, its center ends up about 16 cm to the right, and about 8 cm down from where it was before (directions as seen from the camera),  will the object marked yellow end up to the left of the object marked black, from the camera's viewpoint?\nA. Yes.\nB. No.",
+    "For scale, the object marked blue is about 11 cm across at its widest point. If the robot arm moves the object marked orange so that, from the camera's perspective, its center ends up about 13 cm to the right from where it was before (directions as seen from the camera),  will the object marked orange end up to the left of the object marked purple, from the camera's viewpoint?\nA. Yes.\nB. No.",
+    "For scale, the object marked orange is about 5 cm across at its widest point. If the robot arm moves the object marked brown so that, from the camera's perspective, its center ends up about 8 cm up from where it was before (directions as seen from the camera),  will the object marked brown end up to the left of the object marked yellow, from the camera's viewpoint?\nA. Yes.\nB. No."
+  ]
+}

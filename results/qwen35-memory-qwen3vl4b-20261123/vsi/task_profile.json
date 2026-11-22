@@ -1,0 +1,15 @@
+{
+  "task": "vsi",
+  "metric": "MRA",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 365
+  },
+  "fit_questions": [
+    "How many sofa(s) are in this room?",
+    "How many table(s) are in this room?",
+    "How many chair(s) are in this room?"
+  ]
+}

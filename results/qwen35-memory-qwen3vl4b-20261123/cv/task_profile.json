@@ -1,0 +1,15 @@
+{
+  "task": "cv",
+  "metric": "MRA",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 588
+  },
+  "fit_questions": [
+    "How many beds are in the image?",
+    "How many walls are in the image?",
+    "How many pendant lamps are in the image?"
+  ]
+}

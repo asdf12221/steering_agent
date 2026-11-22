@@ -1,0 +1,15 @@
+{
+  "task": "perception",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 1109
+  },
+  "fit_questions": [
+    "<|image_1|>Given the normalized coordinates [0.552, 0.885], which body part of the person in the image grid does the coordinate point fall on?\nA. Head\nB. Arm\nC. Leg\nD. Foot",
+    "<|image_1|>Observe the two cartoon characters on the left and right in the image. Which person's palm is visible?\nA. Only the person on the left\nB. Only the person on the right\nC. Both the person on the left and the person on the right\nD. Cannot be determined",
+    "<|image_1|>Observe the two cartoon characters on the left and right in the image. Which of them can see the fist?\nA. Only the person on the left\nB. Only the person on the right\nC. Both people can see it\nD. Neither person can see it"
+  ]
+}

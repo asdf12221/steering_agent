@@ -1,0 +1,13 @@
+vsi: 3 sweeps, 12 candidates, enabled=True, final n=365, delta=+0.36 pp, baseline matches=365
+cv: 2 sweeps, 8 candidates, enabled=True, final n=588, delta=+0.26 pp, baseline matches=588
+3dsr: 3 sweeps, 12 candidates, enabled=False, final n=2425, delta=+0.00 pp, baseline matches=2425
+spacecast: 2 sweeps, 8 candidates, enabled=True, final n=2294, delta=+0.31 pp, baseline matches=2294
+flow: 2 sweeps, 8 candidates, enabled=True, final n=433, delta=-0.69 pp, baseline matches=433
+depth: 3 sweeps, 12 candidates, enabled=False, final n=400, delta=+0.00 pp, baseline matches=400
+distance: 3 sweeps, 12 candidates, enabled=False, final n=400, delta=+0.00 pp, baseline matches=400
+mmsi: 3 sweeps, 12 candidates, enabled=False, final n=800, delta=+0.00 pp, baseline matches=800
+ssi: 2 sweeps, 8 candidates, enabled=False, final n=800, delta=+0.00 pp, baseline matches=800
+mmvp: 3 sweeps, 12 candidates, enabled=False, final n=100, delta=+0.00 pp, baseline matches=100
+perception: 3 sweeps, 12 candidates, enabled=True, final n=1109, delta=+0.45 pp, baseline matches=1109
+multihop: 3 sweeps, 12 candidates, enabled=False, final n=1300, delta=+0.00 pp, baseline matches=1300
+{"baseline_matches": 11014, "candidates": 128, "final_examples": 11014, "policies_enabled": 5, "tasks": 12}

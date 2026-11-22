@@ -1,0 +1,15 @@
+{
+  "task": "multihop",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 1300
+  },
+  "fit_questions": [
+    "Which round or cylindrical object on the table is farthest from the person wearing a gray short-sleeved T-shirt? \n(a) wall clock, (b) cup with ice and drink, (c) cup with straw, (d) green drink bottle",
+    "From the perspective of the woman wearing a black outfit, which round or cylindrical object closest to her is in front of her? \n(a) black racket, (b) tennis ball, (c) black bench, (d) tree",
+    "From the perspective of the person with short hair who is sitting on a chair, which square or rectangular object on the right side is closest to them? \n(a) multi-seater sofa, (b) living room table, (c) window, (d) television"
+  ]
+}

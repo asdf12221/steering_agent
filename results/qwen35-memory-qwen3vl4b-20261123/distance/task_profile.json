@@ -1,0 +1,15 @@
+{
+  "task": "distance",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 400
+  },
+  "fit_questions": [
+    "Estimate the real-world distances between objects in this image. Which object is closer to the books (highlighted by a red box), the table (highlighted by a blue box) or the pillow (highlighted by a green box)?\n(A) table\n(B) pillow",
+    "Estimate the real-world distances between objects in this image. Which object is closer to the books (highlighted by a red box), the lamp (highlighted by a blue box) or the table (highlighted by a green box)?\n(A) lamp\n(B) table",
+    "Estimate the real-world distances between objects in this image. Which object is closer to the books (highlighted by a red box), the lamp (highlighted by a blue box) or the table (highlighted by a green box)?\n(A) lamp\n(B) table"
+  ]
+}

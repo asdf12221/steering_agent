@@ -1,0 +1,15 @@
+{
+  "task": "mmsi",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 800
+  },
+  "fit_questions": [
+    "Assuming that the power strip on the table in Figure 3 is located on the south side of this rectangular meeting room, then in which direction is the red backpack in Figure 2 approximately located in this meeting room?\nOptions: A: Southwest, B: Northwest, C: Southeast, D: Northeast",
+    "These photos show a square office. Suppose I am working at the white computer in front of the computer in Photo 3, and my friend is sitting on the sofa in Photo 4. Then, where is my friend in relation to me?\nOptions: A: Front left, B: Front right, C: Right, D: Left",
+    "The pictures were taken consecutively in order. What is your path of movement?\nOptions: A: Move forward to the right first, then move backward to the right, then move forward to the left, go straight, and finally turn left. B: Move forward to the right first, then move backward to the right, then move forward to the left, go straight, and finally turn right. C: Move forward to the right first, then return backward to the left, then move forward to the left, go straight, and finally turn right. D: Move forward to the right first, then return backward to the left, then move forward to the right, go straight, and finally turn left."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "task": "spacecast",
+  "metric": "exact_accuracy",
+  "counts": {
+    "fit": 50,
+    "selection": 50,
+    "validation": 100,
+    "test": 2294
+  },
+  "fit_questions": [
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the cup, and use the last main view to identify the laptop. Imagine the room was originally built rotated 180 degrees clockwise about the camera position in the first photo below (as seen from above). With every object keeping its position relative to the others and that same camera at its original pose, from that camera's perspective, what is the direction of the cup from the laptop? (Use the laptop as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)",
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the laptop, and use the last main view to identify the cup. If the room layout had been rotated 180 degrees clockwise about the camera position in the first photo below (top-down view) from the start, with every object keeping its position relative to the others and that camera's position and orientation unchanged, from that camera's perspective, where would the laptop be relative to the cup? (Use the cup as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)",
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the shelf, and use the last main view to identify the cup. Suppose this room had originally been designed with its orientation rotated 180 degrees clockwise about the camera position in the first photo below (viewed from above), with every object keeping its position relative to the others. Observed from that same camera position and viewing direction (unchanged), in which direction is the shelf relative to the cup? (Use the cup as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)"
+  ]
+}
