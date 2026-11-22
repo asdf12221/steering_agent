@@ -1,6 +1,8 @@
 import torch
 from torch import nn
 
+from steering_toolbox.artifacts import SteeringArtifact
+
 from steering_toolbox import (
     ActAddEstimator, AdditiveTransform, BenefitPredictorGate, CAAEstimator,
     RidgeDirectionEstimator, SteeringPipeline, SteeringRule,
@@ -153,6 +155,22 @@ def test_visual_token_selector_limits_intervention():
     }):
         result = model(sample)
     assert torch.equal(result, torch.tensor([[[0.0, 0.0], [1.0, 0.0], [0.0, 0.0]]]))
+
+
+def test_artifact_roundtrip_and_rule_provenance(tmp_path):
+    artifact = SteeringArtifact(
+        name="toy-caa", target="layers.0", vector=torch.tensor([1.0, 2.0]),
+        model_id="toy-model", model_revision="abc123", estimator="CAAEstimator",
+        capture_site="decoder.layers.0", metadata={"dataset": "toy"},
+    )
+    path = tmp_path / "toy-steering.pt"
+    artifact.save(path)
+    loaded = SteeringArtifact.load(path)
+    assert loaded.model_id == "toy-model"
+    assert torch.equal(loaded.vector, artifact.vector)
+    rule = loaded.to_rule(strength=0.2)
+    assert rule.metadata["model_revision"] == "abc123"
+    assert rule.strength == 0.2
 
 
 def test_catalog_contains_native_llm_and_vlm_methods():
