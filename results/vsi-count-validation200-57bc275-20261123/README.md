@@ -13,6 +13,8 @@ Agent `57bc275`；Qwen3.5-9B 规划、Qwen3-VL-4B-Instruct 推理。拟合 50 �
 
 最终测试 MRA：30.49% → 59.51%（+29.01 pp）。[逐题预测](test_predictions.jsonl) · [最终指标](test_metrics.json)
 
+[逐题诊断：输出集中在「2」](count-output-diagnosis.md)
+
 | 轮次 | 候选 | 选择集 Δ pp | 验证基线 MRA | 验证 Agent MRA | 验证 Δ pp | 过程 |
 |---|---|---:|---:|---:|---:|---|
 | trial-0001 | regularized_lda / L16 / 0.1 | +0.00 | 42.00% | 41.10% | -0.90 | [提案](trials/trial-0001/proposal.json) · [工具轨迹](trials/trial-0001/fold-0/react_trajectory.jsonl) · [注入检查](trials/trial-0001/fold-0/injection_validation.json) · [100 题预测](trials/trial-0001/dev100_predictions.jsonl) |
