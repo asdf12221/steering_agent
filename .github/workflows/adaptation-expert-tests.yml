@@ -15,6 +15,7 @@ on:
       - "tests/test_steering_construction.py"
       - "tests/test_research_memory.py"
       - "tests/test_research_planner.py"
+      - "tests/test_research_planner.py"
       - ".github/workflows/adaptation-expert-tests.yml"
   pull_request:
     paths:
