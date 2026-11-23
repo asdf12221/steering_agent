@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "hook_contract": {
+    "passed": true,
+    "zero_strength_noop": true,
+    "positive_negative_symmetry": true,
+    "only_target_position_changed": true,
+    "injection_delta_matches_strength": true,
+    "hook_cleanup": true
+  },
+  "reference_strength": 0.05,
+  "sample_count": 4,
+  "candidate_count": 1,
+  "passed_candidates": [
+    {
+      "method": "regularized_lda",
+      "layer": 30
+    }
+  ],
+  "candidate_results": [
+    {
+      "method": "regularized_lda",
+      "layer": 30,
+      "passed": true,
+      "reference_strength": 0.05,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.031250036798155634,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.2500000298023224,
+        0.24999994039535522,
+        0.2500002365995897,
+        -0.125
+      ],
+      "reason": "positive_target_margin_shift"
+    }
+  ],
+  "note": "A candidate passes only if its teacher-forced positive-vs-negative log-probability margin increases on the preflight selection examples. Final validation is not accessed.",
+  "screen_passed_candidates": [
+    {
+      "method": "regularized_lda",
+      "layer": 30
+    }
+  ],
+  "preflight_policy": "diagnostic",
+  "diagnostic_only_candidates": []
+}

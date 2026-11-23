@@ -1,0 +1,31 @@
+{
+  "candidate_count": 1,
+  "built_count": 1,
+  "failed_count": 0,
+  "methods": [
+    "mass_mean_shift"
+  ],
+  "layers": [
+    8
+  ],
+  "failures": [],
+  "candidates": [
+    {
+      "candidate_id": "mass_mean_shift::layer_8",
+      "method": "mass_mean_shift",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.139074802398682,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.139074802398682,
+        "reason": "ok"
+      },
+      "status": "generated"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "hook_contract": {
+    "passed": true,
+    "zero_strength_noop": true,
+    "positive_negative_symmetry": true,
+    "only_target_position_changed": true,
+    "injection_delta_matches_strength": true,
+    "hook_cleanup": true
+  },
+  "reference_strength": 0.1,
+  "sample_count": 4,
+  "candidate_count": 8,
+  "passed_candidates": [
+    {
+      "method": "mass_mean_shift",
+      "layer": 8
+    },
+    {
+      "method": "mass_mean_shift",
+      "layer": 24
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16
+    },
+    {
+      "method": "probe_direction",
+      "layer": 24
+    },
+    {
+      "method": "probe_direction",
+      "layer": 30
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 24
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 30
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 30
+    }
+  ],
+  "candidate_results": [
+    {
+      "method": "mass_mean_shift",
+      "layer": 24,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.0937499285209924,
+      "positive_delta_fraction": 0.75,
+      "per_example_delta": [
+        0.1249995231628418,
+        3.5762786865234375e-07,
+        0.0,
+        0.24999983329325914
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "mass_mean_shift",
+      "layer": 8,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.062499940395355225,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        0.2499995231628418,
+        4.76837158203125e-07,
+        -2.384185791015625e-07,
+        0.0
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "mean_contrastive",
+      "layer": 16,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.031250014901161194,
+      "positive_delta_fraction": 0.25,
+      "per_example_delta": [
+        -5.960464477539063e-08,
+        4.76837158203125e-07,
+        -0.1250004768371582,
+        0.0
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "probe_direction",
+      "layer": 24,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.09374977950938046,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        0.1249995231628418,
+        -2.384185791015625e-07,
+        0.0,
+        0.24999983329325914
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "probe_direction",
+      "layer": 30,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.031249894527718425,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        0.1249995231628418,
+        -0.25,
+        0.0,
+        0.2500000549480319
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 24,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.03125028312206268,
+      "positive_delta_fraction": 0.0,
+      "per_example_delta": [
+        -5.364418029785156e-07,
+        -1.1920928955078125e-07,
+        -0.1250004768371582,
+        0.0
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 30,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.03124980628490448,
+      "positive_delta_fraction": 0.25,
+      "per_example_delta": [
+        -5.960464477539063e-08,
+        0.0,
+        0.1249992847442627,
+        0.0
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 30,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.062499865889549255,
+      "positive_delta_fraction": 0.25,
+      "per_example_delta": [
+        -5.364418029785156e-07,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    }
+  ],
+  "note": "A candidate passes only if its teacher-forced positive-vs-negative log-probability margin increases on the preflight selection examples. Final validation is not accessed.",
+  "screen_passed_candidates": [
+    {
+      "method": "mass_mean_shift",
+      "layer": 24
+    },
+    {
+      "method": "mass_mean_shift",
+      "layer": 8
+    },
+    {
+      "method": "probe_direction",
+      "layer": 24
+    },
+    {
+      "method": "probe_direction",
+      "layer": 30
+    }
+  ],
+  "preflight_policy": "diagnostic",
+  "diagnostic_only_candidates": [
+    {
+      "method": "mean_contrastive",
+      "layer": 16
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 24
+    },
+    {
+      "method": "regularized_lda",
+      "layer": 30
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 30
+    }
+  ]
+}

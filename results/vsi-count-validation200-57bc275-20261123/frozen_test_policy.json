@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "winner": {
+    "agent": {
+      "exact_match": 0.55,
+      "mra": 0.65,
+      "n": 100
+    },
+    "baseline": {
+      "exact_match": 0.33,
+      "mra": 0.41999999999999993,
+      "n": 100
+    },
+    "candidate": {
+      "layer": 24,
+      "method": "prompt_correctness_probe",
+      "strength": 0.4
+    },
+    "delta_pp": 23.00000000000001,
+    "n": 100,
+    "selection_delta_pp": 27.40000000000001,
+    "selection_gate_enabled": true,
+    "selection_policy_sha256": "77fdfe707b5d8cb5f02f19bd4b571a0e3a20a0f6f80a8acbe4b257ff1125ade8",
+    "trial_id": "trial-0040"
+  },
+  "stop_reason": "validation_threshold",
+  "attempts": 40,
+  "completed": 40,
+  "failed": 0,
+  "threshold_pp": 5.0,
+  "test_used_for_selection": false
+}

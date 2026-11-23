@@ -1,0 +1,31 @@
+{
+  "candidate_count": 1,
+  "built_count": 1,
+  "failed_count": 0,
+  "methods": [
+    "probe_direction"
+  ],
+  "layers": [
+    16
+  ],
+  "failures": [],
+  "candidates": [
+    {
+      "candidate_id": "probe_direction::layer_16",
+      "method": "probe_direction",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.425033092498779,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.425033092498779,
+        "reason": "ok"
+      },
+      "status": "generated"
+    }
+  ]
+}

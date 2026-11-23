@@ -1,0 +1,37 @@
+{
+  "frozen_policy_sha256": "bf4f0b33057c2e5a6620d7ddf74f64cee8bbdacd8118a3b1419cfc1d95dca728",
+  "final_metrics": {
+    "protocol": {
+      "fit": 50,
+      "selection": 50,
+      "final_validation": 100
+    },
+    "validation_size": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.81,
+      "mra": 0.81
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.81,
+      "mra": 0.81
+    },
+    "delta_exact_match": 0.0,
+    "delta_mra": 0.0,
+    "selected_policy": {
+      "enabled": false,
+      "method": null,
+      "layer": null,
+      "strength": 0.0
+    },
+    "validation_used_for_adaptation": false,
+    "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+  },
+  "adapter": {
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/mmvp/trials/trial-0003/fold-0/adapted_model.pt",
+    "base_model_weights_modified": false,
+    "policy_enabled": false,
+    "output_directory": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/mmvp/trials/trial-0003/fold-0"
+  }
+}

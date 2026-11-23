@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/713 [00:00<?, ?it/s]Loading weights:   0%|          | 3/713 [00:00<00:24, 28.80it/s]Loading weights:   4%|▎         | 25/713 [00:00<00:05, 130.49it/s]Loading weights:   6%|▌         | 42/713 [00:00<00:04, 144.75it/s]Loading weights:   8%|▊         | 59/713 [00:00<00:04, 148.91it/s]Loading weights:  11%|█         | 80/713 [00:00<00:03, 165.83it/s]Loading weights:  14%|█▍        | 99/713 [00:00<00:03, 170.65it/s]Loading weights:  16%|█▋        | 117/713 [00:00<00:03, 167.87it/s]Loading weights:  19%|█▉        | 136/713 [00:00<00:03, 174.08it/s]Loading weights:  22%|██▏       | 158/713 [00:00<00:03, 184.96it/s]Loading weights:  25%|██▌       | 179/713 [00:01<00:02, 185.44it/s]Loading weights:  28%|██▊       | 198/713 [00:01<00:02, 181.79it/s]Loading weights:  30%|███       | 217/713 [00:01<00:02, 178.99it/s]Loading weights:  33%|███▎      | 235/713 [00:01<00:02, 177.96it/s]Loading weights:  36%|███▌      | 256/713 [00:01<00:02, 180.57it/s]Loading weights:  39%|███▊      | 275/713 [00:01<00:02, 179.49it/s]Loading weights:  41%|████      | 293/713 [00:01<00:02, 174.77it/s]Loading weights:  44%|████▍     | 312/713 [00:01<00:02, 173.68it/s]Loading weights:  47%|████▋     | 333/713 [00:01<00:02, 177.22it/s]Loading weights:  49%|████▉     | 352/713 [00:02<00:02, 178.10it/s]Loading weights:  52%|█████▏    | 370/713 [00:02<00:01, 174.44it/s]Loading weights:  55%|█████▍    | 389/713 [00:02<00:01, 175.37it/s]Loading weights:  67%|██████▋   | 478/713 [00:02<00:00, 375.85it/s]Loading weights:  84%|████████▍ | 602/713 [00:02<00:00, 623.05it/s]Loading weights:  97%|█████████▋| 690/713 [00:02<00:00, 692.20it/s]Loading weights: 100%|██████████| 713/713 [00:02<00:00, 270.61it/s]
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_00d3003.py", line 225, in execute
+    up.main()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_react_adaptation.py", line 1782, in main
+    state = agent.run()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/adaptation_expert.py", line 127, in run
+    result = self.registry.call(plan["action"], plan["arguments"], self.state)
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/tool_registry.py", line 60, in call
+    result = spec.handler(**arguments)
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_react_adaptation.py", line 483, in configure_search_space
+    raise ValueError(
+ValueError: Search space has 36 candidates, exceeding --max-candidates=32.

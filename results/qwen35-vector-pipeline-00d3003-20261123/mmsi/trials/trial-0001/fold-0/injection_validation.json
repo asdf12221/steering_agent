@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "hook_contract": {
+    "passed": true,
+    "zero_strength_noop": true,
+    "positive_negative_symmetry": true,
+    "only_target_position_changed": true,
+    "injection_delta_matches_strength": true,
+    "hook_cleanup": true
+  },
+  "reference_strength": 0.1,
+  "sample_count": 4,
+  "candidate_count": 8,
+  "passed_candidates": [
+    {
+      "method": "actadd_single_pair",
+      "layer": 8
+    },
+    {
+      "method": "actadd_single_pair",
+      "layer": 16
+    },
+    {
+      "method": "actadd_single_pair",
+      "layer": 30
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 24
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 30
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 8
+    }
+  ],
+  "candidate_results": [
+    {
+      "method": "actadd_single_pair",
+      "layer": 16,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.06250029057264328,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.12499988079071045,
+        0.1250009536743164,
+        0.0,
+        0.25000008940696716
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "actadd_single_pair",
+      "layer": 8,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.06249995529651642,
+      "positive_delta_fraction": 0.0,
+      "per_example_delta": [
+        -0.2499997317790985,
+        0.0,
+        0.0,
+        -8.940696716308594e-08
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "actadd_single_pair",
+      "layer": 30,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.09374975040555,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.37500013411045074,
+        9.5367431640625e-07,
+        0.0,
+        1.7881393432617188e-07
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.031250108033418655,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.12499983608722687,
+        0.1250002384185791,
+        0.0,
+        0.1250000298023224
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 24,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 3.3527612686157227e-08,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.24999989569187164,
+        0.125,
+        0.0,
+        0.1250000298023224
+      ],
+      "reason": "positive_target_margin_shift"
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.03124981001019478,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.12499983608722687,
+        4.76837158203125e-07,
+        0.0,
+        1.1920928955078125e-07
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 30,
+      "passed": false,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": -0.06249995902180672,
+      "positive_delta_fraction": 0.0,
+      "per_example_delta": [
+        -0.12499983608722687,
+        -0.125,
+        0.0,
+        0.0
+      ],
+      "reason": "no_consistent_positive_margin_shift"
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 8,
+      "passed": true,
+      "reference_strength": 0.1,
+      "sample_count": 4,
+      "mean_delta_logprob_margin": 0.031250182539224625,
+      "positive_delta_fraction": 0.5,
+      "per_example_delta": [
+        -0.12499983608722687,
+        4.76837158203125e-07,
+        0.0,
+        0.25000008940696716
+      ],
+      "reason": "positive_target_margin_shift"
+    }
+  ],
+  "note": "A candidate passes only if its teacher-forced positive-vs-negative log-probability margin increases on the preflight selection examples. Final validation is not accessed.",
+  "screen_passed_candidates": [
+    {
+      "method": "actadd_single_pair",
+      "layer": 16
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 16
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 24
+    },
+    {
+      "method": "robust_mean_contrastive",
+      "layer": 8
+    }
+  ],
+  "preflight_policy": "diagnostic",
+  "diagnostic_only_candidates": [
+    {
+      "method": "actadd_single_pair",
+      "layer": 8
+    },
+    {
+      "method": "actadd_single_pair",
+      "layer": 30
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 8
+    },
+    {
+      "method": "normalized_contrastive",
+      "layer": 30
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "16": {
+      "normalized_contrastive": 9.0642728805542
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "16": {
+        "finite": true,
+        "norm": 9.0642728805542,
+        "positive_projection_mean": 85.4867935180664,
+        "negative_projection_mean": 4.767709255218506,
+        "projection_gap": 80.71908569335938,
+        "pairwise_difference_cosine_mean": 0.13990066945552826,
+        "bootstrap_cosine_mean": 0.9697957942262292,
+        "bootstrap_cosine_p10": 0.9428302645683289,
+        "max_robust_residual_z": 3.3241066932678223,
+        "eligible": true,
+        "standardized_projection_gap": 1.5464545488357544,
+        "pooled_projection_std": 52.196224212646484,
+        "positive_pair_projection_fraction": 0.8333333134651184,
+        "negative_pair_projection_fraction": 0.1666666716337204,
+        "leave_one_out_cosine_mean": 0.9823815202713013,
+        "leave_one_out_cosine_p10": 0.9810555577278137,
+        "leave_one_out_cosine_min": 0.9804756045341492,
+        "loo_sample_count": 150,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 9.0642728805542,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "16": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_16"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0005/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "task_id": "spacecast",
+  "task_family": "spacecast",
+  "modality": "image",
+  "answer_format": "choice",
+  "metric": "exact_accuracy",
+  "model_family": "qwen3-vl",
+  "fit_size": 50,
+  "question_type_counts": {
+    "unknown": 50
+  },
+  "mean_question_length_chars": 641.16,
+  "tags": [],
+  "source": "fit_only",
+  "supported_backend": "existing_multitask_adapter"
+}

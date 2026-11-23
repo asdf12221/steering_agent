@@ -1,0 +1,43 @@
+{
+  "proposal_id": "vector-scout-001",
+  "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.",
+  "config": {
+    "vector_methods": [
+      "actadd_single_pair",
+      "mass_mean_shift",
+      "mean_contrastive",
+      "normalized_contrastive",
+      "pca_direction",
+      "probe_direction",
+      "regularized_lda",
+      "robust_mean_contrastive"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ],
+    "strengths": [
+      0.1
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 8
+  },
+  "variable_changed": [
+    "vector_estimators",
+    "layers"
+  ],
+  "research_stage": "broad_vector_scan",
+  "reason": "Current-task broad_vector_scan: 0 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "mmvp",
+    "task_family": "mmvp",
+    "research_stage": "broad_vector_scan",
+    "used_final_validation": false
+  }
+}

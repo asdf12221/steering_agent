@@ -1,0 +1,10 @@
+{
+  "revision": "57bc2750ff9f89e36ec5675078a714970ee7bf12",
+  "task": "vsi",
+  "maximum_trials": 200,
+  "stop_delta_pp": 5.0,
+  "validation_role": "development_stop_and_selection",
+  "validation_question_count": 100,
+  "test_role": "frozen_winner_only",
+  "adapter_sha256": "4108f1153da1d3fbcf67bf1f41d83d48bd442aada785b5c66600e907d2090577"
+}

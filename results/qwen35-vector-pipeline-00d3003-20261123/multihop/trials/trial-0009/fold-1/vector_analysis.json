@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "regularized_lda"
+  ],
+  "layer_norms": {
+    "24": {
+      "regularized_lda": 9.687371253967285
+    }
+  },
+  "vector_diagnostics": {
+    "regularized_lda": {
+      "24": {
+        "finite": true,
+        "norm": 9.687371253967285,
+        "positive_projection_mean": -27.699766159057617,
+        "negative_projection_mean": -44.77840805053711,
+        "projection_gap": 17.078641891479492,
+        "pairwise_difference_cosine_mean": 0.023238543421030045,
+        "bootstrap_cosine_mean": 0.1553203142248094,
+        "bootstrap_cosine_p10": 0.10186578333377838,
+        "max_robust_residual_z": 4.49700403213501,
+        "eligible": true,
+        "standardized_projection_gap": 37.595455169677734,
+        "pooled_projection_std": 0.45427411794662476,
+        "positive_pair_projection_fraction": 1.0,
+        "negative_pair_projection_fraction": 0.0,
+        "leave_one_out_cosine_mean": 0.18204494684934616,
+        "leave_one_out_cosine_p10": 0.16851183772087097,
+        "leave_one_out_cosine_min": 0.16652388870716095,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 9.687371253967285,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "24": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "regularized_lda::layer_24"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/multihop/trials/trial-0009/fold-1/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

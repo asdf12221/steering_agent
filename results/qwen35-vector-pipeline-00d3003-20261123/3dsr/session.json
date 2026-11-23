@@ -1,0 +1,46 @@
+{
+  "session_signature": "ceb0c61a04665efe121ba9cf3639a8cfcb1ee010f7c864c3159a6e4cea186871",
+  "parameters": {
+    "data_digest": "4b5794383861fea3c1ab202d61fb088772c6a19140e9ae3f7281258b035bfdee",
+    "task_id": "3dsr",
+    "task_family": "3dsr",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/3dsr/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 2,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "5c21df764c1c91d09a30ce0967d8af9746ee04a7a37f7839babfeda8240552d7",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "3dsr",
+    "task_family": "3dsr",
+    "modality": "image",
+    "answer_format": "choice",
+    "metric": "exact_accuracy",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "unknown": 50
+    },
+    "mean_question_length_chars": 121.16,
+    "tags": [],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

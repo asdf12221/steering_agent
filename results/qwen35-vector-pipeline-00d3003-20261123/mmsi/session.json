@@ -1,0 +1,46 @@
+{
+  "session_signature": "6b92f235def301a0ce7ea72ca15903402ac8f0634267aa9933c68e56ceaebecf",
+  "parameters": {
+    "data_digest": "02d4e675a09e694e30506b6d3a8d30ff01e535dd6a83cae69ad13c221a624c1b",
+    "task_id": "mmsi",
+    "task_family": "mmsi",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/mmsi/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 2,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "3bf9eaa7683dedf2c66cbd2b64ab293c30cb5bff884d3a4d23aac554890268d8",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "mmsi",
+    "task_family": "mmsi",
+    "modality": "image",
+    "answer_format": "choice",
+    "metric": "exact_accuracy",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "unknown": 50
+    },
+    "mean_question_length_chars": 247.28,
+    "tags": [],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

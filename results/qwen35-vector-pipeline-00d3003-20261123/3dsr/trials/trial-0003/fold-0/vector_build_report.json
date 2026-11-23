@@ -1,0 +1,31 @@
+{
+  "candidate_count": 1,
+  "built_count": 1,
+  "failed_count": 0,
+  "methods": [
+    "mean_contrastive"
+  ],
+  "layers": [
+    30
+  ],
+  "failures": [],
+  "candidates": [
+    {
+      "candidate_id": "mean_contrastive::layer_30",
+      "method": "mean_contrastive",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 7.759045124053955,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.759045124053955,
+        "reason": "ok"
+      },
+      "status": "generated"
+    }
+  ]
+}

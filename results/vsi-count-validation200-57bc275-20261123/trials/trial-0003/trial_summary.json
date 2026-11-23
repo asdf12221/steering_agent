@@ -1,0 +1,49 @@
+{
+  "selection_mean_delta_mra": 0.0,
+  "selection_min_delta_mra": 0.0,
+  "positive_folds": 0,
+  "fold_results": [
+    {
+      "fold": 0,
+      "n": 50,
+      "baseline_mra": 0.20199999999999996,
+      "candidate_mra": 0.20199999999999996,
+      "delta_mra": 0.0,
+      "policy_enabled": false,
+      "best_candidate": {
+        "method": "robust_mean_contrastive",
+        "layer": 16,
+        "strength": 0.02
+      },
+      "injection_passed_pairs": 1,
+      "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0003/fold-0/frozen_policy.json",
+      "status": "evaluated"
+    }
+  ],
+  "fit_selection_rotations": 1,
+  "uses_final_validation": false,
+  "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+  "development_validation": {
+    "trial_id": "trial-0003",
+    "n": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.33,
+      "mra": 0.41999999999999993
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.33,
+      "mra": 0.42
+    },
+    "candidate": {
+      "method": "robust_mean_contrastive",
+      "layer": 16,
+      "strength": 0.02
+    },
+    "selection_policy_sha256": "8fab69e1e46de8ebf284b470897e3f91f21a4ec0ff3e24824e579a2c5a7bff47",
+    "selection_gate_enabled": false,
+    "selection_delta_pp": 0.0,
+    "delta_pp": 5.551115123125783e-15
+  }
+}

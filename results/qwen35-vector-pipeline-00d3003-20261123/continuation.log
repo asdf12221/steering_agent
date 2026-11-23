@@ -1,0 +1,24 @@
+Resume vsi on GPU 2 at 2026-11-23T07:58:51+08:00
+Resume cv on GPU 4 at 2026-11-23T07:58:51+08:00
+Resume mmvp on GPU 7 at 2026-11-23T07:58:51+08:00
+Finished vsi exit=1 at 2026-11-23T07:58:58+08:00
+0/12 complete
+Resume depth on GPU 2 at 2026-11-23T07:58:58+08:00
+Finished mmvp exit=1 at 2026-11-23T07:58:59+08:00
+0/12 complete
+Resume ssi on GPU 7 at 2026-11-23T07:58:59+08:00
+Finished depth exit=1 at 2026-11-23T07:59:05+08:00
+0/12 complete
+Resume 3dsr on GPU 2 at 2026-11-23T07:59:05+08:00
+Finished cv exit=1 at 2026-11-23T07:59:07+08:00
+0/12 complete
+Resume distance on GPU 4 at 2026-11-23T07:59:07+08:00
+Finished 3dsr exit=1 at 2026-11-23T07:59:11+08:00
+0/12 complete
+Resume spacecast on GPU 2 at 2026-11-23T07:59:11+08:00
+Finished distance exit=1 at 2026-11-23T07:59:14+08:00
+0/12 complete
+Resume perception on GPU 4 at 2026-11-23T07:59:14+08:00
+Finished spacecast exit=1 at 2026-11-23T07:59:24+08:00
+0/12 complete
+Resume mmsi on GPU 2 at 2026-11-23T07:59:24+08:00

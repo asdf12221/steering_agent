@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "30": {
+      "normalized_contrastive": 27.413040161132812
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "30": {
+        "finite": true,
+        "norm": 27.413040161132812,
+        "positive_projection_mean": 813.447021484375,
+        "negative_projection_mean": 68.95989990234375,
+        "projection_gap": 744.4871215820312,
+        "pairwise_difference_cosine_mean": 0.126332089304924,
+        "bootstrap_cosine_mean": 0.957669441588223,
+        "bootstrap_cosine_p10": 0.9016543030738831,
+        "max_robust_residual_z": 1.270137906074524,
+        "eligible": true,
+        "standardized_projection_gap": 2.2557716369628906,
+        "pooled_projection_std": 330.03656005859375,
+        "positive_pair_projection_fraction": 0.8600000143051147,
+        "negative_pair_projection_fraction": 0.14000000059604645,
+        "leave_one_out_cosine_mean": 0.9899087977409363,
+        "leave_one_out_cosine_p10": 0.984605610370636,
+        "leave_one_out_cosine_min": 0.9841725826263428,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 27.413040161132812,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "30": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_30"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/distance/trials/trial-0010/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

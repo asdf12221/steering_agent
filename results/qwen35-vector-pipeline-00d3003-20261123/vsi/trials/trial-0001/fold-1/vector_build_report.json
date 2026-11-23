@@ -1,0 +1,637 @@
+{
+  "candidate_count": 36,
+  "built_count": 36,
+  "failed_count": 0,
+  "methods": [
+    "actadd_single_pair",
+    "mass_mean_shift",
+    "mean_contrastive",
+    "normalized_contrastive",
+    "pca_direction",
+    "probe_direction",
+    "prompt_correctness_probe",
+    "regularized_lda",
+    "robust_mean_contrastive"
+  ],
+  "layers": [
+    8,
+    16,
+    24,
+    30
+  ],
+  "failures": [],
+  "candidates": [
+    {
+      "candidate_id": "actadd_single_pair::layer_16",
+      "method": "actadd_single_pair",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 23.331493377685547,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 23.331493377685547,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "actadd_single_pair::layer_24",
+      "method": "actadd_single_pair",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 35.52349853515625,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 35.52349853515625,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "actadd_single_pair::layer_8",
+      "method": "actadd_single_pair",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 15.269852638244629,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 15.269852638244629,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "actadd_single_pair::layer_30",
+      "method": "actadd_single_pair",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 61.90900421142578,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 61.90900421142578,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mass_mean_shift::layer_16",
+      "method": "mass_mean_shift",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418025016784668,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418025016784668,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mass_mean_shift::layer_24",
+      "method": "mass_mean_shift",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865045547485352,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865045547485352,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mass_mean_shift::layer_8",
+      "method": "mass_mean_shift",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.9444966316223145,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.9444966316223145,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mass_mean_shift::layer_30",
+      "method": "mass_mean_shift",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.636281967163086,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.636281967163086,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mean_contrastive::layer_16",
+      "method": "mean_contrastive",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418025493621826,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418025493621826,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mean_contrastive::layer_24",
+      "method": "mean_contrastive",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865045547485352,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865045547485352,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mean_contrastive::layer_8",
+      "method": "mean_contrastive",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.944496154785156,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.944496154785156,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "mean_contrastive::layer_30",
+      "method": "mean_contrastive",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.63628387451172,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.63628387451172,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "normalized_contrastive::layer_16",
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418026447296143,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418026447296143,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "normalized_contrastive::layer_24",
+      "method": "normalized_contrastive",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865043640136719,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865043640136719,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "normalized_contrastive::layer_8",
+      "method": "normalized_contrastive",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.944496154785156,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.944496154785156,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "normalized_contrastive::layer_30",
+      "method": "normalized_contrastive",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.636287689208984,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.636287689208984,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "pca_direction::layer_16",
+      "method": "pca_direction",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418027877807617,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418027877807617,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "pca_direction::layer_24",
+      "method": "pca_direction",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865045547485352,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865045547485352,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "pca_direction::layer_8",
+      "method": "pca_direction",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.944496154785156,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.944496154785156,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "pca_direction::layer_30",
+      "method": "pca_direction",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.636262893676758,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.636262893676758,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "probe_direction::layer_16",
+      "method": "probe_direction",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418025016784668,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418025016784668,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "probe_direction::layer_24",
+      "method": "probe_direction",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865044593811035,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865044593811035,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "probe_direction::layer_8",
+      "method": "probe_direction",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.9444966316223145,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.9444966316223145,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "probe_direction::layer_30",
+      "method": "probe_direction",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.636280059814453,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.636280059814453,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "prompt_correctness_probe::layer_16",
+      "method": "prompt_correctness_probe",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 37.66154861450195,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 37.66154861450195,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "prompt_correctness_probe::layer_24",
+      "method": "prompt_correctness_probe",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 105.92074584960938,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 105.92074584960938,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "prompt_correctness_probe::layer_8",
+      "method": "prompt_correctness_probe",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 29.38092613220215,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 29.38092613220215,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "prompt_correctness_probe::layer_30",
+      "method": "prompt_correctness_probe",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 223.57603454589844,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 223.57603454589844,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "regularized_lda::layer_16",
+      "method": "regularized_lda",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418025493621826,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418025493621826,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "regularized_lda::layer_24",
+      "method": "regularized_lda",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865045547485352,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865045547485352,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "regularized_lda::layer_8",
+      "method": "regularized_lda",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.944496154785156,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.944496154785156,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "regularized_lda::layer_30",
+      "method": "regularized_lda",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.636280059814453,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.636280059814453,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "robust_mean_contrastive::layer_16",
+      "method": "robust_mean_contrastive",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418026924133301,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418026924133301,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "robust_mean_contrastive::layer_24",
+      "method": "robust_mean_contrastive",
+      "layer": 24,
+      "dimension": 2560,
+      "norm": 10.865047454833984,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 10.865047454833984,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "robust_mean_contrastive::layer_8",
+      "method": "robust_mean_contrastive",
+      "layer": 8,
+      "dimension": 2560,
+      "norm": 4.9444966316223145,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 4.9444966316223145,
+        "reason": "ok"
+      },
+      "status": "generated"
+    },
+    {
+      "candidate_id": "robust_mean_contrastive::layer_30",
+      "method": "robust_mean_contrastive",
+      "layer": 30,
+      "dimension": 2560,
+      "norm": 18.63628387451172,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 18.63628387451172,
+        "reason": "ok"
+      },
+      "status": "generated"
+    }
+  ]
+}

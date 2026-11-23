@@ -1,0 +1,89 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "For scale, the object marked green is about 11 cm across at its widest point. If the robot arm moves the object marked yellow so that, from the camera's perspective, its center ends up about 16 cm to the right, and about 8 cm down from where it was before (directions as seen from the camera),  will the object marked yellow end up to the left of the object marked black, from the camera's viewpoint?\nA. Yes.\nB. No.",
+    "For scale, the object marked blue is about 11 cm across at its widest point. If the robot arm moves the object marked orange so that, from the camera's perspective, its center ends up about 13 cm to the right from where it was before (directions as seen from the camera),  will the object marked orange end up to the left of the object marked purple, from the camera's viewpoint?\nA. Yes.\nB. No.",
+    "For scale, the object marked orange is about 5 cm across at its widest point. If the robot arm moves the object marked brown so that, from the camera's perspective, its center ends up about 8 cm up from where it was before (directions as seen from the camera),  will the object marked brown end up to the left of the object marked yellow, from the camera's viewpoint?\nA. Yes.\nB. No."
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "actadd_single_pair",
+      "status": "implemented",
+      "description": "Single-pair task-completion activation addition; ActAdd-style, not an exact prompt-pair reproduction."
+    },
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "CAA-style mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "mass_mean_shift",
+      "status": "implemented",
+      "description": "Difference between positive- and negative-class activation centroids."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging and preserve the mean-difference norm."
+    },
+    {
+      "name": "robust_mean_contrastive",
+      "status": "implemented",
+      "description": "Huber-reweighted mean difference to reduce outlier-pair influence."
+    },
+    {
+      "name": "probe_direction",
+      "status": "implemented",
+      "description": "L2-regularized logistic-probe normal vector mapped back to activation coordinates."
+    },
+    {
+      "name": "prompt_correctness_probe",
+      "status": "implemented",
+      "description": "CAS-v2-style pre-answer correctness-labelled ridge probe; requires prompt-state capture and baseline correctness labels."
+    },
+    {
+      "name": "regularized_lda",
+      "status": "implemented",
+      "description": "Ridge-regularized pooled-covariance LDA direction using a low-rank solve."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "Experimental first principal direction of pair differences, oriented toward the mean."
+    }
+  ],
+  "negative_strategy_catalog": [
+    {
+      "name": "model_hard",
+      "description": "Use the model's wrong answer; otherwise use a deterministic near-miss foil."
+    },
+    {
+      "name": "near_miss",
+      "description": "Use one deterministic adjacent numeric answer."
+    },
+    {
+      "name": "plausible",
+      "description": "Sample one plausible numeric foil from nearby offsets."
+    },
+    {
+      "name": "multi_negative",
+      "description": "Use the model's wrong answer when available plus several nearby foils."
+    }
+  ],
+  "activation_pooling_modes": [
+    "answer_last_token",
+    "answer_mean_pool"
+  ]
+}

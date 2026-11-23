@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": "vsi",
+  "task_family": "vsi",
+  "modality": "video",
+  "answer_format": "numeric",
+  "metric": "mra",
+  "model_family": "qwen3-vl",
+  "fit_size": 50,
+  "question_type_counts": {
+    "object_counting": 50
+  },
+  "mean_question_length_chars": 35.62,
+  "tags": [
+    "object_counting"
+  ],
+  "source": "fit_only",
+  "supported_backend": "existing_multitask_adapter"
+}

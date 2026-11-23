@@ -1,0 +1,18 @@
+{
+  "n": 1109,
+  "metric": "exact_accuracy",
+  "baseline": {
+    "n": 1109,
+    "exact_match": 0.3083859332732191,
+    "mra": 0.3083859332732191
+  },
+  "agent": {
+    "n": 1109,
+    "exact_match": 0.31379621280432823,
+    "mra": 0.31379621280432823
+  },
+  "delta_pp": 0.5410279531109119,
+  "trial_id": "trial-0001",
+  "frozen_policy_sha256": "c942bcee1287affef39b4489bd9b4eb6fc5527100abeda45b681f0f3cf51d3ad",
+  "selected": true
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "selection_source": "fit_only",
+  "selection_policy": {
+    "top_k": 1,
+    "reserve_k": 4,
+    "redundancy_threshold": 0.985,
+    "score_weights": {
+      "bootstrap_stability": 0.35,
+      "leave_one_out_stability": 0.25,
+      "projection_separation": 0.3,
+      "outlier_robustness": 0.1
+    },
+    "norm_is_not_a_quality_reward": true,
+    "selection_labels_or_final_validation_used": false
+  },
+  "generated_count": 1,
+  "eligible_count": 1,
+  "selected_count": 1,
+  "reserve_count": 0,
+  "rejected_count": 0,
+  "selected": [
+    {
+      "candidate_id": "regularized_lda::layer_24",
+      "method": "regularized_lda",
+      "layer": 24,
+      "status": "selected",
+      "reason": "top_quality_with_layer_and_direction_diversity",
+      "projection_gap": 3.9461493492126465,
+      "quality_score": 0.7396643871462836,
+      "bootstrap_stability_score": 0.5499890856444836,
+      "leave_one_out_stability_score": 0.6179424822330475,
+      "separation_score": 1.0,
+      "outlier_robustness_score": 0.9268258661245253,
+      "diagnostics": {
+        "finite": true,
+        "norm": 4.360082626342773,
+        "positive_projection_mean": 10.19228458404541,
+        "negative_projection_mean": 6.246135234832764,
+        "projection_gap": 3.9461493492126465,
+        "pairwise_difference_cosine_mean": -0.007801678963005543,
+        "bootstrap_cosine_mean": 0.16840741399209946,
+        "bootstrap_cosine_p10": 0.09997817128896713,
+        "max_robust_residual_z": 1.3158053159713745,
+        "eligible": true,
+        "standardized_projection_gap": 13.8934326171875,
+        "pooled_projection_std": 0.28402984142303467,
+        "positive_pair_projection_fraction": 1.0,
+        "negative_pair_projection_fraction": 0.0,
+        "leave_one_out_cosine_mean": 0.25178318701941393,
+        "leave_one_out_cosine_p10": 0.23588496446609497,
+        "leave_one_out_cosine_min": 0.22417056560516357,
+        "loo_sample_count": 58,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 4.360082626342773,
+          "reason": "ok"
+        }
+      }
+    }
+  ],
+  "reserve": [],
+  "all_candidates": [
+    {
+      "candidate_id": "regularized_lda::layer_24",
+      "method": "regularized_lda",
+      "layer": 24,
+      "status": "selected",
+      "reason": "top_quality_with_layer_and_direction_diversity",
+      "projection_gap": 3.9461493492126465,
+      "quality_score": 0.7396643871462836,
+      "bootstrap_stability_score": 0.5499890856444836,
+      "leave_one_out_stability_score": 0.6179424822330475,
+      "separation_score": 1.0,
+      "outlier_robustness_score": 0.9268258661245253,
+      "diagnostics": {
+        "finite": true,
+        "norm": 4.360082626342773,
+        "positive_projection_mean": 10.19228458404541,
+        "negative_projection_mean": 6.246135234832764,
+        "projection_gap": 3.9461493492126465,
+        "pairwise_difference_cosine_mean": -0.007801678963005543,
+        "bootstrap_cosine_mean": 0.16840741399209946,
+        "bootstrap_cosine_p10": 0.09997817128896713,
+        "max_robust_residual_z": 1.3158053159713745,
+        "eligible": true,
+        "standardized_projection_gap": 13.8934326171875,
+        "pooled_projection_std": 0.28402984142303467,
+        "positive_pair_projection_fraction": 1.0,
+        "negative_pair_projection_fraction": 0.0,
+        "leave_one_out_cosine_mean": 0.25178318701941393,
+        "leave_one_out_cosine_p10": 0.23588496446609497,
+        "leave_one_out_cosine_min": 0.22417056560516357,
+        "loo_sample_count": 58,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 4.360082626342773,
+          "reason": "ok"
+        }
+      }
+    }
+  ],
+  "selected_candidate_ids": [
+    "regularized_lda::layer_24"
+  ],
+  "reserve_candidate_ids": [],
+  "redundancy_by_layer": {
+    "24": {}
+  },
+  "construction_failures": []
+}

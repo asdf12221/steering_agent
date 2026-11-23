@@ -1,0 +1,46 @@
+{
+  "session_signature": "b8ce3a44616b9f86abfdd198f453e8be2c97f3ce8f2654bb29748c4d90f62038",
+  "parameters": {
+    "data_digest": "2a901791899b74dab58b5f9570d54f4a2db2050afef1ae4e57f7f780413fcca2",
+    "task_id": "flow",
+    "task_family": "flow",
+    "task_tags": [],
+    "modality": "video",
+    "answer_format": "numeric",
+    "data_jsonl": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/flow/development_rows.jsonl",
+    "video_root": "/home/jingyue/icml2027/datasets",
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-4B-Instruct",
+    "seed": 42,
+    "question_type": "all",
+    "group_column": "source_group",
+    "num_frames": 4,
+    "max_new_tokens": 4,
+    "crossfit_rounds": 2,
+    "layers": [
+      16,
+      24,
+      8,
+      30
+    ]
+  },
+  "manifest_sha256": "94aaa9be266e1195d0042db85632ddecf1a8f0381774b922956366b8545e40e7",
+  "task_profile": {
+    "schema_version": 1,
+    "task_id": "flow",
+    "task_family": "flow",
+    "modality": "image",
+    "answer_format": "choice",
+    "metric": "exact_accuracy",
+    "model_family": "qwen3-vl",
+    "fit_size": 50,
+    "question_type_counts": {
+      "unknown": 50
+    },
+    "mean_question_length_chars": 420.22,
+    "tags": [],
+    "source": "fit_only",
+    "supported_backend": "existing_multitask_adapter"
+  },
+  "created_with": "scripts/run_iterative_adaptation.py",
+  "final_validation_policy": "The final 100 question IDs are held aside. Historical test-set results are context only. No trial may generate predictions for these 100 IDs until --finalize-trial is explicitly invoked."
+}

@@ -1,0 +1,27 @@
+ReAct protocol counts: {'fit': 50, 'selection': 50, 'validation': 100}
+Adaptation planner: deterministic
+{
+  "completed": true,
+  "stage": "selection_only",
+  "steps": 10,
+  "selection": {
+    "selection_examples": 50,
+    "candidate_count": 2,
+    "baseline_mra": 0.20199999999999996,
+    "best_candidate": {
+      "method": "regularized_lda",
+      "layer": 16,
+      "strength": 0.1,
+      "field": "regularized_lda__layer_16__strength_0.1",
+      "n": 50,
+      "exact_match": 0.12,
+      "mra": 0.19399999999999995
+    },
+    "injection_eligible_pairs": 1,
+    "policy_enabled": false,
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0028/fold-0/policy.json"
+  },
+  "final_validation": null,
+  "export": null,
+  "output": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0028/fold-0"
+}

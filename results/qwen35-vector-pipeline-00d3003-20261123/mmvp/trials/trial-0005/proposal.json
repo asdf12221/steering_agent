@@ -1,0 +1,42 @@
+{
+  "proposal_id": "refine-strength-03",
+  "hypothesis": "Refine injection strength for probe_direction at layer 8; prior status=promising_needs_revalidation, selection delta=0.010000000000000009, Fit-only quality=0.6976390030038983.",
+  "config": {
+    "vector_methods": [
+      "probe_direction"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      8
+    ],
+    "strengths": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 1
+  },
+  "variable_changed": [
+    "strengths"
+  ],
+  "research_stage": "candidate_strength_refinement",
+  "candidate_evidence": {
+    "method": "probe_direction",
+    "layer": 8,
+    "status": "promising_needs_revalidation",
+    "mean_delta_mra": 0.010000000000000009,
+    "quality_score": 0.6976390030038983
+  },
+  "reason": "Current-task candidate_refinement: 4 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "mmvp",
+    "task_family": "mmvp",
+    "research_stage": "candidate_strength_refinement",
+    "used_final_validation": false
+  }
+}

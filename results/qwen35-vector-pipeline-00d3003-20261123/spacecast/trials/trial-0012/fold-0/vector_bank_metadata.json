@@ -1,0 +1,10 @@
+{
+  "layers": [
+    24
+  ],
+  "methods": [
+    "robust_mean_contrastive"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}

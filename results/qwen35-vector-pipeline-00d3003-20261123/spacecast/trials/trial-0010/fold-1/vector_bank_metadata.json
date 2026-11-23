@@ -1,0 +1,10 @@
+{
+  "layers": [
+    30
+  ],
+  "methods": [
+    "mass_mean_shift"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}

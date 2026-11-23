@@ -1,0 +1,414 @@
+{
+  "selection_mean_delta_mra": 0.0,
+  "selection_min_delta_mra": 0.0,
+  "positive_folds": 0,
+  "fold_results": [
+    {
+      "fold": 0,
+      "n": 50,
+      "baseline_mra": 0.18,
+      "baseline_exact_match": 0.18,
+      "candidate_mra": 0.18,
+      "delta_mra": 0.0,
+      "policy_enabled": false,
+      "best_candidate": {
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.05
+      },
+      "candidates": [
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.05,
+          "mra": 0.18,
+          "exact_match": 0.18,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.803080815743731
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.1,
+          "mra": 0.18,
+          "exact_match": 0.18,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.803080815743731
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.2,
+          "mra": 0.18,
+          "exact_match": 0.18,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.803080815743731
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.4,
+          "mra": 0.18,
+          "exact_match": 0.18,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.803080815743731
+        }
+      ],
+      "candidate_pool_selected": [
+        {
+          "candidate_id": "normalized_contrastive::layer_16",
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "status": "selected",
+          "reason": "top_quality_with_layer_and_direction_diversity",
+          "projection_gap": 106.58539581298828,
+          "quality_score": 0.803080815743731,
+          "bootstrap_stability_score": 0.9803873598575592,
+          "leave_one_out_stability_score": 0.9992837607860565,
+          "separation_score": 0.502710739771525,
+          "outlier_robustness_score": 0.5931107766561363,
+          "diagnostics": {
+            "finite": true,
+            "norm": 10.3255033493042,
+            "positive_projection_mean": 104.40567016601562,
+            "negative_projection_mean": -2.1797244548797607,
+            "projection_gap": 106.58539581298828,
+            "pairwise_difference_cosine_mean": 0.18505240976810455,
+            "bootstrap_cosine_mean": 0.978931462392211,
+            "bootstrap_cosine_p10": 0.9607747197151184,
+            "max_robust_residual_z": 3.744102716445923,
+            "eligible": true,
+            "standardized_projection_gap": 1.5081322193145752,
+            "pooled_projection_std": 70.67377471923828,
+            "positive_pair_projection_fraction": 0.7400000095367432,
+            "negative_pair_projection_fraction": 0.25999999046325684,
+            "leave_one_out_cosine_mean": 0.9993279552459717,
+            "leave_one_out_cosine_p10": 0.998567521572113,
+            "leave_one_out_cosine_min": 0.9982983469963074,
+            "loo_sample_count": 50,
+            "analysis_source": "fit_only",
+            "structural_validation": {
+              "passed": true,
+              "finite": true,
+              "dimension": 2560,
+              "expected_dimension": 2560,
+              "dimension_ok": true,
+              "norm": 10.3255033493042,
+              "reason": "ok"
+            }
+          }
+        }
+      ],
+      "candidate_pool_reserve": [],
+      "injection_passed_pairs": 1,
+      "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/mmsi/trials/trial-0004/fold-0/frozen_policy.json",
+      "status": "evaluated"
+    },
+    {
+      "fold": 1,
+      "n": 50,
+      "baseline_mra": 0.3,
+      "baseline_exact_match": 0.3,
+      "candidate_mra": 0.3,
+      "delta_mra": 0.0,
+      "policy_enabled": false,
+      "best_candidate": {
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.05
+      },
+      "candidates": [
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.05,
+          "mra": 0.3,
+          "exact_match": 0.3,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.7459826207311379
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.1,
+          "mra": 0.3,
+          "exact_match": 0.3,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.7459826207311379
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.2,
+          "mra": 0.3,
+          "exact_match": 0.3,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.7459826207311379
+        },
+        {
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "strength": 0.4,
+          "mra": 0.3,
+          "exact_match": 0.3,
+          "delta_mra": 0.0,
+          "delta_exact_match": 0.0,
+          "quality_score": 0.7459826207311379
+        }
+      ],
+      "candidate_pool_selected": [
+        {
+          "candidate_id": "normalized_contrastive::layer_16",
+          "method": "normalized_contrastive",
+          "layer": 16,
+          "status": "selected",
+          "reason": "top_quality_with_layer_and_direction_diversity",
+          "projection_gap": 82.51398468017578,
+          "quality_score": 0.7459826207311379,
+          "bootstrap_stability_score": 0.967807948589325,
+          "leave_one_out_stability_score": 0.9993639886379242,
+          "separation_score": 0.40232102076212567,
+          "outlier_robustness_score": 0.3671253533675533,
+          "diagnostics": {
+            "finite": true,
+            "norm": 9.084766387939453,
+            "positive_projection_mean": 92.25438690185547,
+            "negative_projection_mean": 9.740400314331055,
+            "projection_gap": 82.51398468017578,
+            "pairwise_difference_cosine_mean": 0.14891666173934937,
+            "bootstrap_cosine_mean": 0.9681724682450294,
+            "bootstrap_cosine_p10": 0.9356158971786499,
+            "max_robust_residual_z": 7.895461082458496,
+            "eligible": true,
+            "standardized_projection_gap": 1.206963062286377,
+            "pooled_projection_std": 68.36495971679688,
+            "positive_pair_projection_fraction": 0.7400000095367432,
+            "negative_pair_projection_fraction": 0.25999999046325684,
+            "leave_one_out_cosine_mean": 0.9993078970909118,
+            "leave_one_out_cosine_p10": 0.9987279772758484,
+            "leave_one_out_cosine_min": 0.9986639618873596,
+            "loo_sample_count": 50,
+            "analysis_source": "fit_only",
+            "structural_validation": {
+              "passed": true,
+              "finite": true,
+              "dimension": 2560,
+              "expected_dimension": 2560,
+              "dimension_ok": true,
+              "norm": 9.084766387939453,
+              "reason": "ok"
+            }
+          }
+        }
+      ],
+      "candidate_pool_reserve": [],
+      "injection_passed_pairs": 1,
+      "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/mmsi/trials/trial-0004/fold-1/frozen_policy.json",
+      "status": "evaluated"
+    }
+  ],
+  "multi_round_validation": {
+    "schema_version": 1,
+    "fold_count": 2,
+    "fold_ids": [
+      0,
+      1
+    ],
+    "baseline_mra_by_fold": {
+      "0": 0.18,
+      "1": 0.3
+    },
+    "candidate_count": 4,
+    "candidates": [
+      {
+        "candidate_id": "normalized_contrastive::layer_16::strength_0.05",
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.05,
+        "fold_count": 2,
+        "folds": [
+          {
+            "fold": 0,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.18,
+            "exact_match": 0.18,
+            "quality_score": 0.803080815743731
+          },
+          {
+            "fold": 1,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.3,
+            "exact_match": 0.3,
+            "quality_score": 0.7459826207311379
+          }
+        ],
+        "mean_delta_mra": 0.0,
+        "min_delta_mra": 0.0,
+        "max_delta_mra": 0.0,
+        "positive_folds": 0,
+        "mean_delta_exact_match": 0.0,
+        "quality_score": 0.803080815743731,
+        "status": "not_promoted",
+        "evidence_scope": "development_selection_only"
+      },
+      {
+        "candidate_id": "normalized_contrastive::layer_16::strength_0.1",
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.1,
+        "fold_count": 2,
+        "folds": [
+          {
+            "fold": 0,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.18,
+            "exact_match": 0.18,
+            "quality_score": 0.803080815743731
+          },
+          {
+            "fold": 1,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.3,
+            "exact_match": 0.3,
+            "quality_score": 0.7459826207311379
+          }
+        ],
+        "mean_delta_mra": 0.0,
+        "min_delta_mra": 0.0,
+        "max_delta_mra": 0.0,
+        "positive_folds": 0,
+        "mean_delta_exact_match": 0.0,
+        "quality_score": 0.803080815743731,
+        "status": "not_promoted",
+        "evidence_scope": "development_selection_only"
+      },
+      {
+        "candidate_id": "normalized_contrastive::layer_16::strength_0.2",
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.2,
+        "fold_count": 2,
+        "folds": [
+          {
+            "fold": 0,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.18,
+            "exact_match": 0.18,
+            "quality_score": 0.803080815743731
+          },
+          {
+            "fold": 1,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.3,
+            "exact_match": 0.3,
+            "quality_score": 0.7459826207311379
+          }
+        ],
+        "mean_delta_mra": 0.0,
+        "min_delta_mra": 0.0,
+        "max_delta_mra": 0.0,
+        "positive_folds": 0,
+        "mean_delta_exact_match": 0.0,
+        "quality_score": 0.803080815743731,
+        "status": "not_promoted",
+        "evidence_scope": "development_selection_only"
+      },
+      {
+        "candidate_id": "normalized_contrastive::layer_16::strength_0.4",
+        "method": "normalized_contrastive",
+        "layer": 16,
+        "strength": 0.4,
+        "fold_count": 2,
+        "folds": [
+          {
+            "fold": 0,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.18,
+            "exact_match": 0.18,
+            "quality_score": 0.803080815743731
+          },
+          {
+            "fold": 1,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "mra": 0.3,
+            "exact_match": 0.3,
+            "quality_score": 0.7459826207311379
+          }
+        ],
+        "mean_delta_mra": 0.0,
+        "min_delta_mra": 0.0,
+        "max_delta_mra": 0.0,
+        "positive_folds": 0,
+        "mean_delta_exact_match": 0.0,
+        "quality_score": 0.803080815743731,
+        "status": "not_promoted",
+        "evidence_scope": "development_selection_only"
+      }
+    ],
+    "promotion_rule": "Crossfit consistency is a development signal only. One-fold results remain provisional; mixed two-fold results require revalidation. No candidate is declared final from Selection data.",
+    "uses_final_validation": false
+  },
+  "candidate_quality_pool": [
+    {
+      "candidate_id": "normalized_contrastive::layer_16",
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "status": "selected",
+      "reason": "top_quality_with_layer_and_direction_diversity",
+      "projection_gap": 106.58539581298828,
+      "quality_score": 0.803080815743731,
+      "bootstrap_stability_score": 0.9803873598575592,
+      "leave_one_out_stability_score": 0.9992837607860565,
+      "separation_score": 0.502710739771525,
+      "outlier_robustness_score": 0.5931107766561363,
+      "diagnostics": {
+        "finite": true,
+        "norm": 10.3255033493042,
+        "positive_projection_mean": 104.40567016601562,
+        "negative_projection_mean": -2.1797244548797607,
+        "projection_gap": 106.58539581298828,
+        "pairwise_difference_cosine_mean": 0.18505240976810455,
+        "bootstrap_cosine_mean": 0.978931462392211,
+        "bootstrap_cosine_p10": 0.9607747197151184,
+        "max_robust_residual_z": 3.744102716445923,
+        "eligible": true,
+        "standardized_projection_gap": 1.5081322193145752,
+        "pooled_projection_std": 70.67377471923828,
+        "positive_pair_projection_fraction": 0.7400000095367432,
+        "negative_pair_projection_fraction": 0.25999999046325684,
+        "leave_one_out_cosine_mean": 0.9993279552459717,
+        "leave_one_out_cosine_p10": 0.998567521572113,
+        "leave_one_out_cosine_min": 0.9982983469963074,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 10.3255033493042,
+          "reason": "ok"
+        }
+      }
+    }
+  ],
+  "fit_selection_rotations": 2,
+  "uses_final_validation": false,
+  "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition."
+}

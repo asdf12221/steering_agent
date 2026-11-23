@@ -1,0 +1,28 @@
+ReAct protocol counts: {'fit': 50, 'selection': 50, 'validation': 100}
+Adaptation planner: deterministic
+{
+  "completed": true,
+  "stage": "selection_only",
+  "steps": 11,
+  "selection": {
+    "selection_examples": 50,
+    "candidate_count": 8,
+    "baseline_mra": 0.24999999999999997,
+    "best_candidate": {
+      "method": "normalized_contrastive",
+      "layer": 24,
+      "strength": 0.1,
+      "field": "normalized_contrastive__layer_24__strength_0.1",
+      "quality_score": 0.7750877086779396,
+      "n": 50,
+      "exact_match": 0.22,
+      "mra": 0.26799999999999996
+    },
+    "injection_eligible_pairs": 8,
+    "policy_enabled": true,
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0001/fold-1/policy.json"
+  },
+  "final_validation": null,
+  "export": null,
+  "output": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0001/fold-1"
+}

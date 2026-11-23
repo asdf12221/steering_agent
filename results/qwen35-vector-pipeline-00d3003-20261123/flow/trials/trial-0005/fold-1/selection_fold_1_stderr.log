@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_sharded_00d3003.py", line 240, in execute
+    up.main()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_react_adaptation.py", line 1782, in main
+    state = agent.run()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/adaptation_expert.py", line 127, in run
+    result = self.registry.call(plan["action"], plan["arguments"], self.state)
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/tool_registry.py", line 60, in call
+    result = spec.handler(**arguments)
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_react_adaptation.py", line 1035, in validate_injection
+    raise RuntimeError("Candidate Manager selected no structurally valid vectors.")
+RuntimeError: Candidate Manager selected no structurally valid vectors.

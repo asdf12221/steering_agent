@@ -1,0 +1,31 @@
+{
+  "candidate_count": 1,
+  "built_count": 1,
+  "failed_count": 0,
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layers": [
+    16
+  ],
+  "failures": [],
+  "candidates": [
+    {
+      "candidate_id": "normalized_contrastive::layer_16",
+      "method": "normalized_contrastive",
+      "layer": 16,
+      "dimension": 2560,
+      "norm": 7.418026447296143,
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 7.418026447296143,
+        "reason": "ok"
+      },
+      "status": "generated"
+    }
+  ]
+}

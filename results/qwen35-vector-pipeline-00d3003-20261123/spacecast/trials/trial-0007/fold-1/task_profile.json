@@ -1,0 +1,89 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the shelf, and use the last main view to identify the shelf. If the room layout had been rotated 180 degrees clockwise about the camera position in the first photo below (top-down view) from the start, with every object keeping its position relative to the others and that camera's position and orientation unchanged, from that camera's perspective, where would the shelf be relative to the shelf? (Use the shelf as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)",
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the shelf, and use the last main view to identify the bag. Imagine the room was originally built rotated 90 degrees clockwise about the camera position in the first photo below (as seen from above). With every object keeping its position relative to the others and that same camera at its original pose, from that camera's perspective, what is the direction of the shelf from the bag? (Use the bag as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)",
+    "A sequence of views follows a visually continuous camera path through the room. Use the first main view to identify the shelf, and use the last main view to identify the plate. Imagine the room was originally built rotated 180 degrees clockwise about the camera position in the first photo below (as seen from above). With every object keeping its position relative to the others and that same camera at its original pose, from that camera's perspective, what is the direction of the shelf from the plate? (Use the plate as the reference origin and align the axes with that camera's coordinate frame: front means farther from that camera, back means toward that camera, and left/right follow that image's left/right. For horizontal directions, compare the objects' 3D bounding-box centers projected onto the floor plane; above/below use the vertical spatial rule.)"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "actadd_single_pair",
+      "status": "implemented",
+      "description": "Single-pair task-completion activation addition; ActAdd-style, not an exact prompt-pair reproduction."
+    },
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "CAA-style mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "mass_mean_shift",
+      "status": "implemented",
+      "description": "Difference between positive- and negative-class activation centroids."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging and preserve the mean-difference norm."
+    },
+    {
+      "name": "robust_mean_contrastive",
+      "status": "implemented",
+      "description": "Huber-reweighted mean difference to reduce outlier-pair influence."
+    },
+    {
+      "name": "probe_direction",
+      "status": "implemented",
+      "description": "L2-regularized logistic-probe normal vector mapped back to activation coordinates."
+    },
+    {
+      "name": "prompt_correctness_probe",
+      "status": "implemented",
+      "description": "CAS-v2-style pre-answer correctness-labelled ridge probe; requires prompt-state capture and baseline correctness labels."
+    },
+    {
+      "name": "regularized_lda",
+      "status": "implemented",
+      "description": "Ridge-regularized pooled-covariance LDA direction using a low-rank solve."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "Experimental first principal direction of pair differences, oriented toward the mean."
+    }
+  ],
+  "negative_strategy_catalog": [
+    {
+      "name": "model_hard",
+      "description": "Use the model's wrong answer; otherwise use a deterministic near-miss foil."
+    },
+    {
+      "name": "near_miss",
+      "description": "Use one deterministic adjacent numeric answer."
+    },
+    {
+      "name": "plausible",
+      "description": "Sample one plausible numeric foil from nearby offsets."
+    },
+    {
+      "name": "multi_negative",
+      "description": "Use the model's wrong answer when available plus several nearby foils."
+    }
+  ],
+  "activation_pooling_modes": [
+    "answer_last_token",
+    "answer_mean_pool"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "proposal_id": "refine-negative-04",
+  "hypothesis": "Keep mean_contrastive at layer 16 fixed and test model-hard negatives as a single construction change.",
+  "config": {
+    "vector_methods": [
+      "mean_contrastive"
+    ],
+    "negative_strategy": "model_hard",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      16
+    ],
+    "strengths": [
+      0.1,
+      0.2
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 1
+  },
+  "variable_changed": [
+    "negative_strategy"
+  ],
+  "research_stage": "candidate_negative_refinement",
+  "reason": "Current-task candidate_refinement: 10 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "spacecast",
+    "task_family": "spacecast",
+    "research_stage": "candidate_negative_refinement",
+    "used_final_validation": false
+  }
+}

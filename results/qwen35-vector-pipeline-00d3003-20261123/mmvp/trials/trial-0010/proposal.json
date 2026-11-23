@@ -1,0 +1,33 @@
+{
+  "proposal_id": "refine-pooling-02",
+  "hypothesis": "Keep probe_direction at layer 16 fixed and test answer-span mean pooling as a single construction change.",
+  "config": {
+    "vector_methods": [
+      "probe_direction"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_mean_pool",
+    "layers": [
+      16
+    ],
+    "strengths": [
+      0.1,
+      0.2
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 1
+  },
+  "variable_changed": [
+    "activation_pooling"
+  ],
+  "research_stage": "candidate_pooling_refinement",
+  "reason": "Current-task candidate_refinement: 9 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "mmvp",
+    "task_family": "mmvp",
+    "research_stage": "candidate_pooling_refinement",
+    "used_final_validation": false
+  }
+}

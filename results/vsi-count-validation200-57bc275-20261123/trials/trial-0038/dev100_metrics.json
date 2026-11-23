@@ -1,0 +1,23 @@
+{
+  "trial_id": "trial-0038",
+  "n": 100,
+  "baseline": {
+    "n": 100,
+    "exact_match": 0.33,
+    "mra": 0.41999999999999993
+  },
+  "agent": {
+    "n": 100,
+    "exact_match": 0.33,
+    "mra": 0.42
+  },
+  "candidate": {
+    "method": "mass_mean_shift",
+    "layer": 16,
+    "strength": 0.1
+  },
+  "selection_policy_sha256": "aa709bda1b0176e0348dfa64511508513dce800245bc1f8d4921a6d15f5bf301",
+  "selection_gate_enabled": false,
+  "selection_delta_pp": 0.0,
+  "delta_pp": 5.551115123125783e-15
+}

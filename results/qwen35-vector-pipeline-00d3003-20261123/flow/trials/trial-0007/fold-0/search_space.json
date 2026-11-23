@@ -1,0 +1,19 @@
+{
+  "selected_layers": [
+    16
+  ],
+  "selected_strengths": [
+    0.1,
+    0.2
+  ],
+  "selected_vector_methods": [
+    "actadd_single_pair"
+  ],
+  "negative_strategy": "multi_negative",
+  "activation_pooling": "answer_mean_pool",
+  "candidate_count_before_composition": 2,
+  "max_candidates": 32,
+  "candidate_top_k": 1,
+  "intervention_target": "decoder_block_output",
+  "available_decoder_layers": 36
+}

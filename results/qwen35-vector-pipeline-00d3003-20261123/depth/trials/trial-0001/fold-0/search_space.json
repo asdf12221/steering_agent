@@ -1,0 +1,28 @@
+{
+  "selected_layers": [
+    16,
+    24,
+    8,
+    30
+  ],
+  "selected_strengths": [
+    0.1
+  ],
+  "selected_vector_methods": [
+    "actadd_single_pair",
+    "mass_mean_shift",
+    "mean_contrastive",
+    "normalized_contrastive",
+    "pca_direction",
+    "probe_direction",
+    "regularized_lda",
+    "robust_mean_contrastive"
+  ],
+  "negative_strategy": "multi_negative",
+  "activation_pooling": "answer_last_token",
+  "candidate_count_before_composition": 32,
+  "max_candidates": 32,
+  "candidate_top_k": 8,
+  "intervention_target": "decoder_block_output",
+  "available_decoder_layers": 36
+}

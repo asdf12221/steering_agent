@@ -1,0 +1,42 @@
+{
+  "proposal_id": "refine-strength-01",
+  "hypothesis": "Refine injection strength for normalized_contrastive at layer 16; prior status=provisional_positive, selection delta=0.020000000000000018, Fit-only quality=0.6976777116859679.",
+  "config": {
+    "vector_methods": [
+      "normalized_contrastive"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      16
+    ],
+    "strengths": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 1
+  },
+  "variable_changed": [
+    "strengths"
+  ],
+  "research_stage": "candidate_strength_refinement",
+  "candidate_evidence": {
+    "method": "normalized_contrastive",
+    "layer": 16,
+    "status": "provisional_positive",
+    "mean_delta_mra": 0.020000000000000018,
+    "quality_score": 0.6976777116859679
+  },
+  "reason": "Current-task candidate_refinement: 1 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "perception",
+    "task_family": "perception",
+    "research_stage": "candidate_strength_refinement",
+    "used_final_validation": false
+  }
+}

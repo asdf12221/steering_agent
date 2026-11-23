@@ -1,0 +1,339 @@
+vsi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 365}
+{"trial": "trial-0001", "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.", "configuration": {"vector_methods": ["actadd_single_pair", "mass_mean_shift", "mean_contrastive", "normalized_contrastive", "pca_direction", "probe_direction", "prompt_correctness_probe", "regularized_lda", "robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16, 24, 8, 30], "strengths": [0.1], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 8}, "attempt_count": 1, "budget": 12}
+[transformers] Asked to sample `fps` frames per second but no video metadata was provided which is required when sampling with `fps`. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_numeric_00d3003.py", line 245, in <module>
+    research.main()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_iterative_adaptation.py", line 507, in main
+    trial = get_or_start()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_iterative_adaptation.py", line 482, in get_or_start
+    proposal = planner.propose(
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/research_planner.py", line 415, in propose
+    chosen = self._llm_choice(summary, options, task_profile)
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_numeric_00d3003.py", line 73, in _llm_choice
+    result=request(args.socket,dict(chat=[dict(role="user",content=prompt)],labels=list(menu)))
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/serve_steering_planner.py", line 17, in request
+    raise RuntimeError(result["error"])
+RuntimeError: OutOfMemoryError: CUDA out of memory. Tried to allocate 834.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 625.69 MiB is free. Including non-PyTorch memory, this process has 22.90 GiB memory in use. Of the allocated memory 22.04 GiB is allocated by PyTorch, and 406.47 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+vsi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 365}
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_numeric_00d3003.py", line 245, in <module>
+    research.main()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_iterative_adaptation.py", line 507, in main
+    trial = get_or_start()
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/scripts/run_iterative_adaptation.py", line 482, in get_or_start
+    proposal = planner.propose(
+  File "/home/jingyue/icml2027/projects/steering-agent/third_party/steering_agent-00d3003/agent/research_planner.py", line 415, in propose
+    chosen = self._llm_choice(summary, options, task_profile)
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/run_qwen35_vector_pipeline_numeric_00d3003.py", line 73, in _llm_choice
+    result=request(args.socket,dict(chat=[dict(role="user",content=prompt)],labels=list(menu)))
+  File "/home/jingyue/icml2027/projects/steering-agent/scripts/serve_steering_planner.py", line 17, in request
+    raise RuntimeError(result["error"])
+RuntimeError: OutOfMemoryError: CUDA out of memory. Tried to allocate 834.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 817.69 MiB is free. Including non-PyTorch memory, this process has 22.71 GiB memory in use. Of the allocated memory 21.06 GiB is allocated by PyTorch, and 1.19 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+vsi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 365}
+{"trial": "trial-0002", "hypothesis": "Refine injection strength for normalized_contrastive at layer 30; prior status=provisional_positive, selection delta=0.017999999999999988, Fit-only quality=0.7717740902194985.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 2, "budget": 12}
+[transformers] Asked to sample `fps` frames per second but no video metadata was provided which is required when sampling with `fps`. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+{"trial": "trial-0003", "hypothesis": "Refine injection strength for normalized_contrastive at layer 24; prior status=promising_needs_revalidation, selection delta=0.008999999999999994, Fit-only quality=0.8164245752078858.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 3, "budget": 12}
+{"trial": "trial-0004", "hypothesis": "Refine injection strength for normalized_contrastive at layer 16; prior status=not_promoted, selection delta=-0.008000000000000007, Fit-only quality=0.8110358856353729.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 4, "budget": 12}
+{"trial": "trial-0005", "hypothesis": "Keep normalized_contrastive at layer 16 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 5, "budget": 12}
+{"trial": "trial-0006", "hypothesis": "Refine injection strength for normalized_contrastive at layer 16; prior status=promising_needs_revalidation, selection delta=0.0049999999999999906, Fit-only quality=0.8055227356913189.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 6, "budget": 12}
+{"trial": "trial-0007", "hypothesis": "Keep normalized_contrastive at layer 16 fixed and test model-hard negatives as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 7, "budget": 12}
+{"trial": "trial-0008", "hypothesis": "Keep normalized_contrastive at layer 30 fixed and test model-hard negatives as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 8, "budget": 12}
+{"trial": "trial-0009", "hypothesis": "Keep normalized_contrastive at layer 30 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 9, "budget": 12}
+{"trial": "trial-0010", "hypothesis": "Keep normalized_contrastive at layer 24 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [24], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 10, "budget": 12}
+{"trial": "trial-0011", "hypothesis": "Keep normalized_contrastive at layer 24 fixed and test model-hard negatives as a single construction change.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 11, "budget": 12}
+{"trial": "trial-0012", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 8}, "attempt_count": 12, "budget": 12}
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 11,
+  "total_attempts": 12,
+  "max_trials": 12,
+  "best_development_trial": {
+    "trial_id": "trial-0003",
+    "config": {
+      "vector_methods": [
+        "normalized_contrastive"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        24
+      ],
+      "strengths": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "prompt_gate": false,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4,
+      "candidate_top_k": 1
+    },
+    "selection_mean_delta_mra": 0.018000000000000002,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.20199999999999996,
+        "baseline_exact_match": 0.12,
+        "candidate_mra": 0.20199999999999996,
+        "delta_mra": 0.0,
+        "policy_enabled": false,
+        "best_candidate": {
+          "method": "normalized_contrastive",
+          "layer": 24,
+          "strength": 0.05
+        },
+        "candidates": [
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.05,
+            "mra": 0.20199999999999996,
+            "exact_match": 0.12,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.8164245752078858
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.1,
+            "mra": 0.20199999999999996,
+            "exact_match": 0.12,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.8164245752078858
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.2,
+            "mra": 0.20199999999999996,
+            "exact_match": 0.12,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.8164245752078858
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.4,
+            "mra": 0.20199999999999996,
+            "exact_match": 0.12,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.8164245752078858
+          }
+        ],
+        "candidate_pool_selected": [
+          {
+            "candidate_id": "normalized_contrastive::layer_24",
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "status": "selected",
+            "reason": "top_quality_with_layer_and_direction_diversity",
+            "projection_gap": 183.60205078125,
+            "quality_score": 0.8164245752078858,
+            "bootstrap_stability_score": 0.9799955189228058,
+            "leave_one_out_stability_score": 0.9924632608890533,
+            "separation_score": 0.5587146679560343,
+            "outlier_robustness_score": 0.5769592797583026,
+            "diagnostics": {
+              "finite": true,
+              "norm": 13.643595695495605,
+              "positive_projection_mean": 279.9962463378906,
+              "negative_projection_mean": 96.39420318603516,
+              "projection_gap": 183.60205078125,
+              "pairwise_difference_cosine_mean": 0.12900832295417786,
+              "bootstrap_cosine_mean": 0.9749966077506542,
+              "bootstrap_cosine_p10": 0.9599910378456116,
+              "max_robust_residual_z": 3.9328982830047607,
+              "eligible": true,
+              "standardized_projection_gap": 1.676144003868103,
+              "pooled_projection_std": 109.5383529663086,
+              "positive_pair_projection_fraction": 0.8533333539962769,
+              "negative_pair_projection_fraction": 0.14666666090488434,
+              "leave_one_out_cosine_mean": 0.98623091340065,
+              "leave_one_out_cosine_p10": 0.9849265217781067,
+              "leave_one_out_cosine_min": 0.9843513369560242,
+              "loo_sample_count": 150,
+              "analysis_source": "fit_only",
+              "structural_validation": {
+                "passed": true,
+                "finite": true,
+                "dimension": 2560,
+                "expected_dimension": 2560,
+                "dimension_ok": true,
+                "norm": 13.643595695495605,
+                "reason": "ok"
+              }
+            }
+          }
+        ],
+        "candidate_pool_reserve": [],
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0003/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      },
+      {
+        "fold": 1,
+        "n": 50,
+        "baseline_mra": 0.24999999999999997,
+        "baseline_exact_match": 0.2,
+        "candidate_mra": 0.286,
+        "delta_mra": 0.036000000000000004,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "normalized_contrastive",
+          "layer": 24,
+          "strength": 0.4
+        },
+        "candidates": [
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.05,
+            "mra": 0.26799999999999996,
+            "exact_match": 0.22,
+            "delta_mra": 0.017999999999999988,
+            "delta_exact_match": 0.01999999999999999,
+            "quality_score": 0.7750877086779396
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.1,
+            "mra": 0.26799999999999996,
+            "exact_match": 0.22,
+            "delta_mra": 0.017999999999999988,
+            "delta_exact_match": 0.01999999999999999,
+            "quality_score": 0.7750877086779396
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.2,
+            "mra": 0.26799999999999996,
+            "exact_match": 0.22,
+            "delta_mra": 0.017999999999999988,
+            "delta_exact_match": 0.01999999999999999,
+            "quality_score": 0.7750877086779396
+          },
+          {
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "strength": 0.4,
+            "mra": 0.286,
+            "exact_match": 0.24,
+            "delta_mra": 0.036000000000000004,
+            "delta_exact_match": 0.03999999999999998,
+            "quality_score": 0.7750877086779396
+          }
+        ],
+        "candidate_pool_selected": [
+          {
+            "candidate_id": "normalized_contrastive::layer_24",
+            "method": "normalized_contrastive",
+            "layer": 24,
+            "status": "selected",
+            "reason": "top_quality_with_layer_and_direction_diversity",
+            "projection_gap": 116.97920989990234,
+            "quality_score": 0.7750877086779396,
+            "bootstrap_stability_score": 0.9707663059234619,
+            "leave_one_out_stability_score": 0.9948598146438599,
+            "separation_score": 0.4047714074452718,
+            "outlier_robustness_score": 0.6517312571018156,
+            "diagnostics": {
+              "finite": true,
+              "norm": 10.865043640136719,
+              "positive_projection_mean": 237.71310424804688,
+              "negative_projection_mean": 120.73389434814453,
+              "projection_gap": 116.97920989990234,
+              "pairwise_difference_cosine_mean": 0.06748755276203156,
+              "bootstrap_cosine_mean": 0.9658124009147286,
+              "bootstrap_cosine_p10": 0.9415326118469238,
+              "max_robust_residual_z": 3.1374990940093994,
+              "eligible": true,
+              "standardized_projection_gap": 1.2143142223358154,
+              "pooled_projection_std": 96.33355712890625,
+              "positive_pair_projection_fraction": 0.7933333516120911,
+              "negative_pair_projection_fraction": 0.20666666328907013,
+              "leave_one_out_cosine_mean": 0.9907830154895783,
+              "leave_one_out_cosine_p10": 0.9897196292877197,
+              "leave_one_out_cosine_min": 0.9895257949829102,
+              "loo_sample_count": 150,
+              "analysis_source": "fit_only",
+              "structural_validation": {
+                "passed": true,
+                "finite": true,
+                "dimension": 2560,
+                "expected_dimension": 2560,
+                "dimension_ok": true,
+                "norm": 10.865043640136719,
+                "reason": "ok"
+              }
+            }
+          }
+        ],
+        "candidate_pool_reserve": [],
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0003/fold-1/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "vsi",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+{
+  "finalized": {
+    "trial_id": "trial-0003",
+    "fold": 0,
+    "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0003/fold-0/frozen_policy.json",
+    "metrics": {
+      "protocol": {
+        "fit": 50,
+        "selection": 50,
+        "final_validation": 100
+      },
+      "validation_size": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "delta_exact_match": 0.0,
+      "delta_mra": 0.0,
+      "selected_policy": {
+        "enabled": false,
+        "method": null,
+        "layer": null,
+        "strength": 0.0
+      },
+      "validation_used_for_adaptation": false,
+      "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+    },
+    "source": "final_validation_once_only",
+    "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+  }
+}
+vsi test 50 / 365
+vsi test 100 / 365
+vsi test 150 / 365
+vsi test 200 / 365
+vsi test 250 / 365
+vsi test 300 / 365
+vsi test 350 / 365
+vsi test 365 / 365

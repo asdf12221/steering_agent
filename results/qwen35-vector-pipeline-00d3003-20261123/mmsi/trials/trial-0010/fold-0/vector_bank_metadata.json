@@ -1,0 +1,10 @@
+{
+  "layers": [
+    8
+  ],
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}

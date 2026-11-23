@@ -1,0 +1,317 @@
+ssi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 800}
+{"trial": "trial-0001", "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.", "configuration": {"vector_methods": ["actadd_single_pair", "mass_mean_shift", "mean_contrastive", "normalized_contrastive", "pca_direction", "probe_direction", "regularized_lda", "robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16, 24, 8, 30], "strengths": [0.1], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 8}, "attempt_count": 1, "budget": 12}
+ssi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 800}
+{"trial": "trial-0001", "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.", "configuration": {"activation_pooling": "answer_last_token", "candidate_top_k": 8, "injection_validation_samples": 4, "layers": [16, 24, 8, 30], "negative_strategy": "multi_negative", "prompt_gate": false, "strengths": [0.1], "target_vector_norm": null, "vector_methods": ["actadd_single_pair", "mass_mean_shift", "mean_contrastive", "normalized_contrastive", "pca_direction", "probe_direction", "regularized_lda", "robust_mean_contrastive"]}, "attempt_count": 1, "budget": 12}
+ssi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 800}
+{"trial": "trial-0001", "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.", "configuration": {"activation_pooling": "answer_last_token", "candidate_top_k": 8, "injection_validation_samples": 4, "layers": [16, 24, 8, 30], "negative_strategy": "multi_negative", "prompt_gate": false, "strengths": [0.1], "target_vector_norm": null, "vector_methods": ["actadd_single_pair", "mass_mean_shift", "mean_contrastive", "normalized_contrastive", "pca_direction", "probe_direction", "regularized_lda", "robust_mean_contrastive"]}, "attempt_count": 1, "budget": 12}
+{"trial": "trial-0002", "hypothesis": "Refine injection strength for mean_contrastive at layer 30; prior status=not_promoted, selection delta=-0.010000000000000009, Fit-only quality=0.9728900804130378.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 2, "budget": 12}
+{"trial": "trial-0003", "hypothesis": "Refine injection strength for mean_contrastive at layer 24; prior status=not_promoted, selection delta=-0.020000000000000018, Fit-only quality=0.9580534585737941.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 3, "budget": 12}
+{"trial": "trial-0004", "hypothesis": "Refine injection strength for regularized_lda at layer 8; prior status=not_promoted, selection delta=-0.010000000000000009, Fit-only quality=0.8818318634859584.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [8], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 4, "budget": 12}
+{"trial": "trial-0005", "hypothesis": "Refine injection strength for actadd_single_pair at layer 30; prior status=not_promoted, selection delta=-0.010000000000000009, Fit-only quality=0.8808851270882432.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 5, "budget": 12}
+{"trial": "trial-0006", "hypothesis": "Keep actadd_single_pair at layer 30 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 6, "budget": 12}
+{"trial": "trial-0007", "hypothesis": "Keep mean_contrastive at layer 30 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 7, "budget": 12}
+{"trial": "trial-0008", "hypothesis": "Keep actadd_single_pair at layer 30 fixed and test model-hard negatives as a single construction change.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 8, "budget": 12}
+{"trial": "trial-0009", "hypothesis": "Refine injection strength for actadd_single_pair at layer 30; prior status=not_promoted, selection delta=-0.010000000000000009, Fit-only quality=0.8897722377319007.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [30], "strengths": [0.05, 0.1, 0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 9, "budget": 12}
+{"trial": "trial-0010", "hypothesis": "Keep mean_contrastive at layer 24 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [24], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 10, "budget": 12}
+{"trial": "trial-0011", "hypothesis": "Keep actadd_single_pair at layer 30 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["actadd_single_pair"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool", "layers": [30], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 11, "budget": 12}
+{"trial": "trial-0012", "hypothesis": "Keep regularized_lda at layer 8 fixed and test answer-span mean pooling as a single construction change.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [8], "strengths": [0.1, 0.2], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4, "candidate_top_k": 1}, "attempt_count": 12, "budget": 12}
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 12,
+  "total_attempts": 12,
+  "max_trials": 12,
+  "best_development_trial": {
+    "trial_id": "trial-0002",
+    "config": {
+      "vector_methods": [
+        "mean_contrastive"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        30
+      ],
+      "strengths": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "prompt_gate": false,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4,
+      "candidate_top_k": 1
+    },
+    "selection_mean_delta_mra": 0.009999999999999981,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.28,
+        "baseline_exact_match": 0.28,
+        "candidate_mra": 0.3,
+        "delta_mra": 0.019999999999999962,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "mean_contrastive",
+          "layer": 30,
+          "strength": 0.4
+        },
+        "candidates": [
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.05,
+            "mra": 0.28,
+            "exact_match": 0.28,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.9728900804130378
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.1,
+            "mra": 0.28,
+            "exact_match": 0.28,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.9728900804130378
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.2,
+            "mra": 0.28,
+            "exact_match": 0.28,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.9728900804130378
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.4,
+            "mra": 0.3,
+            "exact_match": 0.3,
+            "delta_mra": 0.019999999999999962,
+            "delta_exact_match": 0.019999999999999962,
+            "quality_score": 0.9728900804130378
+          }
+        ],
+        "candidate_pool_selected": [
+          {
+            "candidate_id": "mean_contrastive::layer_30",
+            "method": "mean_contrastive",
+            "layer": 30,
+            "status": "selected",
+            "reason": "top_quality_with_layer_and_direction_diversity",
+            "projection_gap": 18147.9140625,
+            "quality_score": 0.9728900804130378,
+            "bootstrap_stability_score": 0.99847012758255,
+            "leave_one_out_stability_score": 0.9999911785125732,
+            "separation_score": 1.0,
+            "outlier_robustness_score": 0.7342774113100199,
+            "diagnostics": {
+              "finite": true,
+              "norm": 134.7141876220703,
+              "positive_projection_mean": 13267.3603515625,
+              "negative_projection_mean": -4880.552734375,
+              "projection_gap": 18147.9140625,
+              "pairwise_difference_cosine_mean": 0.6579773426055908,
+              "bootstrap_cosine_mean": 0.9982343725860119,
+              "bootstrap_cosine_p10": 0.9969402551651001,
+              "max_robust_residual_z": 2.4475324153900146,
+              "eligible": true,
+              "standardized_projection_gap": 8.895606994628906,
+              "pooled_projection_std": 2040.0985107421875,
+              "positive_pair_projection_fraction": 1.0,
+              "negative_pair_projection_fraction": 0.0,
+              "leave_one_out_cosine_mean": 0.9999885813395182,
+              "leave_one_out_cosine_p10": 0.9999823570251465,
+              "leave_one_out_cosine_min": 0.9999767541885376,
+              "loo_sample_count": 150,
+              "analysis_source": "fit_only",
+              "structural_validation": {
+                "passed": true,
+                "finite": true,
+                "dimension": 2560,
+                "expected_dimension": 2560,
+                "dimension_ok": true,
+                "norm": 134.7141876220703,
+                "reason": "ok"
+              }
+            }
+          }
+        ],
+        "candidate_pool_reserve": [],
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/ssi/trials/trial-0002/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      },
+      {
+        "fold": 1,
+        "n": 50,
+        "baseline_mra": 0.28,
+        "baseline_exact_match": 0.28,
+        "candidate_mra": 0.28,
+        "delta_mra": 0.0,
+        "policy_enabled": false,
+        "best_candidate": {
+          "method": "mean_contrastive",
+          "layer": 30,
+          "strength": 0.05
+        },
+        "candidates": [
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.05,
+            "mra": 0.28,
+            "exact_match": 0.28,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.9722655717712452
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.1,
+            "mra": 0.26,
+            "exact_match": 0.26,
+            "delta_mra": -0.020000000000000018,
+            "delta_exact_match": -0.020000000000000018,
+            "quality_score": 0.9722655717712452
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.2,
+            "mra": 0.26,
+            "exact_match": 0.26,
+            "delta_mra": -0.020000000000000018,
+            "delta_exact_match": -0.020000000000000018,
+            "quality_score": 0.9722655717712452
+          },
+          {
+            "method": "mean_contrastive",
+            "layer": 30,
+            "strength": 0.4,
+            "mra": 0.28,
+            "exact_match": 0.28,
+            "delta_mra": 0.0,
+            "delta_exact_match": 0.0,
+            "quality_score": 0.9722655717712452
+          }
+        ],
+        "candidate_pool_selected": [
+          {
+            "candidate_id": "mean_contrastive::layer_30",
+            "method": "mean_contrastive",
+            "layer": 30,
+            "status": "selected",
+            "reason": "top_quality_with_layer_and_direction_diversity",
+            "projection_gap": 17841.37109375,
+            "quality_score": 0.9722655717712452,
+            "bootstrap_stability_score": 0.9986239969730377,
+            "leave_one_out_stability_score": 0.9999918043613434,
+            "separation_score": 1.0,
+            "outlier_robustness_score": 0.7274922174034608,
+            "diagnostics": {
+              "finite": true,
+              "norm": 133.5716094970703,
+              "positive_projection_mean": 13909.779296875,
+              "negative_projection_mean": -3931.59130859375,
+              "projection_gap": 17841.37109375,
+              "pairwise_difference_cosine_mean": 0.6714111566543579,
+              "bootstrap_cosine_mean": 0.9983846545219421,
+              "bootstrap_cosine_p10": 0.9972479939460754,
+              "max_robust_residual_z": 2.498340606689453,
+              "eligible": true,
+              "standardized_projection_gap": 8.230123519897461,
+              "pooled_projection_std": 2167.813232421875,
+              "positive_pair_projection_fraction": 1.0,
+              "negative_pair_projection_fraction": 0.0,
+              "leave_one_out_cosine_mean": 0.9999891006946564,
+              "leave_one_out_cosine_p10": 0.9999836087226868,
+              "leave_one_out_cosine_min": 0.9999732971191406,
+              "loo_sample_count": 150,
+              "analysis_source": "fit_only",
+              "structural_validation": {
+                "passed": true,
+                "finite": true,
+                "dimension": 2560,
+                "expected_dimension": 2560,
+                "dimension_ok": true,
+                "norm": 133.5716094970703,
+                "reason": "ok"
+              }
+            }
+          }
+        ],
+        "candidate_pool_reserve": [],
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/ssi/trials/trial-0002/fold-1/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/ssi/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "ssi",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+{
+  "finalized": {
+    "trial_id": "trial-0002",
+    "fold": 0,
+    "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/ssi/trials/trial-0002/fold-0/frozen_policy.json",
+    "metrics": {
+      "protocol": {
+        "fit": 50,
+        "selection": 50,
+        "final_validation": 100
+      },
+      "validation_size": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.23,
+        "mra": 0.23
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.22,
+        "mra": 0.22
+      },
+      "delta_exact_match": -0.010000000000000009,
+      "delta_mra": -0.010000000000000009,
+      "selected_policy": {
+        "enabled": true,
+        "method": "mean_contrastive",
+        "layer": 30,
+        "strength": 0.4
+      },
+      "validation_used_for_adaptation": false,
+      "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+    },
+    "source": "final_validation_once_only",
+    "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+  }
+}
+ssi test 50 / 800
+ssi test 100 / 800
+ssi test 150 / 800
+ssi test 200 / 800
+ssi test 250 / 800
+ssi test 300 / 800
+ssi test 350 / 800
+ssi test 400 / 800
+ssi test 450 / 800
+ssi test 500 / 800
+ssi test 550 / 800
+ssi test 600 / 800
+ssi test 650 / 800
+ssi test 700 / 800
+ssi test 750 / 800
+ssi test 800 / 800

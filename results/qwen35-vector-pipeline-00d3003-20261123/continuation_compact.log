@@ -1,0 +1,37 @@
+Resume cv on GPU 4 at 2026-11-23T08:00:41+08:00
+Resume vsi on GPU 2 at 2026-11-23T08:00:41+08:00
+Resume mmvp on GPU 7 at 2026-11-23T08:00:42+08:00
+Finished mmvp exit=0 at 2026-11-23T08:12:51+08:00
+1/12 complete
+Resume ssi on GPU 7 at 2026-11-23T08:12:51+08:00
+Finished cv exit=0 at 2026-11-23T08:13:54+08:00
+2/12 complete
+Resume distance on GPU 4 at 2026-11-23T08:13:54+08:00
+Finished distance exit=0 at 2026-11-23T08:27:37+08:00
+3/12 complete
+Resume perception on GPU 4 at 2026-11-23T08:27:38+08:00
+Finished vsi exit=0 at 2026-11-23T08:29:42+08:00
+4/12 complete
+Resume depth on GPU 2 at 2026-11-23T08:29:43+08:00
+Finished depth exit=0 at 2026-11-23T08:43:01+08:00
+5/12 complete
+Resume 3dsr on GPU 2 at 2026-11-23T08:43:02+08:00
+Finished perception exit=0 at 2026-11-23T08:43:53+08:00
+6/12 complete
+Resume flow on GPU 4 at 2026-11-23T08:43:54+08:00
+Finished flow exit=0 at 2026-11-23T08:53:20+08:00
+7/12 complete
+Finished 3dsr exit=0 at 2026-11-23T08:56:03+08:00
+8/12 complete
+Resume spacecast on GPU 2 at 2026-11-23T08:56:04+08:00
+Finished ssi exit=0 at 2026-11-23T09:14:40+08:00
+9/12 complete
+Resume multihop on GPU 7 at 2026-11-23T09:14:40+08:00
+Finished spacecast exit=0 at 2026-11-23T09:20:06+08:00
+10/12 complete
+Resume mmsi on GPU 2 at 2026-11-23T09:20:06+08:00
+Finished multihop exit=0 at 2026-11-23T09:31:14+08:00
+11/12 complete
+Finished mmsi exit=0 at 2026-11-23T09:34:47+08:00
+12/12 complete
+12/12 complete

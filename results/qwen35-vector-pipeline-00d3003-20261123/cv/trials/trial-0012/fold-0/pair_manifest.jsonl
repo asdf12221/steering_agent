@@ -1,0 +1,50 @@
+{"id": "301", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "9", "positive_answer": "2", "negative_answers": ["3", "1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "13", "positive_answer": "3", "negative_answers": ["1", "4"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "292", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "184", "positive_answer": "2", "negative_answers": ["3"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "24", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "36", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "74", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "78", "positive_answer": "5", "negative_answers": ["4", "6"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "201", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "105", "positive_answer": "4", "negative_answers": ["2", "5"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "265", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "180", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "110", "positive_answer": "2", "negative_answers": ["3", "1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "171", "positive_answer": "1", "negative_answers": ["0", "2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "174", "positive_answer": "5", "negative_answers": ["6", "4"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "177", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "42", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "88", "positive_answer": "2", "negative_answers": ["3"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "149", "positive_answer": "3", "negative_answers": ["1", "2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "239", "positive_answer": "2", "negative_answers": ["4", "3"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "263", "positive_answer": "5", "negative_answers": ["1", "4"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "264", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "268", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "64", "positive_answer": "2", "negative_answers": ["3"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "684", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "892", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "669", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "772", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "766", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "725", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "794", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "922", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "886", "positive_answer": "3", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "1072", "positive_answer": "8", "negative_answers": ["0", "9"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "713", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "762", "positive_answer": "9", "negative_answers": ["8", "10"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "873", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "737", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "1064", "positive_answer": "4", "negative_answers": ["2", "3"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "819", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "908", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "935", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "953", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "674", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "710", "positive_answer": "1", "negative_answers": ["0"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "1011", "positive_answer": "1", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "1074", "positive_answer": "3", "negative_answers": ["2"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "850", "positive_answer": "9", "negative_answers": ["10"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}
+{"id": "656", "positive_answer": "2", "negative_answers": ["1"], "negative_strategy": "model_hard", "activation_pooling": "answer_mean_pool"}

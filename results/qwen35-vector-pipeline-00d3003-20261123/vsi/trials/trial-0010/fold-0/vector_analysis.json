@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "24": {
+      "normalized_contrastive": 13.43468952178955
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "24": {
+        "finite": true,
+        "norm": 13.43468952178955,
+        "positive_projection_mean": 266.5981140136719,
+        "negative_projection_mean": 88.79270935058594,
+        "projection_gap": 177.80540466308594,
+        "pairwise_difference_cosine_mean": 0.1277187168598175,
+        "bootstrap_cosine_mean": 0.9742224989458919,
+        "bootstrap_cosine_p10": 0.9577440023422241,
+        "max_robust_residual_z": 2.965731382369995,
+        "eligible": true,
+        "standardized_projection_gap": 1.5996010303497314,
+        "pooled_projection_std": 111.15609741210938,
+        "positive_pair_projection_fraction": 0.8399999737739563,
+        "negative_pair_projection_fraction": 0.1599999964237213,
+        "leave_one_out_cosine_mean": 0.9850316313902537,
+        "leave_one_out_cosine_p10": 0.983725905418396,
+        "leave_one_out_cosine_min": 0.983131468296051,
+        "loo_sample_count": 150,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 13.43468952178955,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "24": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_24"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0010/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

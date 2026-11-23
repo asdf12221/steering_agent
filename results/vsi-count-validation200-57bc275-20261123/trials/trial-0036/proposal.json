@@ -1,0 +1,30 @@
+{
+  "proposal_id": "candidate-063",
+  "hypothesis": "Test a larger but bounded injection range.",
+  "config": {
+    "vector_methods": [
+      "pca_direction"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_last_token",
+    "layers": [
+      16
+    ],
+    "strengths": [
+      0.2,
+      0.4
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4
+  },
+  "variable_changed": [
+    "strengths"
+  ],
+  "reason": "Current-task planning: 35 completed trials, 0 failures; controlled exploration continues until the explicit trial budget.",
+  "planning_context": {
+    "task_id": "vsi",
+    "task_family": "vsi",
+    "used_final_validation": false
+  }
+}

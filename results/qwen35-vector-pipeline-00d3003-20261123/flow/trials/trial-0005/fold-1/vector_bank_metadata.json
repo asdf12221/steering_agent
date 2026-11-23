@@ -1,0 +1,10 @@
+{
+  "layers": [
+    16
+  ],
+  "methods": [
+    "actadd_single_pair"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}

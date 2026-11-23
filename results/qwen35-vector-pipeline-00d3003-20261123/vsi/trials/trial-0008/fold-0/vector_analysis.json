@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "30": {
+      "normalized_contrastive": 22.234590530395508
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "30": {
+        "finite": true,
+        "norm": 22.234590530395508,
+        "positive_projection_mean": 236.2612762451172,
+        "negative_projection_mean": -255.07298278808594,
+        "projection_gap": 491.3342590332031,
+        "pairwise_difference_cosine_mean": 0.11127808690071106,
+        "bootstrap_cosine_mean": 0.9689225032925606,
+        "bootstrap_cosine_p10": 0.9524103999137878,
+        "max_robust_residual_z": 3.7353131771087646,
+        "eligible": true,
+        "standardized_projection_gap": 1.461675763130188,
+        "pooled_projection_std": 336.1445007324219,
+        "positive_pair_projection_fraction": 0.726190447807312,
+        "negative_pair_projection_fraction": 0.2738095223903656,
+        "leave_one_out_cosine_mean": 0.9935013410590944,
+        "leave_one_out_cosine_p10": 0.9917477369308472,
+        "leave_one_out_cosine_min": 0.9913024306297302,
+        "loo_sample_count": 84,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 22.234590530395508,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "30": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_30"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0008/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "total_attempts": 2,
+  "completed": 0,
+  "failed": 1,
+  "running": 1,
+  "positive_selection_trials": 0,
+  "negative_or_tied_selection_trials": 0,
+  "best_selection_trial": null,
+  "coverage": {
+    "methods": {
+      "actadd_single_pair": 1,
+      "mass_mean_shift": 1,
+      "mean_contrastive": 2,
+      "normalized_contrastive": 1,
+      "pca_direction": 1,
+      "probe_direction": 1,
+      "prompt_correctness_probe": 1,
+      "regularized_lda": 1,
+      "robust_mean_contrastive": 1
+    },
+    "negative_strategies": {
+      "multi_negative": 2
+    },
+    "activation_pooling": {
+      "answer_last_token": 1,
+      "answer_mean_pool": 1
+    }
+  },
+  "method_development_evidence": {},
+  "failure_causes": {
+    "execution_failure": 1
+  },
+  "no_improvement_streak": 1,
+  "research_inference": "Use only this task's Fit-only vector diagnostics and this task's 50-question Selection results (plus complementary-fold replication when enabled) to prioritize experiments. Never interpret a single small gain as convergence or read another task's experiment memory.",
+  "recent_trials": [
+    {
+      "trial_id": "trial-0001",
+      "status": "failed",
+      "hypothesis": "Construct a diverse bank of all registered compatible estimators across representative decoder layers, analyze Fit-only quality, and pass only the most stable non-redundant candidates to injection.",
+      "config": {
+        "vector_methods": [
+          "actadd_single_pair",
+          "mass_mean_shift",
+          "mean_contrastive",
+          "normalized_contrastive",
+          "pca_direction",
+          "probe_direction",
+          "prompt_correctness_probe",
+          "regularized_lda",
+          "robust_mean_contrastive"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16,
+          24,
+          8,
+          30
+        ],
+        "strengths": [
+          0.1
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4,
+        "candidate_top_k": 8
+      },
+      "result": {
+        "error": "Search space has 36 candidates, exceeding --max-candidates=32.",
+        "category": "execution_failure"
+      }
+    },
+    {
+      "trial_id": "trial-0002",
+      "status": "running",
+      "hypothesis": "Test answer-span mean pooling for token alignment robustness.",
+      "config": {
+        "vector_methods": [
+          "mean_contrastive"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_mean_pool",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4,
+        "candidate_top_k": 8
+      },
+      "result": null
+    }
+  ],
+  "stopping_rule": "A small improvement or a streak of zero improvements never stops the search. Only the explicit trial budget, an infrastructure blocker, or user cancellation does.",
+  "final_validation_used_for_search": false
+}

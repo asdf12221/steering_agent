@@ -1,0 +1,141 @@
+vsi splits {'fit': 50, 'selection': 50, 'validation': 100, 'test': 365}
+{"trial": "trial-0001", "hypothesis": "Test covariance-adjusted class separation with small-sample ridge regularization.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 1, "budget": 200}
+[transformers] Asked to sample `fps` frames per second but no video metadata was provided which is required when sampling with `fps`. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+trial-0001 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0002", "hypothesis": "Test whether pre-answer correctness signals offer a usable steering direction.", "configuration": {"vector_methods": ["prompt_correctness_probe"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 2, "budget": 200}
+trial-0002 dev100 MRA 42.00% → 43.00%; Δ +1.00 pp
+{"trial": "trial-0003", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 3, "budget": 200}
+trial-0003 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0004", "hypothesis": "Use the principal-variance direction as an experimental diagnostic control.", "configuration": {"vector_methods": ["pca_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 4, "budget": 200}
+trial-0004 dev100 MRA 42.00% → 41.00%; Δ -1.00 pp
+{"trial": "trial-0005", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 5, "budget": 200}
+trial-0005 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0006", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 6, "budget": 200}
+trial-0006 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0007", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 7, "budget": 200}
+trial-0007 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0008", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 8, "budget": 200}
+trial-0008 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0009", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 9, "budget": 200}
+trial-0009 dev100 MRA 42.00% → 43.00%; Δ +1.00 pp
+{"trial": "trial-0010", "hypothesis": "Fit a regularized discriminative probe on answer activations.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 10, "budget": 200}
+trial-0010 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0011", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["pca_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 11, "budget": 200}
+trial-0011 dev100 MRA 42.00% → 43.00%; Δ +1.00 pp
+{"trial": "trial-0012", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 12, "budget": 200}
+trial-0012 dev100 MRA 42.00% → 42.40%; Δ +0.40 pp
+{"trial": "trial-0013", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 13, "budget": 200}
+trial-0013 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0014", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 14, "budget": 200}
+trial-0014 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0015", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 15, "budget": 200}
+trial-0015 dev100 MRA 42.00% → 41.00%; Δ -1.00 pp
+{"trial": "trial-0016", "hypothesis": "Compare class centroid separation with paired differences.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 16, "budget": 200}
+trial-0016 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0017", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 17, "budget": 200}
+trial-0017 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0018", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["mean_contrastive"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 18, "budget": 200}
+trial-0018 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0019", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 19, "budget": 200}
+trial-0019 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0020", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 20, "budget": 200}
+trial-0020 dev100 MRA 42.00% → 42.40%; Δ +0.40 pp
+{"trial": "trial-0021", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 21, "budget": 200}
+trial-0021 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0022", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 22, "budget": 200}
+trial-0022 dev100 MRA 42.00% → 42.10%; Δ +0.10 pp
+{"trial": "trial-0023", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 23, "budget": 200}
+trial-0023 dev100 MRA 42.00% → 41.00%; Δ -1.00 pp
+{"trial": "trial-0024", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 24, "budget": 200}
+trial-0024 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0025", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["normalized_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 25, "budget": 200}
+trial-0025 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0026", "hypothesis": "Test if reducing outlier influence yields a more stable steering direction.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 26, "budget": 200}
+trial-0026 dev100 MRA 42.00% → 40.50%; Δ -1.50 pp
+{"trial": "trial-0027", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 27, "budget": 200}
+trial-0027 dev100 MRA 42.00% → 42.10%; Δ +0.10 pp
+{"trial": "trial-0028", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 28, "budget": 200}
+trial-0028 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0029", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 29, "budget": 200}
+trial-0029 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0030", "hypothesis": "Test a different decoder representation layer.", "configuration": {"vector_methods": ["regularized_lda"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 30, "budget": 200}
+trial-0030 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0031", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 31, "budget": 200}
+trial-0031 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0032", "hypothesis": "Test whether fit-calibrated per-example gating reduces harmful interventions.", "configuration": {"vector_methods": ["prompt_correctness_probe"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": true, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 32, "budget": 200}
+trial-0032 dev100 MRA 42.00% → 43.00%; Δ +1.00 pp
+{"trial": "trial-0033", "hypothesis": "Test alternative plausible negative answers.", "configuration": {"vector_methods": ["robust_mean_contrastive"], "negative_strategy": "plausible", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 33, "budget": 200}
+trial-0033 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0034", "hypothesis": "Check sensitivity to lower injection strength.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.02, 0.08], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 34, "budget": 200}
+trial-0034 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0035", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["probe_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 35, "budget": 200}
+trial-0035 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0036", "hypothesis": "Test a larger but bounded injection range.", "configuration": {"vector_methods": ["pca_direction"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.2, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 36, "budget": 200}
+trial-0036 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0037", "hypothesis": "Test near-miss numerical contrast pairs.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "near_miss", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 37, "budget": 200}
+trial-0037 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0038", "hypothesis": "Test answer-span mean pooling for token alignment robustness.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "multi_negative", "activation_pooling": "answer_mean_pool", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 38, "budget": 200}
+trial-0038 dev100 MRA 42.00% → 42.00%; Δ +0.00 pp
+{"trial": "trial-0039", "hypothesis": "Test hard model-error negative answers.", "configuration": {"vector_methods": ["mass_mean_shift"], "negative_strategy": "model_hard", "activation_pooling": "answer_last_token", "layers": [16], "strengths": [0.1, 0.4], "prompt_gate": false, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 39, "budget": 200}
+trial-0039 dev100 MRA 42.00% → 41.10%; Δ -0.90 pp
+{"trial": "trial-0040", "hypothesis": "Test the alternative prompt layer with the same correctness gate.", "configuration": {"vector_methods": ["prompt_correctness_probe"], "negative_strategy": "multi_negative", "activation_pooling": "answer_last_token", "layers": [24], "strengths": [0.1, 0.4], "prompt_gate": true, "target_vector_norm": null, "injection_validation_samples": 4}, "attempt_count": 40, "budget": 200}
+trial-0040 dev100 MRA 42.00% → 65.00%; Δ +23.00 pp
+{
+  "research_campaign_completed_this_invocation": true,
+  "trials_run_this_invocation": 40,
+  "total_attempts": 40,
+  "max_trials": 200,
+  "best_development_trial": {
+    "trial_id": "trial-0040",
+    "config": {
+      "vector_methods": [
+        "prompt_correctness_probe"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        24
+      ],
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "prompt_gate": true,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4
+    },
+    "selection_mean_delta_mra": 0.2740000000000001,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.20199999999999996,
+        "candidate_mra": 0.47600000000000003,
+        "delta_mra": 0.2740000000000001,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "prompt_correctness_probe",
+          "layer": 24,
+          "strength": 0.4
+        },
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0040/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "memory_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/memory/experiment_events.jsonl",
+  "memory_scope": "current_task_only",
+  "task_id": "vsi",
+  "final_validation_used_for_search": false,
+  "next": "Increase --max-trials on a later invocation to keep exploring, or explicitly choose --finalize-trial best once."
+}
+vsi test 50 / 365
+vsi test 100 / 365
+vsi test 150 / 365
+vsi test 200 / 365
+vsi test 250 / 365
+vsi test 300 / 365
+vsi test 350 / 365
+vsi test 365 / 365

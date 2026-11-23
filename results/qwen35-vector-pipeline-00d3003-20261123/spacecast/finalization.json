@@ -1,0 +1,35 @@
+{
+  "trial_id": "trial-0002",
+  "fold": 0,
+  "frozen_policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/spacecast/trials/trial-0002/fold-0/frozen_policy.json",
+  "metrics": {
+    "protocol": {
+      "fit": 50,
+      "selection": 50,
+      "final_validation": 100
+    },
+    "validation_size": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.34,
+      "mra": 0.34
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.35,
+      "mra": 0.35
+    },
+    "delta_exact_match": 0.009999999999999953,
+    "delta_mra": 0.009999999999999953,
+    "selected_policy": {
+      "enabled": true,
+      "method": "robust_mean_contrastive",
+      "layer": 24,
+      "strength": 0.2
+    },
+    "validation_used_for_adaptation": false,
+    "interpretation": "The 100-question set is a frozen final evaluation set. Its metrics do not change the selected layer, strength, or policy."
+  },
+  "source": "final_validation_once_only",
+  "warning": "Previously reported benchmark test items used as historical evidence cannot be treated as newly untouched data."
+}

@@ -1,0 +1,9 @@
+{
+  "source_split": "fit",
+  "activation_pooling": "answer_last_token",
+  "negative_strategy": "multi_negative",
+  "answer_token_span": "assistant answer content tokens; trailing chat special tokens excluded",
+  "layers": [
+    24
+  ]
+}

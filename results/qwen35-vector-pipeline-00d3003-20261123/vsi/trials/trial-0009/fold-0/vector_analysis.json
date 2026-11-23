@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "30": {
+      "normalized_contrastive": 24.369029998779297
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "30": {
+        "finite": true,
+        "norm": 24.369029998779297,
+        "positive_projection_mean": 607.5778198242188,
+        "negative_projection_mean": 17.604185104370117,
+        "projection_gap": 589.9736328125,
+        "pairwise_difference_cosine_mean": 0.13576698303222656,
+        "bootstrap_cosine_mean": 0.9787947963923216,
+        "bootstrap_cosine_p10": 0.9660264253616333,
+        "max_robust_residual_z": 2.9870495796203613,
+        "eligible": true,
+        "standardized_projection_gap": 1.6402655839920044,
+        "pooled_projection_std": 359.6817626953125,
+        "positive_pair_projection_fraction": 0.8266666531562805,
+        "negative_pair_projection_fraction": 0.1733333319425583,
+        "leave_one_out_cosine_mean": 0.9933773481845856,
+        "leave_one_out_cosine_p10": 0.9926193356513977,
+        "leave_one_out_cosine_min": 0.9924608469009399,
+        "loo_sample_count": 150,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 24.369029998779297,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "30": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_30"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0009/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

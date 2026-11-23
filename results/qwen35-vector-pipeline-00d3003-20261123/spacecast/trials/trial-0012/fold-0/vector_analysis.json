@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "robust_mean_contrastive"
+  ],
+  "layer_norms": {
+    "24": {
+      "robust_mean_contrastive": 8.403775215148926
+    }
+  },
+  "vector_diagnostics": {
+    "robust_mean_contrastive": {
+      "24": {
+        "finite": true,
+        "norm": 8.403775215148926,
+        "positive_projection_mean": 38.19379425048828,
+        "negative_projection_mean": -32.420982360839844,
+        "projection_gap": 70.61477661132812,
+        "pairwise_difference_cosine_mean": 0.03446153923869133,
+        "bootstrap_cosine_mean": 0.8709634505212307,
+        "bootstrap_cosine_p10": 0.7029696106910706,
+        "max_robust_residual_z": 3.1888275146484375,
+        "eligible": true,
+        "standardized_projection_gap": 0.9128743410110474,
+        "pooled_projection_std": 77.35432434082031,
+        "positive_pair_projection_fraction": 0.6600000262260437,
+        "negative_pair_projection_fraction": 0.3400000035762787,
+        "leave_one_out_cosine_mean": 0.9968825352191925,
+        "leave_one_out_cosine_p10": 0.99493008852005,
+        "leave_one_out_cosine_min": 0.994512677192688,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 8.403775215148926,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "24": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "robust_mean_contrastive::layer_24"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/spacecast/trials/trial-0012/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

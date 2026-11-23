@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "24": {
+      "normalized_contrastive": 13.643595695495605
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "24": {
+        "finite": true,
+        "norm": 13.643595695495605,
+        "positive_projection_mean": 279.9962463378906,
+        "negative_projection_mean": 96.39420318603516,
+        "projection_gap": 183.60205078125,
+        "pairwise_difference_cosine_mean": 0.12900832295417786,
+        "bootstrap_cosine_mean": 0.9749966077506542,
+        "bootstrap_cosine_p10": 0.9599910378456116,
+        "max_robust_residual_z": 3.9328982830047607,
+        "eligible": true,
+        "standardized_projection_gap": 1.676144003868103,
+        "pooled_projection_std": 109.5383529663086,
+        "positive_pair_projection_fraction": 0.8533333539962769,
+        "negative_pair_projection_fraction": 0.14666666090488434,
+        "leave_one_out_cosine_mean": 0.98623091340065,
+        "leave_one_out_cosine_p10": 0.9849265217781067,
+        "leave_one_out_cosine_min": 0.9843513369560242,
+        "loo_sample_count": 150,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 13.643595695495605,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "24": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_24"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/vsi/trials/trial-0003/fold-0/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

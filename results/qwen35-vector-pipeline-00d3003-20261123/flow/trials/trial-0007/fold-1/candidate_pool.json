@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "selection_source": "fit_only",
+  "selection_policy": {
+    "top_k": 1,
+    "reserve_k": 4,
+    "redundancy_threshold": 0.985,
+    "score_weights": {
+      "bootstrap_stability": 0.35,
+      "leave_one_out_stability": 0.25,
+      "projection_separation": 0.3,
+      "outlier_robustness": 0.1
+    },
+    "norm_is_not_a_quality_reward": true,
+    "selection_labels_or_final_validation_used": false
+  },
+  "generated_count": 1,
+  "eligible_count": 0,
+  "selected_count": 0,
+  "reserve_count": 1,
+  "rejected_count": 0,
+  "selected": [],
+  "reserve": [
+    {
+      "candidate_id": "actadd_single_pair::layer_16",
+      "method": "actadd_single_pair",
+      "layer": 16,
+      "status": "needs_orientation_review",
+      "reason": "non_positive_fit_projection_gap",
+      "projection_gap": -34.79136657714844,
+      "quality_score": 0.014723560607905539,
+      "bootstrap_stability_score": 0.0029336214065551758,
+      "leave_one_out_stability_score": 0.006949931383132935,
+      "separation_score": 0.0,
+      "outlier_robustness_score": 0.11959310269827991,
+      "diagnostics": {
+        "finite": true,
+        "norm": 20.840133666992188,
+        "positive_projection_mean": 140.07876586914062,
+        "negative_projection_mean": 174.87013244628906,
+        "projection_gap": -34.79136657714844,
+        "pairwise_difference_cosine_mean": -0.01382939051836729,
+        "bootstrap_cosine_mean": -0.5771939736150671,
+        "bootstrap_cosine_p10": -0.9941327571868896,
+        "max_robust_residual_z": 30.446744918823242,
+        "eligible": false,
+        "standardized_projection_gap": -0.16127532720565796,
+        "pooled_projection_std": 215.72653198242188,
+        "positive_pair_projection_fraction": 0.46000000834465027,
+        "negative_pair_projection_fraction": 0.5400000214576721,
+        "leave_one_out_cosine_mean": -0.9784330022335053,
+        "leave_one_out_cosine_p10": -0.9861001372337341,
+        "leave_one_out_cosine_min": -0.9876318573951721,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 20.840133666992188,
+          "reason": "ok"
+        }
+      }
+    }
+  ],
+  "all_candidates": [
+    {
+      "candidate_id": "actadd_single_pair::layer_16",
+      "method": "actadd_single_pair",
+      "layer": 16,
+      "status": "needs_orientation_review",
+      "reason": "non_positive_fit_projection_gap",
+      "projection_gap": -34.79136657714844,
+      "quality_score": 0.014723560607905539,
+      "bootstrap_stability_score": 0.0029336214065551758,
+      "leave_one_out_stability_score": 0.006949931383132935,
+      "separation_score": 0.0,
+      "outlier_robustness_score": 0.11959310269827991,
+      "diagnostics": {
+        "finite": true,
+        "norm": 20.840133666992188,
+        "positive_projection_mean": 140.07876586914062,
+        "negative_projection_mean": 174.87013244628906,
+        "projection_gap": -34.79136657714844,
+        "pairwise_difference_cosine_mean": -0.01382939051836729,
+        "bootstrap_cosine_mean": -0.5771939736150671,
+        "bootstrap_cosine_p10": -0.9941327571868896,
+        "max_robust_residual_z": 30.446744918823242,
+        "eligible": false,
+        "standardized_projection_gap": -0.16127532720565796,
+        "pooled_projection_std": 215.72653198242188,
+        "positive_pair_projection_fraction": 0.46000000834465027,
+        "negative_pair_projection_fraction": 0.5400000214576721,
+        "leave_one_out_cosine_mean": -0.9784330022335053,
+        "leave_one_out_cosine_p10": -0.9861001372337341,
+        "leave_one_out_cosine_min": -0.9876318573951721,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 20.840133666992188,
+          "reason": "ok"
+        }
+      }
+    }
+  ],
+  "selected_candidate_ids": [],
+  "reserve_candidate_ids": [
+    "actadd_single_pair::layer_16"
+  ],
+  "redundancy_by_layer": {
+    "16": {}
+  },
+  "construction_failures": []
+}

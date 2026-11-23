@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "total_attempts": 40,
+  "completed": 40,
+  "failed": 0,
+  "running": 0,
+  "positive_selection_trials": 5,
+  "negative_or_tied_selection_trials": 35,
+  "best_selection_trial": {
+    "trial_id": "trial-0040",
+    "config": {
+      "vector_methods": [
+        "prompt_correctness_probe"
+      ],
+      "negative_strategy": "multi_negative",
+      "activation_pooling": "answer_last_token",
+      "layers": [
+        24
+      ],
+      "strengths": [
+        0.1,
+        0.4
+      ],
+      "prompt_gate": true,
+      "target_vector_norm": null,
+      "injection_validation_samples": 4
+    },
+    "selection_mean_delta_mra": 0.2740000000000001,
+    "fold_results": [
+      {
+        "fold": 0,
+        "n": 50,
+        "baseline_mra": 0.20199999999999996,
+        "candidate_mra": 0.47600000000000003,
+        "delta_mra": 0.2740000000000001,
+        "policy_enabled": true,
+        "best_candidate": {
+          "method": "prompt_correctness_probe",
+          "layer": 24,
+          "strength": 0.4
+        },
+        "injection_passed_pairs": 1,
+        "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0040/fold-0/frozen_policy.json",
+        "status": "evaluated"
+      }
+    ]
+  },
+  "coverage": {
+    "methods": {
+      "regularized_lda": 3,
+      "prompt_correctness_probe": 3,
+      "robust_mean_contrastive": 8,
+      "pca_direction": 3,
+      "mean_contrastive": 7,
+      "mass_mean_shift": 8,
+      "probe_direction": 5,
+      "normalized_contrastive": 3
+    },
+    "negative_strategies": {
+      "multi_negative": 29,
+      "model_hard": 5,
+      "plausible": 3,
+      "near_miss": 3
+    },
+    "activation_pooling": {
+      "answer_last_token": 35,
+      "answer_mean_pool": 5
+    }
+  },
+  "method_development_evidence": {
+    "regularized_lda": {
+      "development_trials": 3,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": -0.002666666666666669
+    },
+    "prompt_correctness_probe": {
+      "development_trials": 3,
+      "positive_trials": 1,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.09133333333333336
+    },
+    "robust_mean_contrastive": {
+      "development_trials": 8,
+      "positive_trials": 1,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0025000000000000057
+    },
+    "pca_direction": {
+      "development_trials": 3,
+      "positive_trials": 1,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.006666666666666682
+    },
+    "mean_contrastive": {
+      "development_trials": 7,
+      "positive_trials": 1,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0005714285714285759
+    },
+    "mass_mean_shift": {
+      "development_trials": 8,
+      "positive_trials": 1,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0015000000000000048
+    },
+    "probe_direction": {
+      "development_trials": 5,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": -0.0016000000000000014
+    },
+    "normalized_contrastive": {
+      "development_trials": 3,
+      "positive_trials": 0,
+      "replicated_positive_trials": 0,
+      "no_eligible_folds": 0,
+      "mean_selection_delta_mra": 0.0
+    }
+  },
+  "failure_causes": {},
+  "no_improvement_streak": 0,
+  "research_inference": "Use held-out historical comparisons to suggest hypotheses only. Use the 50-question selection development results (and complementary-fold replication if enabled) to prioritize new experiments. Never interpret a single small gain as convergence.",
+  "recent_trials": [
+    {
+      "trial_id": "trial-0033",
+      "status": "completed",
+      "hypothesis": "Test alternative plausible negative answers.",
+      "config": {
+        "vector_methods": [
+          "robust_mean_contrastive"
+        ],
+        "negative_strategy": "plausible",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "robust_mean_contrastive",
+              "layer": 16,
+              "strength": 0.1
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0033/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0033",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.42
+          },
+          "candidate": {
+            "method": "robust_mean_contrastive",
+            "layer": 16,
+            "strength": 0.1
+          },
+          "selection_policy_sha256": "808e2d95ecd2d448aff8c5620a71d46ae34f67d0b43b598e9a1aa6e9cbdabfd7",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": 5.551115123125783e-15
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0034",
+      "status": "completed",
+      "hypothesis": "Check sensitivity to lower injection strength.",
+      "config": {
+        "vector_methods": [
+          "probe_direction"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.02,
+          0.08
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "probe_direction",
+              "layer": 16,
+              "strength": 0.02
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0034/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0034",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.32,
+            "mra": 0.4109999999999999
+          },
+          "candidate": {
+            "method": "probe_direction",
+            "layer": 16,
+            "strength": 0.02
+          },
+          "selection_policy_sha256": "495bf45cb42a9d5f08d3c1914acbb132157d7d524720ce1c488a1db9d1fabe13",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": -0.9000000000000008
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0035",
+      "status": "completed",
+      "hypothesis": "Test a larger but bounded injection range.",
+      "config": {
+        "vector_methods": [
+          "probe_direction"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.2,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": -0.008000000000000007,
+        "selection_min_delta_mra": -0.008000000000000007,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.19399999999999995,
+            "delta_mra": -0.008000000000000007,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "probe_direction",
+              "layer": 16,
+              "strength": 0.2
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0035/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0035",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.42
+          },
+          "candidate": {
+            "method": "probe_direction",
+            "layer": 16,
+            "strength": 0.2
+          },
+          "selection_policy_sha256": "9ce18eee1465e1240a96222a7cd0efe1a959439d90fda25e44d6a989f7016242",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": -0.8000000000000007,
+          "delta_pp": 5.551115123125783e-15
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0036",
+      "status": "completed",
+      "hypothesis": "Test a larger but bounded injection range.",
+      "config": {
+        "vector_methods": [
+          "pca_direction"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.2,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "pca_direction",
+              "layer": 16,
+              "strength": 0.2
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0036/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0036",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.32,
+            "mra": 0.4109999999999999
+          },
+          "candidate": {
+            "method": "pca_direction",
+            "layer": 16,
+            "strength": 0.2
+          },
+          "selection_policy_sha256": "4eb76df3bfd91e09bbc6543e450312f7b1f50fd248c2d8d8f937b346a4dc52c5",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": -0.9000000000000008
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0037",
+      "status": "completed",
+      "hypothesis": "Test near-miss numerical contrast pairs.",
+      "config": {
+        "vector_methods": [
+          "mass_mean_shift"
+        ],
+        "negative_strategy": "near_miss",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "mass_mean_shift",
+              "layer": 16,
+              "strength": 0.1
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0037/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0037",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.32,
+            "mra": 0.4109999999999999
+          },
+          "candidate": {
+            "method": "mass_mean_shift",
+            "layer": 16,
+            "strength": 0.1
+          },
+          "selection_policy_sha256": "0282a47761366e271c9efa84709fde2b7b8de921d5d9b473b0a990bb2b1903d1",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": -0.9000000000000008
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0038",
+      "status": "completed",
+      "hypothesis": "Test answer-span mean pooling for token alignment robustness.",
+      "config": {
+        "vector_methods": [
+          "mass_mean_shift"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_mean_pool",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "mass_mean_shift",
+              "layer": 16,
+              "strength": 0.1
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0038/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0038",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.42
+          },
+          "candidate": {
+            "method": "mass_mean_shift",
+            "layer": 16,
+            "strength": 0.1
+          },
+          "selection_policy_sha256": "aa709bda1b0176e0348dfa64511508513dce800245bc1f8d4921a6d15f5bf301",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": 5.551115123125783e-15
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0039",
+      "status": "completed",
+      "hypothesis": "Test hard model-error negative answers.",
+      "config": {
+        "vector_methods": [
+          "mass_mean_shift"
+        ],
+        "negative_strategy": "model_hard",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          16
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": false,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.0,
+        "selection_min_delta_mra": 0.0,
+        "positive_folds": 0,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.20199999999999996,
+            "delta_mra": 0.0,
+            "policy_enabled": false,
+            "best_candidate": {
+              "method": "mass_mean_shift",
+              "layer": 16,
+              "strength": 0.1
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0039/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0039",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.32,
+            "mra": 0.4109999999999999
+          },
+          "candidate": {
+            "method": "mass_mean_shift",
+            "layer": 16,
+            "strength": 0.1
+          },
+          "selection_policy_sha256": "b5466848916a8809d4e73ce584fb1209f4fcd9c02e19da53d016aecfe2aa6ed3",
+          "selection_gate_enabled": false,
+          "selection_delta_pp": 0.0,
+          "delta_pp": -0.9000000000000008
+        }
+      }
+    },
+    {
+      "trial_id": "trial-0040",
+      "status": "completed",
+      "hypothesis": "Test the alternative prompt layer with the same correctness gate.",
+      "config": {
+        "vector_methods": [
+          "prompt_correctness_probe"
+        ],
+        "negative_strategy": "multi_negative",
+        "activation_pooling": "answer_last_token",
+        "layers": [
+          24
+        ],
+        "strengths": [
+          0.1,
+          0.4
+        ],
+        "prompt_gate": true,
+        "target_vector_norm": null,
+        "injection_validation_samples": 4
+      },
+      "result": {
+        "selection_mean_delta_mra": 0.2740000000000001,
+        "selection_min_delta_mra": 0.2740000000000001,
+        "positive_folds": 1,
+        "fold_results": [
+          {
+            "fold": 0,
+            "n": 50,
+            "baseline_mra": 0.20199999999999996,
+            "candidate_mra": 0.47600000000000003,
+            "delta_mra": 0.2740000000000001,
+            "policy_enabled": true,
+            "best_candidate": {
+              "method": "prompt_correctness_probe",
+              "layer": 24,
+              "strength": 0.4
+            },
+            "injection_passed_pairs": 1,
+            "policy_path": "/home/jingyue/icml2027/projects/steering-agent/results/vsi-count-validation200-57bc275-20261123/trials/trial-0040/fold-0/frozen_policy.json",
+            "status": "evaluated"
+          }
+        ],
+        "fit_selection_rotations": 1,
+        "uses_final_validation": false,
+        "interpretation": "Selection-set evidence only. Repeated search over the same development questions induces optimism; confirm the final frozen policy once on a genuinely untouched data partition.",
+        "development_validation": {
+          "trial_id": "trial-0040",
+          "n": 100,
+          "baseline": {
+            "n": 100,
+            "exact_match": 0.33,
+            "mra": 0.41999999999999993
+          },
+          "agent": {
+            "n": 100,
+            "exact_match": 0.55,
+            "mra": 0.65
+          },
+          "candidate": {
+            "method": "prompt_correctness_probe",
+            "layer": 24,
+            "strength": 0.4
+          },
+          "selection_policy_sha256": "77fdfe707b5d8cb5f02f19bd4b571a0e3a20a0f6f80a8acbe4b257ff1125ade8",
+          "selection_gate_enabled": true,
+          "selection_delta_pp": 27.40000000000001,
+          "delta_pp": 23.00000000000001
+        }
+      }
+    }
+  ],
+  "stopping_rule": "A small improvement or a streak of zero improvements never stops the search. Only the explicit trial budget, an infrastructure blocker, or user cancellation does.",
+  "final_validation_used_for_search": false,
+  "best_development_validation": {
+    "trial_id": "trial-0040",
+    "n": 100,
+    "baseline": {
+      "n": 100,
+      "exact_match": 0.33,
+      "mra": 0.41999999999999993
+    },
+    "agent": {
+      "n": 100,
+      "exact_match": 0.55,
+      "mra": 0.65
+    },
+    "candidate": {
+      "method": "prompt_correctness_probe",
+      "layer": 24,
+      "strength": 0.4
+    },
+    "selection_policy_sha256": "77fdfe707b5d8cb5f02f19bd4b571a0e3a20a0f6f80a8acbe4b257ff1125ade8",
+    "selection_gate_enabled": true,
+    "selection_delta_pp": 27.40000000000001,
+    "delta_pp": 23.00000000000001
+  },
+  "recent_validation": [
+    {
+      "trial_id": "trial-0037",
+      "n": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.32,
+        "mra": 0.4109999999999999
+      },
+      "candidate": {
+        "method": "mass_mean_shift",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "selection_policy_sha256": "0282a47761366e271c9efa84709fde2b7b8de921d5d9b473b0a990bb2b1903d1",
+      "selection_gate_enabled": false,
+      "selection_delta_pp": 0.0,
+      "delta_pp": -0.9000000000000008
+    },
+    {
+      "trial_id": "trial-0038",
+      "n": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.42
+      },
+      "candidate": {
+        "method": "mass_mean_shift",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "selection_policy_sha256": "aa709bda1b0176e0348dfa64511508513dce800245bc1f8d4921a6d15f5bf301",
+      "selection_gate_enabled": false,
+      "selection_delta_pp": 0.0,
+      "delta_pp": 5.551115123125783e-15
+    },
+    {
+      "trial_id": "trial-0039",
+      "n": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.32,
+        "mra": 0.4109999999999999
+      },
+      "candidate": {
+        "method": "mass_mean_shift",
+        "layer": 16,
+        "strength": 0.1
+      },
+      "selection_policy_sha256": "b5466848916a8809d4e73ce584fb1209f4fcd9c02e19da53d016aecfe2aa6ed3",
+      "selection_gate_enabled": false,
+      "selection_delta_pp": 0.0,
+      "delta_pp": -0.9000000000000008
+    },
+    {
+      "trial_id": "trial-0040",
+      "n": 100,
+      "baseline": {
+        "n": 100,
+        "exact_match": 0.33,
+        "mra": 0.41999999999999993
+      },
+      "agent": {
+        "n": 100,
+        "exact_match": 0.55,
+        "mra": 0.65
+      },
+      "candidate": {
+        "method": "prompt_correctness_probe",
+        "layer": 24,
+        "strength": 0.4
+      },
+      "selection_policy_sha256": "77fdfe707b5d8cb5f02f19bd4b571a0e3a20a0f6f80a8acbe4b257ff1125ade8",
+      "selection_gate_enabled": true,
+      "selection_delta_pp": 27.40000000000001,
+      "delta_pp": 23.00000000000001
+    }
+  ]
+}

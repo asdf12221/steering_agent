@@ -1,0 +1,89 @@
+{
+  "task_type_counts": {
+    "unspecified": 200
+  },
+  "fit_target_count": 0,
+  "fit_target_min": null,
+  "fit_target_max": null,
+  "fit_target_mean": null,
+  "fit_target_unique_values": 0,
+  "question_examples": [
+    "Which square or rectangular object on the right side of the image is farthest from the woman? \n(a) yellow door, (b) refrigerator, (c) chair, (d) table",
+    "From the perspective of the person wearing beige clothing, which seated person in the front-left is the farthest? \n(a) off-shoulder top person, (b) white skirt person, (c) light pink outfit person, (d) jeans person",
+    "Which round or cylindrical object on the left side of the image is closest to the person? \n(a) red pot, (b) rattan basket, (c) plate with crab legs, (d) stone mortar"
+  ],
+  "protocol_counts": {
+    "fit": 50,
+    "selection": 50,
+    "final_validation": 100
+  },
+  "strategy_catalog": [
+    {
+      "name": "actadd_single_pair",
+      "status": "implemented",
+      "description": "Single-pair task-completion activation addition; ActAdd-style, not an exact prompt-pair reproduction."
+    },
+    {
+      "name": "mean_contrastive",
+      "status": "implemented",
+      "description": "CAA-style mean positive-minus-negative activation difference."
+    },
+    {
+      "name": "mass_mean_shift",
+      "status": "implemented",
+      "description": "Difference between positive- and negative-class activation centroids."
+    },
+    {
+      "name": "normalized_contrastive",
+      "status": "implemented",
+      "description": "Normalize each pair difference before averaging and preserve the mean-difference norm."
+    },
+    {
+      "name": "robust_mean_contrastive",
+      "status": "implemented",
+      "description": "Huber-reweighted mean difference to reduce outlier-pair influence."
+    },
+    {
+      "name": "probe_direction",
+      "status": "implemented",
+      "description": "L2-regularized logistic-probe normal vector mapped back to activation coordinates."
+    },
+    {
+      "name": "prompt_correctness_probe",
+      "status": "implemented",
+      "description": "CAS-v2-style pre-answer correctness-labelled ridge probe; requires prompt-state capture and baseline correctness labels."
+    },
+    {
+      "name": "regularized_lda",
+      "status": "implemented",
+      "description": "Ridge-regularized pooled-covariance LDA direction using a low-rank solve."
+    },
+    {
+      "name": "pca_direction",
+      "status": "implemented_experimental",
+      "description": "Experimental first principal direction of pair differences, oriented toward the mean."
+    }
+  ],
+  "negative_strategy_catalog": [
+    {
+      "name": "model_hard",
+      "description": "Use the model's wrong answer; otherwise use a deterministic near-miss foil."
+    },
+    {
+      "name": "near_miss",
+      "description": "Use one deterministic adjacent numeric answer."
+    },
+    {
+      "name": "plausible",
+      "description": "Sample one plausible numeric foil from nearby offsets."
+    },
+    {
+      "name": "multi_negative",
+      "description": "Use the model's wrong answer when available plus several nearby foils."
+    }
+  ],
+  "activation_pooling_modes": [
+    "answer_last_token",
+    "answer_mean_pool"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "layers": [
+    16,
+    24,
+    8,
+    30
+  ],
+  "methods": [
+    "actadd_single_pair",
+    "mass_mean_shift",
+    "mean_contrastive",
+    "normalized_contrastive",
+    "pca_direction",
+    "probe_direction",
+    "regularized_lda",
+    "robust_mean_contrastive"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}

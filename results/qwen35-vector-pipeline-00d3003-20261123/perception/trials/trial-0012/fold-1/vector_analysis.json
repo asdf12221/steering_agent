@@ -1,0 +1,60 @@
+{
+  "methods": [
+    "normalized_contrastive"
+  ],
+  "layer_norms": {
+    "16": {
+      "normalized_contrastive": 5.205041885375977
+    }
+  },
+  "vector_diagnostics": {
+    "normalized_contrastive": {
+      "16": {
+        "finite": true,
+        "norm": 5.205041885375977,
+        "positive_projection_mean": -29.261716842651367,
+        "negative_projection_mean": -56.34123229980469,
+        "projection_gap": 27.07951545715332,
+        "pairwise_difference_cosine_mean": 0.039820052683353424,
+        "bootstrap_cosine_mean": 0.8968718321993947,
+        "bootstrap_cosine_p10": 0.7971662878990173,
+        "max_robust_residual_z": 3.8583431243896484,
+        "eligible": true,
+        "standardized_projection_gap": 0.7054963707923889,
+        "pooled_projection_std": 38.383636474609375,
+        "positive_pair_projection_fraction": 0.6800000071525574,
+        "negative_pair_projection_fraction": 0.3199999928474426,
+        "leave_one_out_cosine_mean": 0.9974650156497955,
+        "leave_one_out_cosine_p10": 0.9962235689163208,
+        "leave_one_out_cosine_min": 0.9948790073394775,
+        "loo_sample_count": 50,
+        "analysis_source": "fit_only",
+        "structural_validation": {
+          "passed": true,
+          "finite": true,
+          "dimension": 2560,
+          "expected_dimension": 2560,
+          "dimension_ok": true,
+          "norm": 5.205041885375977,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "same_layer_cosine_similarity": {
+    "16": {}
+  },
+  "candidate_pool": {
+    "generated": 1,
+    "eligible": 1,
+    "selected": 1,
+    "reserve": 0,
+    "rejected": 0,
+    "selected_candidate_ids": [
+      "normalized_contrastive::layer_16"
+    ],
+    "artifact": "/home/jingyue/icml2027/projects/steering-agent/results/qwen35-vector-pipeline-00d3003-20261123/perception/trials/trial-0012/fold-1/candidate_pool.json"
+  },
+  "suggest_composition": false,
+  "composition_rule": "Only combine vectors from the same layer and compatible dimensions."
+}

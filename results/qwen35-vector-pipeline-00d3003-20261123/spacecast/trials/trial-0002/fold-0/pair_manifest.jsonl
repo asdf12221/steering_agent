@@ -1,0 +1,50 @@
+{"id": "3b94b40428deae02aeb605a5196a5db124256d33", "positive_answer": "A", "negative_answers": ["C", "B", "D"]}
+{"id": "9744b0a76341e8f503f11014a01b3d26fc406891", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "dbf6487d42ad18f0ce94e7b3225dc03fce4c2b2d", "positive_answer": "A", "negative_answers": ["C", "D", "B"]}
+{"id": "793a01308fa43ef5eb29d1045625239f28f02c9d", "positive_answer": "A", "negative_answers": ["B", "D", "C"]}
+{"id": "944a2f4ce9cad7b63c963a062c72eedb46550646", "positive_answer": "D", "negative_answers": ["B", "C", "A"]}
+{"id": "bdd60eaa81898edacdbad50b03a2c2d24b13e1bd", "positive_answer": "A", "negative_answers": ["C", "D", "B"]}
+{"id": "e2e36b8b6658325726792d7cb4faea7d83c8c568", "positive_answer": "B", "negative_answers": ["C", "A", "D"]}
+{"id": "2678ada590929b4702682574f1b009d6f2295643", "positive_answer": "B", "negative_answers": ["A", "D", "C"]}
+{"id": "5175b9e0f28e855cbad05d0f12322dc00d0e0eff", "positive_answer": "C", "negative_answers": ["A", "D", "B"]}
+{"id": "6d69efd2b30a23fe26383d0dce5fc73acd03b5be", "positive_answer": "B", "negative_answers": ["A", "C", "D"]}
+{"id": "e7df437b3e1890394e5abe5f3f4a4922f503ab57", "positive_answer": "B", "negative_answers": ["A", "D", "C"]}
+{"id": "7524f5d80bee720b6d4988401681ca7bb061acd7", "positive_answer": "D", "negative_answers": ["B", "A", "C"]}
+{"id": "f529727c6f43f7900f70c7de6174a0886ebb0bf7", "positive_answer": "A", "negative_answers": ["D", "C", "B"]}
+{"id": "98e094ffdfe0ead748ba9c0493e51311b868cf18", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "6cec6d538b365ead5191556b7fea1d29f1073514", "positive_answer": "B", "negative_answers": ["A", "C", "D"]}
+{"id": "9f7e422b059a7f7ae06032b78408e051e6956d44", "positive_answer": "B", "negative_answers": ["D", "C", "A"]}
+{"id": "b7712803983c8de5bd21fe1fd75b1fef9db9deac", "positive_answer": "C", "negative_answers": ["B", "A", "D"]}
+{"id": "7ed2cc5600b512d1bceb80d23ae2edf222cf4f5d", "positive_answer": "A", "negative_answers": ["C", "D", "B"]}
+{"id": "d597c2cce44b182cfdc376cf632c21cb355f3040", "positive_answer": "A", "negative_answers": ["B", "D", "C"]}
+{"id": "a64deae8c4443a72536d322e1b4b857b7a7568ff", "positive_answer": "D", "negative_answers": ["C", "A", "B"]}
+{"id": "9fc0517fb797b9602fbdd66d8d88153ba95c8a26", "positive_answer": "C", "negative_answers": ["B", "A", "D"]}
+{"id": "0a9cec9061ba6c1dc4409ee0c8cad64f01335efd", "positive_answer": "B", "negative_answers": ["A", "D", "C"]}
+{"id": "28e9b788bb168041f84f6d83123b77468d729b5b", "positive_answer": "D", "negative_answers": ["C", "A", "B"]}
+{"id": "8fad79768f34042fdd0ab29b1185523f3debcdad", "positive_answer": "C", "negative_answers": ["A", "D", "B"]}
+{"id": "b45623ab1330a89e14115316109c18fb7e5a8fb1", "positive_answer": "B", "negative_answers": ["A", "D", "C"]}
+{"id": "45d97349e7bcc76de9cd4b8ae70e23b519a60ac4", "positive_answer": "B", "negative_answers": ["A", "C", "D"]}
+{"id": "1eba15d61554489848e570b870f1db392c5a158b", "positive_answer": "B", "negative_answers": ["A", "C", "D"]}
+{"id": "af85a5622d2d77c7f59ab1898c238edea84de58d", "positive_answer": "D", "negative_answers": ["C", "B", "A"]}
+{"id": "fb7dbb43bffa4494ca5f1984b0195ee2b34af658", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "394e4c4c5fec68c45dee51701fea24081e5443a7", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "5187c65ab5317cfef2cd25c9f5fc8afe748aa6f2", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "eba2c7404f78bc9cc44808074f7f40bf188fd22b", "positive_answer": "C", "negative_answers": ["B", "A"]}
+{"id": "2e287e56d958d7f1c36edaf7507c499f163dcba8", "positive_answer": "C", "negative_answers": ["B", "A"]}
+{"id": "ecf950c5511ef75d50af7e982f3b265eb74c6415", "positive_answer": "B", "negative_answers": ["C", "A"]}
+{"id": "98c80b884f57f7cc66cec6f94476aa4fda3fa1f7", "positive_answer": "A", "negative_answers": ["C", "B"]}
+{"id": "ab52eacfba9515cb7dc4ead6b0e6842331be846f", "positive_answer": "B", "negative_answers": ["A", "C"]}
+{"id": "4812585a57d5f7b514c2adec6067ce286f2a2d63", "positive_answer": "A", "negative_answers": ["C", "B"]}
+{"id": "cb79e58368d5405c61a87c5a1243f4e79fc06393", "positive_answer": "C", "negative_answers": ["B", "A"]}
+{"id": "24b993e7f966c7dd8d288c60c7b19811b1a77ead", "positive_answer": "A", "negative_answers": ["C", "B"]}
+{"id": "d886c9b8171c8e09dd2193f6cd4a2089afc81e08", "positive_answer": "A", "negative_answers": ["B", "C"]}
+{"id": "b0b47e1a0e820f22837a144c53c29f57ed959c7f", "positive_answer": "C", "negative_answers": ["A", "B"]}
+{"id": "0c2811613eb8b491d5808ef17e8d2a5bbd1dd536", "positive_answer": "B", "negative_answers": ["C", "A"]}
+{"id": "9b0842d6f78b510829b8a22087bcd458efaed2a6", "positive_answer": "B", "negative_answers": ["A", "C"]}
+{"id": "7198f7537b7dff86c5e1b83d780424712a1637c5", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "bf37f2e316dbb9d7569b8cfec1be67e0f193e6f0", "positive_answer": "A", "negative_answers": ["C", "D", "B"]}
+{"id": "50b2bc52ff02be0a0f0e8db78cc9cf196b579177", "positive_answer": "A", "negative_answers": ["B", "C", "D"]}
+{"id": "4dc899f5871fb4c4de69646adb79a8d8eb90b39a", "positive_answer": "C", "negative_answers": ["B", "D", "A"]}
+{"id": "4bafca764796c82022de4f944e1484d71576c083", "positive_answer": "A", "negative_answers": ["B", "D", "C"]}
+{"id": "20dc2ad060b592e1b765b48f7ec573e61442f1ed", "positive_answer": "B", "negative_answers": ["C", "D", "A"]}
+{"id": "72562c396f813ec7dd87ab5470e020625132e08a", "positive_answer": "A", "negative_answers": ["C", "D", "B"]}

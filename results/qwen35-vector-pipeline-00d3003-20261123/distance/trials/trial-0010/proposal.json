@@ -1,0 +1,33 @@
+{
+  "proposal_id": "refine-pooling-01",
+  "hypothesis": "Keep normalized_contrastive at layer 30 fixed and test answer-span mean pooling as a single construction change.",
+  "config": {
+    "vector_methods": [
+      "normalized_contrastive"
+    ],
+    "negative_strategy": "multi_negative",
+    "activation_pooling": "answer_mean_pool",
+    "layers": [
+      30
+    ],
+    "strengths": [
+      0.1,
+      0.2
+    ],
+    "prompt_gate": false,
+    "target_vector_norm": null,
+    "injection_validation_samples": 4,
+    "candidate_top_k": 1
+  },
+  "variable_changed": [
+    "activation_pooling"
+  ],
+  "research_stage": "candidate_pooling_refinement",
+  "reason": "Current-task candidate_refinement: 9 completed trials, 0 failures; broad generation precedes diagnostic screening, then candidate-level multi-round refinement.",
+  "planning_context": {
+    "task_id": "distance",
+    "task_family": "distance",
+    "research_stage": "candidate_pooling_refinement",
+    "used_final_validation": false
+  }
+}

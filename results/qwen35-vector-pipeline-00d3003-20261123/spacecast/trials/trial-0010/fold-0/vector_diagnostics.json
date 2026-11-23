@@ -1,0 +1,34 @@
+{
+  "mass_mean_shift": {
+    "30": {
+      "finite": true,
+      "norm": 15.015080451965332,
+      "positive_projection_mean": 62.148292541503906,
+      "negative_projection_mean": -163.30433654785156,
+      "projection_gap": 225.45263671875,
+      "pairwise_difference_cosine_mean": 0.03569811210036278,
+      "bootstrap_cosine_mean": 0.9140795366838574,
+      "bootstrap_cosine_p10": 0.8489785194396973,
+      "max_robust_residual_z": 2.597428560256958,
+      "eligible": true,
+      "standardized_projection_gap": 0.909095287322998,
+      "pooled_projection_std": 247.9967041015625,
+      "positive_pair_projection_fraction": 0.7599999904632568,
+      "negative_pair_projection_fraction": 0.23999999463558197,
+      "leave_one_out_cosine_mean": 0.9971883952617645,
+      "leave_one_out_cosine_p10": 0.9959090948104858,
+      "leave_one_out_cosine_min": 0.9955539107322693,
+      "loo_sample_count": 50,
+      "analysis_source": "fit_only",
+      "structural_validation": {
+        "passed": true,
+        "finite": true,
+        "dimension": 2560,
+        "expected_dimension": 2560,
+        "dimension_ok": true,
+        "norm": 15.015080451965332,
+        "reason": "ok"
+      }
+    }
+  }
+}

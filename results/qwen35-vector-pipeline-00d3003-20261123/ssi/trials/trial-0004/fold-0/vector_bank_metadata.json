@@ -1,0 +1,10 @@
+{
+  "layers": [
+    8
+  ],
+  "methods": [
+    "regularized_lda"
+  ],
+  "composition": null,
+  "candidate_failures": []
+}
