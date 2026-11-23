@@ -544,7 +544,7 @@ class ResearchPlanner:
         if seed is not None:
             selected["variable_changed"] = _changed(selected["config"], seed)
         selected["reason"] = (
-            f"{stage}: {summary['completed']} completed and {summary['failed']} failed "
+            f"{stage}: {summary['completed']} completed trials and {summary['failed']} failed trials; "
             "task-local trials; research continues within the explicit trial budget."
         )
         selected["planning_context"] = {
