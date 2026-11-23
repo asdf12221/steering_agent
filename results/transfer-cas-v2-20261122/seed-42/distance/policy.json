@@ -1,0 +1,307 @@
+{
+  "enabled": false,
+  "reason": "insufficient validation evidence; deployment policy falls back to baseline",
+  "fit_label_counts": {
+    "correct": 46,
+    "incorrect": 4
+  },
+  "validation_baseline": {
+    "exact_match": 0.87,
+    "mra": 0.87
+  },
+  "probe_diagnostics": {
+    "16": {
+      "loo_auc": 0.9184782608695652,
+      "eligible": true,
+      "gate_thresholds": {
+        "0.5": 0.0015764546114951372,
+        "0.75": 0.02636667899787426
+      }
+    },
+    "24": {
+      "loo_auc": 0.7119565217391305,
+      "eligible": true,
+      "gate_thresholds": {
+        "0.5": 0.0023437244817614555,
+        "0.75": 0.05451969802379608
+      }
+    }
+  },
+  "candidate_results": [
+    {
+      "layer": 16,
+      "strength": 0.05,
+      "gate_quantile": 0.5,
+      "field": "DYN_L16_A0.05_Q0.5",
+      "probe_loo_auc": 0.9184782608695652,
+      "gate_threshold": 0.0015764546114951372,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.88,
+      "delta_exact_match": 0.01,
+      "exact_delta_ci": [
+        0.0,
+        0.05
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.88,
+      "delta_mra": 0.01,
+      "mra_delta_ci": [
+        0.0,
+        0.043781250000001826
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 1,
+        "both_wrong": 12
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.1,
+      "gate_quantile": 0.5,
+      "field": "DYN_L16_A0.1_Q0.5",
+      "probe_loo_auc": 0.9184782608695652,
+      "gate_threshold": 0.0015764546114951372,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.86,
+      "delta_exact_match": -0.01,
+      "exact_delta_ci": [
+        -0.05,
+        0.0
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.86,
+      "delta_mra": -0.01,
+      "mra_delta_ci": [
+        -0.04,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 86,
+        "regression": 1,
+        "improvement": 0,
+        "both_wrong": 13
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.05,
+      "gate_quantile": 0.75,
+      "field": "DYN_L16_A0.05_Q0.75",
+      "probe_loo_auc": 0.9184782608695652,
+      "gate_threshold": 0.02636667899787426,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.88,
+      "delta_exact_match": 0.01,
+      "exact_delta_ci": [
+        0.0,
+        0.05
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.88,
+      "delta_mra": 0.01,
+      "mra_delta_ci": [
+        0.0,
+        0.05
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 1,
+        "both_wrong": 12
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 16,
+      "strength": 0.1,
+      "gate_quantile": 0.75,
+      "field": "DYN_L16_A0.1_Q0.75",
+      "probe_loo_auc": 0.9184782608695652,
+      "gate_threshold": 0.02636667899787426,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.86,
+      "delta_exact_match": -0.01,
+      "exact_delta_ci": [
+        -0.05,
+        0.0
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.86,
+      "delta_mra": -0.01,
+      "mra_delta_ci": [
+        -0.05,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 86,
+        "regression": 1,
+        "improvement": 0,
+        "both_wrong": 13
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 24,
+      "strength": 0.05,
+      "gate_quantile": 0.5,
+      "field": "DYN_L24_A0.05_Q0.5",
+      "probe_loo_auc": 0.7119565217391305,
+      "gate_threshold": 0.0023437244817614555,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.87,
+      "delta_exact_match": 0.0,
+      "exact_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.87,
+      "delta_mra": 0.0,
+      "mra_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 0,
+        "both_wrong": 13
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 24,
+      "strength": 0.1,
+      "gate_quantile": 0.5,
+      "field": "DYN_L24_A0.1_Q0.5",
+      "probe_loo_auc": 0.7119565217391305,
+      "gate_threshold": 0.0023437244817614555,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.88,
+      "delta_exact_match": 0.01,
+      "exact_delta_ci": [
+        0.0,
+        0.04
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.88,
+      "delta_mra": 0.01,
+      "mra_delta_ci": [
+        0.0,
+        0.04
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 1,
+        "both_wrong": 12
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 24,
+      "strength": 0.05,
+      "gate_quantile": 0.75,
+      "field": "DYN_L24_A0.05_Q0.75",
+      "probe_loo_auc": 0.7119565217391305,
+      "gate_threshold": 0.05451969802379608,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.87,
+      "delta_exact_match": 0.0,
+      "exact_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.87,
+      "delta_mra": 0.0,
+      "mra_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 0,
+        "both_wrong": 13
+      },
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "layer": 24,
+      "strength": 0.1,
+      "gate_quantile": 0.75,
+      "field": "DYN_L24_A0.1_Q0.75",
+      "probe_loo_auc": 0.7119565217391305,
+      "gate_threshold": 0.05451969802379608,
+      "n": 100,
+      "baseline_exact_match": 0.87,
+      "candidate_exact_match": 0.88,
+      "delta_exact_match": 0.01,
+      "exact_delta_ci": [
+        0.0,
+        0.05
+      ],
+      "baseline_mra": 0.87,
+      "candidate_mra": 0.88,
+      "delta_mra": 0.01,
+      "mra_delta_ci": [
+        0.0,
+        0.05
+      ],
+      "exact_transitions": {
+        "both_correct": 87,
+        "regression": 0,
+        "improvement": 1,
+        "both_wrong": 12
+      },
+      "mcnemar_exact_p": 1.0
+    }
+  ],
+  "best_candidate": {
+    "layer": 16,
+    "strength": 0.05,
+    "gate_quantile": 0.5,
+    "field": "DYN_L16_A0.05_Q0.5",
+    "probe_loo_auc": 0.9184782608695652,
+    "gate_threshold": 0.0015764546114951372,
+    "n": 100,
+    "baseline_exact_match": 0.87,
+    "candidate_exact_match": 0.88,
+    "delta_exact_match": 0.01,
+    "exact_delta_ci": [
+      0.0,
+      0.05
+    ],
+    "baseline_mra": 0.87,
+    "candidate_mra": 0.88,
+    "delta_mra": 0.01,
+    "mra_delta_ci": [
+      0.0,
+      0.043781250000001826
+    ],
+    "exact_transitions": {
+      "both_correct": 87,
+      "regression": 0,
+      "improvement": 1,
+      "both_wrong": 12
+    },
+    "mcnemar_exact_p": 1.0
+  },
+  "selection_rule": {
+    "minimum_mra_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 8
+  }
+}

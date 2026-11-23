@@ -123,6 +123,58 @@ has stopped to reuse its checkpoints. The final `metrics.json` reports exact
 match and MRA. `policy.json` records how validation selected the agent's
 policy, and `heldout.jsonl` retains both predictions for each test question.
 
+
+## CAS v2: correctness-conditioned dynamic steering
+
+See the [completed GPU evaluation](results/counting-cas-v2-20261122/README.md)
+for the v2 metrics, policy decisions, and paired predictions on all 1,053
+held-out questions.
+See the [four additional calibration splits](results/counting-cas-v2-stability-20261122/README.md)
+for the seed-by-seed results and the comparison on questions held out in all
+four runs. Reproduce with `bash scripts/launch_counting_cas_v2_stability.sh`
+followed by four distinct GPU IDs, then run `scripts/summarize_cas_v2_stability.py`
+with the stability campaign and original v2 campaign directories.
+
+The [spatial reasoning transfer evaluation](results/spatial-cas-v2-20261122/README.md)
+uses the local 3DSRBench and SpaceCast-Bench datasets. It fits on 50 questions,
+validates on 100, and scores the remaining selected single-answer questions using
+option accuracy. Reproduce with `bash scripts/launch_spatial_cas_v2.sh 0 1 4 5`
+(replace the IDs with four free GPUs), then run
+`python scripts/summarize_spatial_cas_v2.py results/spatial-cas-v2-20261122`.
+
+The [additional transfer evaluation](results/transfer-cas-v2-20261122/README.md)
+covers FlowBench motion prediction, CV-Bench depth and distance as separate tasks,
+and MMSI-Bench multiview reasoning. Each uses two 50/100 calibration splits and
+evaluates the full remainder. FlowBench keeps its official test entirely held out.
+Reproduce with `bash scripts/launch_transfer_cas_v2.sh 0 1 4 5` (four free GPU
+IDs), then run `python scripts/summarize_transfer_cas_v2.py results/transfer-cas-v2-20261122`.
+
+The [next transfer evaluation](results/additional-cas-v2-20261122/README.md)
+covers SSI-Bench structure ordering, MMVP paired visual distinctions,
+PerceptionBench lettered choices, and MultihopSpatial three-hop choice prediction.
+Run `bash scripts/launch_additional_cas_v2.sh 0 1 4 5` with four free GPU IDs,
+then `python scripts/summarize_additional_cas_v2.py results/additional-cas-v2-20261122`.
+
+The full GPU v1 results show no reliable held-out gain: VSI-Bench is unchanged, while CV-Bench is down 0.34 MRA points. The paired analysis and limitations are documented in the GPU report at results/counting-full-gpu-20261122/README.md.
+
+The v1 direction contrasts two answer-completion states and may encode the numeric answer token. The v2 experiment instead captures the last user-prompt hidden state before any answer token is supplied. It labels the 50 fit examples by baseline exact correctness, fits a dual ridge probe, and steers only inputs whose correctness score falls below a threshold derived from leave-one-out fit scores. Direction magnitude is normalized to the median fit activation norm. A probe must reach LOO AUC 0.55; the selected policy must show at least 1 pp validation MRA gain and a positive Bonferroni-adjusted paired-bootstrap lower bound. Otherwise deployment falls back to baseline.
+
+Run each dataset into a **new** output directory so the v1 artifacts remain unchanged:
+
+    python scripts/run_counting_cas_v2.py \
+      --dataset vsi --data-root /path/to/datasets \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --out results/counting-cas-v2-20261122/vsi
+
+    python scripts/run_counting_cas_v2.py \
+      --dataset cv --data-root /path/to/datasets \
+      --model /path/to/Qwen3-VL-4B-Instruct \
+      --out results/counting-cas-v2-20261122/cv
+
+Run paired analysis of the saved v1 predictions without loading the model:
+
+    python scripts/analyze_counting_results.py results/counting-full-gpu-20261122
+
 ## Outputs
 - split.json (sample IDs, 50/100 counts, scene overlap)
 - calibration_baseline.jsonl

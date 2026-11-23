@@ -1,0 +1,20 @@
+{
+  "enabled": false,
+  "reason": "no layer produced a correctness probe above the minimum LOO AUC",
+  "fit_label_counts": {
+    "correct": 50,
+    "incorrect": 0
+  },
+  "validation_baseline": {
+    "exact_match": 0.95,
+    "mra": 0.95
+  },
+  "probe_diagnostics": {},
+  "candidate_results": [],
+  "best_candidate": null,
+  "selection_rule": {
+    "minimum_mra_gain": 0.01,
+    "adjusted_mra_ci_lower_bound": "strictly greater than zero",
+    "multiple_comparison_family_size": 0
+  }
+}
