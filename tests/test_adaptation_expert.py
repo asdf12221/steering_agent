@@ -196,6 +196,25 @@ class ExpertLoopTests(unittest.TestCase):
                 available,
             )
 
+    def test_composition_validator_accepts_dynamic_sources_and_defaults_weights(self):
+        validator = PlanValidator()
+        state = ExpertState(vector_analysis={
+            "methods": ["task_feature__tracking", "task_feature__verification"]
+        })
+        available = [{
+            "name": "compose_vectors",
+            "required_arguments": [],
+            "optional_arguments": ["method", "source_methods", "weights"],
+        }]
+        plan = validator.validate({
+            "action": "compose_vectors",
+            "arguments": {
+                "method": "weighted_sum",
+                "source_methods": ["task_feature__tracking", "task_feature__verification"],
+            },
+        }, state, available)
+        self.assertEqual(plan["arguments"]["weights"], [0.5, 0.5])
+
     def test_registry_rejects_unregistered_action_and_unknown_arguments(self):
         registry = ToolRegistry()
         registry.register(ToolSpec("safe_tool", "safe", lambda: {"ok": True}))
