@@ -45,6 +45,9 @@ from strategies.prompt_correctness import (  # noqa: E402
     quantile_threshold, binary_auc,
 )
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
+from agent.task_features import (  # noqa: E402
+    feature_vector_key, normalize_task_features,
+)
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
 from validation.injection_validator import (  # noqa: E402
@@ -355,6 +358,8 @@ class AdaptationExecutor:
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
         self.composition_metadata: dict[str, Any] | None = None
+        self.task_features: list[dict[str, str]] = []
+        self.feature_activation_bank: dict[str, dict[int, list[tuple[torch.Tensor, torch.Tensor]]]] | None = None
         self.vector_diagnostics: dict[str, dict[str, dict[str, Any]]] = {}
         self.injection_report: dict[str, Any] | None = None
         self.directions: dict[int, torch.Tensor] | None = None
@@ -394,6 +399,7 @@ class AdaptationExecutor:
             "layers": self.layers,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
+            "task_features": self.task_features,
         }
         selection_payload = {
             "protocol": self.fingerprint,
@@ -424,6 +430,136 @@ class AdaptationExecutor:
         profile["activation_pooling_modes"] = ["answer_last_token", "answer_mean_pool"]
         write_json(self.out_dir / "task_profile.json", profile)
         return profile
+
+    def propose_task_features(self, features: list[dict[str, Any]]) -> dict[str, Any]:
+        """Validate and persist planner-generated feature hypotheses for this task."""
+        normalized = normalize_task_features(features)
+        path = self.out_dir / "task_features.json"
+        if path.exists():
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            if existing.get("features") != normalized:
+                raise RuntimeError(
+                    "Saved task features differ from this planner proposal. "
+                    "Use the original proposal when resuming or start a fresh output directory."
+                )
+        else:
+            write_json(path, {
+                "schema_version": 1,
+                "generation": "task_conditioned_agent_proposal",
+                "features": normalized,
+            })
+        self.task_features = normalized
+        self._refresh_fingerprints()
+        return {
+            "feature_count": len(normalized),
+            "features": [
+                {
+                    "name": item["name"],
+                    "rationale": item["rationale"],
+                    "vector_key": item["vector_key"],
+                    "expected_signal": item["expected_signal"],
+                }
+                for item in normalized
+            ],
+            "artifact": str(path),
+            "note": "These are hypotheses proposed for this task; no vector is reused from a fixed feature bank.",
+        }
+
+    def collect_feature_activations(self, source_split: str = "fit") -> dict[str, Any]:
+        """Extract matched feature/control prompt activations from fit examples only."""
+        if source_split != "fit":
+            raise ValueError("Task-feature activation extraction is restricted to fit.")
+        if not self.task_features:
+            raise RuntimeError("Propose task-specific features before extracting their activations.")
+        if not self.layers:
+            raise RuntimeError("Configure a non-empty search space before collecting feature activations.")
+        feature_hash = hashlib.sha256(
+            json.dumps(self.task_features, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        bank_path = self.out_dir / "feature_states.pt"
+        metadata_path = self.out_dir / "feature_activation_metadata.json"
+        if bank_path.exists() and metadata_path.exists():
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if metadata.get("feature_hash") != feature_hash or metadata.get("layers") != self.layers:
+                raise RuntimeError("Cached task-feature activations do not match the current features/layers.")
+            self.feature_activation_bank = torch.load(
+                bank_path, map_location="cpu", weights_only=True
+            )
+            return {
+                "source_split": "fit",
+                "feature_count": len(self.task_features),
+                "fit_examples": len(self.parts["fit"]),
+                "cache_hit": True,
+                "artifact": str(bank_path),
+            }
+
+        bank: dict[str, dict[int, list[tuple[torch.Tensor, torch.Tensor]]]] = {}
+        for feature in self.task_features:
+            key = feature["vector_key"]
+            bank[key] = {layer: [] for layer in self.layers}
+            for row in self.parts["fit"]:
+                target = parse_number(row["answer"])
+                if target is None:
+                    raise ValueError(f"Fit row {row['id']} has no numeric target.")
+                answer = format_number(target)
+                states = self.runner.collect_instruction_pair_states(
+                    row=row,
+                    answer=answer,
+                    positive_instruction=feature["positive_instruction"],
+                    control_instruction=feature["control_instruction"],
+                    pooling=self.activation_pooling,
+                )
+                for layer, pair in states.items():
+                    bank[key][layer].append(pair)
+        temp = bank_path.with_suffix(".pt.tmp")
+        torch.save(bank, temp)
+        temp.replace(bank_path)
+        write_json(metadata_path, {
+            "source_split": "fit",
+            "feature_hash": feature_hash,
+            "features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
+            "layers": self.layers,
+            "pooling": self.activation_pooling,
+            "contrast": "same correct answer under feature-positive versus matched control instruction",
+        })
+        self.feature_activation_bank = bank
+        return {
+            "source_split": "fit",
+            "feature_count": len(self.task_features),
+            "fit_examples": len(self.parts["fit"]),
+            "activation_pairs": len(self.task_features) * len(self.parts["fit"]),
+            "layers": self.layers,
+            "artifact": str(bank_path),
+        }
+
+    def _fit_feature_pair_data(
+        self, feature_key: str, layer: int
+    ) -> list[tuple[torch.Tensor, torch.Tensor]]:
+        if self.feature_activation_bank is None:
+            path = self.out_dir / "feature_states.pt"
+            if not path.exists():
+                raise RuntimeError("Missing task-feature activations; run collect_feature_activations first.")
+            self.feature_activation_bank = torch.load(path, map_location="cpu", weights_only=True)
+        try:
+            return list(self.feature_activation_bank[feature_key][layer])
+        except KeyError as exc:
+            raise RuntimeError(f"Missing feature activation data for {feature_key} at layer {layer}.") from exc
+
+    def _fit_pairs_for_method(
+        self, method: str, layer: int
+    ) -> list[tuple[torch.Tensor, torch.Tensor]]:
+        if method.startswith("task_feature__"):
+            return self._fit_feature_pair_data(method, layer)
+        if method == "agent_composition" and self.composition_metadata:
+            pairs: list[tuple[torch.Tensor, torch.Tensor]] = []
+            for source in self.composition_metadata["source_methods"]:
+                pairs.extend(self._fit_pairs_for_method(source, layer))
+            return pairs
+        pairs, _positives, _negatives = self._fit_pair_data(layer)
+        return pairs
 
     def configure_search_space(
         self,
@@ -467,11 +603,16 @@ class AdaptationExecutor:
         selected_pooling = activation_pooling or self.activation_pooling
         if selected_pooling not in {"answer_last_token", "answer_mean_pool"}:
             raise ValueError(f"Unknown activation pooling mode: {selected_pooling}")
-        candidate_count = len(selected_layers) * len(selected_strengths) * len(selected_methods)
+        feature_count = len(self.task_features)
+        candidate_count = len(selected_layers) * len(selected_strengths) * (
+            len(selected_methods) + feature_count
+        )
         if candidate_count > self.max_candidates:
             raise ValueError(
-                f"Search space has {candidate_count} candidates, exceeding "
-                f"--max-candidates={self.max_candidates}."
+                f"Search space has {candidate_count} candidates including "
+                f"{feature_count} task-generated feature vectors, exceeding "
+                f"--max-candidates={self.max_candidates}. Reduce layers, strengths, "
+                "estimators, or the number of proposed features."
             )
         self.layers = selected_layers
         self.strengths = [float(value) for value in selected_strengths]
@@ -486,6 +627,8 @@ class AdaptationExecutor:
             "selected_vector_methods": self.vector_methods,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
+            "task_feature_count": feature_count,
+            "task_feature_names": [item["name"] for item in self.task_features],
             "candidate_count_before_composition": candidate_count,
             "max_candidates": self.max_candidates,
             "intervention_target": "decoder_block_output",
@@ -662,6 +805,13 @@ class AdaptationExecutor:
             if "states" not in record:
                 raise RuntimeError("Missing fit activations; run collect_activations first.")
             pair_records.append(record)
+        if self.feature_activation_bank is None:
+            feature_path = self.out_dir / "feature_states.pt"
+            if not feature_path.exists():
+                raise RuntimeError("Missing task-feature activations; run collect_feature_activations first.")
+            self.feature_activation_bank = torch.load(
+                feature_path, map_location="cpu", weights_only=True
+            )
         self.vector_bank = {}
         self.prompt_probe_bank = {}
         for method in self.vector_methods:
@@ -694,6 +844,20 @@ class AdaptationExecutor:
                         raise ValueError("Cannot rescale a near-zero steering direction.")
                     direction = direction.float() * (self.target_vector_norm / norm)
                 self.vector_bank[method][layer] = direction
+        for feature in self.task_features:
+            feature_key = feature["vector_key"]
+            self.vector_bank[feature_key] = {}
+            for layer in self.layers:
+                feature_pairs = self._fit_feature_pair_data(feature_key, layer)
+                direction = build_direction("mean_contrastive", feature_pairs)
+                if self.target_vector_norm is not None:
+                    norm = torch.linalg.vector_norm(direction.float())
+                    if float(norm) <= 1e-12:
+                        raise ValueError(
+                            f"Cannot rescale near-zero task feature direction: {feature['name']}."
+                        )
+                    direction = direction.float() * (self.target_vector_norm / norm)
+                self.vector_bank[feature_key][layer] = direction
         if self.prompt_probe_bank:
             torch.save(self.prompt_probe_bank, self.out_dir / "prompt_probe_bank.pt")
         baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
@@ -703,6 +867,10 @@ class AdaptationExecutor:
         write_json(self.out_dir / "vector_bank_metadata.json", {
             "layers": self.layers,
             "methods": list(self.vector_bank),
+            "task_features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
             "composition": None,
         })
         self._refresh_fingerprints()
