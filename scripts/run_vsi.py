@@ -182,7 +182,10 @@ class QwenVSI:
         return frames
 
     def make_inputs(
-        self, row: dict[str, Any], assistant_completion: str | None = None
+        self,
+        row: dict[str, Any],
+        assistant_completion: str | None = None,
+        task_instruction: str | None = None,
     ):
         question = row["question"]
         user_prompt = (
@@ -190,6 +193,8 @@ class QwenVSI:
             f"{question}\n"
             "Please answer the question using a single number."
         )
+        if task_instruction:
+            user_prompt += f"\nTask-specific focus: {task_instruction.strip()}"
         messages = [
             {
                 "role": "user",
@@ -294,9 +299,13 @@ class QwenVSI:
         return captured
 
     def _answer_span(
-        self, row: dict[str, Any], inputs: dict[str, Any], completion: str
+        self,
+        row: dict[str, Any],
+        inputs: dict[str, Any],
+        completion: str,
+        task_instruction: str | None = None,
     ) -> tuple[int, int]:
-        prompt_inputs = self.make_inputs(row)
+        prompt_inputs = self.make_inputs(row, task_instruction=task_instruction)
         tokenizer = getattr(self.processor, "tokenizer", self.processor)
         return answer_token_span(
             inputs["input_ids"][0],
@@ -311,12 +320,18 @@ class QwenVSI:
         positive_answer: str,
         negative_answer: str,
         pooling: str = "answer_last_token",
+        positive_instruction: str | None = None,
+        negative_instruction: str | None = None,
     ) -> dict[int, tuple[torch.Tensor, torch.Tensor]]:
-        """Capture answer-content activations, excluding assistant end markers."""
+        """Capture answer-token states for a completion pair or a prompt-instruction pair.
+
+        Supplying positive_instruction and negative_instruction with the same
+        completion creates a task-feature contrast while keeping video, question,
+        and answer content fixed.
+        """
         if pooling not in {"answer_last_token", "answer_mean_pool"}:
             raise ValueError(f"Unsupported activation pooling: {pooling}")
         captured: dict[int, torch.Tensor] = {}
-        handles = []
 
         def make_capture_hook(layer: int, span: tuple[int, int]):
             def capture_hook(_module, _inputs, output):
@@ -325,10 +340,14 @@ class QwenVSI:
                 return output
             return capture_hook
 
-        def forward_completion(completion: str) -> dict[int, torch.Tensor]:
+        def forward_completion(
+            completion: str, task_instruction: str | None
+        ) -> dict[int, torch.Tensor]:
             captured.clear()
-            inputs = self.make_inputs(row, assistant_completion=completion)
-            span = self._answer_span(row, inputs, completion)
+            inputs = self.make_inputs(
+                row, assistant_completion=completion, task_instruction=task_instruction
+            )
+            span = self._answer_span(row, inputs, completion, task_instruction)
             local_handles = [
                 self.decoder_layers[layer].register_forward_hook(
                     make_capture_hook(layer, span)
@@ -354,17 +373,38 @@ class QwenVSI:
             str(row.get("video") or row.get("video_path") or ""),
             str(row.get("question", "")),
             str(positive_answer),
+            positive_instruction,
             tuple(self.layers),
             pooling,
         )
         if cache_key not in self._positive_state_cache:
-            self._positive_state_cache[cache_key] = forward_completion(positive_answer)
+            self._positive_state_cache[cache_key] = forward_completion(
+                positive_answer, positive_instruction
+            )
         positive = self._positive_state_cache[cache_key]
-        negative = forward_completion(negative_answer)
+        negative = forward_completion(negative_answer, negative_instruction)
         return {
             layer: (positive[layer], negative[layer])
             for layer in self.layers
         }
+
+    def collect_instruction_pair_states(
+        self,
+        row: dict[str, Any],
+        answer: str,
+        positive_instruction: str,
+        control_instruction: str,
+        pooling: str = "answer_last_token",
+    ) -> dict[int, tuple[torch.Tensor, torch.Tensor]]:
+        """Extract a task-specific feature direction from matched prompt contrasts."""
+        return self.collect_pair_states(
+            row=row,
+            positive_answer=answer,
+            negative_answer=answer,
+            pooling=pooling,
+            positive_instruction=positive_instruction,
+            negative_instruction=control_instruction,
+        )
 
     def score_completion(
         self,
