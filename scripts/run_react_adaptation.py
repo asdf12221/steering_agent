@@ -913,25 +913,32 @@ class AdaptationExecutor:
                 }
         metadata_path = self.out_dir / "vector_bank_metadata.json"
         if metadata_path.exists():
-            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            self.composition_metadata = metadata.get("composition")
         self._refresh_fingerprints()
-        comparisons = {}
-        norms = {}
+        comparisons: dict[str, float] = {}
+        pairwise: dict[str, dict[str, float]] = {}
+        norms: dict[str, dict[str, float]] = {}
         self.vector_diagnostics = {}
         for layer in self.layers:
+            layer_methods = [
+                method for method, vectors in self.vector_bank.items()
+                if layer in vectors
+            ]
             norms[str(layer)] = {
-                method: float(torch.linalg.vector_norm(vectors[layer].float()))
-                for method, vectors in self.vector_bank.items()
+                method: float(torch.linalg.vector_norm(self.vector_bank[method][layer].float()))
+                for method in layer_methods
             }
-            pairs, _positives, _negatives = self._fit_pair_data(layer)
-            for method, vectors in self.vector_bank.items():
-                structural = validate_vector(vectors[layer], expected_dim=pairs[0][0].numel())
+            for method in layer_methods:
+                vector = self.vector_bank[method][layer]
+                pairs = self._fit_pairs_for_method(method, layer)
+                structural = validate_vector(vector, expected_dim=pairs[0][0].numel())
                 if method == "prompt_correctness_probe":
                     states, labels = self._fit_prompt_data(layer)
                     positives = torch.stack([x.float() for x, correct in zip(states, labels) if correct])
                     negatives = torch.stack([x.float() for x, correct in zip(states, labels) if not correct])
                     gap = float(torch.dot(
-                        positives.mean(0) - negatives.mean(0), vectors[layer].float()
+                        positives.mean(0) - negatives.mean(0), vector.float()
                     ))
                     loo = leave_one_out_scores(states, labels)
                     diagnostic = {
@@ -947,33 +954,97 @@ class AdaptationExecutor:
                         "eligible": gap > 0 and bool(structural["passed"]),
                     }
                 else:
-                    diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
+                    diagnostic = diagnose_vector(vector, pairs, seed=self.seed + layer)
                 diagnostic["structural_validation"] = structural
-                diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
-                self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
-            if "mean_contrastive" in self.vector_bank and "normalized_contrastive" in self.vector_bank:
-                comparisons[str(layer)] = cosine_similarity(
-                    self.vector_bank["mean_contrastive"][layer],
-                    self.vector_bank["normalized_contrastive"][layer],
+                diagnostic["eligible"] = bool(
+                    diagnostic.get("eligible") and structural["passed"]
                 )
-        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
+                self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
+
+            layer_similarities: dict[str, float] = {}
+            for left_index, left in enumerate(layer_methods):
+                for right in layer_methods[left_index + 1:]:
+                    similarity = cosine_similarity(
+                        self.vector_bank[left][layer], self.vector_bank[right][layer]
+                    )
+                    layer_similarities[f"{left}::{right}"] = similarity
+                    if {left, right} == {"mean_contrastive", "normalized_contrastive"}:
+                        comparisons[str(layer)] = similarity
+            pairwise[str(layer)] = layer_similarities
+
+        feature_methods = [
+            method for method in self.vector_bank if method.startswith("task_feature__")
+        ]
+        feature_scores: list[tuple[float, str]] = []
+        for method in feature_methods:
+            layer_scores = []
+            for layer in self.layers:
+                diagnostic = self.vector_diagnostics.get(method, {}).get(str(layer), {})
+                if diagnostic.get("eligible"):
+                    stability = diagnostic.get("bootstrap_cosine_p10")
+                    consistency = diagnostic.get("pairwise_difference_cosine_mean")
+                    layer_scores.append(
+                        (float(stability) if stability is not None else 0.0)
+                        + 0.25 * (float(consistency) if consistency is not None else 0.0)
+                    )
+            if layer_scores:
+                feature_scores.append((sum(layer_scores) / len(layer_scores), method))
+        feature_scores.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+        if len(feature_scores) >= 2:
+            recommended_sources = [name for _score, name in feature_scores[:3]]
+        elif (
+            "mean_contrastive" in self.vector_bank
+            and "normalized_contrastive" in self.vector_bank
+        ):
+            recommended_sources = ["mean_contrastive", "normalized_contrastive"]
+        else:
+            recommended_sources = []
         composition_candidate_count = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
+        non_redundant = False
+        if len(recommended_sources) >= 2:
+            for layer in self.layers:
+                vectors = [
+                    self.vector_bank[name][layer]
+                    for name in recommended_sources if layer in self.vector_bank[name]
+                ]
+                if len(vectors) >= 2 and any(
+                    abs(cosine_similarity(vectors[i], vectors[j])) < 0.995
+                    for i in range(len(vectors))
+                    for j in range(i + 1, len(vectors))
+                ):
+                    non_redundant = True
+                    break
         suggest = (
-            bool(comparisons)
-            and "weighted_sum" not in self.vector_bank
+            len(recommended_sources) >= 2
+            and "agent_composition" not in self.vector_bank
             and composition_candidate_count <= self.max_candidates
-            and any(abs(value) < 0.995 for value in comparisons.values())
+            and non_redundant
         )
+        recommended = {
+            "source_methods": recommended_sources,
+            "weights": (
+                [round(1.0 / len(recommended_sources), 6)] * len(recommended_sources)
+                if recommended_sources else []
+            ),
+            "selection_basis": "fit-only bootstrap stability and pair consistency; composition is still validated on selection",
+        }
         result = {
             "methods": list(self.vector_bank),
+            "feature_vectors": feature_methods,
             "layer_norms": norms,
             "vector_diagnostics": self.vector_diagnostics,
             "same_layer_cosine_similarity": comparisons,
+            "pairwise_same_layer_cosine_similarity": pairwise,
+            "recommended_composition": recommended,
             "suggest_composition": suggest,
-            "composition_rule": "Only combine vectors from the same layer and compatible dimensions.",
+            "composition_rule": "Only combine candidates from the same decoder layer and compatible hidden-state space.",
+            "composition_candidate_count": composition_candidate_count,
+            "max_candidates": self.max_candidates,
         }
+        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
         write_json(self.out_dir / "vector_analysis.json", result)
         return result
 
