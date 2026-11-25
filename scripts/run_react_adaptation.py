@@ -1430,6 +1430,8 @@ class AdaptationExecutor:
             "target_vector_norm": self.policy.get("target_vector_norm"),
             "selected_direction": selected_direction,
             "directions_by_method_and_layer": self.vector_bank,
+            "task_features": self.task_features,
+            "composition_metadata": self.composition_metadata,
             "prompt_probe_bank": self.prompt_probe_bank,
             "policy": self.policy,
             "strategy_catalog": strategy_catalog(),
