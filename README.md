@@ -2,6 +2,19 @@
 
 A no-SAE first prototype for task-adapted steering with Qwen3-VL-4B-Instruct on VSI-Bench numeric tasks.
 
+## Task-conditioned AgentSteer
+
+The ReAct adaptation workflow now supports **dynamic task-feature vector construction**:
+the planner proposes behavioral hypotheses from the current task, the runner
+extracts matched feature/control activations from fit examples, and the agent
+builds and optionally composes fresh steering vectors. It does not rely on a
+fixed capability-vector bank.
+
+See [Task-Conditioned AgentSteer](docs/task-conditioned-agentsteer.md) for the
+architecture, contrastive construction method, data-boundary guarantees, and
+run commands. The current extraction backend remains Qwen3-VL video with
+numeric answers.
+
 ## Fixed 150-example protocol
 - Randomly sample exactly **150** examples from the selected task JSONL using a fixed seed.
 - Use exactly **50** as the steering-construction/calibration pool.
