@@ -24,12 +24,14 @@ def feature_vector_key(name: str) -> str:
 
 def normalize_task_features(features: Any, max_features: int = _MAX_FEATURES) -> list[dict[str, str]]:
     """Validate and normalize planner-proposed task features; never execute their text."""
+    if not _MIN_FEATURES <= max_features <= _MAX_FEATURES:
+        raise ValueError(
+            f"max_features must be between {_MIN_FEATURES} and {_MAX_FEATURES}."
+        )
     if not isinstance(features, list) or not _MIN_FEATURES <= len(features) <= max_features:
         raise ValueError(
             f"The planner must propose between {_MIN_FEATURES} and {max_features} task-specific features."
         )
-    if not _MIN_FEATURES <= max_features:
-        raise ValueError(f"max_features must be at least {_MIN_FEATURES}.")
     normalized: list[dict[str, str]] = []
     seen_keys: set[str] = set()
     for index, feature in enumerate(features):
