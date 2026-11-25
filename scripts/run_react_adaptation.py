@@ -478,8 +478,14 @@ class AdaptationExecutor:
         metadata_path = self.out_dir / "feature_activation_metadata.json"
         if bank_path.exists() and metadata_path.exists():
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-            if metadata.get("feature_hash") != feature_hash or metadata.get("layers") != self.layers:
-                raise RuntimeError("Cached task-feature activations do not match the current features/layers.")
+            if (
+                metadata.get("feature_hash") != feature_hash
+                or metadata.get("layers") != self.layers
+                or metadata.get("protocol_fingerprint") != self.fingerprint
+            ):
+                raise RuntimeError(
+                    "Cached task-feature activations do not match the current protocol/features/layers."
+                )
             self.feature_activation_bank = torch.load(
                 bank_path, map_location="cpu", weights_only=True
             )
@@ -514,6 +520,7 @@ class AdaptationExecutor:
         temp.replace(bank_path)
         write_json(metadata_path, {
             "source_split": "fit",
+            "protocol_fingerprint": self.fingerprint,
             "feature_hash": feature_hash,
             "features": [
                 {"name": item["name"], "vector_key": item["vector_key"]}
