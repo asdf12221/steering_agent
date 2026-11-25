@@ -1049,23 +1049,36 @@ class AdaptationExecutor:
         return result
 
     def compose_vectors(
-        self, method: str = "weighted_sum", weights: list[float] | None = None
+        self,
+        method: str = "weighted_sum",
+        source_methods: list[str] | None = None,
+        weights: list[float] | None = None,
     ) -> dict[str, Any]:
+        """Compose planner-selected task candidates within each matching layer."""
         if method != "weighted_sum":
             raise ValueError("Only weighted_sum composition is implemented in this version.")
         if self.vector_bank is None:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
-        source_methods = ["mean_contrastive", "normalized_contrastive"]
-        if any(name not in self.vector_bank for name in source_methods):
-            raise ValueError("weighted_sum requires mean_contrastive and normalized_contrastive vectors.")
-        if "weighted_sum" in self.vector_bank:
+        if "agent_composition" in self.vector_bank:
             return {
                 "method": method,
                 "already_composed": True,
                 "artifact": str(self.out_dir / "vector_bank.pt"),
             }
+        if source_methods is None:
+            analysis_path = self.out_dir / "vector_analysis.json"
+            if not analysis_path.exists():
+                raise RuntimeError("Run analyze_vectors before choosing composition sources.")
+            analysis = json.loads(analysis_path.read_text(encoding="utf-8"))
+            source_methods = analysis.get("recommended_composition", {}).get("source_methods", [])
+        source_methods = list(source_methods)
+        if not 2 <= len(source_methods) <= 4 or len(source_methods) != len(set(source_methods)):
+            raise ValueError("Composition requires 2-4 unique source vector names.")
+        unknown = sorted(set(source_methods) - set(self.vector_bank))
+        if unknown:
+            raise ValueError(f"Unknown composition sources: {unknown}")
         projected_candidates = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
@@ -1074,39 +1087,53 @@ class AdaptationExecutor:
                 f"Composition would create {projected_candidates} candidates, "
                 f"exceeding --max-candidates={self.max_candidates}."
             )
-        weights = weights or [0.5, 0.5]
+        if weights is None:
+            weights = [1.0 / len(source_methods)] * len(source_methods)
         if (
-            len(weights) != 2
+            len(weights) != len(source_methods)
             or any(not math.isfinite(float(value)) or float(value) < 0 for value in weights)
             or sum(float(value) for value in weights) <= 0
         ):
-            raise ValueError("weights must contain two finite non-negative values with a positive sum.")
-        composed = {}
-        for layer in self.layers:
-            base = self.vector_bank["mean_contrastive"][layer]
-            other = self.vector_bank["normalized_contrastive"][layer]
-            composed[layer] = compose_vector_tensors(
-                [base, other], [float(value) for value in weights], preserve_norm=base
+            raise ValueError(
+                "weights must match source_methods and contain finite non-negative values with a positive sum."
             )
-        self.vector_bank["weighted_sum"] = composed
+        normalized_weights = [float(value) for value in weights]
+        composed: dict[int, torch.Tensor] = {}
+        for layer in self.layers:
+            layer_vectors = []
+            for source in source_methods:
+                if layer not in self.vector_bank[source]:
+                    raise ValueError(f"Source {source!r} has no vector for layer {layer}.")
+                layer_vectors.append(self.vector_bank[source][layer])
+            composed[layer] = compose_vector_tensors(
+                layer_vectors, normalized_weights, preserve_norm=layer_vectors[0]
+            )
+        self.vector_bank["agent_composition"] = composed
         self.composition_metadata = {
             "method": method,
             "source_methods": source_methods,
-            "weights": [float(value) for value in weights],
+            "weights": normalized_weights,
+            "normalization": "weights normalized to sum to one by compose_vectors",
+            "task_conditioned": any(name.startswith("task_feature__") for name in source_methods),
         }
         torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
         write_json(self.out_dir / "vector_bank_metadata.json", {
             "layers": self.layers,
             "methods": list(self.vector_bank),
+            "task_features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
             "composition": self.composition_metadata,
         })
         self._refresh_fingerprints()
         return {
             "method": method,
             "source_methods": source_methods,
-            "weights": [float(value) for value in weights],
+            "weights": normalized_weights,
             "layers": self.layers,
             "same_layer_only": True,
+            "task_conditioned": self.composition_metadata["task_conditioned"],
             "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
