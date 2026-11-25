@@ -176,7 +176,7 @@ def build_trial_command(
         "--num-frames", str(args.num_frames),
         "--max-new-tokens", str(args.max_new_tokens),
         "--max-agent-steps", "20",
-        "--planner-mode", "deterministic",
+        "--planner-mode", args.research_planner_mode,
         "--layers", *[str(value) for value in config["layers"]],
         "--strengths", *[str(value) for value in config["strengths"]],
         "--vector-methods", *config["vector_methods"],
@@ -186,6 +186,10 @@ def build_trial_command(
         "--preflight-policy", "diagnostic",
         "--max-candidates", "48",
     ]
+    if args.research_planner_model:
+        command.extend(["--planner-model", args.research_planner_model])
+    if args.research_planner_base_url:
+        command.extend(["--planner-base-url", args.research_planner_base_url])
     if config.get("prompt_gate"):
         command.append("--prompt-gate")
     target_norm = config.get("target_vector_norm")
