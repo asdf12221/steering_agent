@@ -48,8 +48,8 @@ class PlanValidator:
             if getattr(state, "task_profile", None) is None:
                 raise PlanValidationError("Task features can only be proposed after task analysis.")
             features = arguments.get("features")
-            if not isinstance(features, list) or not 1 <= len(features) <= 4:
-                raise PlanValidationError("propose_task_features requires 1-4 task-conditioned feature hypotheses.")
+            if not isinstance(features, list) or not 2 <= len(features) <= 6:
+                raise PlanValidationError("propose_task_features requires 2-6 task-conditioned feature hypotheses.")
             required = {"name", "rationale", "positive_instruction", "control_instruction"}
             for index, feature in enumerate(features):
                 if not isinstance(feature, dict) or not required.issubset(feature):
