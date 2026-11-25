@@ -1151,7 +1151,7 @@ class AdaptationExecutor:
         for method, layer_vectors in self.vector_bank.items():
             for layer, vector in layer_vectors.items():
                 if str(layer) not in self.vector_diagnostics.get(method, {}):
-                    pairs, _positives, _negatives = self._fit_pair_data(int(layer))
+                    pairs = self._fit_pairs_for_method(method, int(layer))
                     if method == "prompt_correctness_probe":
                         raise RuntimeError("Correctness probe diagnostics must be computed by analyze_vectors.")
                     diagnostic = diagnose_vector(vector, pairs, seed=self.seed + int(layer))
@@ -1580,7 +1580,8 @@ def parse_args() -> argparse.Namespace:
                         help="Use a fit-calibrated per-question correctness gate for prompt_correctness_probe.")
     parser.add_argument("--target-vector-norm", type=float, default=None,
                         help="Optionally rescale each candidate direction to this exact L2 norm.")
-    parser.add_argument("--max-candidates", type=int, default=32)
+    parser.add_argument("--max-candidates", type=int, default=48,
+                        help="Maximum total vector/layer/strength candidates, including task-generated features and optional composition.")
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
     parser.add_argument("--planner-base-url", default=None)
@@ -1672,8 +1673,9 @@ def main() -> None:
         "max_new_tokens": args.max_new_tokens,
         "adaptation_backend": "repository QwenVSI forward hooks + registered vector estimators",
         "react_actions": [
-            "inspect_model", "analyze_task", "configure_search_space",
-            "run_fit_baseline", "collect_activations", "build_steering_vectors",
+            "inspect_model", "analyze_task", "propose_task_features",
+            "configure_search_space", "run_fit_baseline", "collect_activations",
+            "collect_feature_activations", "build_steering_vectors",
             "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
             "freeze_policy", "final_validation", "export_adapter",
         ],
@@ -1765,6 +1767,15 @@ def main() -> None:
         enabled_when=lambda state: state.task_profile is None,
     ))
     registry.register(ToolSpec(
+        name="propose_task_features",
+        description="Propose 1-4 fresh, task-specific behavioral hypotheses with matched positive/control instructions; these hypotheses will be used to extract new fit-set vectors.",
+        handler=executor.propose_task_features,
+        required_args=("features",),
+        enabled_when=lambda state: (
+            state.task_profile is not None and state.task_feature_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
         name="configure_search_space",
         description="Choose supported decoder layers, steering strengths, and vector estimators from the inspected model.",
         handler=executor.configure_search_space,
@@ -1772,6 +1783,7 @@ def main() -> None:
         enabled_when=lambda state: (
             state.model_profile is not None
             and state.task_profile is not None
+            and state.task_feature_observation is not None
             and state.search_space_observation is None
         ),
     ))
@@ -1796,12 +1808,24 @@ def main() -> None:
         ),
     ))
     registry.register(ToolSpec(
+        name="collect_feature_activations",
+        description="Extract matched feature-positive versus control-prompt activation pairs from the 50 fit examples only.",
+        handler=executor.collect_feature_activations,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.task_feature_observation is not None
+            and state.baseline_observation is not None
+            and state.feature_activation_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
         name="build_steering_vectors",
-        description="Build the configured steering-vector estimators from cached fit activations.",
+        description="Build the configured estimator vectors plus fresh task-feature vectors from cached fit activations.",
         handler=executor.build_steering_vectors,
         optional_args=("source_split",),
         enabled_when=lambda state: (
             state.activation_observation is not None
+            and state.feature_activation_observation is not None
             and state.vector_observation is None
         ),
     ))
@@ -1817,7 +1841,7 @@ def main() -> None:
         name="compose_vectors",
         description="Compose same-layer mean and normalized contrastive vectors using a bounded weighted sum.",
         handler=executor.compose_vectors,
-        optional_args=("method", "weights"),
+        optional_args=("method", "source_methods", "weights"),
         enabled_when=lambda state: (
             state.vector_analysis is not None
             and state.vector_analysis.get("suggest_composition")
