@@ -184,7 +184,7 @@ def build_trial_command(
         "--activation-pooling", config["activation_pooling"],
         "--injection-validation-samples", str(config.get("injection_validation_samples", 4)),
         "--preflight-policy", "diagnostic",
-        "--max-candidates", "32",
+        "--max-candidates", "48",
     ]
     if config.get("prompt_gate"):
         command.append("--prompt-gate")
