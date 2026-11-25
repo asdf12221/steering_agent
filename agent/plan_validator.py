@@ -128,6 +128,9 @@ class PlanValidator:
             if set(sources) - known:
                 raise PlanValidationError(f"Unknown composition sources: {sorted(set(sources) - known)}")
             weights = arguments.get("weights")
+            if weights is None:
+                weights = [1.0 / len(sources)] * len(sources)
+                arguments["weights"] = weights
             if (
                 not isinstance(weights, list)
                 or len(weights) != len(sources)
