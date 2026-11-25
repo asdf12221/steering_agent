@@ -109,7 +109,8 @@ class AdaptationExpert:
             "recent_history": self.state.history[-4:],
             "data_protocol": {"fit": 50, "selection": 50, "final_validation": 100},
             "constraints": [
-                "Only fit rows may construct vectors.",
+                "Task feature hypotheses must be grounded only in the fit-only task profile.",
+                "Feature-positive/control activations and all candidate vectors may use fit rows only.",
                 "Only selection rows may validate injection or compare and choose strategies.",
                 "Run validate_injection before select_parameters; only passing candidates may be searched.",
                 "Final validation is read-only and may not change the policy.",
