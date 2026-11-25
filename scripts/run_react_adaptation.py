@@ -45,9 +45,7 @@ from strategies.prompt_correctness import (  # noqa: E402
     quantile_threshold, binary_auc,
 )
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
-from agent.task_features import (  # noqa: E402
-    feature_vector_key, normalize_task_features,
-)
+from agent.task_features import normalize_task_features  # noqa: E402
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
 from validation.injection_validator import (  # noqa: E402
