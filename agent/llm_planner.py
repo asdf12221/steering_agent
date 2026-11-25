@@ -100,7 +100,7 @@ class OpenAICompatiblePlanner:
             "strategies; final validation is read-only after policy freeze. Run validate_injection "
             "before select_parameters; only candidates passing the hook contract and teacher-forced "
             "positive-vs-negative log-probability margin check may enter generation-based selection. "
-            "After analyze_task, use propose_task_features to create 2-4 NEW task-specific behavioral "
+            "After analyze_task, use propose_task_features to create 2-6 NEW task-specific behavioral "
             "feature hypotheses. Do not select from a fixed capability taxonomy or assume a reusable "
             "feature bank. Each feature must include name, rationale, positive_instruction, "
             "control_instruction, and optional expected_signal. The positive/control instructions "
