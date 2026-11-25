@@ -282,7 +282,7 @@ def analyze_task(parts: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     targets = [parse_number(row["answer"]) for row in fit_rows]
     numeric = [value for value in targets if value is not None]
     types: dict[str, int] = {}
-    for row in fit_rows + parts["selection"] + parts["validation"]:
+    for row in fit_rows:
         label = str(row.get("question_type", "unspecified"))
         types[label] = types.get(label, 0) + 1
     return {
