@@ -10,7 +10,8 @@ from typing import Any
 
 
 _REQUIRED_FIELDS = ("name", "rationale", "positive_instruction", "control_instruction")
-_MAX_FEATURES = 4
+_MIN_FEATURES = 2
+_MAX_FEATURES = 6
 
 
 def feature_vector_key(name: str) -> str:
@@ -23,10 +24,12 @@ def feature_vector_key(name: str) -> str:
 
 def normalize_task_features(features: Any, max_features: int = _MAX_FEATURES) -> list[dict[str, str]]:
     """Validate and normalize planner-proposed task features; never execute their text."""
-    if not isinstance(features, list) or not features:
-        raise ValueError("The planner must propose a non-empty list of task features.")
-    if len(features) > max_features:
-        raise ValueError(f"At most {max_features} task-specific features may be proposed.")
+    if not isinstance(features, list) or not _MIN_FEATURES <= len(features) <= max_features:
+        raise ValueError(
+            f"The planner must propose between {_MIN_FEATURES} and {max_features} task-specific features."
+        )
+    if not _MIN_FEATURES <= max_features:
+        raise ValueError(f"max_features must be at least {_MIN_FEATURES}.")
     normalized: list[dict[str, str]] = []
     seen_keys: set[str] = set()
     for index, feature in enumerate(features):
