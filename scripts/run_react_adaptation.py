@@ -1782,7 +1782,7 @@ def main() -> None:
     ))
     registry.register(ToolSpec(
         name="propose_task_features",
-        description="Propose 1-4 fresh, task-specific behavioral hypotheses with matched positive/control instructions; these hypotheses will be used to extract new fit-set vectors.",
+        description="Propose 2-6 fresh, task-specific behavioral hypotheses with matched positive/control instructions; these hypotheses will be used to extract new fit-set vectors.",
         handler=executor.propose_task_features,
         required_args=("features",),
         enabled_when=lambda state: (
