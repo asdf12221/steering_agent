@@ -1649,7 +1649,7 @@ def main() -> None:
         split_manifest=args.split_manifest,
     )
     protocol = {
-        "agent": "ReAct few-shot adaptation agent",
+        "agent": "Task-conditioned compositional AgentSteer",
         "model": args.model,
         "data_jsonl": str(args.data_jsonl.resolve()),
         "video_root": str(args.video_root.resolve()),
@@ -1678,7 +1678,8 @@ def main() -> None:
         "planner_base_url": args.planner_base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
         "num_frames": args.num_frames,
         "max_new_tokens": args.max_new_tokens,
-        "adaptation_backend": "repository QwenVSI forward hooks + registered vector estimators",
+        "adaptation_backend": "Qwen3-VL forward hooks + registered estimators + planner-proposed task-feature contrasts",
+        "task_feature_generation": "agent_proposed_matched_instruction_contrasts_from_fit_only",
         "react_actions": [
             "inspect_model", "analyze_task", "propose_task_features",
             "configure_search_space", "run_fit_baseline", "collect_activations",
