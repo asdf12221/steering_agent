@@ -13,10 +13,12 @@ from agent.tool_registry import ToolRegistry
 @dataclass
 class ExpertState:
     task_profile: dict[str, Any] | None = None
+    task_feature_observation: dict[str, Any] | None = None
     model_profile: dict[str, Any] | None = None
     search_space_observation: dict[str, Any] | None = None
     baseline_observation: dict[str, Any] | None = None
     activation_observation: dict[str, Any] | None = None
+    feature_activation_observation: dict[str, Any] | None = None
     vector_observation: dict[str, Any] | None = None
     vector_analysis: dict[str, Any] | None = None
     composition_observation: dict[str, Any] | None = None
@@ -34,9 +36,11 @@ class ExpertState:
         slots = {
             "inspect_model": "model_profile",
             "analyze_task": "task_profile",
+            "propose_task_features": "task_feature_observation",
             "configure_search_space": "search_space_observation",
             "run_fit_baseline": "baseline_observation",
             "collect_activations": "activation_observation",
+            "collect_feature_activations": "feature_activation_observation",
             "build_steering_vectors": "vector_observation",
             "construct_vectors": "vector_observation",
             "analyze_vectors": "vector_analysis",
@@ -88,10 +92,12 @@ class AdaptationExpert:
     def _observation(self) -> dict[str, Any]:
         return {
             "task_profile": self.state.task_profile,
+            "task_feature_observation": self.state.task_feature_observation,
             "model_profile": self.state.model_profile,
             "search_space_observation": self.state.search_space_observation,
             "baseline_observation": self.state.baseline_observation,
             "activation_observation": self.state.activation_observation,
+            "feature_activation_observation": self.state.feature_activation_observation,
             "vector_observation": self.state.vector_observation,
             "vector_analysis": self.state.vector_analysis,
             "composition_observation": self.state.composition_observation,
