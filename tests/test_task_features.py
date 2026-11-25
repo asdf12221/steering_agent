@@ -38,23 +38,50 @@ class TaskFeatureTests(unittest.TestCase):
             "positive_instruction": "Reason in explicit steps.",
             "control_instruction": "Reason in explicit steps.",
         }
+        valid_item = {
+            "name": "verification",
+            "rationale": "A second task hypothesis.",
+            "positive_instruction": "Check the answer against the input.",
+            "control_instruction": "Return the answer without a separate check.",
+        }
         with self.assertRaisesRegex(ValueError, "distinct"):
-            normalize_task_features([item])
+            normalize_task_features([item, valid_item])
         with self.assertRaisesRegex(ValueError, "unique"):
             normalize_task_features([
                 {**item, "control_instruction": "Answer directly."},
                 {**item, "name": "Reasoning!", "control_instruction": "Answer directly."},
             ])
 
-    def test_rejects_more_than_four_task_features(self):
+    def test_accepts_six_task_features(self):
         base = {
             "rationale": "A task-specific behavior.",
             "positive_instruction": "Use the behavior explicitly.",
             "control_instruction": "Do not use the behavior explicitly.",
         }
-        with self.assertRaisesRegex(ValueError, "At most 4"):
+        features = normalize_task_features([
+            {**base, "name": f"feature_{index}"} for index in range(6)
+        ])
+        self.assertEqual(len(features), 6)
+
+    def test_rejects_fewer_than_two_task_features(self):
+        item = {
+            "name": "single_feature",
+            "rationale": "A task-specific behavior.",
+            "positive_instruction": "Use the behavior explicitly.",
+            "control_instruction": "Do not use the behavior explicitly.",
+        }
+        with self.assertRaisesRegex(ValueError, "between 2 and 6"):
+            normalize_task_features([item])
+
+    def test_rejects_more_than_six_task_features(self):
+        base = {
+            "rationale": "A task-specific behavior.",
+            "positive_instruction": "Use the behavior explicitly.",
+            "control_instruction": "Do not use the behavior explicitly.",
+        }
+        with self.assertRaisesRegex(ValueError, "between 2 and 6"):
             normalize_task_features([
-                {**base, "name": f"feature_{index}"} for index in range(5)
+                {**base, "name": f"feature_{index}"} for index in range(7)
             ])
 
 
