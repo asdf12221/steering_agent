@@ -15,7 +15,7 @@ same-layer candidates before the selection stage.
 
 1. **Task profiling** — summarize the fit partition and model metadata. No
    selection or final-validation examples are used to propose features.
-2. **Feature hypothesis generation** — the LLM planner proposes 1–4 features.
+2. **Feature hypothesis generation** — the LLM planner proposes 2–6 task-specific features.
    Each feature has a name, rationale, positive instruction, control instruction,
    and optional expected signal. The deterministic planner uses task-aware
    fallback hypotheses when no API key is configured.
@@ -63,7 +63,7 @@ and extracted activations are saved with the run for reproducibility.
 
 - The planner returns structured JSON and can only call registered tools.
 - Planner text is treated as data; no generated code or shell commands execute.
-- At most four task features are accepted per run.
+- Between two and six task features are accepted per run.
 - All activation/vector construction is restricted to the fit partition.
 - Injection preflight and candidate selection are restricted to the selection
   partition.
