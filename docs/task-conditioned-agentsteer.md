@@ -115,6 +115,13 @@ task-aware fallback hypotheses and still extracts new vectors from the current
 fit data. Set `--planner-mode auto` to prefer the LLM when
 `OPENAI_API_KEY` is present and otherwise fall back to deterministic planning.
 
+The long-horizon runner propagates its planner choice to the per-trial
+adaptation agent. Use `--research-planner-mode auto` (default) or
+`--research-planner-mode llm` with `scripts/run_iterative_adaptation.py` to
+let the inner agent generate task features with the LLM as well. With
+`--research-planner-mode deterministic`, both planning stages use the
+task-aware deterministic fallback.
+
 ## Artifacts
 
 - `task_features.json`: task-specific hypotheses and paired instructions.
