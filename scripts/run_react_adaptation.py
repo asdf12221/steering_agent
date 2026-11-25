@@ -1418,6 +1418,12 @@ class AdaptationExecutor:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
+        feature_path = self.out_dir / "task_features.json"
+        if not self.task_features and feature_path.exists():
+            self.task_features = json.loads(feature_path.read_text(encoding="utf-8")).get("features", [])
+        metadata_path = self.out_dir / "vector_bank_metadata.json"
+        if self.composition_metadata is None and metadata_path.exists():
+            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
         best = self.policy.get("best_candidate") or {}
         enabled = bool(self.policy["enabled"])
         layer = int(best["layer"]) if best.get("layer") is not None else None
