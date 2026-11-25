@@ -196,6 +196,37 @@ class ExpertLoopTests(unittest.TestCase):
                 available,
             )
 
+    def test_feature_proposal_validator_enforces_two_to_six_features(self):
+        validator = PlanValidator()
+        state = ExpertState(task_profile={"task": "general"})
+        available = [{
+            "name": "propose_task_features",
+            "required_arguments": ["features"],
+            "optional_arguments": [],
+        }]
+        def feature(index):
+            return {
+                "name": f"feature_{index}",
+                "rationale": "A task-specific hypothesis.",
+                "positive_instruction": "Use this behavior.",
+                "control_instruction": "Do not use this behavior.",
+            }
+
+        for count in (1, 7):
+            with self.subTest(count=count), self.assertRaises(PlanValidationError):
+                validator.validate({
+                    "action": "propose_task_features",
+                    "arguments": {"features": [feature(index) for index in range(count)]},
+                }, state, available)
+
+        for count in (2, 6):
+            with self.subTest(count=count):
+                plan = validator.validate({
+                    "action": "propose_task_features",
+                    "arguments": {"features": [feature(index) for index in range(count)]},
+                }, state, available)
+                self.assertEqual(len(plan["arguments"]["features"]), count)
+
     def test_composition_validator_accepts_dynamic_sources_and_defaults_weights(self):
         validator = PlanValidator()
         state = ExpertState(vector_analysis={
