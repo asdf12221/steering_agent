@@ -41,12 +41,22 @@ class PlanValidator:
             )
 
         # Dataset-role boundaries are hard constraints, not planner suggestions.
-        if action in {"run_fit_baseline", "collect_activations", "build_steering_vectors", "construct_vectors"}:
+        if action in {"run_fit_baseline", "analyze_fit_errors", "collect_activations", "build_error_basis", "fit_task_weights", "build_steering_vectors", "construct_vectors"}:
             if arguments.get("source_split", "fit") != "fit":
                 raise PlanValidationError("Baseline and activation construction may only use the fit split.")
         if action in {"select_parameters", "validate_injection"}:
             if arguments.get("source_split", "selection") != "selection":
                 raise PlanValidationError("Injection preflight and parameter selection may only use the selection split.")
+        if action == "analyze_fit_errors" and getattr(state, "baseline_observation", None) is None:
+            raise PlanValidationError("Error-mode classification requires Fit baseline predictions.")
+        if action == "build_error_basis" and getattr(state, "activation_observation", None) is None:
+            raise PlanValidationError("Error-mode basis construction requires Fit activations.")
+        if action == "analyze_basis" and getattr(state, "basis_observation", None) is None:
+            raise PlanValidationError("Basis diagnostics require a constructed basis.")
+        if action == "fit_task_weights" and getattr(state, "basis_analysis", None) is None:
+            raise PlanValidationError("Task-weight fitting requires basis diagnostics.")
+        if action == "compose_task_vectors" and getattr(state, "weight_observation", None) is None:
+            raise PlanValidationError("Task-vector composition requires learned Fit weights.")
         if action == "select_parameters" and getattr(state, "injection_validation_observation", None) is None:
             raise PlanValidationError("Parameter selection requires a completed injection preflight.")
         if action == "configure_search_space":
@@ -95,8 +105,27 @@ class PlanValidator:
             pooling = arguments.get("activation_pooling")
             if pooling is not None and pooling not in (state.task_profile or {}).get("activation_pooling_modes", []):
                 raise PlanValidationError(f"Unsupported activation pooling mode: {pooling}")
-        if action == "validate_injection" and getattr(state, "vector_analysis", None) is None:
-            raise PlanValidationError("Injection validation requires vector diagnostics first.")
+            basis_estimator = arguments.get("basis_estimator")
+            if basis_estimator is not None and basis_estimator not in (state.task_profile or {}).get("basis_estimators", []):
+                raise PlanValidationError(f"Unsupported DTVB basis estimator: {basis_estimator}")
+            min_support = arguments.get("min_atom_examples")
+            if min_support is not None and (type(min_support) is not int or min_support < 2):
+                raise PlanValidationError("min_atom_examples must be an integer >= 2.")
+            folds = arguments.get("weight_oof_folds")
+            if folds is not None and (type(folds) is not int or folds < 2):
+                raise PlanValidationError("weight_oof_folds must be an integer >= 2.")
+            lambda_grid = arguments.get("weight_lambda_grid")
+            if lambda_grid is not None and (
+                not isinstance(lambda_grid, list) or not lambda_grid
+                or any(not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0 for value in lambda_grid)
+                or len(lambda_grid) != len(set(lambda_grid))
+            ):
+                raise PlanValidationError("weight_lambda_grid must be unique finite non-negative numbers.")
+        if action == "validate_injection" and (
+            getattr(state, "vector_analysis", None) is None
+            and getattr(state, "composition_observation", None) is None
+        ):
+            raise PlanValidationError("Injection validation requires a constructed vector policy and diagnostics.")
         if action == "compose_vectors":
             if arguments.get("method", "weighted_sum") != "weighted_sum":
                 raise PlanValidationError("Only weighted_sum composition is currently registered.")

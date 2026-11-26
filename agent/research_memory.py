@@ -124,12 +124,28 @@ class ExperimentMemory:
         ]
         best = max(valid, key=lambda t: t["result"]["selection_mean_delta_mra"]) if valid else None
         methods: dict[str, int] = {}
+        basis_estimators: dict[str, int] = {}
+        atom_support: dict[str, int] = {}
+        weight_lambda_grids: dict[str, int] = {}
+        weight_oof_folds: dict[str, int] = {}
         negatives: dict[str, int] = {}
         poolings: dict[str, int] = {}
         for trial in trials:
             config = trial["proposal"]["config"]
             for method in config.get("vector_methods", []):
                 methods[method] = methods.get(method, 0) + 1
+            estimator = str(config.get("basis_estimator", ""))
+            if estimator:
+                basis_estimators[estimator] = basis_estimators.get(estimator, 0) + 1
+            support = str(config.get("min_atom_examples", ""))
+            if support:
+                atom_support[support] = atom_support.get(support, 0) + 1
+            lambda_grid = str(config.get("weight_lambda_grid", ""))
+            if lambda_grid:
+                weight_lambda_grids[lambda_grid] = weight_lambda_grids.get(lambda_grid, 0) + 1
+            folds = str(config.get("weight_oof_folds", ""))
+            if folds:
+                weight_oof_folds[folds] = weight_oof_folds.get(folds, 0) + 1
             negative = config.get("negative_strategy", "")
             negatives[negative] = negatives.get(negative, 0) + 1
             pooling = config.get("activation_pooling", "")
@@ -192,6 +208,10 @@ class ExperimentMemory:
             } if best else None,
             "coverage": {
                 "methods": methods,
+                "basis_estimators": basis_estimators,
+                "min_atom_examples": atom_support,
+                "weight_lambda_grids": weight_lambda_grids,
+                "weight_oof_folds": weight_oof_folds,
                 "negative_strategies": negatives,
                 "activation_pooling": poolings,
             },

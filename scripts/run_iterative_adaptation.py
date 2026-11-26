@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -88,6 +89,12 @@ def make_session(args: argparse.Namespace) -> dict[str, Any]:
         "max_new_tokens": args.max_new_tokens,
         "crossfit_rounds": args.crossfit_rounds,
         "layers": args.layers,
+        "architecture": "dtvb",
+        "basis_estimator": args.basis_estimator,
+        "min_atom_examples": args.min_atom_examples,
+        "weight_oof_folds": args.weight_oof_folds,
+        "weight_lambda_grid": args.weight_lambda_grid,
+        "weight_reference_strength": args.weight_reference_strength,
     }
     path = args.out / "session.json"
     if path.exists():
@@ -179,6 +186,12 @@ def build_trial_command(
         "--planner-mode", "deterministic",
         "--layers", *[str(value) for value in config["layers"]],
         "--strengths", *[str(value) for value in config["strengths"]],
+        "--architecture", "dtvb",
+        "--basis-estimator", config["basis_estimator"],
+        "--min-atom-examples", str(config["min_atom_examples"]),
+        "--weight-oof-folds", str(config["weight_oof_folds"]),
+        "--weight-lambda-grid", *[str(value) for value in config["weight_lambda_grid"]],
+        "--weight-reference-strength", str(config["weight_reference_strength"]),
         "--vector-methods", *config["vector_methods"],
         "--negative-strategy", config["negative_strategy"],
         "--activation-pooling", config["activation_pooling"],
@@ -186,6 +199,8 @@ def build_trial_command(
         "--preflight-policy", "diagnostic",
         "--max-candidates", "32",
     ]
+    if args.group_column:
+        command.extend(["--group-column", args.group_column])
     if config.get("prompt_gate"):
         command.append("--prompt-gate")
     target_norm = config.get("target_vector_norm")
@@ -294,7 +309,7 @@ def perform_trial(
 
 def classify_failure(exc: Exception) -> str:
     message = str(exc).lower()
-    if "correctness probe" in message or "no eligible" in message:
+    if "correctness probe" in message or "no eligible" in message or "support threshold" in message or "stable oof" in message:
         return "method_not_applicable"
     if "cuda" in message or "out of memory" in message:
         return "infrastructure_gpu"
@@ -392,6 +407,15 @@ def parse_args() -> argparse.Namespace:
                         help="Total cumulative attempt budget. Increase on resume to keep exploring.")
     parser.add_argument("--crossfit-rounds", type=int, choices=[1, 2], default=1,
                         help="Use 2 to cross-check each proposal on complementary 50-fit/50-select folds.")
+    parser.add_argument("--basis-estimator", choices=[
+        "actadd_single_pair", "mean_contrastive", "mass_mean_shift",
+        "normalized_contrastive", "robust_mean_contrastive",
+        "probe_direction", "regularized_lda", "pca_direction",
+    ], default="robust_mean_contrastive")
+    parser.add_argument("--min-atom-examples", type=int, default=5)
+    parser.add_argument("--weight-oof-folds", type=int, default=5)
+    parser.add_argument("--weight-lambda-grid", type=float, nargs="+", default=[0.01, 0.1, 1.0])
+    parser.add_argument("--weight-reference-strength", type=float, default=0.1)
     parser.add_argument(
         "--layers", type=int, nargs="+", default=None,
         help="Allowed decoder layers; omitted: infer middle/deeper candidates from current model config.",
@@ -415,6 +439,16 @@ def main() -> None:
         raise FileNotFoundError(args.data_jsonl)
     if args.max_trials < 1 or args.num_frames < 1 or args.max_new_tokens < 1:
         raise ValueError("Trial, frame and token budgets must be positive.")
+    if args.min_atom_examples < 2 or args.weight_oof_folds < 2:
+        raise ValueError("DTVB atom support and OOF fold counts must be at least two.")
+    if (
+        not args.weight_lambda_grid
+        or len(set(args.weight_lambda_grid)) != len(args.weight_lambda_grid)
+        or any(not math.isfinite(value) or value < 0 for value in args.weight_lambda_grid)
+    ):
+        raise ValueError("DTVB weight regularization values must be unique, finite, non-negative and non-empty.")
+    if not math.isfinite(args.weight_reference_strength) or args.weight_reference_strength <= 0:
+        raise ValueError("DTVB weight reference strength must be positive.")
     if args.execute and args.finalize_trial is not None:
         raise ValueError("--execute and --finalize-trial cannot be combined.")
     args.layers = resolve_layers(args.model, args.layers)
@@ -434,6 +468,15 @@ def main() -> None:
     if (args.out / "finalization.json").exists():
         raise RuntimeError("Finalized session cannot be used for more exploratory trials.")
 
+    campaign_config = {
+        "architecture": "dtvb",
+        "preferred_basis_estimator": args.basis_estimator,
+        "min_atom_examples": args.min_atom_examples,
+        "weight_oof_folds": args.weight_oof_folds,
+        "weight_lambda_grid": list(args.weight_lambda_grid),
+        "weight_reference_strength": args.weight_reference_strength,
+    }
+
     def get_or_start() -> dict[str, Any] | None:
         pending = memory.pending()
         if pending is not None:
@@ -442,6 +485,7 @@ def main() -> None:
             return None
         proposal = planner.propose(
             memory, layers=args.layers, task_profile=task_profile,
+            base_config=campaign_config,
         )
         if proposal is None:
             return None
@@ -451,6 +495,7 @@ def main() -> None:
         pending = memory.pending()
         proposal = pending["proposal"] if pending else planner.propose(
             memory, layers=args.layers, task_profile=task_profile,
+            base_config=campaign_config,
         )
         print(json.dumps({
             "mode": "preview_only", "existing_trials": memory.summary()["total_attempts"],

@@ -17,6 +17,10 @@ class ExpertState:
     search_space_observation: dict[str, Any] | None = None
     baseline_observation: dict[str, Any] | None = None
     activation_observation: dict[str, Any] | None = None
+    error_observation: dict[str, Any] | None = None
+    basis_observation: dict[str, Any] | None = None
+    basis_analysis: dict[str, Any] | None = None
+    weight_observation: dict[str, Any] | None = None
     vector_observation: dict[str, Any] | None = None
     vector_analysis: dict[str, Any] | None = None
     composition_observation: dict[str, Any] | None = None
@@ -37,10 +41,15 @@ class ExpertState:
             "configure_search_space": "search_space_observation",
             "run_fit_baseline": "baseline_observation",
             "collect_activations": "activation_observation",
+            "analyze_fit_errors": "error_observation",
+            "build_error_basis": "basis_observation",
+            "analyze_basis": "basis_analysis",
+            "fit_task_weights": "weight_observation",
             "build_steering_vectors": "vector_observation",
             "construct_vectors": "vector_observation",
             "analyze_vectors": "vector_analysis",
             "compose_vectors": "composition_observation",
+            "compose_task_vectors": "composition_observation",
             "validate_injection": "injection_validation_observation",
             "select_parameters": "selection_observation",
             "final_validation": "validation_observation",
@@ -92,6 +101,10 @@ class AdaptationExpert:
             "search_space_observation": self.state.search_space_observation,
             "baseline_observation": self.state.baseline_observation,
             "activation_observation": self.state.activation_observation,
+            "error_observation": self.state.error_observation,
+            "basis_observation": self.state.basis_observation,
+            "basis_analysis": self.state.basis_analysis,
+            "weight_observation": self.state.weight_observation,
             "vector_observation": self.state.vector_observation,
             "vector_analysis": self.state.vector_analysis,
             "composition_observation": self.state.composition_observation,
@@ -103,7 +116,8 @@ class AdaptationExpert:
             "recent_history": self.state.history[-4:],
             "data_protocol": {"fit": 50, "selection": 50, "final_validation": 100},
             "constraints": [
-                "Only fit rows may construct vectors.",
+                "Only fit rows may classify errors, construct error-mode atoms, and learn task weights.",
+                "Each OOF validation row must be scored by a basis built without that row or its group.",
                 "Only selection rows may validate injection or compare and choose strategies.",
                 "Run validate_injection before select_parameters; only passing candidates may be searched.",
                 "Final validation is read-only and may not change the policy.",

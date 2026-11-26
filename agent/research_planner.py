@@ -18,7 +18,14 @@ from agent.research_memory import ExperimentMemory, canonical_hash
 from strategies.vector_strategies import strategy_catalog
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "vector_methods": ["mean_contrastive"],
+    "architecture": "dtvb",
+    "vector_methods": ["robust_mean_contrastive"],
+    "basis_estimator": "robust_mean_contrastive",
+    "preferred_basis_estimator": "robust_mean_contrastive",
+    "min_atom_examples": 5,
+    "weight_oof_folds": 5,
+    "weight_lambda_grid": [0.01, 0.1, 1.0],
+    "weight_reference_strength": 0.1,
     "negative_strategy": "multi_negative",
     "activation_pooling": "answer_last_token",
     "layers": [16],
@@ -53,7 +60,12 @@ POOLING_HYPOTHESES = {
 
 def _recipe(method: str, layer: int, **changes: Any) -> dict[str, Any]:
     config = copy.deepcopy(DEFAULT_CONFIG)
-    config.update({"vector_methods": [method], "layers": [layer]})
+    config.update({
+        "architecture": "dtvb",
+        "vector_methods": [method],
+        "basis_estimator": method,
+        "layers": [layer],
+    })
     config.update(changes)
     return config
 
@@ -98,11 +110,12 @@ def _add_local_neighbours(
 ) -> None:
     reference = copy.deepcopy(DEFAULT_CONFIG)
     reference.update(copy.deepcopy(seed))
-    method, layer = reference["vector_methods"][0], int(reference["layers"][0])
+    method, layer = reference["basis_estimator"], int(reference["layers"][0])
 
     for alternative in sorted(methods - {method}):
         config = copy.deepcopy(reference)
         config["vector_methods"] = [alternative]
+        config["basis_estimator"] = alternative
         if alternative != "prompt_correctness_probe":
             config["prompt_gate"] = False
         _add(proposals, seen, config, METHOD_HYPOTHESES[alternative],
@@ -140,6 +153,31 @@ def _add_local_neighbours(
         config["activation_pooling"] = pooling
         _add(proposals, seen, config, hypothesis, "local_refinement", reference)
 
+    for support in (3, 5, 8):
+        if support == int(reference["min_atom_examples"]):
+            continue
+        config = copy.deepcopy(reference)
+        config["min_atom_examples"] = support
+        _add(proposals, seen, config,
+             f"Refine minimum error-atom support to {support} Fit examples.",
+             "local_refinement", reference)
+
+    for lambda_grid in ([0.01], [0.1], [1.0], [0.01, 0.1, 1.0]):
+        if list(lambda_grid) == list(reference["weight_lambda_grid"]):
+            continue
+        config = copy.deepcopy(reference)
+        config["weight_lambda_grid"] = list(lambda_grid)
+        _add(proposals, seen, config,
+             f"Refine simplex regularization using lambda grid {list(lambda_grid)}.",
+             "local_refinement", reference)
+
+    alternative_folds = 3 if int(reference["weight_oof_folds"]) != 3 else 5
+    config = copy.deepcopy(reference)
+    config["weight_oof_folds"] = alternative_folds
+    _add(proposals, seen, config,
+         f"Refine cross-fitting with {alternative_folds} OOF folds.",
+         "local_refinement", reference)
+
     if method == "prompt_correctness_probe":
         config = copy.deepcopy(reference)
         config["prompt_gate"] = not bool(reference.get("prompt_gate"))
@@ -156,6 +194,7 @@ def candidate_library(
     *,
     seed_config: dict[str, Any] | None = None,
     best_strength: float | None = None,
+    base_config: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Build estimator×layer coverage, orthogonal factor sweeps and local neighbours."""
     available = {item["name"] for item in strategy_catalog()}
@@ -164,8 +203,9 @@ def candidate_library(
         if unknown:
             raise ValueError(f"Unknown registered steering methods: {sorted(unknown)}")
         available.intersection_update(allowed_methods)
-    if not include_prompt_probe or (task_profile and task_profile.get("answer_format") != "numeric"):
-        available.discard("prompt_correctness_probe")
+    # The correctness probe is a prompt-state classifier, not an error-mode
+    # completion-difference atom, so it is not a DTVB basis estimator.
+    available.discard("prompt_correctness_probe")
     if not available:
         raise ValueError("No compatible registered vector estimators.")
 
@@ -173,14 +213,27 @@ def candidate_library(
     if not chosen_layers or any(not isinstance(x, int) or x < 0 for x in chosen_layers):
         raise ValueError("Candidate layers must be non-negative integers.")
     method_order = [name for name in METHOD_HYPOTHESES if name in available]
-    reference = _recipe("mean_contrastive", chosen_layers[0])
+
+    def make_recipe(method: str, layer: int, **changes: Any) -> dict[str, Any]:
+        config = copy.deepcopy(DEFAULT_CONFIG)
+        config.update(copy.deepcopy(base_config or {}))
+        config.update({
+            "architecture": "dtvb",
+            "vector_methods": [method],
+            "basis_estimator": method,
+            "layers": [layer],
+        })
+        config.update(changes)
+        return config
+
+    reference = make_recipe("mean_contrastive", chosen_layers[0])
     proposals: list[dict[str, Any]] = []
     seen: set[str] = set()
 
     # First cover every registered estimator at every permitted layer.
     for layer in chosen_layers:
         for method in method_order:
-            config = _recipe(method, layer)
+            config = make_recipe(method, layer)
             if method != "prompt_correctness_probe":
                 config["prompt_gate"] = False
             _add(proposals, seen, config, METHOD_HYPOTHESES[method],
@@ -189,7 +242,7 @@ def candidate_library(
     # Then change one factor at a time for each method/layer pair.
     for layer in chosen_layers:
         for method in method_order:
-            base = _recipe(method, layer)
+            base = make_recipe(method, layer)
             if method != "prompt_correctness_probe":
                 base["prompt_gate"] = False
             for strengths, hypothesis in (
@@ -216,6 +269,24 @@ def candidate_library(
                 _add(proposals, seen, config, NEGATIVE_HYPOTHESES[negative],
                      "factor_sweep", reference)
 
+            for support in (3, 8):
+                config = copy.deepcopy(base)
+                config["min_atom_examples"] = support
+                _add(proposals, seen, config,
+                     f"Test the minimum error-atom support threshold ({support} Fit examples).",
+                     "factor_sweep", reference)
+            for lambda_grid in ([0.01], [0.1], [1.0]):
+                config = copy.deepcopy(base)
+                config["weight_lambda_grid"] = list(lambda_grid)
+                _add(proposals, seen, config,
+                     f"Test the data-learned simplex regularization grid {list(lambda_grid)}.",
+                     "factor_sweep", reference)
+            config = copy.deepcopy(base)
+            config["weight_oof_folds"] = 3 if base["weight_oof_folds"] != 3 else 5
+            _add(proposals, seen, config,
+                 f"Test {config['weight_oof_folds']}-fold out-of-fold weight fitting.",
+                 "factor_sweep", reference)
+
     if seed_config is not None:
         _add_local_neighbours(
             proposals, seen, seed_config, best_strength, chosen_layers, available
@@ -236,8 +307,9 @@ def _best_seed(summary: dict[str, Any]) -> tuple[dict[str, Any] | None, float | 
     winner_fold = max(folds, key=lambda x: float(x.get("delta_mra", float("-inf")))) if folds else None
     winner = winner_fold.get("best_candidate") if winner_fold else None
     if winner:
-        if winner.get("method"):
+        if winner.get("method") and not str(winner["method"]).startswith("dtvb_"):
             config["vector_methods"] = [winner["method"]]
+            config["basis_estimator"] = winner["method"]
         if winner.get("layer") is not None:
             config["layers"] = [int(winner["layer"])]
     strength = float(winner["strength"]) if winner and winner.get("strength") is not None else None
@@ -248,7 +320,8 @@ def _best_seed(summary: dict[str, Any]) -> tuple[dict[str, Any] | None, float | 
 
 def _factor_evidence(trials: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
     evidence = {key: {} for key in (
-        "methods", "layers", "strengths", "negative_strategies", "activation_pooling"
+        "methods", "basis_estimators", "min_atom_examples", "weight_lambda_grids",
+        "weight_oof_folds", "layers", "strengths", "negative_strategies", "activation_pooling"
     )}
 
     def add(factor: str, value: Any, delta: float | None, eligible: bool) -> None:
@@ -276,6 +349,10 @@ def _factor_evidence(trials: list[dict[str, Any]]) -> dict[str, dict[str, dict[s
         eligible = any(int(x.get("injection_passed_pairs", 0) or 0) > 0 for x in folds)
         for method in config.get("vector_methods", []):
             add("methods", method, delta, eligible)
+        add("basis_estimators", config.get("basis_estimator"), delta, eligible)
+        add("min_atom_examples", config.get("min_atom_examples"), delta, eligible)
+        add("weight_oof_folds", config.get("weight_oof_folds"), delta, eligible)
+        add("weight_lambda_grids", config.get("weight_lambda_grid"), delta, eligible)
         add("negative_strategies", config.get("negative_strategy"), delta, eligible)
         add("activation_pooling", config.get("activation_pooling"), delta, eligible)
         winners = [x.get("best_candidate") for x in folds if isinstance(x.get("best_candidate"), dict)]
@@ -432,7 +509,9 @@ class ResearchPlanner:
         if stage == "local_refinement" and seed is not None:
             changed = _changed(config, seed)
             weights = {"strengths": 2.2, "layers": 1.7, "negative_strategy": 1.25,
-                       "activation_pooling": 1.15, "vector_methods": 0.85,
+                       "activation_pooling": 1.15, "basis_estimator": 0.95,
+                       "vector_methods": 0.85, "min_atom_examples": 0.7,
+                       "weight_lambda_grid": 0.7, "weight_oof_folds": 0.45,
                        "prompt_gate": 0.45, "target_vector_norm": 0.2,
                        "injection_validation_samples": 0.1}
             score += 2.0 + weights.get(changed[0], 0.0) if len(changed) == 1 else -0.5 * max(0, len(changed) - 1)
@@ -445,7 +524,11 @@ class ResearchPlanner:
                 else:
                     score -= min(1.0, min((abs(x - best_strength) for x in values), default=1.0) * 4.0)
             for factor, value in (
-                ("methods", method), ("layers", config.get("layers", [None])[0]),
+                ("methods", method), ("basis_estimators", config.get("basis_estimator")),
+                ("min_atom_examples", config.get("min_atom_examples")),
+                ("weight_lambda_grids", config.get("weight_lambda_grid")),
+                ("weight_oof_folds", config.get("weight_oof_folds")),
+                ("layers", config.get("layers", [None])[0]),
                 ("negative_strategies", config.get("negative_strategy")),
                 ("activation_pooling", config.get("activation_pooling")),
             ):
@@ -458,10 +541,23 @@ class ResearchPlanner:
             method_stats = stat("methods", method)
             count = int(method_stats.get("trials", 0))
             score += 2.0 / (1 + count) + (1.0 if count == 0 else 0.0)
+            if config.get("basis_estimator") == config.get("preferred_basis_estimator"):
+                score += 0.2
             if method == "mean_contrastive":
-                score += 0.15
+                score += 0.05
             layer_stats = stat("layers", config.get("layers", [None])[0])
             score += 0.45 if not layer_stats else (0.15 if layer_stats.get("trials", 0) < 2 else 0.0)
+            for factor, value in (
+                ("basis_estimators", config.get("basis_estimator")),
+                ("min_atom_examples", config.get("min_atom_examples")),
+                ("weight_lambda_grids", config.get("weight_lambda_grid")),
+                ("weight_oof_folds", config.get("weight_oof_folds")),
+            ):
+                item = stat(factor, value)
+                if not item:
+                    score += 0.25
+                elif item.get("mean_selection_delta_mra") is not None:
+                    score += max(-0.2, min(0.2, item["mean_selection_delta_mra"] * 4.0))
             if config.get("strengths") == DEFAULT_CONFIG["strengths"]:
                 score += 0.2
             if config.get("negative_strategy") == DEFAULT_CONFIG["negative_strategy"]:
@@ -476,6 +572,7 @@ class ResearchPlanner:
         self, memory: ExperimentMemory, layers: list[int] | None = None,
         include_prompt_probe: bool = True, task_profile: dict[str, Any] | None = None,
         allowed_methods: list[str] | None = None,
+        base_config: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         """Choose the next safe experiment from task-local development evidence."""
         tried = memory.used_signatures()
@@ -487,8 +584,8 @@ class ResearchPlanner:
             if unknown:
                 raise ValueError(f"Unknown registered steering methods: {sorted(unknown)}")
             available.intersection_update(allowed_methods)
-        if not include_prompt_probe or (task_profile and task_profile.get("answer_format") != "numeric"):
-            available.discard("prompt_correctness_probe")
+        # Prompt-correctness probes are not completion-difference error atoms.
+        available.discard("prompt_correctness_probe")
         if not available:
             raise ValueError("No compatible registered vector estimators.")
 
@@ -500,6 +597,7 @@ class ResearchPlanner:
         options = [x for x in candidate_library(
             layers, include_prompt_probe, task_profile, allowed_methods,
             seed_config=seed, best_strength=best_strength,
+            base_config=base_config,
         ) if canonical_hash(x["config"]) not in tried]
 
         if not options:
@@ -507,6 +605,7 @@ class ResearchPlanner:
             expanded, seen = [], set(tried)
             grid = ([0.05, 0.1], [0.1, 0.2], [0.2, 0.4], [0.3, 0.5], [0.4, 0.6])
             reference = _recipe("mean_contrastive", (layers or [16])[0])
+            reference.update(copy.deepcopy(base_config or {}))
             for method in sorted(available):
                 for layer in list(dict.fromkeys(layers or [16, 24])):
                     for negative in NEGATIVE_HYPOTHESES:
@@ -514,6 +613,13 @@ class ResearchPlanner:
                             for strengths in grid:
                                 config = _recipe(method, layer, negative_strategy=negative,
                                                  activation_pooling=pooling, strengths=list(strengths))
+                                config.update(copy.deepcopy(base_config or {}))
+                                config.update({
+                                    "architecture": "dtvb",
+                                    "vector_methods": [method],
+                                    "basis_estimator": method,
+                                    "layers": [layer],
+                                })
                                 if method != "prompt_correctness_probe":
                                     config["prompt_gate"] = False
                                 signature = canonical_hash(config)

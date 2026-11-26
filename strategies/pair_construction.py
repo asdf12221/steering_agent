@@ -67,6 +67,40 @@ def build_negative_answers(
     return unique
 
 
+def build_error_mode_foils(
+    target: float,
+    baseline_completion: str | float | int | None,
+    error_mode: str,
+    strategy: str = "multi_negative",
+    seed: int = 42,
+    max_negatives: int = 3,
+) -> list[str]:
+    """Build foils without erasing the observed baseline error mode.
+
+    For format failures, preserve the original unparsable completion as the
+    foil. For numeric errors, keep the actual baseline answer first and add
+    strategy-generated alternatives. Correct examples receive synthetic foils.
+    """
+    from strategies.error_modes import ERROR_MODES, parse_numeric_prediction
+
+    if error_mode not in ERROR_MODES:
+        raise ValueError(f"Unsupported error mode: {error_mode!r}")
+    if error_mode == "format_failure":
+        raw = str(baseline_completion or "").strip()
+        if raw:
+            return [raw]
+        parsed_baseline = None
+    else:
+        parsed_baseline = parse_numeric_prediction(baseline_completion)
+    return build_negative_answers(
+        float(target),
+        parsed_baseline,
+        strategy=strategy,
+        seed=seed,
+        max_negatives=max_negatives,
+    )
+
+
 def negative_strategy_catalog() -> list[dict[str, str]]:
     return [
         {"name": "model_hard", "description": "Use the model's wrong answer; otherwise use a deterministic near-miss foil."},
