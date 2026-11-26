@@ -1,0 +1,26 @@
+{
+  "features": [
+    "Verify Passage Alignment"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Verify Passage Alignment": 0.03062928095459938
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 0.23600542545318604,
+  "winning_evaluation": 77,
+  "fit_steered": 6,
+  "evaluations": 400
+}

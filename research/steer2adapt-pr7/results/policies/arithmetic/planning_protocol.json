@@ -1,0 +1,10 @@
+{
+  "task": "arithmetic",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 1,
+  "max_count": 6,
+  "brief": "Solve a short integer linear equation. The task chooses a candidate solution to a linear equation. Preserve equality when rearranging terms, distinguish a coefficient from the adjusted right side, and check only the supplied options.",
+  "source": "task-only independent generation + review"
+}

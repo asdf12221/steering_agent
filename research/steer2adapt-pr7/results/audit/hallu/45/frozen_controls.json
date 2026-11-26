@@ -1,0 +1,55 @@
+{
+  "task": "hallu",
+  "seed": 45,
+  "names": [
+    "Identify Anachronisms"
+  ],
+  "fit": [
+    511,
+    345,
+    96,
+    204,
+    35,
+    250,
+    620,
+    711,
+    131,
+    61,
+    505,
+    83
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Identify Anachronisms"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Identify Anachronisms": -0.17320744693279266
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": -10.05317759513855,
+    "winning_evaluation": 140,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.4491785950958729
+    ],
+    "objective": -19.156118869781494,
+    "winning_step": 63
+  }
+}

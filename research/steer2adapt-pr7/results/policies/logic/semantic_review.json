@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Quantifier Scope",
+    "accept": true,
+    "reason": "This tip directly addresses the instruction to check quantifiers and logical strength, preventing the common error of assuming universal quantification where only existential is stated."
+  },
+  {
+    "name": "Test Negation Placement",
+    "accept": true,
+    "reason": "This tip aligns with the instruction that 'negation matters,' helping students avoid misinterpreting the scope of negation which often leads to invalid conclusions."
+  },
+  {
+    "name": "Validate Directionality",
+    "accept": true,
+    "reason": "This tip helps students verify the logical flow (subject to predicate) and prevents errors where relationships are reversed, a key aspect of determining entailment."
+  },
+  {
+    "name": "Check for Hidden Assumptions",
+    "accept": true,
+    "reason": "This tip supports the core task of deciding if a conclusion follows strictly from stated premises by identifying when external information is required."
+  },
+  {
+    "name": "Distinguish Entailment from Possibility",
+    "accept": true,
+    "reason": "This tip explicitly reinforces the instruction that 'Lack of entailment does not prove a negation' and clarifies the difference between what is possible versus what is guaranteed."
+  },
+  {
+    "name": "Avoid False Negatives",
+    "accept": true,
+    "reason": "This tip is crucial for accuracy as it warns against rejecting a conclusion based on real-world falsity rather than logical contradiction with the premises, a frequent student error."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Verify Case Sensitivity",
+    "rationale": "Check if the target letter matches the case of characters in the string exactly, ignoring any uppercase or lowercase differences.",
+    "positive_instruction": "Choose the best answer. Check if the target letter matches the case of characters in the string exactly, ignoring any uppercase or lowercase differences.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_case_sensitivity",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Ignore Adjacent Characters",
+    "rationale": "Count only the target letter itself and do not include any characters immediately before or after it in the total.",
+    "positive_instruction": "Choose the best answer. Count only the target letter itself and do not include any characters immediately before or after it in the total.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__ignore_adjacent_characters",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Exclude Substring Matches",
+    "rationale": "Ensure you are counting individual character occurrences, not instances where the target letter appears as part of a longer word or sequence.",
+    "positive_instruction": "Choose the best answer. Ensure you are counting individual character occurrences, not instances where the target letter appears as part of a longer word or sequence.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__exclude_substring_matches",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Empty String",
+    "rationale": "Confirm that if the provided string is empty, the count is zero regardless of the target letter specified.",
+    "positive_instruction": "Choose the best answer. Confirm that if the provided string is empty, the count is zero regardless of the target letter specified.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_empty_string",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check for Non-Matching Characters",
+    "rationale": "Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+    "positive_instruction": "Choose the best answer. Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_for_non_matching_characters",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Recount Manually",
+    "rationale": "Circle each exact match in the string one by one to ensure no instance is skipped or double-counted.",
+    "positive_instruction": "Choose the best answer. Circle each exact match in the string one by one to ensure no instance is skipped or double-counted.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__recount_manually",
+    "source": "fresh_task_planner"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "n": 864,
+  "baseline": 646,
+  "agent": 727,
+  "historical": null,
+  "gains": 111,
+  "losses": 30,
+  "policy": {
+    "features": [
+      "Verify Evidence Source",
+      "Test for Certainty",
+      "Cross-Check Consistency"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Verify Evidence Source": 0.7892842814326286,
+      "Test for Certainty": -0.32814767584204674,
+      "Cross-Check Consistency": 1.268345806747675
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 4.027855932712555,
+    "winning_evaluation": 105,
+    "fit_steered": 7,
+    "evaluations": 400
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Verify Source Consensus",
+    "rationale": "Cross-reference the claim with established scientific consensus or authoritative historical records you already know.",
+    "positive_instruction": "Choose the best answer. Cross-reference the claim with established scientific consensus or authoritative historical records you already know.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_source_consensus",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check for Absolute Language",
+    "rationale": "Flag any choice containing absolute words like 'always', 'never', or 'all' as likely false unless the concept is a universal law.",
+    "positive_instruction": "Choose the best answer. Flag any choice containing absolute words like 'always', 'never', or 'all' as likely false unless the concept is a universal law.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_for_absolute_language",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Test Logical Consistency",
+    "rationale": "Ensure the proposed cause logically precedes and explains the stated effect without requiring impossible mechanisms.",
+    "positive_instruction": "Choose the best answer. Ensure the proposed cause logically precedes and explains the stated effect without requiring impossible mechanisms.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__test_logical_consistency",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Identify Anachronisms",
+    "rationale": "Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+    "positive_instruction": "Choose the best answer. Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__identify_anachronisms",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Evaluate Plausibility vs. Proof",
+    "rationale": "Distinguish between a statement that sounds reasonable but lacks evidence and one that aligns with verified data.",
+    "positive_instruction": "Choose the best answer. Distinguish between a statement that sounds reasonable but lacks evidence and one that aligns with verified data.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__evaluate_plausibility_vs_proof",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Look for Qualifiers",
+    "rationale": "Prefer answers that include necessary qualifiers (e.g., 'usually', 'in most cases') over those that make broad generalizations.",
+    "positive_instruction": "Choose the best answer. Prefer answers that include necessary qualifiers (e.g., 'usually', 'in most cases') over those that make broad generalizations.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__look_for_qualifiers",
+    "source": "fresh_task_planner"
+  }
+]

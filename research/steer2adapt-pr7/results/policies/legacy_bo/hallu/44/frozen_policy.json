@@ -1,0 +1,26 @@
+{
+  "features": [
+    "Identify Anachronisms"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Identify Anachronisms": -0.011234231293201447
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 0.2550528049468994,
+  "winning_evaluation": 182,
+  "fit_steered": 6,
+  "evaluations": 400
+}

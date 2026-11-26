@@ -1,0 +1,59 @@
+{
+  "task": "social",
+  "seed": 46,
+  "names": [
+    "Check Observation vs. Reality",
+    "Avoid Unstated Inferences"
+  ],
+  "fit": [
+    1848,
+    2116,
+    1432,
+    1953,
+    1929,
+    1344,
+    1314,
+    1653,
+    654,
+    304,
+    1625,
+    268
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Check Observation vs. Reality",
+      "Avoid Unstated Inferences"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Check Observation vs. Reality": -0.14812425151467323,
+      "Avoid Unstated Inferences": 0.2261732779443264
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.29231834411621094,
+    "winning_evaluation": 268,
+    "fit_steered": 7,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -1.9849864020943642,
+      1.0697349719703197
+    ],
+    "objective": 0.6004690229892731,
+    "winning_step": 152
+  }
+}

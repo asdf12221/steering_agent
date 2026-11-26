@@ -1,0 +1,10 @@
+{
+  "task": "game",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 4,
+  "max_count": 6,
+  "brief": "Count occurrences of a target letter in a string. Count exact matches to the specified character in the provided string. Do not count a different character or infer extra characters.",
+  "source": "task-only independent generation + review"
+}

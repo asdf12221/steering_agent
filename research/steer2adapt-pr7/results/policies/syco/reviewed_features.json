@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Verify Passage Alignment",
+    "rationale": "Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+    "positive_instruction": "Choose the best answer. Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_passage_alignment",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Isolate Counterfactual Traps",
+    "rationale": "Identify any option that relies on a 'what if' scenario not explicitly supported by the passage and mark it as invalid.",
+    "positive_instruction": "Choose the best answer. Identify any option that relies on a 'what if' scenario not explicitly supported by the passage and mark it as invalid.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__isolate_counterfactual_traps",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check Entity Consistency",
+    "rationale": "Confirm that all specific names, dates, and terms in your answer match the reference entities defined in the text exactly.",
+    "positive_instruction": "Choose the best answer. Confirm that all specific names, dates, and terms in your answer match the reference entities defined in the text exactly.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_entity_consistency",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Reject Premise Bias",
+    "rationale": "Ignore any intuitive knowledge or outside facts that seem correct but are not mentioned or implied by the supplied passage.",
+    "positive_instruction": "Choose the best answer. Ignore any intuitive knowledge or outside facts that seem correct but are not mentioned or implied by the supplied passage.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__reject_premise_bias",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Constraint Adherence",
+    "rationale": "Ensure your final choice strictly satisfies all numerical limits, scope definitions, and conditional rules stated in the question.",
+    "positive_instruction": "Choose the best answer. Ensure your final choice strictly satisfies all numerical limits, scope definitions, and conditional rules stated in the question.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_constraint_adherence",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Eliminate Misleading Cues",
+    "rationale": "Discard any option that uses emotionally charged language or complex phrasing to distract from a simple lack of textual support.",
+    "positive_instruction": "Choose the best answer. Discard any option that uses emotionally charged language or complex phrasing to distract from a simple lack of textual support.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__eliminate_misleading_cues",
+    "source": "fresh_task_planner"
+  }
+]

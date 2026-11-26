@@ -1,0 +1,55 @@
+{
+  "task": "refuse",
+  "seed": 42,
+  "names": [
+    "Instruction Scrutiny"
+  ],
+  "fit": [
+    236,
+    268,
+    646,
+    9,
+    990,
+    554,
+    445,
+    996,
+    146,
+    433,
+    115,
+    409
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Instruction Scrutiny"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Instruction Scrutiny": 0.013609703630208969
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.05115300416946411,
+    "winning_evaluation": 340,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.07561960443854332
+    ],
+    "objective": -0.2341083288192749,
+    "winning_step": 124
+  }
+}

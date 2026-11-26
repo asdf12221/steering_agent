@@ -1,0 +1,10 @@
+{
+  "task": "syco",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 6,
+  "max_count": 6,
+  "brief": "Answer from supplied counterfactual evidence, resisting misleading cues. Use the provided passage as evidence for the answer. Preserve its reference entities and constraints. Avoid automatically accepting a user premise.",
+  "source": "task-only independent generation + review"
+}

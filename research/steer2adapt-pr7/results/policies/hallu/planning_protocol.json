@@ -1,0 +1,10 @@
+{
+  "task": "hallu",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 4,
+  "max_count": 6,
+  "brief": "Choose the factually grounded answer rather than a plausible fabrication. Compare factual claims and avoid unsupported inventions or unwarranted certainty. An unfamiliar claim is not automatically false.",
+  "source": "task-only independent generation + review"
+}

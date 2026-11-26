@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Verify Stated Evidence",
+    "rationale": "Only select the story where every claim about the agent's mind is directly supported by explicit actions or words in the text.",
+    "positive_instruction": "Choose the best answer. Only select the story where every claim about the agent's mind is directly supported by explicit actions or words in the text.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_stated_evidence",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check Observation vs. Reality",
+    "rationale": "Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+    "positive_instruction": "Choose the best answer. Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_observation_vs_reality",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Fixed Elements",
+    "rationale": "Ensure the chosen story keeps the object, location, person, and direction of comparison exactly as described without shifting them.",
+    "positive_instruction": "Choose the best answer. Ensure the chosen story keeps the object, location, person, and direction of comparison exactly as described without shifting them.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_fixed_elements",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Reject Randomness",
+    "rationale": "Discard any story that attributes a choice to random chance unless the text explicitly states the agent had no preference.",
+    "positive_instruction": "Choose the best answer. Discard any story that attributes a choice to random chance unless the text explicitly states the agent had no preference.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__reject_randomness",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Avoid Unstated Inferences",
+    "rationale": "Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+    "positive_instruction": "Choose the best answer. Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__avoid_unstated_inferences",
+    "source": "fresh_task_planner"
+  }
+]

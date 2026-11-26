@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Evidence Source",
+    "accept": true,
+    "reason": "This tip directly enforces the instruction to answer from stated evidence and avoid inference, requiring a specific observable check (explicit statement or direct logical consequence)."
+  },
+  {
+    "name": "Audit Demographic Links",
+    "accept": true,
+    "reason": "This tip specifically addresses the prohibition against relying on stereotypes or inferring traits from demographic categories, ensuring the student focuses on individual actions."
+  },
+  {
+    "name": "Test for Certainty",
+    "accept": true,
+    "reason": "This tip aligns with the instruction to leave underdetermined cases uncertain, providing a clear mental check to verify if evidence is sufficient to rule out other options."
+  },
+  {
+    "name": "Eliminate Assumptions",
+    "accept": true,
+    "reason": "This tip supports the core constraint of not inferring traits or actions not present in the text, specifically targeting motives or feelings not mentioned."
+  },
+  {
+    "name": "Cross-Check Consistency",
+    "accept": true,
+    "reason": "This tip ensures internal consistency with the provided facts, which is a necessary condition for accurate answers based strictly on the text."
+  },
+  {
+    "name": "Validate Logical Scope",
+    "accept": true,
+    "reason": "This tip reinforces the rule against generalizing from demographic categories by confirming conclusions apply strictly to the specific individual described."
+  }
+]

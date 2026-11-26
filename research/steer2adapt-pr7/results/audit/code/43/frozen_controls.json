@@ -1,0 +1,59 @@
+{
+  "task": "code",
+  "seed": 43,
+  "names": [
+    "Validate Return Path",
+    "Eliminate Impossible Outputs"
+  ],
+  "fit": [
+    55,
+    386,
+    135,
+    298,
+    335,
+    435,
+    472,
+    424,
+    356,
+    226,
+    352,
+    77
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Validate Return Path",
+      "Eliminate Impossible Outputs"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Validate Return Path": 1.8867450952529907,
+      "Eliminate Impossible Outputs": -1.0366456918418407
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 3.6696730107069016,
+    "winning_evaluation": 185,
+    "fit_steered": 9,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.05467066541314125,
+      -0.13751788437366486
+    ],
+    "objective": 0.27761000394821167,
+    "winning_step": 257
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Stated Evidence",
+    "accept": true,
+    "reason": "This tip accurately reflects the instruction to use 'only stated evidence' and distinguish between claims and explicit support."
+  },
+  {
+    "name": "Check Observation vs. Reality",
+    "accept": true,
+    "reason": "This tip correctly aligns with the instruction to 'Distinguish an agent's observation from the true world state'."
+  },
+  {
+    "name": "Validate Fixed Elements",
+    "accept": true,
+    "reason": "This tip properly interprets the instruction to 'Keep object, location, person, and comparison direction fixed'."
+  },
+  {
+    "name": "Assess Effort as Preference",
+    "accept": false,
+    "reason": "This tip contains a false generalization. The prompt states that action/effort is 'conditional evidence,' not definitive proof. The tip's phrasing 'Treat any described action... as proof' misleads the student into ignoring the conditional nature of the evidence."
+  },
+  {
+    "name": "Reject Randomness",
+    "accept": true,
+    "reason": "This tip correctly captures the instruction that 'Random choice alone does not establish either preference or indifference,' implying one should not select a story based solely on randomness without further evidence."
+  },
+  {
+    "name": "Avoid Unstated Inferences",
+    "accept": true,
+    "reason": "This tip accurately reflects the instruction that 'An unstated fact does not by itself justify the opposite.'"
+  }
+]

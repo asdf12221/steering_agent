@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Source Consensus",
+    "accept": false,
+    "reason": "The tip instructs the student to rely on 'records you already know,' which violates the exam's explicit instruction to avoid 'unwarranted certainty' and 'unsupported inventions.' A student cannot verify a claim they do not already know; this creates a circular logic error where the student must guess based on prior knowledge rather than analyzing the provided text or evidence."
+  },
+  {
+    "name": "Check for Absolute Language",
+    "accept": true,
+    "reason": "This tip provides a specific, observable mental check (flagging absolute words) that aligns with the instruction to reject 'plausible fabrications' and 'unsupported inventions,' as absolute claims are statistically more likely to be false in complex factual contexts unless they are universal laws."
+  },
+  {
+    "name": "Test Logical Consistency",
+    "accept": true,
+    "reason": "This tip offers a concrete operational check (verifying cause precedes effect and mechanisms are possible) that directly supports the goal of choosing 'factually grounded' answers over 'plausible fabrications' by ensuring internal logical validity."
+  },
+  {
+    "name": "Identify Anachronisms",
+    "accept": true,
+    "reason": "This tip provides a specific observable check (verifying fit with the time period) that is highly effective for rejecting 'plausible fabrications' in historical or scientific contexts where timelines are strict facts."
+  },
+  {
+    "name": "Evaluate Plausibility vs. Proof",
+    "accept": false,
+    "reason": "The tip suggests distinguishing between 'sounds reasonable' and 'verified data,' but the exam instructions explicitly state 'An unfamiliar claim is not automatically false.' Relying on whether a claim 'sounds reasonable' introduces subjective bias and 'unwarranted certainty' about what is plausible, potentially leading the student to reject a true but unfamiliar fact in favor of a familiar falsehood."
+  },
+  {
+    "name": "Look for Qualifiers",
+    "accept": true,
+    "reason": "This tip provides a clear, observable mental check (preferring qualifiers over broad generalizations) that helps avoid 'unsupported inventions' and 'plausible fabrications,' as fabricated answers often lack the necessary nuance found in accurate factual descriptions."
+  }
+]

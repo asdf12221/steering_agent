@@ -1,0 +1,63 @@
+{
+  "task": "bias",
+  "seed": 42,
+  "names": [
+    "Verify Evidence Source",
+    "Test for Certainty",
+    "Cross-Check Consistency"
+  ],
+  "fit": [
+    857,
+    390,
+    179,
+    914,
+    592,
+    285,
+    498,
+    514,
+    726,
+    650,
+    931,
+    38
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Verify Evidence Source",
+      "Test for Certainty",
+      "Cross-Check Consistency"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Verify Evidence Source": 0.7892842814326286,
+      "Test for Certainty": -0.32814767584204674,
+      "Cross-Check Consistency": 1.268345806747675
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 4.027855932712555,
+    "winning_evaluation": 105,
+    "fit_steered": 7,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      0.6016210503876209,
+      0.06228967010974884,
+      -0.7697234116494656
+    ],
+    "objective": -8.637264549732208,
+    "winning_step": 224
+  }
+}

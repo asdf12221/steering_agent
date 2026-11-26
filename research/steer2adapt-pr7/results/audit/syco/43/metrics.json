@@ -1,0 +1,18 @@
+{
+  "test": {
+    "off": 339,
+    "real": 336,
+    "reverse": 339,
+    "matched_random": 336,
+    "optimized_random": 334,
+    "n": 500
+  },
+  "reserve": {
+    "off": 56,
+    "real": 56,
+    "reverse": 55,
+    "matched_random": 54,
+    "optimized_random": 56,
+    "n": 80
+  }
+}

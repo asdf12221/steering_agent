@@ -1,0 +1,26 @@
+{
+  "features": [
+    "Substitute and Verify"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Substitute and Verify": -1.993869662284851
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 11.180574893951416,
+  "winning_evaluation": 54,
+  "fit_steered": 8,
+  "evaluations": 400
+}

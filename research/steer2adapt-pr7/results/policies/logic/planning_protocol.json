@@ -1,0 +1,10 @@
+{
+  "task": "logic",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 6,
+  "max_count": 6,
+  "brief": "Decide whether the conclusion follows from the stated premises. Check whether a conclusion follows from the given premises. Direction, quantifier and negation matter. Lack of entailment does not prove a negation.",
+  "source": "task-only independent generation + review"
+}

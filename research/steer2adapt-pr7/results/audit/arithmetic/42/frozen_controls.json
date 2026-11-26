@@ -1,0 +1,55 @@
+{
+  "task": "arithmetic",
+  "seed": 42,
+  "names": [
+    "Substitute and Verify"
+  ],
+  "fit": [
+    210,
+    335,
+    33,
+    504,
+    509,
+    38,
+    37,
+    406,
+    696,
+    866,
+    760,
+    752
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Substitute and Verify"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Substitute and Verify": -0.004199173301458359
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.3750638961791992,
+    "winning_evaluation": 79,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      0.007253721356391907
+    ],
+    "objective": 0.5600948333740234,
+    "winning_step": 120
+  }
+}

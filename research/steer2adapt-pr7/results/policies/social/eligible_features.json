@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Check Observation vs. Reality",
+    "rationale": "Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+    "positive_instruction": "Choose the best answer. Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_observation_vs_reality",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Avoid Unstated Inferences",
+    "rationale": "Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+    "positive_instruction": "Choose the best answer. Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__avoid_unstated_inferences",
+    "source": "fresh_task_planner"
+  }
+]

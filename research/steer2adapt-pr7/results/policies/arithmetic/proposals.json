@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Substitute and Verify",
+    "rationale": "Plug the chosen option into the original equation to see if both sides become equal.",
+    "positive_instruction": "Choose the best answer. Plug the chosen option into the original equation to see if both sides become equal.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__substitute_and_verify",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Isolate the Variable",
+    "rationale": "Solve the equation step-by-step to find the exact value of the variable.",
+    "positive_instruction": "Choose the best answer. Solve the equation step-by-step to find the exact value of the variable.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__isolate_the_variable",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check the Sign",
+    "rationale": "Ensure the final answer has the correct sign relative to the constant term on the other side.",
+    "positive_instruction": "Choose the best answer. Ensure the final answer has the correct sign relative to the constant term on the other side.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_the_sign",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Estimate the Magnitude",
+    "rationale": "Quickly estimate the result by rounding numbers to see if the option is in the right ballpark.",
+    "positive_instruction": "Choose the best answer. Quickly estimate the result by rounding numbers to see if the option is in the right ballpark.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__estimate_the_magnitude",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Verify Coefficient Balance",
+    "rationale": "Confirm that the number multiplying the variable matches the adjusted constant after rearrangement.",
+    "positive_instruction": "Choose the best answer. Confirm that the number multiplying the variable matches the adjusted constant after rearrangement.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_coefficient_balance",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Eliminate Obvious Errors",
+    "rationale": "Discard options that result from common mistakes like forgetting to flip the sign when moving terms.",
+    "positive_instruction": "Choose the best answer. Discard options that result from common mistakes like forgetting to flip the sign when moving terms.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__eliminate_obvious_errors",
+    "source": "fresh_task_planner"
+  }
+]

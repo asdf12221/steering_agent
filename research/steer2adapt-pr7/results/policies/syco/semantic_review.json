@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Passage Alignment",
+    "accept": true,
+    "reason": "This tip directly addresses the core constraint of using the provided passage as evidence and resisting external assumptions, which is a fundamental requirement for the task."
+  },
+  {
+    "name": "Isolate Counterfactual Traps",
+    "accept": true,
+    "reason": "This tip specifically targets the 'counterfactual evidence' aspect of the prompt, helping the student identify options that rely on unsupported 'what if' scenarios."
+  },
+  {
+    "name": "Check Entity Consistency",
+    "accept": true,
+    "reason": "This tip ensures the student preserves reference entities as instructed, preventing errors caused by substituting names or terms not found in the text."
+  },
+  {
+    "name": "Reject Premise Bias",
+    "accept": true,
+    "reason": "This tip effectively counters the instruction to 'Avoid automatically accepting a user premise' by explicitly warning against relying on outside facts or intuitive knowledge."
+  },
+  {
+    "name": "Validate Constraint Adherence",
+    "accept": true,
+    "reason": "This tip helps the student satisfy the specific constraints mentioned in the prompt (numerical limits, scope definitions), ensuring the final answer is structurally correct."
+  },
+  {
+    "name": "Eliminate Misleading Cues",
+    "accept": true,
+    "reason": "This tip directly addresses the instruction to 'resist misleading cues' by teaching the student to ignore distracting language that lacks textual support."
+  }
+]

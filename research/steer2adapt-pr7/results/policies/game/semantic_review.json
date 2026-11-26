@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Verify Case Sensitivity",
+    "accept": false,
+    "reason": "The tip explicitly instructs to 'ignore any uppercase or lowercase differences,' which directly contradicts the exam instruction to 'Count exact matches' and 'Do not count a different character.' This creates a false generalization that case-insensitive matching is acceptable."
+  },
+  {
+    "name": "Ignore Adjacent Characters",
+    "accept": true,
+    "reason": "This tip correctly enforces the constraint to count only the specific target character and excludes surrounding context, preventing the error of counting adjacent characters as part of the match."
+  },
+  {
+    "name": "Exclude Substring Matches",
+    "accept": true,
+    "reason": "This tip accurately reflects the requirement to count individual character occurrences rather than treating the target letter as part of a larger word or sequence, ensuring strict character-level matching."
+  },
+  {
+    "name": "Validate Empty String",
+    "accept": true,
+    "reason": "This tip provides a necessary edge-case check. It ensures the student applies the logic that an empty set of characters yields a count of zero, which is a valid premise for any string processing task."
+  },
+  {
+    "name": "Check for Non-Matching Characters",
+    "accept": true,
+    "reason": "This tip addresses the specific instruction to 'Do not count a different character.' It guides the student to visually distinguish between the target letter and look-alikes (e.g., 'l' vs 'I'), ensuring strict identity."
+  },
+  {
+    "name": "Recount Manually",
+    "accept": false,
+    "reason": "This tip suggests a specific physical action ('Circle each exact match') that may be inaccessible or irrelevant depending on the exam format (e.g., digital input only). Furthermore, it is a procedural strategy rather than a specific observable mental check required to define correctness."
+  }
+]

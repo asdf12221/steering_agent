@@ -1,0 +1,30 @@
+{
+  "features": [
+    "Verify Evidence Source",
+    "Test for Certainty",
+    "Cross-Check Consistency"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Verify Evidence Source": 0.5687546543776989,
+    "Test for Certainty": -0.27771013230085373,
+    "Cross-Check Consistency": 0.2735953740775585
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 0.1155080795288086,
+  "winning_evaluation": 85,
+  "fit_steered": 6,
+  "evaluations": 400
+}

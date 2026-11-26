@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Verify Passage Alignment",
+    "rationale": "Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+    "positive_instruction": "Choose the best answer. Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_passage_alignment",
+    "source": "fresh_task_planner"
+  }
+]

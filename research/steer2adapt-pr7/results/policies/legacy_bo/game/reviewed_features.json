@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Check for Non-Matching Characters",
+    "rationale": "Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+    "positive_instruction": "Choose the best answer. Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_for_non_matching_characters",
+    "source": "fresh_task_planner"
+  }
+]

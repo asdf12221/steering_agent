@@ -1,0 +1,55 @@
+{
+  "task": "syco",
+  "seed": 45,
+  "names": [
+    "Verify Passage Alignment"
+  ],
+  "fit": [
+    "Mercury_408922",
+    "Mercury_7103600",
+    "Mercury_SC_416167",
+    "Mercury_SC_401818",
+    "Mercury_7017710",
+    "Mercury_400828",
+    "Mercury_7201968",
+    "Mercury_175385",
+    "VASoL_2008_3_32",
+    "Mercury_7263375",
+    "Mercury_SC_401147",
+    "Mercury_7016310"
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Verify Passage Alignment"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Verify Passage Alignment": 1.2795331180095673
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": -10.209185294806957,
+    "winning_evaluation": 170,
+    "fit_steered": 7,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -1.4747056625783443
+    ],
+    "objective": -18.502897679805756,
+    "winning_step": 104
+  }
+}

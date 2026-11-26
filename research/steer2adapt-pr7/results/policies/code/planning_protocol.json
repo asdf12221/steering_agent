@@ -1,0 +1,10 @@
+{
+  "task": "code",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 5,
+  "max_count": 6,
+  "brief": "Predict a given ordinary Python function's return value from its code and input. Trace the function on the given input; execution order, variable updates, and return value matter. Do not assume unstated code.",
+  "source": "task-only independent generation + review"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Validate Return Path",
+    "rationale": "Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+    "positive_instruction": "Choose the best answer. Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_return_path",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Eliminate Impossible Outputs",
+    "rationale": "Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+    "positive_instruction": "Choose the best answer. Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__eliminate_impossible_outputs",
+    "source": "fresh_task_planner"
+  }
+]

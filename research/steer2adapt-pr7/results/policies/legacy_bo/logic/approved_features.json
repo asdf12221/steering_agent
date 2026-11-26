@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Test Negation Placement",
+    "rationale": "Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+    "positive_instruction": "Choose the best answer. Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__test_negation_placement",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Distinguish Entailment from Possibility",
+    "rationale": "Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+    "positive_instruction": "Choose the best answer. Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__distinguish_entailment_from_possibility",
+    "source": "fresh_task_planner"
+  }
+]

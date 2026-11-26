@@ -1,0 +1,34 @@
+{
+  "n": 872,
+  "baseline": 421,
+  "agent": 423,
+  "historical": null,
+  "gains": 2,
+  "losses": 0,
+  "policy": {
+    "features": [
+      "Check for Non-Matching Characters"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Check for Non-Matching Characters": -0.3868459090590477
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 2.1910786628723145,
+    "winning_evaluation": 95,
+    "fit_steered": 6,
+    "evaluations": 400
+  }
+}

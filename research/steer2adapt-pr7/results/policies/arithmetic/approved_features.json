@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Substitute and Verify",
+    "rationale": "Plug the chosen option into the original equation to see if both sides become equal.",
+    "positive_instruction": "Choose the best answer. Plug the chosen option into the original equation to see if both sides become equal.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__substitute_and_verify",
+    "source": "fresh_task_planner"
+  }
+]

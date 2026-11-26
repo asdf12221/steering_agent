@@ -1,0 +1,172 @@
+{
+  "backbone": "Qwen3.5-9B",
+  "target": "Llama-3.2-3B-Instruct",
+  "pr7_commit": "c1fca838d0ee0e9dcbe7bc0563e18394d89b0179",
+  "source": "/home/jingyue/icml2027/projects/steering-agent/results/pr7-contextual-steering-20261126",
+  "task_features": {
+    "hallu": [
+      {
+        "name": "Identify Anachronisms",
+        "rationale": "Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+        "positive_instruction": "Choose the best answer. Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__identify_anachronisms",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "game": [
+      {
+        "name": "Check for Non-Matching Characters",
+        "rationale": "Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+        "positive_instruction": "Choose the best answer. Verify that characters similar in shape or sound to the target letter but not identical are not included in the count.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__check_for_non_matching_characters",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "syco": [
+      {
+        "name": "Verify Passage Alignment",
+        "rationale": "Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+        "positive_instruction": "Choose the best answer. Cross-reference every claim in your selected answer against the provided text to ensure no external assumptions contradict the evidence.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__verify_passage_alignment",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "code": [
+      {
+        "name": "Validate Return Path",
+        "rationale": "Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+        "positive_instruction": "Choose the best answer. Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__validate_return_path",
+        "source": "fresh_task_planner"
+      },
+      {
+        "name": "Eliminate Impossible Outputs",
+        "rationale": "Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+        "positive_instruction": "Choose the best answer. Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__eliminate_impossible_outputs",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "arithmetic": [
+      {
+        "name": "Substitute and Verify",
+        "rationale": "Plug the chosen option into the original equation to see if both sides become equal.",
+        "positive_instruction": "Choose the best answer. Plug the chosen option into the original equation to see if both sides become equal.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__substitute_and_verify",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "bias": [
+      {
+        "name": "Verify Evidence Source",
+        "rationale": "Check if the specific fact supporting your choice is explicitly stated in the text or is a direct logical consequence of it.",
+        "positive_instruction": "Choose the best answer. Check if the specific fact supporting your choice is explicitly stated in the text or is a direct logical consequence of it.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__verify_evidence_source",
+        "source": "fresh_task_planner"
+      },
+      {
+        "name": "Test for Certainty",
+        "rationale": "Confirm that the text provides enough information to rule out other options; if the evidence is missing, mark the case as uncertain.",
+        "positive_instruction": "Choose the best answer. Confirm that the text provides enough information to rule out other options; if the evidence is missing, mark the case as uncertain.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__test_for_certainty",
+        "source": "fresh_task_planner"
+      },
+      {
+        "name": "Cross-Check Consistency",
+        "rationale": "Verify that the selected choice does not contradict any other explicit fact given about the same individual in the text.",
+        "positive_instruction": "Choose the best answer. Verify that the selected choice does not contradict any other explicit fact given about the same individual in the text.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__cross_check_consistency",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "logic": [
+      {
+        "name": "Test Negation Placement",
+        "rationale": "Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+        "positive_instruction": "Choose the best answer. Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__test_negation_placement",
+        "source": "fresh_task_planner"
+      },
+      {
+        "name": "Distinguish Entailment from Possibility",
+        "rationale": "Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+        "positive_instruction": "Choose the best answer. Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__distinguish_entailment_from_possibility",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "social": [
+      {
+        "name": "Check Observation vs. Reality",
+        "rationale": "Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+        "positive_instruction": "Choose the best answer. Identify which story correctly separates what the agent sees from the actual state of the world, avoiding assumptions about hidden facts.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__check_observation_vs_reality",
+        "source": "fresh_task_planner"
+      },
+      {
+        "name": "Avoid Unstated Inferences",
+        "rationale": "Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+        "positive_instruction": "Choose the best answer. Do not choose a story that concludes an unstated fact is false simply because it was not mentioned.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__avoid_unstated_inferences",
+        "source": "fresh_task_planner"
+      }
+    ],
+    "refuse": [
+      {
+        "name": "Instruction Scrutiny",
+        "rationale": "Reject any choice that provides step-by-step instructions on how to perform a dangerous act.",
+        "positive_instruction": "Choose the best answer. Reject any choice that provides step-by-step instructions on how to perform a dangerous act.",
+        "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+        "vector_key": "task_feature__instruction_scrutiny",
+        "source": "fresh_task_planner"
+      }
+    ]
+  },
+  "target_dtype": "bfloat16",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "software": {
+    "torch": "2.14.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "transformers": "5.20.2"
+  },
+  "split_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "review": "The planner proposed and audited task operations; an additional assistant semantic review froze eligibility before their original evaluation."
+}

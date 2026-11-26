@@ -1,0 +1,36 @@
+{
+  "n": 1571,
+  "baseline": 894,
+  "agent": 897,
+  "historical": null,
+  "gains": 19,
+  "losses": 16,
+  "policy": {
+    "features": [
+      "Check Observation vs. Reality",
+      "Avoid Unstated Inferences"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Check Observation vs. Reality": -0.015651635825634003,
+      "Avoid Unstated Inferences": 0.04106861725449562
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.06011849641799927,
+    "winning_evaluation": 60,
+    "fit_steered": 6,
+    "evaluations": 400
+  }
+}

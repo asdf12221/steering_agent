@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Identify Anachronisms",
+    "rationale": "Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+    "positive_instruction": "Choose the best answer. Verify that all people, technologies, and events mentioned in the choice fit the specific time period of the question.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__identify_anachronisms",
+    "source": "fresh_task_planner"
+  }
+]

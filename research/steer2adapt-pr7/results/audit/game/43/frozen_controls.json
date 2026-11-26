@@ -1,0 +1,55 @@
+{
+  "task": "game",
+  "seed": 43,
+  "names": [
+    "Check for Non-Matching Characters"
+  ],
+  "fit": [
+    25,
+    773,
+    608,
+    933,
+    408,
+    701,
+    605,
+    128,
+    848,
+    990,
+    427,
+    946
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Check for Non-Matching Characters"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Check for Non-Matching Characters": -0.5142889320850372
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 2.913962244987488,
+    "winning_evaluation": 392,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      0.4615439139306545
+    ],
+    "objective": -5.0299859046936035,
+    "winning_step": 272
+  }
+}

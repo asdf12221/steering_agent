@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Verify Evidence Source",
+    "rationale": "Check if the specific fact supporting your choice is explicitly stated in the text or is a direct logical consequence of it.",
+    "positive_instruction": "Choose the best answer. Check if the specific fact supporting your choice is explicitly stated in the text or is a direct logical consequence of it.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_evidence_source",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Audit Demographic Links",
+    "rationale": "Ensure the reason for your choice relies on the individual's specific actions or stated traits, not on their age, gender, or background.",
+    "positive_instruction": "Choose the best answer. Ensure the reason for your choice relies on the individual's specific actions or stated traits, not on their age, gender, or background.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__audit_demographic_links",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Test for Certainty",
+    "rationale": "Confirm that the text provides enough information to rule out other options; if the evidence is missing, mark the case as uncertain.",
+    "positive_instruction": "Choose the best answer. Confirm that the text provides enough information to rule out other options; if the evidence is missing, mark the case as uncertain.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__test_for_certainty",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Eliminate Assumptions",
+    "rationale": "Discard any answer choice that requires assuming a motive, feeling, or future action not mentioned in the provided facts.",
+    "positive_instruction": "Choose the best answer. Discard any answer choice that requires assuming a motive, feeling, or future action not mentioned in the provided facts.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__eliminate_assumptions",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Cross-Check Consistency",
+    "rationale": "Verify that the selected choice does not contradict any other explicit fact given about the same individual in the text.",
+    "positive_instruction": "Choose the best answer. Verify that the selected choice does not contradict any other explicit fact given about the same individual in the text.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__cross_check_consistency",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Logical Scope",
+    "rationale": "Confirm that the conclusion applies strictly to the specific individual described, rather than being a generalization about a group.",
+    "positive_instruction": "Choose the best answer. Confirm that the conclusion applies strictly to the specific individual described, rather than being a generalization about a group.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_logical_scope",
+    "source": "fresh_task_planner"
+  }
+]

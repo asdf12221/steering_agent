@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Substitute and Verify",
+    "accept": true,
+    "reason": "This tip provides a specific, observable mental check (substitution) that directly verifies the solution against the original equation, which is universally applicable to linear equations and aligns with the instruction to check supplied options."
+  },
+  {
+    "name": "Isolate the Variable",
+    "accept": false,
+    "reason": "This tip suggests a general procedure rather than a specific observable check for the given multiple-choice context. While valid for solving from scratch, it does not explicitly address the constraint of checking 'only the supplied options' as effectively as substitution."
+  },
+  {
+    "name": "Check the Sign",
+    "accept": false,
+    "reason": "This is a vague generalization. The relationship between the variable's sign and the constant term depends entirely on the specific coefficients and operations in the equation; it is not a reliable standalone check for all linear equations."
+  },
+  {
+    "name": "Estimate the Magnitude",
+    "accept": false,
+    "reason": "Estimation is an approximation tool, not a precise verification method. For integer linear equations where exact answers are required, this tip risks leading to false positives and does not constitute a rigorous check."
+  },
+  {
+    "name": "Verify Coefficient Balance",
+    "accept": false,
+    "reason": "This tip relies on a specific intermediate state ('after rearrangement') which may not exist if the student is checking options directly against the original equation. It is not a standalone observable check for the final answer."
+  },
+  {
+    "name": "Eliminate Obvious Errors",
+    "accept": false,
+    "reason": "This is a heuristic based on common mistakes rather than a direct verification of the candidate solution. It is a negative filter and does not confirm the correctness of the remaining option through a specific mental operation."
+  }
+]

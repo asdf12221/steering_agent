@@ -1,0 +1,36 @@
+{
+  "n": 359,
+  "baseline": 213,
+  "agent": 227,
+  "historical": null,
+  "gains": 30,
+  "losses": 16,
+  "policy": {
+    "features": [
+      "Validate Return Path",
+      "Eliminate Impossible Outputs"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Validate Return Path": 1.8867450952529907,
+      "Eliminate Impossible Outputs": -1.0366456918418407
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 3.6696730107069016,
+    "winning_evaluation": 185,
+    "fit_steered": 9,
+    "evaluations": 400
+  }
+}

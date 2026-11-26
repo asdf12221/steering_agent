@@ -1,0 +1,59 @@
+{
+  "task": "logic",
+  "seed": 45,
+  "names": [
+    "Test Negation Placement",
+    "Distinguish Entailment from Possibility"
+  ],
+  "fit": [
+    104,
+    134,
+    84,
+    72,
+    21,
+    169,
+    158,
+    95,
+    27,
+    149,
+    33,
+    18
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Test Negation Placement",
+      "Distinguish Entailment from Possibility"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Test Negation Placement": -0.10440371185541153,
+      "Distinguish Entailment from Possibility": 0.03913506865501404
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": -1.1497676372528076,
+    "winning_evaluation": 196,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.03784749656915665,
+      0.07603840157389641
+    ],
+    "objective": -9.997523546218872,
+    "winning_step": 212
+  }
+}

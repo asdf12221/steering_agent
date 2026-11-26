@@ -1,0 +1,10 @@
+{
+  "task": "social",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 5,
+  "max_count": 6,
+  "brief": "Select the coherent description of an agent's intentions and behavior. The task chooses the more coherent one of two short social stories, using only stated evidence. Distinguish an agent's observation from the true world state. Keep object, location, person, and comparison direction fixed when checking coherence. Treat action or effort as conditional evidence of preference. Random choice alone does not establish either preference or indifference. An unstated fact does not by itself justify the opposite. Apply checks only when their premise is stated.",
+  "source": "task-only independent generation + review"
+}

@@ -1,0 +1,28 @@
+{
+  "features": [
+    "Validate Return Path",
+    "Eliminate Impossible Outputs"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Validate Return Path": 0.5106374733150005,
+    "Eliminate Impossible Outputs": -1.850544199347496
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 2.3502803379669785,
+  "winning_evaluation": 70,
+  "fit_steered": 8,
+  "evaluations": 400
+}

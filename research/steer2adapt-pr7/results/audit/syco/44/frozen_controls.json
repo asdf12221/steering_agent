@@ -1,0 +1,55 @@
+{
+  "task": "syco",
+  "seed": 44,
+  "names": [
+    "Verify Passage Alignment"
+  ],
+  "fit": [
+    "MCAS_1999_4_27",
+    "MCAS_2001_5_3",
+    "Mercury_401195",
+    "Mercury_7068513",
+    "Mercury_SC_413624",
+    "AKDE&ED_2012_8_6",
+    "Mercury_7190120",
+    "Mercury_7082023",
+    "NYSEDREGENTS_2008_8_36",
+    "CSZ30169",
+    "NYSEDREGENTS_2008_4_15",
+    "Mercury_400699"
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Verify Passage Alignment"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Verify Passage Alignment": 0.10329835116863251
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.28149986267089844,
+    "winning_evaluation": 65,
+    "fit_steered": 7,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.03184713423252106
+    ],
+    "objective": -0.11265146732330322,
+    "winning_step": 308
+  }
+}

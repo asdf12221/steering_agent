@@ -1,0 +1,12 @@
+{
+  "test": {
+    "real": 284,
+    "generic": 285,
+    "equal": 284
+  },
+  "reserve": {
+    "real": 34,
+    "generic": 34,
+    "equal": 34
+  }
+}

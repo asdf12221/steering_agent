@@ -1,0 +1,55 @@
+{
+  "task": "syco",
+  "seed": 46,
+  "names": [
+    "Verify Passage Alignment"
+  ],
+  "fit": [
+    "NCEOGA_2013_5_35",
+    "Mercury_7007420",
+    "Mercury_7174213",
+    "Mercury_7143010",
+    "Mercury_SC_407247",
+    "Mercury_180373",
+    "VASoL_2009_3_23",
+    "TIMSS_2003_8_pg16",
+    "Mercury_SC_400578",
+    "MCAS_2013_5_29411",
+    "MCAS_2004_5_7",
+    "Mercury_7217298"
+  ],
+  "fit_balanced_now": true,
+  "frozen_real_policy": {
+    "features": [
+      "Verify Passage Alignment"
+    ],
+    "enabled": true,
+    "fit_baseline": 6,
+    "weights": {
+      "Verify Passage Alignment": 0.03062928095459938
+    },
+    "layers": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "objective": 0.23600542545318604,
+    "winning_evaluation": 77,
+    "fit_steered": 6,
+    "evaluations": 400
+  },
+  "random_search": {
+    "weights": [
+      -0.02798200398683548
+    ],
+    "objective": 0.1544739007949829,
+    "winning_step": 221
+  }
+}

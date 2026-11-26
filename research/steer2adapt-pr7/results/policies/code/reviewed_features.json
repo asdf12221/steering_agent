@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Verify Input Handling",
+    "rationale": "Trace the exact input value through the function's first line to ensure no implicit type conversion or default argument override occurs.",
+    "positive_instruction": "Choose the best answer. Trace the exact input value through the function's first line to ensure no implicit type conversion or default argument override occurs.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_input_handling",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check Execution Order",
+    "rationale": "Step through the code line-by-line in strict top-to-bottom order, updating variable states mentally before evaluating any conditional branches.",
+    "positive_instruction": "Choose the best answer. Step through the code line-by-line in strict top-to-bottom order, updating variable states mentally before evaluating any conditional branches.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_execution_order",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Return Path",
+    "rationale": "Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+    "positive_instruction": "Choose the best answer. Identify the specific line containing the return statement and confirm the current variable values at that exact moment match the chosen answer.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_return_path",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Inspect Scope Boundaries",
+    "rationale": "Ensure variables defined inside loops or conditionals are not incorrectly assumed to persist or affect the return value outside their block.",
+    "positive_instruction": "Choose the best answer. Ensure variables defined inside loops or conditionals are not incorrectly assumed to persist or affect the return value outside their block.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__inspect_scope_boundaries",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Eliminate Impossible Outputs",
+    "rationale": "Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+    "positive_instruction": "Choose the best answer. Discard any answer choice that requires a variable state or operation sequence that contradicts the explicit code provided.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__eliminate_impossible_outputs",
+    "source": "fresh_task_planner"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "features": [
+    "Check Observation vs. Reality",
+    "Avoid Unstated Inferences"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Check Observation vs. Reality": -0.15619483590126038,
+    "Avoid Unstated Inferences": 0.5973637662827969
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": 0.199226975440979,
+  "winning_evaluation": 121,
+  "fit_steered": 7,
+  "evaluations": 400
+}

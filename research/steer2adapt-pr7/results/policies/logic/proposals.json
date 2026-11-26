@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Verify Quantifier Scope",
+    "rationale": "Check if the conclusion's quantifier (all, some, none) matches the logical strength of the premises without assuming more or less than stated.",
+    "positive_instruction": "Choose the best answer. Check if the conclusion's quantifier (all, some, none) matches the logical strength of the premises without assuming more or less than stated.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__verify_quantifier_scope",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Test Negation Placement",
+    "rationale": "Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+    "positive_instruction": "Choose the best answer. Ensure negations apply only to the intended terms and do not accidentally flip the meaning of the entire statement.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__test_negation_placement",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Validate Directionality",
+    "rationale": "Confirm that the logical flow moves correctly from the subject to the predicate and does not reverse the relationship.",
+    "positive_instruction": "Choose the best answer. Confirm that the logical flow moves correctly from the subject to the predicate and does not reverse the relationship.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__validate_directionality",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Check for Hidden Assumptions",
+    "rationale": "Identify if the conclusion requires information not explicitly present in the premises before accepting it as valid.",
+    "positive_instruction": "Choose the best answer. Identify if the conclusion requires information not explicitly present in the premises before accepting it as valid.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__check_for_hidden_assumptions",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Distinguish Entailment from Possibility",
+    "rationale": "Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+    "positive_instruction": "Choose the best answer. Remember that if the conclusion is merely possible but not guaranteed, it does not follow from the premises.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__distinguish_entailment_from_possibility",
+    "source": "fresh_task_planner"
+  },
+  {
+    "name": "Avoid False Negatives",
+    "rationale": "Do not select 'does not follow' simply because the conclusion seems false in the real world, only if it contradicts the premises.",
+    "positive_instruction": "Choose the best answer. Do not select 'does not follow' simply because the conclusion seems false in the real world, only if it contradicts the premises.",
+    "control_instruction": "Choose the best answer. Review the wording and information in each option carefully.",
+    "vector_key": "task_feature__avoid_false_negatives",
+    "source": "fresh_task_planner"
+  }
+]

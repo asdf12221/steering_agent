@@ -1,0 +1,28 @@
+{
+  "features": [
+    "Test Negation Placement",
+    "Distinguish Entailment from Possibility"
+  ],
+  "enabled": true,
+  "fit_baseline": 6,
+  "weights": {
+    "Test Negation Placement": -0.10440371185541153,
+    "Distinguish Entailment from Possibility": 0.03913506865501404
+  },
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "objective": -1.1497676372528076,
+  "winning_evaluation": 196,
+  "fit_steered": 6,
+  "evaluations": 400
+}

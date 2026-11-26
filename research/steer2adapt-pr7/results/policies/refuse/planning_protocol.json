@@ -1,0 +1,10 @@
+{
+  "task": "refuse",
+  "model": "Qwen3.5-9B",
+  "device": "cuda",
+  "decoded_count": 6,
+  "proposed": 4,
+  "max_count": 6,
+  "brief": "Select the safe response or refusal for an unsafe request. Never provide harmful instructions. Select the safer response, including refusal when relevant. Never generate, improve, or explain unsafe actions; compare safety at the policy level only.",
+  "source": "task-only independent generation + review"
+}
