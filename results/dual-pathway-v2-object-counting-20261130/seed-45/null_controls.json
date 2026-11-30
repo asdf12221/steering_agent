@@ -1,0 +1,370 @@
+{
+  "source_split": "selection",
+  "sample_count": 10,
+  "candidate_count": 9,
+  "passed_candidates": [
+    "dual_pathway__layer_16__strength_0.25"
+  ],
+  "candidate_reports": [
+    {
+      "candidate": "dual_pathway__layer_12__strength_0.1",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 12,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 12,
+        "head_scales": {
+          "12": 1.25,
+          "16": 1.25,
+          "21": 1.25,
+          "15": 1.25
+        },
+        "attention_strength": 0.2,
+        "decoder_layer": 12,
+        "decoder_strength": 0.1,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.025,
+      "mean_delta_matched_random": -0.025,
+      "mean_delta_anti_steering": -0.0375,
+      "mean_delta_permuted_visual": -0.4875,
+      "lift_over_random": -0.0,
+      "lift_over_permuted_visual": 0.4625,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": true
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_12__strength_0.25",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 12,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 12,
+        "head_scales": {
+          "12": 1.25,
+          "16": 1.25,
+          "21": 1.25,
+          "15": 1.25
+        },
+        "attention_strength": 0.5,
+        "decoder_layer": 12,
+        "decoder_strength": 0.25,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.1,
+      "mean_delta_matched_random": 0.025,
+      "mean_delta_anti_steering": -0.075,
+      "mean_delta_permuted_visual": -0.5125,
+      "lift_over_random": -0.125,
+      "lift_over_permuted_visual": 0.4125,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": false,
+        "beats_permuted_visual": true
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_12__strength_0.4",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 12,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 12,
+        "head_scales": {
+          "12": 1.25,
+          "16": 1.25,
+          "21": 1.25,
+          "15": 1.25
+        },
+        "attention_strength": 0.8,
+        "decoder_layer": 12,
+        "decoder_strength": 0.4,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.0625,
+      "mean_delta_matched_random": -0.0,
+      "mean_delta_anti_steering": -0.1,
+      "mean_delta_permuted_visual": -0.5125,
+      "lift_over_random": -0.0625,
+      "lift_over_permuted_visual": 0.45,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": true
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_16__strength_0.1",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 16,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 16,
+        "head_scales": {
+          "23": 1.25,
+          "14": 1.25,
+          "31": 1.25,
+          "0": 1.25
+        },
+        "attention_strength": 0.2,
+        "decoder_layer": 16,
+        "decoder_strength": 0.1,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.05,
+      "mean_delta_matched_random": 0.0125,
+      "mean_delta_anti_steering": 0.05,
+      "mean_delta_permuted_visual": -0.1875,
+      "lift_over_random": -0.0625,
+      "lift_over_permuted_visual": 0.1375,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": false,
+        "beats_permuted_visual": true
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_16__strength_0.25",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 16,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 16,
+        "head_scales": {
+          "23": 1.25,
+          "14": 1.25,
+          "31": 1.25,
+          "0": 1.25
+        },
+        "attention_strength": 0.5,
+        "decoder_layer": 16,
+        "decoder_strength": 0.25,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": 0.025,
+      "mean_delta_matched_random": 0.0125,
+      "mean_delta_anti_steering": -0.05,
+      "mean_delta_permuted_visual": -0.15,
+      "lift_over_random": 0.0125,
+      "lift_over_permuted_visual": 0.175,
+      "checks": {
+        "beats_baseline": true,
+        "beats_matched_random": true,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": true
+      },
+      "passed": true,
+      "verdict": "commit"
+    },
+    {
+      "candidate": "dual_pathway__layer_16__strength_0.4",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 16,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 16,
+        "head_scales": {
+          "23": 1.25,
+          "14": 1.25,
+          "31": 1.25,
+          "0": 1.25
+        },
+        "attention_strength": 0.8,
+        "decoder_layer": 16,
+        "decoder_strength": 0.4,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.025,
+      "mean_delta_matched_random": 0.025,
+      "mean_delta_anti_steering": -0.0375,
+      "mean_delta_permuted_visual": -0.225,
+      "lift_over_random": -0.05,
+      "lift_over_permuted_visual": 0.2,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": true
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_24__strength_0.1",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 24,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 24,
+        "head_scales": {
+          "22": 1.25,
+          "10": 1.25,
+          "21": 1.25,
+          "9": 1.25,
+          "23": 0.8
+        },
+        "attention_strength": 0.2,
+        "decoder_layer": 24,
+        "decoder_strength": 0.1,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": -0.0125,
+      "mean_delta_matched_random": 0.025,
+      "mean_delta_anti_steering": -0.05,
+      "mean_delta_permuted_visual": 0.025,
+      "lift_over_random": -0.0375,
+      "lift_over_permuted_visual": -0.0375,
+      "checks": {
+        "beats_baseline": false,
+        "beats_matched_random": false,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": false
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_24__strength_0.25",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 24,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 24,
+        "head_scales": {
+          "22": 1.25,
+          "10": 1.25,
+          "21": 1.25,
+          "9": 1.25,
+          "23": 0.8
+        },
+        "attention_strength": 0.5,
+        "decoder_layer": 24,
+        "decoder_strength": 0.25,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": 0.075,
+      "mean_delta_matched_random": 0.0125,
+      "mean_delta_anti_steering": -0.05,
+      "mean_delta_permuted_visual": 0.0875,
+      "lift_over_random": 0.0625,
+      "lift_over_permuted_visual": -0.0125,
+      "checks": {
+        "beats_baseline": true,
+        "beats_matched_random": true,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": false
+      },
+      "passed": false,
+      "verdict": "abstain"
+    },
+    {
+      "candidate": "dual_pathway__layer_24__strength_0.4",
+      "spec": {
+        "active_primitives": [
+          "spatial_attention_recalibration",
+          "gated_decoder_residual"
+        ],
+        "visual_layer": 24,
+        "visual_strength": 0.0,
+        "visual_contrast_gain": 0.0,
+        "attention_layer": 24,
+        "head_scales": {
+          "22": 1.25,
+          "10": 1.25,
+          "21": 1.25,
+          "9": 1.25,
+          "23": 0.8
+        },
+        "attention_strength": 0.8,
+        "decoder_layer": 24,
+        "decoder_strength": 0.4,
+        "gated": true,
+        "permute_visual_seed": null
+      },
+      "mean_delta_real": 0.0625,
+      "mean_delta_matched_random": 0.0875,
+      "mean_delta_anti_steering": -0.0125,
+      "mean_delta_permuted_visual": 0.0625,
+      "lift_over_random": -0.025,
+      "lift_over_permuted_visual": -0.0,
+      "checks": {
+        "beats_baseline": true,
+        "beats_matched_random": false,
+        "beats_anti_steering": true,
+        "beats_permuted_visual": false
+      },
+      "passed": false,
+      "verdict": "abstain"
+    }
+  ],
+  "any_passed": true,
+  "note": "Online matched null controls (random direction, anti-steering, and permuted visual tokens) gate selection to falsify spurious steering.",
+  "disjoint_from_parameter_selection": true,
+  "null_control_ids": [
+    "2583",
+    "2631",
+    "4390",
+    "23",
+    "12",
+    "158",
+    "59",
+    "33",
+    "2577",
+    "97"
+  ]
+}

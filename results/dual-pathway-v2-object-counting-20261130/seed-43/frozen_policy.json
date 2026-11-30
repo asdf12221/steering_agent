@@ -1,0 +1,83 @@
+{
+  "enabled": true,
+  "selected_candidate": "dual_pathway__layer_16__strength_0.4",
+  "selected_spec": {
+    "active_primitives": [
+      "spatial_attention_recalibration",
+      "visual_token_amplification",
+      "gated_decoder_residual"
+    ],
+    "visual_layer": 16,
+    "visual_strength": 0.4,
+    "visual_contrast_gain": 0.2,
+    "attention_layer": 16,
+    "head_scales": {
+      "18": 1.25,
+      "16": 1.25,
+      "26": 1.25,
+      "19": 1.25
+    },
+    "attention_strength": 0.8,
+    "decoder_layer": 16,
+    "decoder_strength": 0.4,
+    "gated": true,
+    "permute_visual_seed": null
+  },
+  "effective_hooks": [
+    "visual_token_amplification",
+    "spatial_attention_recalibration",
+    "gated_decoder_residual"
+  ],
+  "selection_eval_size": 40,
+  "selection_null_disjoint": true,
+  "selection_baseline": {
+    "n": 40,
+    "exact_match": 0.35,
+    "mra": 0.4,
+    "mae": 1.525,
+    "mae_valid_count": 40
+  },
+  "best_candidate": {
+    "candidate": "dual_pathway__layer_16__strength_0.4",
+    "spec": {
+      "active_primitives": [
+        "spatial_attention_recalibration",
+        "visual_token_amplification",
+        "gated_decoder_residual"
+      ],
+      "visual_layer": 16,
+      "visual_strength": 0.4,
+      "visual_contrast_gain": 0.2,
+      "attention_layer": 16,
+      "head_scales": {
+        "18": 1.25,
+        "16": 1.25,
+        "26": 1.25,
+        "19": 1.25
+      },
+      "attention_strength": 0.8,
+      "decoder_layer": 16,
+      "decoder_strength": 0.4,
+      "gated": true,
+      "permute_visual_seed": null
+    },
+    "effective_hooks": [
+      "visual_token_amplification",
+      "spatial_attention_recalibration",
+      "gated_decoder_residual"
+    ],
+    "n": 40,
+    "exact_match": 0.4,
+    "mra": 0.44499999999999995,
+    "mae": 1.475,
+    "mae_valid_count": 40
+  },
+  "null_control_passed_count": 4,
+  "primary_bottleneck": "visual_attention_sink_or_unfocused",
+  "active_primitives": [
+    "spatial_attention_recalibration",
+    "visual_token_amplification",
+    "gated_decoder_residual"
+  ],
+  "frozen": true
+}

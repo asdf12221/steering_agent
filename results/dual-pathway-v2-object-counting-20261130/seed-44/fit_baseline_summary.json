@@ -1,0 +1,7 @@
+{
+  "n": 50,
+  "exact_match": 0.28,
+  "mra": 0.336,
+  "mae": 1.96,
+  "mae_valid_count": 50
+}

@@ -1,0 +1,16 @@
+{
+  "layers": [
+    12,
+    16,
+    24
+  ],
+  "strengths": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "intervention_primitives": [
+    "visual_token_amplification",
+    "gated_decoder_residual"
+  ]
+}

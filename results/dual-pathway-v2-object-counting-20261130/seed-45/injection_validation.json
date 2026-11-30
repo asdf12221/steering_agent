@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "base_hook_contract": {
+    "passed": true,
+    "zero_strength_noop": true,
+    "positive_negative_symmetry": true,
+    "only_target_position_changed": true,
+    "injection_delta_matches_strength": true,
+    "hook_cleanup": true
+  },
+  "visual_zero_noop": true,
+  "visual_text_isolation": true,
+  "visual_tokens_changed": true,
+  "attention_zero_noop": true,
+  "attention_head_isolation": true,
+  "attention_target_head_scaled": true,
+  "permute_visual_text_isolation": true,
+  "permute_visual_order_changed": true
+}

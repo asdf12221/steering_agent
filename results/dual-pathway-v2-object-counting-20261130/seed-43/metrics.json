@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "n": 100,
+    "exact_match": 0.3,
+    "mra": 0.37300000000000005,
+    "mae": 2.42,
+    "mae_valid_count": 100
+  },
+  "agent": {
+    "n": 100,
+    "exact_match": 0.34,
+    "mra": 0.41300000000000003,
+    "mae": 2.28,
+    "mae_valid_count": 100
+  },
+  "delta_mra": 0.04,
+  "delta_exact_match": 0.04,
+  "delta_mae": -0.14,
+  "em_flips": {
+    "beneficial": 5,
+    "harmful": 1,
+    "net": 4
+  },
+  "mra_flips": {
+    "improved": 8,
+    "degraded": 2,
+    "tied": 90
+  },
+  "paired_bootstrap_95ci": {
+    "resamples": 5000,
+    "clustered_by": "scene_name",
+    "num_clusters": 65,
+    "delta_mra_ci": [
+      -0.003031,
+      0.088463
+    ],
+    "delta_exact_match_ci": [
+      0.0,
+      0.090909
+    ],
+    "two_sided_bootstrap_p_mra": 0.07
+  },
+  "policy_enabled": true,
+  "selected_candidate": "dual_pathway__layer_16__strength_0.4",
+  "effective_hooks": [
+    "visual_token_amplification",
+    "spatial_attention_recalibration",
+    "gated_decoder_residual"
+  ],
+  "primary_bottleneck": "visual_attention_sink_or_unfocused",
+  "heldout_ablations_run": true,
+  "predictions_artifact": "results/dual-pathway-v2-multiseed-43-45/seed-43/final_validation_predictions.jsonl"
+}

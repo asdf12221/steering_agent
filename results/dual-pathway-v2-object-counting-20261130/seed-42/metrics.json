@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "n": 100,
+    "exact_match": 0.21,
+    "mra": 0.285,
+    "mae": 2.67,
+    "mae_valid_count": 100
+  },
+  "agent": {
+    "n": 100,
+    "exact_match": 0.23,
+    "mra": 0.309,
+    "mae": 2.63,
+    "mae_valid_count": 100
+  },
+  "delta_mra": 0.024,
+  "delta_exact_match": 0.02,
+  "delta_mae": -0.04,
+  "em_flips": {
+    "beneficial": 3,
+    "harmful": 1,
+    "net": 2
+  },
+  "mra_flips": {
+    "improved": 8,
+    "degraded": 2,
+    "tied": 90
+  },
+  "paired_bootstrap_95ci": {
+    "resamples": 5000,
+    "clustered_by": "scene_name",
+    "num_clusters": 69,
+    "delta_mra_ci": [
+      -0.010312,
+      0.058825
+    ],
+    "delta_exact_match_ci": [
+      -0.019802,
+      0.06
+    ],
+    "two_sided_bootstrap_p_mra": 0.1896
+  },
+  "policy_enabled": true,
+  "selected_candidate": "dual_pathway__layer_12__strength_0.25",
+  "effective_hooks": [
+    "visual_token_amplification",
+    "spatial_attention_recalibration"
+  ],
+  "primary_bottleneck": "visual_attention_sink_or_unfocused",
+  "heldout_ablations_run": true,
+  "predictions_artifact": "results/dual-pathway-v2-object-counting-seed42/final_validation_predictions.jsonl"
+}

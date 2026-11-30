@@ -412,6 +412,209 @@ class QwenVSI:
         )
         return float(token_log_probs.mean().item())
 
+    # ------------------------------------------------------------------
+    # Dual-pathway cross-modal spatial steering & diagnostic extensions
+    # ------------------------------------------------------------------
+    supports_dual_pathway: bool = True
+
+    def num_attention_heads(self) -> int:
+        config = getattr(self.model, "config", None)
+        text_cfg = getattr(config, "text_config", config)
+        return int(getattr(text_cfg, "num_attention_heads", 1))
+
+    def visual_token_mask(self, inputs: dict[str, Any]) -> torch.Tensor:
+        """Return boolean mask [1, seq_len] marking visual (image/video) tokens."""
+        input_ids = inputs["input_ids"]
+        mm_types = inputs.get("mm_token_type_ids")
+        if isinstance(mm_types, torch.Tensor) and mm_types.shape == input_ids.shape:
+            return (mm_types > 0).to(device=input_ids.device, dtype=torch.bool)
+        config = getattr(self.model, "config", None)
+        vis_ids = [
+            getattr(config, attr, None)
+            for attr in ("image_token_id", "video_token_id", "vision_token_id")
+        ]
+        vis_ids = [int(v) for v in vis_ids if v is not None]
+        if vis_ids:
+            mask = torch.zeros_like(input_ids, dtype=torch.bool)
+            for vid in vis_ids:
+                mask = mask | (input_ids == vid)
+            return mask
+        # Conservative fallback: treat no tokens as visual if metadata is unavailable.
+        return torch.zeros_like(input_ids, dtype=torch.bool)
+
+    def collect_spatial_diagnostics(
+        self,
+        row: dict[str, Any],
+        layers: list[int] | None = None,
+    ) -> dict[str, Any]:
+        """Collect visual-token pooled states, pre-answer states, and visual attention stats."""
+        from strategies.spatial_diagnostics import compute_attention_diagnostics
+
+        selected = list(self.layers if layers is None else layers)
+        inputs = self.make_inputs(row)
+        vis_mask = self.visual_token_mask(inputs)[0]
+        visual_states: dict[int, torch.Tensor] = {}
+        prompt_states: dict[int, torch.Tensor] = {}
+        handles = []
+
+        def make_hook(layer_idx: int):
+            def hook(_module, _inputs, output):
+                hidden = first_hidden(output)[0]
+                prompt_states[layer_idx] = hidden[-1, :].detach().float().cpu()
+                if bool(vis_mask.any()):
+                    visual_states[layer_idx] = hidden[vis_mask, :].detach().float().mean(dim=0).cpu()
+                else:
+                    visual_states[layer_idx] = hidden.detach().float().mean(dim=0).cpu()
+                return output
+            return hook
+
+        # Temporarily switch SDPA -> eager ONLY during fit-time diagnostic forward pass
+        # so output_attentions=True returns real attention matrices without slowing generation.
+        prev_attn_impl = getattr(getattr(self.model, "config", None), "_attn_implementation", None)
+        text_cfg = getattr(getattr(self.model, "config", None), "text_config", None)
+        prev_text_attn_impl = getattr(text_cfg, "_attn_implementation", None) if text_cfg is not None else None
+        switched_to_eager = False
+        if prev_attn_impl != "eager":
+            try:
+                if hasattr(self.model, "set_attn_implementation"):
+                    self.model.set_attn_implementation("eager")
+                    switched_to_eager = True
+                elif getattr(self.model, "config", None) is not None:
+                    self.model.config._attn_implementation = "eager"
+                    if text_cfg is not None:
+                        text_cfg._attn_implementation = "eager"
+                    switched_to_eager = True
+            except Exception:
+                switched_to_eager = False
+
+        try:
+            for layer_idx in selected:
+                handles.append(self.decoder_layers[layer_idx].register_forward_hook(make_hook(layer_idx)))
+            with torch.inference_mode():
+                try:
+                    outputs = self.model(**inputs, use_cache=False, output_attentions=True)
+                except TypeError:
+                    outputs = self.model(**inputs, use_cache=False)
+        finally:
+            for handle in handles:
+                handle.remove()
+            if switched_to_eager:
+                try:
+                    if hasattr(self.model, "set_attn_implementation") and prev_attn_impl:
+                        self.model.set_attn_implementation(prev_attn_impl)
+                    elif getattr(self.model, "config", None) is not None:
+                        self.model.config._attn_implementation = prev_attn_impl
+                        if text_cfg is not None:
+                            text_cfg._attn_implementation = prev_text_attn_impl
+                except Exception:
+                    pass
+
+        attn_stats: dict[int, dict[str, Any]] = {}
+        attentions = getattr(outputs, "attentions", None)
+        if attentions is not None and bool(vis_mask.any()):
+            for layer_idx in selected:
+                if layer_idx < len(attentions) and attentions[layer_idx] is not None:
+                    # Query from final pre-answer token over all visual tokens: [num_heads, num_vis]
+                    layer_attn = attentions[layer_idx][0, :, -1, :][:, vis_mask].detach().float().cpu()
+                    summary = compute_attention_diagnostics(layer_attn)
+                    # Per-head visual mass & sink concentration for head ranking.
+                    head_mass = layer_attn.clamp_min(0.0).sum(dim=-1)
+                    norm_p = layer_attn.clamp_min(0.0) / head_mass.clamp_min(1e-8).unsqueeze(-1)
+                    k = max(1, int(math.ceil(layer_attn.shape[1] * 0.05)))
+                    head_sink = torch.topk(norm_p, k=min(k, layer_attn.shape[1]), dim=-1).values.sum(dim=-1)
+                    summary["head_visual_mass"] = head_mass
+                    summary["head_sink_concentration"] = head_sink
+                    attn_stats[layer_idx] = summary
+
+        return {
+            "visual_states": visual_states,
+            "prompt_states": prompt_states,
+            "attention_stats": attn_stats,
+            "attention_extraction_succeeded": bool(attn_stats),
+            "attention_layers_captured": sorted(attn_stats.keys()),
+            "num_visual_tokens": int(vis_mask.sum().item()),
+        }
+
+    def generate_dual_pathway(
+        self,
+        row: dict[str, Any],
+        spec: Any,
+        max_new_tokens: int = 8,
+    ) -> str:
+        """Generate with a DualPathwaySteeringSpec (visual + attention + gated decoder)."""
+        from strategies.dual_pathway_steering import (
+            DualPathwayHookManager,
+            should_apply_decoder_gate,
+        )
+
+        inputs = self.make_inputs(row)
+        vis_mask = self.visual_token_mask(inputs)
+        apply_decoder = True
+        if (
+            "gated_decoder_residual" in spec.active_primitives
+            and spec.gate_probe is not None
+            and spec.gate_threshold is not None
+            and spec.decoder_layer is not None
+        ):
+            state = self.collect_prompt_states(row, [int(spec.decoder_layer)])[int(spec.decoder_layer)]
+            apply_decoder = should_apply_decoder_gate(state, spec.gate_probe, spec.gate_threshold)
+
+        with DualPathwayHookManager(
+            self.decoder_layers,
+            spec,
+            visual_mask=vis_mask,
+            apply_decoder_residual=apply_decoder,
+        ):
+            with torch.inference_mode():
+                generated = self.model.generate(
+                    **inputs,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    use_cache=True,
+                )
+        prompt_length = inputs["input_ids"].shape[1]
+        new_tokens = generated[0, prompt_length:]
+        return self.processor.decode(
+            new_tokens,
+            skip_special_tokens=True,
+            clean_up_tokenization_spaces=False,
+        ).strip()
+
+    def score_completion_dual_pathway(
+        self,
+        row: dict[str, Any],
+        completion: str,
+        spec: Any,
+    ) -> float:
+        """Mean teacher-forced answer log-probability under a DualPathwaySteeringSpec."""
+        from strategies.dual_pathway_steering import DualPathwayHookManager
+
+        inputs = self.make_inputs(row, assistant_completion=completion)
+        start, end = self._answer_span(row, inputs, completion)
+        if start < 1:
+            raise RuntimeError("Answer span has no preceding context token for causal scoring.")
+        vis_mask = self.visual_token_mask(inputs)
+        prompt_length = int(inputs["input_ids"].shape[1])
+        retained = prompt_length - (start - 1)
+        with DualPathwayHookManager(
+            self.decoder_layers,
+            spec,
+            visual_mask=vis_mask,
+            decoder_start=start - 1,
+            decoder_end=end - 1,
+            apply_decoder_residual=True,
+        ):
+            with torch.inference_mode():
+                try:
+                    outputs = self.model(**inputs, use_cache=False, logits_to_keep=retained)
+                    logits = outputs.logits[0, : end - start, :].float()
+                except TypeError:
+                    outputs = self.model(**inputs, use_cache=False)
+                    logits = outputs.logits[0, start - 1 : end - 1, :].float()
+        targets = inputs["input_ids"][0, start:end]
+        token_log_probs = torch.log_softmax(logits, dim=-1).gather(1, targets.unsqueeze(1))
+        return float(token_log_probs.mean().item())
+
 
 def load_rows(path: Path, question_type: str) -> list[dict[str, Any]]:
     rows = [

@@ -1,0 +1,80 @@
+{
+  "enabled": true,
+  "selected_candidate": "dual_pathway__layer_24__strength_0.1",
+  "selected_spec": {
+    "active_primitives": [
+      "spatial_attention_recalibration",
+      "gated_decoder_residual"
+    ],
+    "visual_layer": 24,
+    "visual_strength": 0.0,
+    "visual_contrast_gain": 0.0,
+    "attention_layer": 24,
+    "head_scales": {
+      "17": 1.25,
+      "18": 1.25,
+      "10": 1.25,
+      "29": 1.25,
+      "24": 0.8
+    },
+    "attention_strength": 0.2,
+    "decoder_layer": 24,
+    "decoder_strength": 0.1,
+    "gated": true,
+    "permute_visual_seed": null
+  },
+  "effective_hooks": [
+    "spatial_attention_recalibration",
+    "gated_decoder_residual"
+  ],
+  "selection_eval_size": 40,
+  "selection_null_disjoint": true,
+  "selection_baseline": {
+    "n": 40,
+    "exact_match": 0.4,
+    "mra": 0.465,
+    "mae": 2.1,
+    "mae_valid_count": 40
+  },
+  "best_candidate": {
+    "candidate": "dual_pathway__layer_24__strength_0.1",
+    "spec": {
+      "active_primitives": [
+        "spatial_attention_recalibration",
+        "gated_decoder_residual"
+      ],
+      "visual_layer": 24,
+      "visual_strength": 0.0,
+      "visual_contrast_gain": 0.0,
+      "attention_layer": 24,
+      "head_scales": {
+        "17": 1.25,
+        "18": 1.25,
+        "10": 1.25,
+        "29": 1.25,
+        "24": 0.8
+      },
+      "attention_strength": 0.2,
+      "decoder_layer": 24,
+      "decoder_strength": 0.1,
+      "gated": true,
+      "permute_visual_seed": null
+    },
+    "effective_hooks": [
+      "spatial_attention_recalibration",
+      "gated_decoder_residual"
+    ],
+    "n": 40,
+    "exact_match": 0.425,
+    "mra": 0.4875,
+    "mae": 2.075,
+    "mae_valid_count": 40
+  },
+  "null_control_passed_count": 2,
+  "primary_bottleneck": "visual_attention_sink_or_unfocused",
+  "active_primitives": [
+    "spatial_attention_recalibration",
+    "gated_decoder_residual"
+  ],
+  "frozen": false
+}

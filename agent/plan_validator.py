@@ -41,14 +41,22 @@ class PlanValidator:
             )
 
         # Dataset-role boundaries are hard constraints, not planner suggestions.
-        if action in {"run_fit_baseline", "collect_activations", "build_steering_vectors", "construct_vectors"}:
+        if action in {
+            "run_fit_baseline",
+            "diagnose_spatial_bottleneck",
+            "collect_activations",
+            "build_steering_vectors",
+            "construct_vectors",
+        }:
             if arguments.get("source_split", "fit") != "fit":
-                raise PlanValidationError("Baseline and activation construction may only use the fit split.")
-        if action in {"select_parameters", "validate_injection"}:
+                raise PlanValidationError("Baseline, bottleneck diagnosis, and activation construction may only use the fit split.")
+        if action in {"select_parameters", "validate_injection", "validate_null_controls"}:
             if arguments.get("source_split", "selection") != "selection":
-                raise PlanValidationError("Injection preflight and parameter selection may only use the selection split.")
+                raise PlanValidationError("Injection preflight, null controls, and parameter selection may only use the selection split.")
         if action == "select_parameters" and getattr(state, "injection_validation_observation", None) is None:
             raise PlanValidationError("Parameter selection requires a completed injection preflight.")
+        if action == "validate_null_controls" and getattr(state, "injection_validation_observation", None) is None:
+            raise PlanValidationError("Online null-control validation requires a completed injection preflight first.")
         if action == "configure_search_space":
             layer_count = (state.model_profile or {}).get("num_decoder_layers")
             layers = arguments.get("layers")
@@ -83,6 +91,24 @@ class PlanValidator:
                     raise PlanValidationError("vector_methods must be a non-empty unique list of names.")
                 if set(methods) - known:
                     raise PlanValidationError(f"Unsupported vector methods: {sorted(set(methods) - known)}")
+            primitives = arguments.get("intervention_primitives")
+            if primitives is not None:
+                known_primitives = {
+                    "visual_token_amplification",
+                    "spatial_attention_recalibration",
+                    "gated_decoder_residual",
+                }
+                if (
+                    not isinstance(primitives, list)
+                    or not primitives
+                    or any(not isinstance(value, str) for value in primitives)
+                    or len(primitives) != len(set(primitives))
+                ):
+                    raise PlanValidationError("intervention_primitives must be a non-empty unique list of names.")
+                if set(primitives) - known_primitives:
+                    raise PlanValidationError(
+                        f"Unsupported intervention primitives: {sorted(set(primitives) - known_primitives)}"
+                    )
         if action == "configure_search_space":
             negative_strategy = arguments.get("negative_strategy")
             if negative_strategy is not None:

@@ -16,11 +16,13 @@ class ExpertState:
     model_profile: dict[str, Any] | None = None
     search_space_observation: dict[str, Any] | None = None
     baseline_observation: dict[str, Any] | None = None
+    spatial_diagnosis: dict[str, Any] | None = None
     activation_observation: dict[str, Any] | None = None
     vector_observation: dict[str, Any] | None = None
     vector_analysis: dict[str, Any] | None = None
     composition_observation: dict[str, Any] | None = None
     injection_validation_observation: dict[str, Any] | None = None
+    null_control_observation: dict[str, Any] | None = None
     selection_observation: dict[str, Any] | None = None
     policy_frozen: bool = False
     validation_observation: dict[str, Any] | None = None
@@ -36,12 +38,14 @@ class ExpertState:
             "analyze_task": "task_profile",
             "configure_search_space": "search_space_observation",
             "run_fit_baseline": "baseline_observation",
+            "diagnose_spatial_bottleneck": "spatial_diagnosis",
             "collect_activations": "activation_observation",
             "build_steering_vectors": "vector_observation",
             "construct_vectors": "vector_observation",
             "analyze_vectors": "vector_analysis",
             "compose_vectors": "composition_observation",
             "validate_injection": "injection_validation_observation",
+            "validate_null_controls": "null_control_observation",
             "select_parameters": "selection_observation",
             "final_validation": "validation_observation",
             "export_adapter": "export_observation",
@@ -91,11 +95,13 @@ class AdaptationExpert:
             "model_profile": self.state.model_profile,
             "search_space_observation": self.state.search_space_observation,
             "baseline_observation": self.state.baseline_observation,
+            "spatial_diagnosis": self.state.spatial_diagnosis,
             "activation_observation": self.state.activation_observation,
             "vector_observation": self.state.vector_observation,
             "vector_analysis": self.state.vector_analysis,
             "composition_observation": self.state.composition_observation,
             "injection_validation_observation": self.state.injection_validation_observation,
+            "null_control_observation": self.state.null_control_observation,
             "selection_observation": self.state.selection_observation,
             "policy_frozen": self.state.policy_frozen,
             "validation_observation": self.state.validation_observation,
@@ -103,9 +109,9 @@ class AdaptationExpert:
             "recent_history": self.state.history[-4:],
             "data_protocol": {"fit": 50, "selection": 50, "final_validation": 100},
             "constraints": [
-                "Only fit rows may construct vectors.",
-                "Only selection rows may validate injection or compare and choose strategies.",
-                "Run validate_injection before select_parameters; only passing candidates may be searched.",
+                "Only fit rows may diagnose spatial bottlenecks or construct vectors.",
+                "Only selection rows may validate injection, run null controls, or compare and choose strategies.",
+                "Run validate_injection (and validate_null_controls when enabled) before select_parameters; only passing candidates may be searched.",
                 "Final validation is read-only and may not change the policy.",
                 "Use only registered tools; never generate or execute Python code.",
             ],
@@ -114,7 +120,7 @@ class AdaptationExpert:
     def _append_event(self, event: dict[str, Any]) -> None:
         self.out_dir.mkdir(parents=True, exist_ok=True)
         with self.trajectory_path.open("a", encoding="utf-8") as handle:
-                        handle.write(json.dumps(event, ensure_ascii=False) + "\n")
+            handle.write(json.dumps(event, ensure_ascii=False) + "\n")
 
     def run(self) -> ExpertState:
         while not self.state.finished and self.state.step < self.max_steps:
