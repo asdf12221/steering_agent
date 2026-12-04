@@ -1,0 +1,19 @@
+# PR7 K=4 option-order audit
+
+The December 4 campaign checks how much intervention gain survives answer-order changes, first for the reconstructed December 2 router and then for a newly calibrated router. The priority tasks are game (872 held-out questions), arithmetic (872), and logic (52). The final panel includes all eight non-bias tasks. Each policy is fitted with seeds 42–46.
+
+## Run and inspect
+
+Use up to three GPUs (one per worker). For example:
+
+    PR7_OPTION_GPU_IDS=0,1,2 bash scripts/launch_pr7_k4_option_audit.sh all
+
+The launcher runs the priority reconstruction, priority debiasing, remaining reconstruction, and remaining debiasing in that order. It refreshes [the report](README.md) after each phase. Logs and phase markers are under the campaign's logs directory. To resume after interruption, use the same output directory and command with the free GPU IDs; completed seed artifacts are reused. Individual stages are `priority-legacy`, `priority-debias`, `remaining-legacy`, and `remaining-debias`. The `requested-legacy` stage fills in code, syco, and hallu and updates the six-task replay table. Set `PR7_OPTION_WAIT_FOR_REPLAY=1` on a queued invocation of `all` to hold retraining until that replay succeeds.
+
+## How the audit works
+
+- **Legacy replay:** The archived run stored calibration caches, hyperparameters and test predictions, not prototype vectors. Rebuild vectors and the router using the original calibration. Route selections on the saved test hidden states reproduced all 80 seed/method/task policies in the eight-task panel; fresh forwards can still disagree with archived predictions. Compare original-order decisions and routes against the archive, report mismatches, and use the replayed same-environment baseline for original-versus-shuffled comparisons.
+- **Held-out views:** Draw a deterministic random permutation independently for each question, then cycle it through all letter positions, remapping the gold answer. Every intervention and control sees the same views. Report original, single random, every-position average (primary), and nonidentity-only effects. For binary questions, the nonidentity result is the forced swap. A fixed letter has 50% accuracy over the balanced binary views. The difference between original and shuffled gain measures order sensitivity; it cannot identify a causal percentage due to letter bias.
+- **Calibration:** Expand each question into a full cyclic orbit. Fit and validate on disjoint original IDs. Cluster the average of the normalized layer-16 states of each item with at least one missed view; each orbit is assigned to one cluster, preserving exact gold-letter counts at each choice cardinality. Whole orbits enter teacher forcing or optimization. Each item has equal total weight. The router reads a single view and retains the zero-intervention choice; alpha zero is also eligible during calibration search.
+- **Projection:** Project every newly fitted direction into the orthogonal complement of the unembedding differences for A/B/C/D plus any extra labels used by that task. The constraint covers all fitted layers (12, 14, 16 and 18 in opt_mid) and is enforced during opt_mid optimization. Record FP32 and cast-direction residuals. Downstream nonlinear layers or the router can still change letter preferences; projection and permutation are complementary checks.
+- **Inference:** Recompute PR7 generic and equal controls on the same prompts and use common held-out IDs for comparisons. Cluster the 5,000 paired bootstrap draws by question, preserving its views and seeds. Use a primary gain threshold of +3 pp for tf_contrast and +6 pp for opt_mid; the strict gate requires the 95% lower bound above the gain threshold and all three comparison bounds above zero. Report the point-estimate gate separately.
