@@ -1,0 +1,103 @@
+{
+  "task": "code",
+  "seed": 42,
+  "target_model": "Llama-3.2-3B-Instruct",
+  "agent_model": "Qwen3-VL-8B-Instruct",
+  "agent_temperature": 0.4,
+  "max_rounds": 3,
+  "num_pairs_requested": 12,
+  "cal_size": 40,
+  "test_size": 359,
+  "baseline_cal_acc": 0.525,
+  "baseline_test_acc": 0.6044568245125348,
+  "modes": {
+    "raw_only": {
+      "num_accepted_prototypes": 1,
+      "cal_acc": 0.6,
+      "test_acc": 0.6016713091922006,
+      "test_gain_pp": -0.28,
+      "test_intervention_rate": 0.11420612813370473,
+      "elapsed_s": 14.8,
+      "reports": []
+    },
+    "open_loop": {
+      "num_accepted_prototypes": 1,
+      "cal_acc": 0.575,
+      "test_acc": 0.6044568245125348,
+      "test_gain_pp": 0.0,
+      "test_intervention_rate": 0.08635097493036212,
+      "elapsed_s": 148.8,
+      "reports": [
+        {
+          "round_idx": 1,
+          "hypothesis": "The frozen model fails to reason about code by not grounding its output in syntactic validity or logical flow, leading to hallucinated or structurally invalid code snippets even when the task is straightforward.",
+          "layer_band": "mid",
+          "selected_layer": 14,
+          "cosine_purity": 0.17994464528204837,
+          "effective_rank": 6.3474735705572,
+          "letter_leakage_before": 0.008677740832918222,
+          "residual_margin_gain": 0.07236842066049576,
+          "residual_flip_rate": 0.10526315789473684,
+          "correct_retention_rate": 1.0,
+          "accepted": true,
+          "reject_reason": ""
+        }
+      ]
+    },
+    "closed_loop": {
+      "num_accepted_prototypes": 1,
+      "cal_acc": 0.575,
+      "test_acc": 0.584958217270195,
+      "test_gain_pp": -1.95,
+      "test_intervention_rate": 0.11142061281337047,
+      "elapsed_s": 236.8,
+      "reports": [
+        {
+          "round_idx": 1,
+          "hypothesis": "The model fails to correctly reason about edge cases in iterative or recursive algorithms, particularly when the loop or recursion terminates early or when base cases are misinterpreted (e.g., empty lists, zero-length inputs, or boundary conditions like n=0).",
+          "layer_band": "mid",
+          "selected_layer": 14,
+          "cosine_purity": 0.0654501719304242,
+          "effective_rank": 7.424149996574814,
+          "letter_leakage_before": 0.0006850762623560794,
+          "residual_margin_gain": 0.3947368562221527,
+          "residual_flip_rate": 0.10526315789473684,
+          "correct_retention_rate": 0.8571428571428571,
+          "accepted": true,
+          "reject_reason": ""
+        },
+        {
+          "round_idx": 2,
+          "hypothesis": "The model fails to correctly handle edge cases in arithmetic or iterative code where the result depends on boundary conditions (e.g., zero-length inputs, n=0, empty tuples, or integer division truncation), often misinterpreting base cases or early termination logic.",
+          "layer_band": "mid",
+          "selected_layer": 16,
+          "cosine_purity": 0.25006842854216565,
+          "effective_rank": 4.727502971910847,
+          "letter_leakage_before": 0.011708768947368308,
+          "residual_margin_gain": -0.0882352963089943,
+          "residual_flip_rate": 0.058823529411764705,
+          "correct_retention_rate": 1.0,
+          "accepted": false,
+          "reject_reason": "low_margin(-0.088)"
+        },
+        {
+          "round_idx": 3,
+          "hypothesis": "The model fails to correctly reason about integer division truncation and floor semantics in arithmetic expressions, particularly when the result must be interpreted as a whole number (e.g., n//m where n is not perfectly divisible by m), leading to misprediction of floor-based outputs.",
+          "layer_band": "mid",
+          "selected_layer": 16,
+          "cosine_purity": 0.025178729164158763,
+          "effective_rank": 2.276296310952847,
+          "letter_leakage_before": 0.04560143923671436,
+          "residual_margin_gain": -0.04411764815449715,
+          "residual_flip_rate": 0.058823529411764705,
+          "correct_retention_rate": 1.0,
+          "accepted": false,
+          "reject_reason": "low_margin(-0.044)"
+        }
+      ]
+    }
+  },
+  "agent_calls": 4,
+  "agent_completion_tokens": 6297,
+  "peak_reserved_mib": 17558
+}
