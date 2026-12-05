@@ -27,6 +27,13 @@ class ExpertLoopTests(unittest.TestCase):
             enabled_when=lambda state: state.task_profile is None,
         ))
         registry.register(ToolSpec(
+            "propose_task_features", "propose features",
+            lambda features: {"features": features, "feature_count": len(features)},
+            required_args=("features",),
+            enabled_when=lambda state: state.task_profile is not None
+            and state.task_feature_observation is None,
+        ))
+        registry.register(ToolSpec(
             "configure_search_space", "configure", lambda layers=None, strengths=None, vector_methods=None: {
                 "layers": layers or [12, 20],
                 "strengths": strengths or [0.1, 0.4],
@@ -34,7 +41,8 @@ class ExpertLoopTests(unittest.TestCase):
             },
             optional_args=("layers", "strengths", "vector_methods"),
             enabled_when=lambda state: state.model_profile is not None
-            and state.task_profile is not None and state.search_space_observation is None,
+            and state.task_profile is not None and state.task_feature_observation is not None
+            and state.search_space_observation is None,
         ))
         registry.register(ToolSpec(
             "run_fit_baseline", "baseline", lambda source_split="fit": {
@@ -53,23 +61,43 @@ class ExpertLoopTests(unittest.TestCase):
             and state.activation_observation is None,
         ))
         registry.register(ToolSpec(
+            "collect_feature_activations", "collect feature activations",
+            lambda source_split="fit": {"fit": source_split, "feature_pairs": 150},
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.task_feature_observation is not None
+            and state.baseline_observation is not None
+            and state.feature_activation_observation is None,
+        ))
+        registry.register(ToolSpec(
             "build_steering_vectors", "build directions", lambda source_split="fit": {
-                "fit": source_split, "methods": ["mean", "normalized"]
+                "fit": source_split, "methods": ["mean", "normalized", "task_feature"]
             },
             optional_args=("source_split",),
             enabled_when=lambda state: state.activation_observation is not None
+            and state.feature_activation_observation is not None
             and state.vector_observation is None,
         ))
         registry.register(ToolSpec(
-            "analyze_vectors", "analyze vectors", lambda: {"suggest_composition": True},
+            "analyze_vectors", "analyze vectors",
+            lambda: {
+                "suggest_composition": True,
+                "methods": ["task_feature__a", "task_feature__b"],
+                "recommended_composition": {
+                    "source_methods": ["task_feature__a", "task_feature__b"],
+                    "weights": [0.5, 0.5],
+                },
+            },
             enabled_when=lambda state: state.vector_observation is not None
             and state.vector_analysis is None,
         ))
         registry.register(ToolSpec(
-            "compose_vectors", "compose", lambda method="weighted_sum", weights=None: {
-                "method": method, "weights": weights or [0.5, 0.5]
+            "compose_vectors", "compose",
+            lambda method="weighted_sum", source_methods=None, weights=None: {
+                "method": method,
+                "source_methods": source_methods or ["task_feature__a", "task_feature__b"],
+                "weights": weights or [0.5, 0.5],
             },
-            optional_args=("method", "weights"),
+            optional_args=("method", "source_methods", "weights"),
             enabled_when=lambda state: state.vector_analysis is not None
             and state.vector_analysis.get("suggest_composition")
             and state.composition_observation is None
@@ -116,14 +144,15 @@ class ExpertLoopTests(unittest.TestCase):
                 registry=self.make_registry(),
                 planner=RuleBasedPlanner(),
                 out_dir=Path(tmp),
-                max_steps=13,
+                max_steps=15,
             )
             state = expert.run()
             self.assertTrue(state.finished)
             self.assertTrue(state.policy_frozen)
             self.assertEqual(state.completed_actions, [
-                "inspect_model", "analyze_task", "configure_search_space",
-                "run_fit_baseline", "collect_activations", "build_steering_vectors",
+                "inspect_model", "analyze_task", "propose_task_features",
+                "configure_search_space", "run_fit_baseline", "collect_activations",
+                "collect_feature_activations", "build_steering_vectors",
                 "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
                 "freeze_policy", "final_validation", "export_adapter",
             ])
@@ -131,7 +160,7 @@ class ExpertLoopTests(unittest.TestCase):
                 json.loads(line)
                 for line in (Path(tmp) / "react_trajectory.jsonl").read_text().splitlines()
             ]
-            self.assertEqual(len(events), 13)
+            self.assertEqual(len(events), 15)
             self.assertTrue(all({"thought", "action", "observation"} <= set(row) for row in events))
 
     def test_validator_rejects_wrong_split_and_premature_validation(self):
@@ -166,6 +195,56 @@ class ExpertLoopTests(unittest.TestCase):
                 state,
                 available,
             )
+
+    def test_feature_proposal_validator_enforces_two_to_six_features(self):
+        validator = PlanValidator()
+        state = ExpertState(task_profile={"task": "general"})
+        available = [{
+            "name": "propose_task_features",
+            "required_arguments": ["features"],
+            "optional_arguments": [],
+        }]
+        def feature(index):
+            return {
+                "name": f"feature_{index}",
+                "rationale": "A task-specific hypothesis.",
+                "positive_instruction": "Use this behavior.",
+                "control_instruction": "Do not use this behavior.",
+            }
+
+        for count in (1, 7):
+            with self.subTest(count=count), self.assertRaises(PlanValidationError):
+                validator.validate({
+                    "action": "propose_task_features",
+                    "arguments": {"features": [feature(index) for index in range(count)]},
+                }, state, available)
+
+        for count in (2, 6):
+            with self.subTest(count=count):
+                plan = validator.validate({
+                    "action": "propose_task_features",
+                    "arguments": {"features": [feature(index) for index in range(count)]},
+                }, state, available)
+                self.assertEqual(len(plan["arguments"]["features"]), count)
+
+    def test_composition_validator_accepts_dynamic_sources_and_defaults_weights(self):
+        validator = PlanValidator()
+        state = ExpertState(vector_analysis={
+            "methods": ["task_feature__tracking", "task_feature__verification"]
+        })
+        available = [{
+            "name": "compose_vectors",
+            "required_arguments": [],
+            "optional_arguments": ["method", "source_methods", "weights"],
+        }]
+        plan = validator.validate({
+            "action": "compose_vectors",
+            "arguments": {
+                "method": "weighted_sum",
+                "source_methods": ["task_feature__tracking", "task_feature__verification"],
+            },
+        }, state, available)
+        self.assertEqual(plan["arguments"]["weights"], [0.5, 0.5])
 
     def test_registry_rejects_unregistered_action_and_unknown_arguments(self):
         registry = ToolRegistry()

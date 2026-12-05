@@ -45,6 +45,7 @@ from strategies.prompt_correctness import (  # noqa: E402
     quantile_threshold, binary_auc,
 )
 from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
+from agent.task_features import normalize_task_features  # noqa: E402
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
 from validation.vector_validator import validate_vector  # noqa: E402
 from validation.injection_validator import (  # noqa: E402
@@ -279,7 +280,7 @@ def analyze_task(parts: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     targets = [parse_number(row["answer"]) for row in fit_rows]
     numeric = [value for value in targets if value is not None]
     types: dict[str, int] = {}
-    for row in fit_rows + parts["selection"] + parts["validation"]:
+    for row in fit_rows:
         label = str(row.get("question_type", "unspecified"))
         types[label] = types.get(label, 0) + 1
     return {
@@ -355,6 +356,8 @@ class AdaptationExecutor:
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
         self.composition_metadata: dict[str, Any] | None = None
+        self.task_features: list[dict[str, str]] = []
+        self.feature_activation_bank: dict[str, dict[int, list[tuple[torch.Tensor, torch.Tensor]]]] | None = None
         self.vector_diagnostics: dict[str, dict[str, dict[str, Any]]] = {}
         self.injection_report: dict[str, Any] | None = None
         self.directions: dict[int, torch.Tensor] | None = None
@@ -394,6 +397,7 @@ class AdaptationExecutor:
             "layers": self.layers,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
+            "task_features": self.task_features,
         }
         selection_payload = {
             "protocol": self.fingerprint,
@@ -424,6 +428,143 @@ class AdaptationExecutor:
         profile["activation_pooling_modes"] = ["answer_last_token", "answer_mean_pool"]
         write_json(self.out_dir / "task_profile.json", profile)
         return profile
+
+    def propose_task_features(self, features: list[dict[str, Any]]) -> dict[str, Any]:
+        """Validate and persist planner-generated feature hypotheses for this task."""
+        normalized = normalize_task_features(features)
+        path = self.out_dir / "task_features.json"
+        if path.exists():
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            if existing.get("features") != normalized:
+                raise RuntimeError(
+                    "Saved task features differ from this planner proposal. "
+                    "Use the original proposal when resuming or start a fresh output directory."
+                )
+        else:
+            write_json(path, {
+                "schema_version": 1,
+                "generation": "task_conditioned_agent_proposal",
+                "features": normalized,
+            })
+        self.task_features = normalized
+        self._refresh_fingerprints()
+        return {
+            "feature_count": len(normalized),
+            "features": [
+                {
+                    "name": item["name"],
+                    "rationale": item["rationale"],
+                    "vector_key": item["vector_key"],
+                    "expected_signal": item["expected_signal"],
+                }
+                for item in normalized
+            ],
+            "artifact": str(path),
+            "note": "These are hypotheses proposed for this task; no vector is reused from a fixed feature bank.",
+        }
+
+    def collect_feature_activations(self, source_split: str = "fit") -> dict[str, Any]:
+        """Extract matched feature/control prompt activations from fit examples only."""
+        if source_split != "fit":
+            raise ValueError("Task-feature activation extraction is restricted to fit.")
+        if not self.task_features:
+            raise RuntimeError("Propose task-specific features before extracting their activations.")
+        if not self.layers:
+            raise RuntimeError("Configure a non-empty search space before collecting feature activations.")
+        feature_hash = hashlib.sha256(
+            json.dumps(self.task_features, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        bank_path = self.out_dir / "feature_states.pt"
+        metadata_path = self.out_dir / "feature_activation_metadata.json"
+        if bank_path.exists() and metadata_path.exists():
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if (
+                metadata.get("feature_hash") != feature_hash
+                or metadata.get("layers") != self.layers
+                or metadata.get("protocol_fingerprint") != self.fingerprint
+            ):
+                raise RuntimeError(
+                    "Cached task-feature activations do not match the current protocol/features/layers."
+                )
+            self.feature_activation_bank = torch.load(
+                bank_path, map_location="cpu", weights_only=True
+            )
+            return {
+                "source_split": "fit",
+                "feature_count": len(self.task_features),
+                "fit_examples": len(self.parts["fit"]),
+                "cache_hit": True,
+                "artifact": str(bank_path),
+            }
+
+        bank: dict[str, dict[int, list[tuple[torch.Tensor, torch.Tensor]]]] = {}
+        for feature in self.task_features:
+            key = feature["vector_key"]
+            bank[key] = {layer: [] for layer in self.layers}
+            for row in self.parts["fit"]:
+                target = parse_number(row["answer"])
+                if target is None:
+                    raise ValueError(f"Fit row {row['id']} has no numeric target.")
+                answer = format_number(target)
+                states = self.runner.collect_instruction_pair_states(
+                    row=row,
+                    answer=answer,
+                    positive_instruction=feature["positive_instruction"],
+                    control_instruction=feature["control_instruction"],
+                    pooling=self.activation_pooling,
+                )
+                for layer, pair in states.items():
+                    bank[key][layer].append(pair)
+        temp = bank_path.with_suffix(".pt.tmp")
+        torch.save(bank, temp)
+        temp.replace(bank_path)
+        write_json(metadata_path, {
+            "source_split": "fit",
+            "protocol_fingerprint": self.fingerprint,
+            "feature_hash": feature_hash,
+            "features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
+            "layers": self.layers,
+            "pooling": self.activation_pooling,
+            "contrast": "same correct answer under feature-positive versus matched control instruction",
+        })
+        self.feature_activation_bank = bank
+        return {
+            "source_split": "fit",
+            "feature_count": len(self.task_features),
+            "fit_examples": len(self.parts["fit"]),
+            "activation_pairs": len(self.task_features) * len(self.parts["fit"]),
+            "layers": self.layers,
+            "artifact": str(bank_path),
+        }
+
+    def _fit_feature_pair_data(
+        self, feature_key: str, layer: int
+    ) -> list[tuple[torch.Tensor, torch.Tensor]]:
+        if self.feature_activation_bank is None:
+            path = self.out_dir / "feature_states.pt"
+            if not path.exists():
+                raise RuntimeError("Missing task-feature activations; run collect_feature_activations first.")
+            self.feature_activation_bank = torch.load(path, map_location="cpu", weights_only=True)
+        try:
+            return list(self.feature_activation_bank[feature_key][layer])
+        except KeyError as exc:
+            raise RuntimeError(f"Missing feature activation data for {feature_key} at layer {layer}.") from exc
+
+    def _fit_pairs_for_method(
+        self, method: str, layer: int
+    ) -> list[tuple[torch.Tensor, torch.Tensor]]:
+        if method.startswith("task_feature__"):
+            return self._fit_feature_pair_data(method, layer)
+        if method == "agent_composition" and self.composition_metadata:
+            pairs: list[tuple[torch.Tensor, torch.Tensor]] = []
+            for source in self.composition_metadata["source_methods"]:
+                pairs.extend(self._fit_pairs_for_method(source, layer))
+            return pairs
+        pairs, _positives, _negatives = self._fit_pair_data(layer)
+        return pairs
 
     def configure_search_space(
         self,
@@ -467,11 +608,16 @@ class AdaptationExecutor:
         selected_pooling = activation_pooling or self.activation_pooling
         if selected_pooling not in {"answer_last_token", "answer_mean_pool"}:
             raise ValueError(f"Unknown activation pooling mode: {selected_pooling}")
-        candidate_count = len(selected_layers) * len(selected_strengths) * len(selected_methods)
+        feature_count = len(self.task_features)
+        candidate_count = len(selected_layers) * len(selected_strengths) * (
+            len(selected_methods) + feature_count
+        )
         if candidate_count > self.max_candidates:
             raise ValueError(
-                f"Search space has {candidate_count} candidates, exceeding "
-                f"--max-candidates={self.max_candidates}."
+                f"Search space has {candidate_count} candidates including "
+                f"{feature_count} task-generated feature vectors, exceeding "
+                f"--max-candidates={self.max_candidates}. Reduce layers, strengths, "
+                "estimators, or the number of proposed features."
             )
         self.layers = selected_layers
         self.strengths = [float(value) for value in selected_strengths]
@@ -486,6 +632,8 @@ class AdaptationExecutor:
             "selected_vector_methods": self.vector_methods,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
+            "task_feature_count": feature_count,
+            "task_feature_names": [item["name"] for item in self.task_features],
             "candidate_count_before_composition": candidate_count,
             "max_candidates": self.max_candidates,
             "intervention_target": "decoder_block_output",
@@ -662,6 +810,13 @@ class AdaptationExecutor:
             if "states" not in record:
                 raise RuntimeError("Missing fit activations; run collect_activations first.")
             pair_records.append(record)
+        if self.feature_activation_bank is None:
+            feature_path = self.out_dir / "feature_states.pt"
+            if not feature_path.exists():
+                raise RuntimeError("Missing task-feature activations; run collect_feature_activations first.")
+            self.feature_activation_bank = torch.load(
+                feature_path, map_location="cpu", weights_only=True
+            )
         self.vector_bank = {}
         self.prompt_probe_bank = {}
         for method in self.vector_methods:
@@ -694,6 +849,20 @@ class AdaptationExecutor:
                         raise ValueError("Cannot rescale a near-zero steering direction.")
                     direction = direction.float() * (self.target_vector_norm / norm)
                 self.vector_bank[method][layer] = direction
+        for feature in self.task_features:
+            feature_key = feature["vector_key"]
+            self.vector_bank[feature_key] = {}
+            for layer in self.layers:
+                feature_pairs = self._fit_feature_pair_data(feature_key, layer)
+                direction = build_direction("mean_contrastive", feature_pairs)
+                if self.target_vector_norm is not None:
+                    norm = torch.linalg.vector_norm(direction.float())
+                    if float(norm) <= 1e-12:
+                        raise ValueError(
+                            f"Cannot rescale near-zero task feature direction: {feature['name']}."
+                        )
+                    direction = direction.float() * (self.target_vector_norm / norm)
+                self.vector_bank[feature_key][layer] = direction
         if self.prompt_probe_bank:
             torch.save(self.prompt_probe_bank, self.out_dir / "prompt_probe_bank.pt")
         baseline_method = "mean_contrastive" if "mean_contrastive" in self.vector_bank else self.vector_methods[0]
@@ -703,6 +872,10 @@ class AdaptationExecutor:
         write_json(self.out_dir / "vector_bank_metadata.json", {
             "layers": self.layers,
             "methods": list(self.vector_bank),
+            "task_features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
             "composition": None,
         })
         self._refresh_fingerprints()
@@ -745,25 +918,32 @@ class AdaptationExecutor:
                 }
         metadata_path = self.out_dir / "vector_bank_metadata.json"
         if metadata_path.exists():
-            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            self.composition_metadata = metadata.get("composition")
         self._refresh_fingerprints()
-        comparisons = {}
-        norms = {}
+        comparisons: dict[str, float] = {}
+        pairwise: dict[str, dict[str, float]] = {}
+        norms: dict[str, dict[str, float]] = {}
         self.vector_diagnostics = {}
         for layer in self.layers:
+            layer_methods = [
+                method for method, vectors in self.vector_bank.items()
+                if layer in vectors
+            ]
             norms[str(layer)] = {
-                method: float(torch.linalg.vector_norm(vectors[layer].float()))
-                for method, vectors in self.vector_bank.items()
+                method: float(torch.linalg.vector_norm(self.vector_bank[method][layer].float()))
+                for method in layer_methods
             }
-            pairs, _positives, _negatives = self._fit_pair_data(layer)
-            for method, vectors in self.vector_bank.items():
-                structural = validate_vector(vectors[layer], expected_dim=pairs[0][0].numel())
+            for method in layer_methods:
+                vector = self.vector_bank[method][layer]
+                pairs = self._fit_pairs_for_method(method, layer)
+                structural = validate_vector(vector, expected_dim=pairs[0][0].numel())
                 if method == "prompt_correctness_probe":
                     states, labels = self._fit_prompt_data(layer)
                     positives = torch.stack([x.float() for x, correct in zip(states, labels) if correct])
                     negatives = torch.stack([x.float() for x, correct in zip(states, labels) if not correct])
                     gap = float(torch.dot(
-                        positives.mean(0) - negatives.mean(0), vectors[layer].float()
+                        positives.mean(0) - negatives.mean(0), vector.float()
                     ))
                     loo = leave_one_out_scores(states, labels)
                     diagnostic = {
@@ -779,54 +959,131 @@ class AdaptationExecutor:
                         "eligible": gap > 0 and bool(structural["passed"]),
                     }
                 else:
-                    diagnostic = diagnose_vector(vectors[layer], pairs, seed=self.seed + layer)
+                    diagnostic = diagnose_vector(vector, pairs, seed=self.seed + layer)
                 diagnostic["structural_validation"] = structural
-                diagnostic["eligible"] = bool(diagnostic.get("eligible") and structural["passed"])
-                self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
-            if "mean_contrastive" in self.vector_bank and "normalized_contrastive" in self.vector_bank:
-                comparisons[str(layer)] = cosine_similarity(
-                    self.vector_bank["mean_contrastive"][layer],
-                    self.vector_bank["normalized_contrastive"][layer],
+                diagnostic["eligible"] = bool(
+                    diagnostic.get("eligible") and structural["passed"]
                 )
-        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
+                self.vector_diagnostics.setdefault(method, {})[str(layer)] = diagnostic
+
+            layer_similarities: dict[str, float] = {}
+            for left_index, left in enumerate(layer_methods):
+                for right in layer_methods[left_index + 1:]:
+                    similarity = cosine_similarity(
+                        self.vector_bank[left][layer], self.vector_bank[right][layer]
+                    )
+                    layer_similarities[f"{left}::{right}"] = similarity
+                    if {left, right} == {"mean_contrastive", "normalized_contrastive"}:
+                        comparisons[str(layer)] = similarity
+            pairwise[str(layer)] = layer_similarities
+
+        feature_methods = [
+            method for method in self.vector_bank if method.startswith("task_feature__")
+        ]
+        feature_scores: list[tuple[float, str]] = []
+        for method in feature_methods:
+            layer_scores = []
+            for layer in self.layers:
+                diagnostic = self.vector_diagnostics.get(method, {}).get(str(layer), {})
+                if diagnostic.get("eligible"):
+                    stability = diagnostic.get("bootstrap_cosine_p10")
+                    consistency = diagnostic.get("pairwise_difference_cosine_mean")
+                    layer_scores.append(
+                        (float(stability) if stability is not None else 0.0)
+                        + 0.25 * (float(consistency) if consistency is not None else 0.0)
+                    )
+            if layer_scores:
+                feature_scores.append((sum(layer_scores) / len(layer_scores), method))
+        feature_scores.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+        if len(feature_scores) >= 2:
+            recommended_sources = [name for _score, name in feature_scores[:3]]
+        elif (
+            "mean_contrastive" in self.vector_bank
+            and "normalized_contrastive" in self.vector_bank
+        ):
+            recommended_sources = ["mean_contrastive", "normalized_contrastive"]
+        else:
+            recommended_sources = []
         composition_candidate_count = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
+        non_redundant = False
+        if len(recommended_sources) >= 2:
+            for layer in self.layers:
+                vectors = [
+                    self.vector_bank[name][layer]
+                    for name in recommended_sources if layer in self.vector_bank[name]
+                ]
+                if len(vectors) >= 2 and any(
+                    abs(cosine_similarity(vectors[i], vectors[j])) < 0.995
+                    for i in range(len(vectors))
+                    for j in range(i + 1, len(vectors))
+                ):
+                    non_redundant = True
+                    break
         suggest = (
-            bool(comparisons)
-            and "weighted_sum" not in self.vector_bank
+            len(recommended_sources) >= 2
+            and "agent_composition" not in self.vector_bank
             and composition_candidate_count <= self.max_candidates
-            and any(abs(value) < 0.995 for value in comparisons.values())
+            and non_redundant
         )
+        recommended = {
+            "source_methods": recommended_sources,
+            "weights": (
+                [round(1.0 / len(recommended_sources), 6)] * len(recommended_sources)
+                if recommended_sources else []
+            ),
+            "selection_basis": "fit-only bootstrap stability and pair consistency; composition is still validated on selection",
+        }
         result = {
             "methods": list(self.vector_bank),
+            "feature_vectors": feature_methods,
             "layer_norms": norms,
             "vector_diagnostics": self.vector_diagnostics,
             "same_layer_cosine_similarity": comparisons,
+            "pairwise_same_layer_cosine_similarity": pairwise,
+            "recommended_composition": recommended,
             "suggest_composition": suggest,
-            "composition_rule": "Only combine vectors from the same layer and compatible dimensions.",
+            "composition_rule": "Only combine candidates from the same decoder layer and compatible hidden-state space.",
+            "composition_candidate_count": composition_candidate_count,
+            "max_candidates": self.max_candidates,
         }
+        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
         write_json(self.out_dir / "vector_analysis.json", result)
         return result
 
     def compose_vectors(
-        self, method: str = "weighted_sum", weights: list[float] | None = None
+        self,
+        method: str = "weighted_sum",
+        source_methods: list[str] | None = None,
+        weights: list[float] | None = None,
     ) -> dict[str, Any]:
+        """Compose planner-selected task candidates within each matching layer."""
         if method != "weighted_sum":
             raise ValueError("Only weighted_sum composition is implemented in this version.")
         if self.vector_bank is None:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
-        source_methods = ["mean_contrastive", "normalized_contrastive"]
-        if any(name not in self.vector_bank for name in source_methods):
-            raise ValueError("weighted_sum requires mean_contrastive and normalized_contrastive vectors.")
-        if "weighted_sum" in self.vector_bank:
+        if "agent_composition" in self.vector_bank:
             return {
                 "method": method,
                 "already_composed": True,
                 "artifact": str(self.out_dir / "vector_bank.pt"),
             }
+        if source_methods is None:
+            analysis_path = self.out_dir / "vector_analysis.json"
+            if not analysis_path.exists():
+                raise RuntimeError("Run analyze_vectors before choosing composition sources.")
+            analysis = json.loads(analysis_path.read_text(encoding="utf-8"))
+            source_methods = analysis.get("recommended_composition", {}).get("source_methods", [])
+        source_methods = list(source_methods)
+        if not 2 <= len(source_methods) <= 4 or len(source_methods) != len(set(source_methods)):
+            raise ValueError("Composition requires 2-4 unique source vector names.")
+        unknown = sorted(set(source_methods) - set(self.vector_bank))
+        if unknown:
+            raise ValueError(f"Unknown composition sources: {unknown}")
         projected_candidates = (
             (len(self.vector_bank) + 1) * len(self.layers) * len(self.strengths)
         )
@@ -835,39 +1092,53 @@ class AdaptationExecutor:
                 f"Composition would create {projected_candidates} candidates, "
                 f"exceeding --max-candidates={self.max_candidates}."
             )
-        weights = weights or [0.5, 0.5]
+        if weights is None:
+            weights = [1.0 / len(source_methods)] * len(source_methods)
         if (
-            len(weights) != 2
+            len(weights) != len(source_methods)
             or any(not math.isfinite(float(value)) or float(value) < 0 for value in weights)
             or sum(float(value) for value in weights) <= 0
         ):
-            raise ValueError("weights must contain two finite non-negative values with a positive sum.")
-        composed = {}
-        for layer in self.layers:
-            base = self.vector_bank["mean_contrastive"][layer]
-            other = self.vector_bank["normalized_contrastive"][layer]
-            composed[layer] = compose_vector_tensors(
-                [base, other], [float(value) for value in weights], preserve_norm=base
+            raise ValueError(
+                "weights must match source_methods and contain finite non-negative values with a positive sum."
             )
-        self.vector_bank["weighted_sum"] = composed
+        normalized_weights = [float(value) for value in weights]
+        composed: dict[int, torch.Tensor] = {}
+        for layer in self.layers:
+            layer_vectors = []
+            for source in source_methods:
+                if layer not in self.vector_bank[source]:
+                    raise ValueError(f"Source {source!r} has no vector for layer {layer}.")
+                layer_vectors.append(self.vector_bank[source][layer])
+            composed[layer] = compose_vector_tensors(
+                layer_vectors, normalized_weights, preserve_norm=layer_vectors[0]
+            )
+        self.vector_bank["agent_composition"] = composed
         self.composition_metadata = {
             "method": method,
             "source_methods": source_methods,
-            "weights": [float(value) for value in weights],
+            "weights": normalized_weights,
+            "normalization": "weights normalized to sum to one by compose_vectors",
+            "task_conditioned": any(name.startswith("task_feature__") for name in source_methods),
         }
         torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
         write_json(self.out_dir / "vector_bank_metadata.json", {
             "layers": self.layers,
             "methods": list(self.vector_bank),
+            "task_features": [
+                {"name": item["name"], "vector_key": item["vector_key"]}
+                for item in self.task_features
+            ],
             "composition": self.composition_metadata,
         })
         self._refresh_fingerprints()
         return {
             "method": method,
             "source_methods": source_methods,
-            "weights": [float(value) for value in weights],
+            "weights": normalized_weights,
             "layers": self.layers,
             "same_layer_only": True,
+            "task_conditioned": self.composition_metadata["task_conditioned"],
             "artifact": str(self.out_dir / "vector_bank.pt"),
         }
 
@@ -885,7 +1156,7 @@ class AdaptationExecutor:
         for method, layer_vectors in self.vector_bank.items():
             for layer, vector in layer_vectors.items():
                 if str(layer) not in self.vector_diagnostics.get(method, {}):
-                    pairs, _positives, _negatives = self._fit_pair_data(int(layer))
+                    pairs = self._fit_pairs_for_method(method, int(layer))
                     if method == "prompt_correctness_probe":
                         raise RuntimeError("Correctness probe diagnostics must be computed by analyze_vectors.")
                     diagnostic = diagnose_vector(vector, pairs, seed=self.seed + int(layer))
@@ -1147,6 +1418,12 @@ class AdaptationExecutor:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
             )
+        feature_path = self.out_dir / "task_features.json"
+        if not self.task_features and feature_path.exists():
+            self.task_features = json.loads(feature_path.read_text(encoding="utf-8")).get("features", [])
+        metadata_path = self.out_dir / "vector_bank_metadata.json"
+        if self.composition_metadata is None and metadata_path.exists():
+            self.composition_metadata = json.loads(metadata_path.read_text(encoding="utf-8")).get("composition")
         best = self.policy.get("best_candidate") or {}
         enabled = bool(self.policy["enabled"])
         layer = int(best["layer"]) if best.get("layer") is not None else None
@@ -1164,6 +1441,8 @@ class AdaptationExecutor:
             "target_vector_norm": self.policy.get("target_vector_norm"),
             "selected_direction": selected_direction,
             "directions_by_method_and_layer": self.vector_bank,
+            "task_features": self.task_features,
+            "composition_metadata": self.composition_metadata,
             "prompt_probe_bank": self.prompt_probe_bank,
             "policy": self.policy,
             "strategy_catalog": strategy_catalog(),
@@ -1314,7 +1593,8 @@ def parse_args() -> argparse.Namespace:
                         help="Use a fit-calibrated per-question correctness gate for prompt_correctness_probe.")
     parser.add_argument("--target-vector-norm", type=float, default=None,
                         help="Optionally rescale each candidate direction to this exact L2 norm.")
-    parser.add_argument("--max-candidates", type=int, default=32)
+    parser.add_argument("--max-candidates", type=int, default=48,
+                        help="Maximum total vector/layer/strength candidates, including task-generated features and optional composition.")
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
     parser.add_argument("--planner-base-url", default=None)
@@ -1375,7 +1655,7 @@ def main() -> None:
         split_manifest=args.split_manifest,
     )
     protocol = {
-        "agent": "ReAct few-shot adaptation agent",
+        "agent": "Task-conditioned compositional AgentSteer",
         "model": args.model,
         "data_jsonl": str(args.data_jsonl.resolve()),
         "video_root": str(args.video_root.resolve()),
@@ -1404,10 +1684,12 @@ def main() -> None:
         "planner_base_url": args.planner_base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
         "num_frames": args.num_frames,
         "max_new_tokens": args.max_new_tokens,
-        "adaptation_backend": "repository QwenVSI forward hooks + registered vector estimators",
+        "adaptation_backend": "Qwen3-VL forward hooks + registered estimators + planner-proposed task-feature contrasts",
+        "task_feature_generation": "agent_proposed_matched_instruction_contrasts_from_fit_only",
         "react_actions": [
-            "inspect_model", "analyze_task", "configure_search_space",
-            "run_fit_baseline", "collect_activations", "build_steering_vectors",
+            "inspect_model", "analyze_task", "propose_task_features",
+            "configure_search_space", "run_fit_baseline", "collect_activations",
+            "collect_feature_activations", "build_steering_vectors",
             "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
             "freeze_policy", "final_validation", "export_adapter",
         ],
@@ -1499,6 +1781,15 @@ def main() -> None:
         enabled_when=lambda state: state.task_profile is None,
     ))
     registry.register(ToolSpec(
+        name="propose_task_features",
+        description="Propose 2-6 fresh, task-specific behavioral hypotheses with matched positive/control instructions; these hypotheses will be used to extract new fit-set vectors.",
+        handler=executor.propose_task_features,
+        required_args=("features",),
+        enabled_when=lambda state: (
+            state.task_profile is not None and state.task_feature_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
         name="configure_search_space",
         description="Choose supported decoder layers, steering strengths, and vector estimators from the inspected model.",
         handler=executor.configure_search_space,
@@ -1506,6 +1797,7 @@ def main() -> None:
         enabled_when=lambda state: (
             state.model_profile is not None
             and state.task_profile is not None
+            and state.task_feature_observation is not None
             and state.search_space_observation is None
         ),
     ))
@@ -1530,12 +1822,24 @@ def main() -> None:
         ),
     ))
     registry.register(ToolSpec(
+        name="collect_feature_activations",
+        description="Extract matched feature-positive versus control-prompt activation pairs from the 50 fit examples only.",
+        handler=executor.collect_feature_activations,
+        optional_args=("source_split",),
+        enabled_when=lambda state: (
+            state.task_feature_observation is not None
+            and state.baseline_observation is not None
+            and state.feature_activation_observation is None
+        ),
+    ))
+    registry.register(ToolSpec(
         name="build_steering_vectors",
-        description="Build the configured steering-vector estimators from cached fit activations.",
+        description="Build the configured estimator vectors plus fresh task-feature vectors from cached fit activations.",
         handler=executor.build_steering_vectors,
         optional_args=("source_split",),
         enabled_when=lambda state: (
             state.activation_observation is not None
+            and state.feature_activation_observation is not None
             and state.vector_observation is None
         ),
     ))
@@ -1551,7 +1855,7 @@ def main() -> None:
         name="compose_vectors",
         description="Compose same-layer mean and normalized contrastive vectors using a bounded weighted sum.",
         handler=executor.compose_vectors,
-        optional_args=("method", "weights"),
+        optional_args=("method", "source_methods", "weights"),
         enabled_when=lambda state: (
             state.vector_analysis is not None
             and state.vector_analysis.get("suggest_composition")

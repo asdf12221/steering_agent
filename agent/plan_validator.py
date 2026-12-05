@@ -41,9 +41,25 @@ class PlanValidator:
             )
 
         # Dataset-role boundaries are hard constraints, not planner suggestions.
-        if action in {"run_fit_baseline", "collect_activations", "build_steering_vectors", "construct_vectors"}:
+        if action in {"run_fit_baseline", "collect_activations", "collect_feature_activations", "build_steering_vectors", "construct_vectors"}:
             if arguments.get("source_split", "fit") != "fit":
-                raise PlanValidationError("Baseline and activation construction may only use the fit split.")
+                raise PlanValidationError("Baseline and all vector construction may only use the fit split.")
+        if action == "propose_task_features":
+            if getattr(state, "task_profile", None) is None:
+                raise PlanValidationError("Task features can only be proposed after task analysis.")
+            features = arguments.get("features")
+            if not isinstance(features, list) or not 2 <= len(features) <= 6:
+                raise PlanValidationError("propose_task_features requires 2-6 task-conditioned feature hypotheses.")
+            required = {"name", "rationale", "positive_instruction", "control_instruction"}
+            for index, feature in enumerate(features):
+                if not isinstance(feature, dict) or not required.issubset(feature):
+                    raise PlanValidationError(
+                        f"Feature {index} must include {sorted(required)}."
+                    )
+        if action == "collect_feature_activations" and getattr(state, "task_feature_observation", None) is None:
+            raise PlanValidationError("Feature activation extraction requires task-proposed features.")
+        if action == "build_steering_vectors" and getattr(state, "feature_activation_observation", None) is None:
+            raise PlanValidationError("Vector construction requires both base and task-feature activations.")
         if action in {"select_parameters", "validate_injection"}:
             if arguments.get("source_split", "selection") != "selection":
                 raise PlanValidationError("Injection preflight and parameter selection may only use the selection split.")
@@ -100,14 +116,28 @@ class PlanValidator:
         if action == "compose_vectors":
             if arguments.get("method", "weighted_sum") != "weighted_sum":
                 raise PlanValidationError("Only weighted_sum composition is currently registered.")
-            weights = arguments.get("weights", [0.5, 0.5])
+            sources = arguments.get("source_methods")
+            if (
+                not isinstance(sources, list)
+                or not 2 <= len(sources) <= 4
+                or any(not isinstance(value, str) for value in sources)
+                or len(sources) != len(set(sources))
+            ):
+                raise PlanValidationError("Composition requires 2-4 unique source_methods.")
+            known = set((getattr(state, "vector_analysis", None) or {}).get("methods", []))
+            if set(sources) - known:
+                raise PlanValidationError(f"Unknown composition sources: {sorted(set(sources) - known)}")
+            weights = arguments.get("weights")
+            if weights is None:
+                weights = [1.0 / len(sources)] * len(sources)
+                arguments["weights"] = weights
             if (
                 not isinstance(weights, list)
-                or len(weights) != 2
+                or len(weights) != len(sources)
                 or any(not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0 for value in weights)
                 or sum(weights) <= 0
             ):
-                raise PlanValidationError("Composition requires two non-negative weights with a positive sum.")
+                raise PlanValidationError("Composition weights must match source_methods and have a positive sum.")
         if action == "final_validation" and not state.policy_frozen:
             raise PlanValidationError("Final validation requires a frozen policy.")
         if action == "freeze_policy" and state.selection_observation is None:

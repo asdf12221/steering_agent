@@ -7,6 +7,8 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from agent.task_features import infer_default_task_features
+
 
 class RuleBasedPlanner:
     name = "deterministic"
@@ -18,22 +20,42 @@ class RuleBasedPlanner:
         order = [
             ("inspect_model", "Inspect model layers and supported intervention targets."),
             ("analyze_task", "Summarize the task using the fit split and protocol metadata."),
-            ("configure_search_space", "Choose a bounded set of supported decoder layers, vector methods, and strengths from the inspected model."),
+        ]
+        for action, reason in order:
+            if action in names:
+                return {"action": action, "arguments": {}, "reason": reason}
+        if "propose_task_features" in names:
+            features = infer_default_task_features(observation.get("task_profile") or {})
+            return {
+                "action": "propose_task_features",
+                "arguments": {"features": features},
+                "reason": "Generate fresh, task-conditioned behavioral hypotheses; vectors will be extracted from this run's fit activations rather than selected from a fixed bank.",
+            }
+        order = [
+            ("configure_search_space", "Choose a bounded set of supported decoder layers, vector estimators, and strengths from the inspected model."),
             ("run_fit_baseline", "Run baseline inference on the 50 fit examples and checkpoint predictions."),
             ("collect_activations", "Collect teacher-forced positive/negative activations from fit examples only."),
-            ("build_steering_vectors", "Build the configured vector estimators from the saved fit activations."),
-            ("analyze_vectors", "Inspect per-layer vector norms, projection gaps, pair consistency, and bootstrap stability."),
+            ("collect_feature_activations", "Extract matched feature-instruction contrasts from fit examples only."),
+            ("build_steering_vectors", "Build base estimators and one fresh steering candidate per task-proposed feature."),
+            ("analyze_vectors", "Inspect per-layer feature quality, pair consistency, bootstrap stability, and cross-feature similarity."),
         ]
         for action, reason in order:
             if action in names:
                 return {"action": action, "arguments": {}, "reason": reason}
         if "compose_vectors" in names:
             analysis = observation.get("vector_analysis") or {}
-            if analysis.get("suggest_composition"):
+            recommendation = analysis.get("recommended_composition") or {}
+            sources = recommendation.get("source_methods") or []
+            weights = recommendation.get("weights") or []
+            if analysis.get("suggest_composition") and len(sources) >= 2:
                 return {
                     "action": "compose_vectors",
-                    "arguments": {"method": "weighted_sum", "weights": [0.5, 0.5]},
-                    "reason": "Different same-layer directions justify testing a bounded weighted combination.",
+                    "arguments": {
+                        "method": "weighted_sum",
+                        "source_methods": sources,
+                        "weights": weights,
+                    },
+                    "reason": "Compose the strongest non-redundant task-generated feature directions in the same layer space.",
                 }
         for action, reason in [
             ("validate_injection", "Check hook mechanics and teacher-forced answer-margin shifts on selection examples before search."),
@@ -78,6 +100,15 @@ class OpenAICompatiblePlanner:
             "strategies; final validation is read-only after policy freeze. Run validate_injection "
             "before select_parameters; only candidates passing the hook contract and teacher-forced "
             "positive-vs-negative log-probability margin check may enter generation-based selection. "
+            "After analyze_task, use propose_task_features to create 2-6 NEW task-specific behavioral "
+            "feature hypotheses. Do not select from a fixed capability taxonomy or assume a reusable "
+            "feature bank. Each feature must include name, rationale, positive_instruction, "
+            "control_instruction, and optional expected_signal. The positive/control instructions "
+            "must differ in one interpretable behavior while keeping the task and answer unchanged. "
+            "The runtime will extract a fresh activation contrast for each proposed feature using fit "
+            "examples only. After collect_activations, call collect_feature_activations before "
+            "build_steering_vectors. Use analyze_vectors to inspect evidence, then compose only "
+            "non-redundant same-layer candidates when the analysis recommends it. "
             "Use configure_search_space to choose only inspected decoder layer indices, supported "
             "vector estimators, and a small strength grid. The only active intervention target is "
             "decoder_block_output; attention "

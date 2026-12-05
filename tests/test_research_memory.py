@@ -171,6 +171,14 @@ class RunnerSafetyTests(unittest.TestCase):
             self.assertIn("diagnostic", select)
             self.assertIn("--prompt-gate", select)
             self.assertIn("prompt_correctness_probe", select)
+            self.assertEqual(select[select.index("--planner-mode") + 1], "deterministic")
+            args.research_planner_mode = "auto"
+            args.research_planner_model = "planner-test"
+            args.research_planner_base_url = "https://gateway.example/v1"
+            llm_select = build_trial_command(args, config, Path(root) / "split.json", output, "selection")
+            self.assertEqual(llm_select[llm_select.index("--planner-mode") + 1], "auto")
+            self.assertEqual(llm_select[llm_select.index("--planner-model") + 1], "planner-test")
+            self.assertEqual(llm_select[llm_select.index("--planner-base-url") + 1], "https://gateway.example/v1")
             finalize = build_trial_command(args, config, Path(root) / "split.json", output, "finalize")
             self.assertIn("--finalize-only", finalize)
             self.assertIn("--resume", finalize)

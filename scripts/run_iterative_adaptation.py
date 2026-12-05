@@ -176,7 +176,7 @@ def build_trial_command(
         "--num-frames", str(args.num_frames),
         "--max-new-tokens", str(args.max_new_tokens),
         "--max-agent-steps", "20",
-        "--planner-mode", "deterministic",
+        "--planner-mode", getattr(args, "research_planner_mode", "deterministic"),
         "--layers", *[str(value) for value in config["layers"]],
         "--strengths", *[str(value) for value in config["strengths"]],
         "--vector-methods", *config["vector_methods"],
@@ -184,8 +184,14 @@ def build_trial_command(
         "--activation-pooling", config["activation_pooling"],
         "--injection-validation-samples", str(config.get("injection_validation_samples", 4)),
         "--preflight-policy", "diagnostic",
-        "--max-candidates", "32",
+        "--max-candidates", "48",
     ]
+    planner_model = getattr(args, "research_planner_model", None)
+    planner_base_url = getattr(args, "research_planner_base_url", None)
+    if planner_model:
+        command.extend(["--planner-model", planner_model])
+    if planner_base_url:
+        command.extend(["--planner-base-url", planner_base_url])
     if config.get("prompt_gate"):
         command.append("--prompt-gate")
     target_norm = config.get("target_vector_norm")
