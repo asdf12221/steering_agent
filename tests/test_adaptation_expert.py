@@ -134,6 +134,43 @@ class ExpertLoopTests(unittest.TestCase):
             self.assertEqual(len(events), 13)
             self.assertTrue(all({"thought", "action", "observation"} <= set(row) for row in events))
 
+    def test_rule_planner_exposes_the_complete_dtvb_stage_order(self):
+        planner = RuleBasedPlanner()
+        expected = [
+            "inspect_model", "analyze_task", "configure_search_space",
+            "run_fit_baseline", "analyze_fit_errors", "collect_activations",
+            "build_error_basis", "analyze_basis", "fit_task_weights",
+            "compose_task_vectors", "validate_injection", "select_parameters",
+            "freeze_policy", "final_validation", "export_adapter",
+        ]
+        remaining = set(expected)
+        observed = []
+        for action in expected:
+            plan = planner.plan({}, [{"name": name} for name in remaining])
+            observed.append(plan["action"])
+            remaining.remove(plan["action"])
+        self.assertEqual(observed, expected)
+
+    def test_validator_enforces_dtvb_stage_dependencies(self):
+        validator = PlanValidator()
+        available = [
+            {"name": "build_error_basis", "required_arguments": [],
+             "optional_arguments": ["source_split"]},
+        ]
+        with self.assertRaises(PlanValidationError):
+            validator.validate(
+                {"action": "build_error_basis", "arguments": {}},
+                ExpertState(),
+                available,
+            )
+        with self.assertRaises(PlanValidationError):
+            validator.validate(
+                {"action": "fit_task_weights", "arguments": {}},
+                ExpertState(basis_observation={"atoms": ["global_error"]}),
+                [{"name": "fit_task_weights", "required_arguments": [],
+                  "optional_arguments": ["source_split"]}],
+            )
+
     def test_validator_rejects_wrong_split_and_premature_validation(self):
         validator = PlanValidator()
         state = ExpertState()

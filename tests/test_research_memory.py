@@ -68,7 +68,11 @@ class ResearchMemoryTests(unittest.TestCase):
         hashes = [canonical_hash(x["config"]) for x in options]
         self.assertEqual(len(hashes), len(set(hashes)))
         self.assertGreaterEqual(len(options), 20)
-        self.assertTrue(any(x["config"]["prompt_gate"] for x in options))
+        self.assertFalse(any(x["config"]["prompt_gate"] for x in options))
+        self.assertTrue(any(x["config"]["min_atom_examples"] == 3 for x in options))
+        self.assertTrue(any(x["config"]["min_atom_examples"] == 8 for x in options))
+        self.assertTrue(any(x["config"]["weight_lambda_grid"] == [0.1] for x in options))
+        self.assertTrue(any(x["config"]["weight_oof_folds"] == 3 for x in options))
         self.assertGreater(config_distance(options[0]["config"], options[2]["config"]), 0)
 
 
@@ -100,7 +104,8 @@ class TaskIsolationTests(unittest.TestCase):
                 new_task_memory, layers=[8, 12], task_profile=new_profile
             )
             self.assertEqual(new_task_memory.summary()["total_attempts"], 0)
-            self.assertEqual(new_first["config"]["vector_methods"], ["mean_contrastive"])
+            self.assertEqual(new_first["config"]["vector_methods"], ["robust_mean_contrastive"])
+            self.assertEqual(new_first["config"]["basis_estimator"], "robust_mean_contrastive")
             self.assertEqual(new_first["config"]["layers"], [8])
             self.assertEqual(new_first["planning_context"]["task_id"], "distance")
             self.assertNotIn("related_experience_ids", new_first["planning_context"])
@@ -156,11 +161,12 @@ class RunnerSafetyTests(unittest.TestCase):
         args = Namespace(
             data_jsonl=Path("/tmp/items.jsonl"), video_root=Path("/tmp/videos"),
             model="dummy", question_type="object_counting", seed=42,
-            num_frames=8, max_new_tokens=8
+            num_frames=8, max_new_tokens=8, group_column=None
         )
         config = next(
             item["config"] for item in candidate_library()
-            if item["config"]["prompt_gate"]
+            if item["config"]["basis_estimator"] == "robust_mean_contrastive"
+            and item["proposal_source"] == "coverage_sweep"
         )
         with tempfile.TemporaryDirectory() as root:
             output = Path(root) / "fold-0"
@@ -169,8 +175,11 @@ class RunnerSafetyTests(unittest.TestCase):
             self.assertNotIn("--finalize-only", select)
             self.assertIn("--preflight-policy", select)
             self.assertIn("diagnostic", select)
-            self.assertIn("--prompt-gate", select)
-            self.assertIn("prompt_correctness_probe", select)
+            self.assertIn("--architecture", select)
+            self.assertIn("dtvb", select)
+            self.assertIn("--basis-estimator", select)
+            self.assertIn("robust_mean_contrastive", select)
+            self.assertNotIn("--prompt-gate", select)
             finalize = build_trial_command(args, config, Path(root) / "split.json", output, "finalize")
             self.assertIn("--finalize-only", finalize)
             self.assertIn("--resume", finalize)

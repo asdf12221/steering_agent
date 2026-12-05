@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""ReAct-style few-shot adaptation with a strict 50/50/100 data protocol.
+"""ReAct few-shot adaptation with a strict 50/50/100 protocol.
 
-This agent orchestrates the repository's existing QwenVSI contrastive activation
-backend. It does not add a new steering algorithm or change model weights.
+The default DTVB architecture builds task-local error-mode atoms and learns
+simplex weights from cross-fitted Fit margins. The legacy estimator pipeline
+remains available for controlled comparisons. Base model weights are unchanged.
 """
 from __future__ import annotations
 
@@ -44,8 +45,20 @@ from strategies.prompt_correctness import (  # noqa: E402
     fit_correctness_probe, leave_one_out_scores, score_prompt_state,
     quantile_threshold, binary_auc,
 )
-from strategies.pair_construction import build_negative_answers, negative_strategy_catalog  # noqa: E402
+from strategies.pair_construction import (  # noqa: E402
+    build_negative_answers, build_error_mode_foils, negative_strategy_catalog,
+)
 from strategies.vector_diagnostics import diagnose_vector  # noqa: E402
+from strategies.error_modes import (  # noqa: E402
+    build_error_profile, make_error_record, validate_error_records,
+)
+from strategies.vector_basis import build_error_basis as build_error_basis_bank, normalize_atom  # noqa: E402
+from strategies.basis_diagnostics import (  # noqa: E402
+    diagnose_basis, diagnose_cross_fold_stability,
+)
+from strategies.task_weighting import (  # noqa: E402
+    build_oof_margin_matrix, learn_simplex_weights, make_oof_folds,
+)
 from validation.vector_validator import validate_vector  # noqa: E402
 from validation.injection_validator import (  # noqa: E402
     validate_injection_candidates, select_preflight_eligible_candidates,
@@ -279,7 +292,7 @@ def analyze_task(parts: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     targets = [parse_number(row["answer"]) for row in fit_rows]
     numeric = [value for value in targets if value is not None]
     types: dict[str, int] = {}
-    for row in fit_rows + parts["selection"] + parts["validation"]:
+    for row in fit_rows:
         label = str(row.get("question_type", "unspecified"))
         types[label] = types.get(label, 0) + 1
     return {
@@ -331,6 +344,13 @@ class AdaptationExecutor:
         preflight_policy: str = "strict",
         prompt_gate: bool = False,
         target_vector_norm: float | None = None,
+        architecture: str = "legacy",
+        basis_estimator: str = "robust_mean_contrastive",
+        min_atom_examples: int = 5,
+        weight_oof_folds: int = 5,
+        weight_lambda_grid: list[float] | None = None,
+        weight_reference_strength: float = 0.1,
+        group_column: str | None = None,
     ) -> None:
         self.runner = runner
         self.parts = parts
@@ -351,6 +371,27 @@ class AdaptationExecutor:
         self.preflight_policy = preflight_policy
         self.prompt_gate = bool(prompt_gate)
         self.target_vector_norm = target_vector_norm
+        if architecture not in {"legacy", "dtvb"}:
+            raise ValueError("architecture must be legacy or dtvb.")
+        if min_atom_examples < 2 or weight_oof_folds < 2:
+            raise ValueError("DTVB support and OOF fold counts must be at least two.")
+        if weight_reference_strength <= 0 or not math.isfinite(weight_reference_strength):
+            raise ValueError("weight_reference_strength must be finite and positive.")
+        self.architecture = architecture
+        self.basis_estimator = basis_estimator
+        self.min_atom_examples = int(min_atom_examples)
+        self.weight_oof_folds = int(weight_oof_folds)
+        self.weight_lambda_grid = sorted(set(float(x) for x in (weight_lambda_grid or [0.01, 0.1, 1.0])))
+        if not self.weight_lambda_grid or any(x < 0 or not math.isfinite(x) for x in self.weight_lambda_grid):
+            raise ValueError("weight_lambda_grid must contain finite non-negative values.")
+        self.weight_reference_strength = float(weight_reference_strength)
+        self.group_column = group_column
+        self.error_records: list[dict[str, Any]] = []
+        self.basis_bank: dict[str, dict[int, torch.Tensor]] | None = None
+        self.basis_metadata: dict[str, Any] | None = None
+        self.basis_diagnostics: dict[str, Any] | None = None
+        self.task_weights: dict[int, dict[str, dict[str, float]]] = {}
+        self.weight_training_metadata: dict[str, Any] = {}
         self.prompt_probe_bank: dict[int, dict[str, torch.Tensor]] = {}
         self.fit_fingerprint = fingerprint
         self.selection_fingerprint = fingerprint
@@ -394,6 +435,14 @@ class AdaptationExecutor:
             "layers": self.layers,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
+            "architecture": self.architecture,
+            "error_mode_schema": 1,
+            "basis_estimator": self.basis_estimator,
+            "min_atom_examples": self.min_atom_examples,
+            "weight_oof_folds": self.weight_oof_folds,
+            "weight_lambda_grid": self.weight_lambda_grid,
+            "weight_reference_strength": self.weight_reference_strength,
+            "group_column": self.group_column,
         }
         selection_payload = {
             "protocol": self.fingerprint,
@@ -403,6 +452,12 @@ class AdaptationExecutor:
             "composition": self.composition_metadata,
             "prompt_gate": self.prompt_gate,
             "target_vector_norm": self.target_vector_norm,
+            "architecture": self.architecture,
+            "basis_estimator": self.basis_estimator,
+            "min_atom_examples": self.min_atom_examples,
+            "weight_oof_folds": self.weight_oof_folds,
+            "weight_lambda_grid": self.weight_lambda_grid,
+            "weight_reference_strength": self.weight_reference_strength,
             "preflight_policy": self.preflight_policy,
         }
         self.fit_fingerprint = hashlib.sha256(
@@ -420,6 +475,12 @@ class AdaptationExecutor:
     def analyze_task(self) -> dict[str, Any]:
         profile = analyze_task(self.parts)
         profile["strategy_catalog"] = strategy_catalog()
+        profile["error_mode_taxonomy"] = ["under_prediction", "over_prediction", "format_failure", "correct"]
+        profile["basis_estimators"] = [
+            "actadd_single_pair", "mean_contrastive", "mass_mean_shift",
+            "normalized_contrastive", "robust_mean_contrastive",
+            "probe_direction", "regularized_lda", "pca_direction",
+        ]
         profile["negative_strategy_catalog"] = negative_strategy_catalog()
         profile["activation_pooling_modes"] = ["answer_last_token", "answer_mean_pool"]
         write_json(self.out_dir / "task_profile.json", profile)
@@ -432,6 +493,10 @@ class AdaptationExecutor:
         vector_methods: list[str] | None = None,
         negative_strategy: str | None = None,
         activation_pooling: str | None = None,
+        basis_estimator: str | None = None,
+        min_atom_examples: int | None = None,
+        weight_oof_folds: int | None = None,
+        weight_lambda_grid: list[float] | None = None,
     ) -> dict[str, Any]:
         available_count = len(self.runner.decoder_layers)
         if layers is None:
@@ -467,7 +532,24 @@ class AdaptationExecutor:
         selected_pooling = activation_pooling or self.activation_pooling
         if selected_pooling not in {"answer_last_token", "answer_mean_pool"}:
             raise ValueError(f"Unknown activation pooling mode: {selected_pooling}")
-        candidate_count = len(selected_layers) * len(selected_strengths) * len(selected_methods)
+        selected_basis_estimator = basis_estimator or self.basis_estimator
+        if selected_basis_estimator not in (self.task_profile_estimators if hasattr(self, "task_profile_estimators") else {
+            "actadd_single_pair", "mean_contrastive", "mass_mean_shift", "normalized_contrastive",
+            "robust_mean_contrastive", "probe_direction", "regularized_lda", "pca_direction",
+        }):
+            raise ValueError(f"Unsupported DTVB basis estimator: {selected_basis_estimator}")
+        selected_min_support = int(min_atom_examples if min_atom_examples is not None else self.min_atom_examples)
+        selected_oof_folds = int(weight_oof_folds if weight_oof_folds is not None else self.weight_oof_folds)
+        selected_lambda_grid = sorted(set(float(x) for x in (weight_lambda_grid or self.weight_lambda_grid)))
+        if selected_min_support < 2 or selected_oof_folds < 2 or not selected_lambda_grid:
+            raise ValueError("DTVB support, OOF folds, and regularization grid must be non-empty and valid.")
+        if any(x < 0 or not math.isfinite(x) for x in selected_lambda_grid):
+            raise ValueError("Weight regularization values must be finite and non-negative.")
+        candidate_count = (
+            (len(selected_lambda_grid) + 2) * len(selected_layers) * len(selected_strengths)
+            if self.architecture == "dtvb"
+            else len(selected_layers) * len(selected_strengths) * len(selected_methods)
+        )
         if candidate_count > self.max_candidates:
             raise ValueError(
                 f"Search space has {candidate_count} candidates, exceeding "
@@ -478,12 +560,21 @@ class AdaptationExecutor:
         self.vector_methods = selected_methods
         self.negative_strategy = selected_negative_strategy
         self.activation_pooling = selected_pooling
+        self.basis_estimator = selected_basis_estimator
+        self.min_atom_examples = selected_min_support
+        self.weight_oof_folds = selected_oof_folds
+        self.weight_lambda_grid = selected_lambda_grid
         self.runner.layers = list(selected_layers)
         self._refresh_fingerprints()
         result = {
             "selected_layers": self.layers,
             "selected_strengths": self.strengths,
             "selected_vector_methods": self.vector_methods,
+            "architecture": self.architecture,
+            "basis_estimator": self.basis_estimator,
+            "min_atom_examples": self.min_atom_examples,
+            "weight_oof_folds": self.weight_oof_folds,
+            "weight_lambda_grid": self.weight_lambda_grid,
             "negative_strategy": self.negative_strategy,
             "activation_pooling": self.activation_pooling,
             "candidate_count_before_composition": candidate_count,
@@ -544,6 +635,33 @@ class AdaptationExecutor:
             "artifact": str(self.out_dir / "fit_baseline.jsonl"),
         }
 
+    def analyze_fit_errors(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Error-mode analysis is restricted to the fit split.")
+        records = []
+        for index, row in enumerate(self.parts["fit"]):
+            checkpoint, record = self._load_fit_checkpoint(index, row)
+            target = parse_number(row["answer"])
+            if target is None:
+                raise ValueError(f"Fit example {row['id']} has no numeric target.")
+            error = make_error_record(row["id"], record.get("baseline"), target)
+            record["error_mode"] = error.error_mode
+            record["error_record"] = error.to_dict()
+            self._save_fit_checkpoint(checkpoint, record)
+            records.append(error.to_dict())
+        validate_error_records([row["id"] for row in self.parts["fit"]], records)
+        self.error_records = records
+        profile = build_error_profile(records)
+        write_jsonl(self.out_dir / "error_records_fit.jsonl", records)
+        write_json(self.out_dir / "error_profile_fit.json", profile)
+        return {
+            "source_split": "fit",
+            "examples": len(records),
+            "counts": profile["counts"],
+            "error_examples": profile["error_examples"],
+            "artifact": str(self.out_dir / "error_profile_fit.json"),
+        }
+
     def collect_activations(self, source_split: str = "fit") -> dict[str, Any]:
         if source_split != "fit":
             raise ValueError("Activation collection for vector construction is restricted to fit.")
@@ -558,6 +676,7 @@ class AdaptationExecutor:
                 cache_hits += 1
                 pair_manifest.append({
                     "id": row["id"],
+                    "error_mode": record.get("error_mode"),
                     "positive_answer": format_number(parse_number(row["answer"]) or 0.0),
                     "negative_answers": record.get("negative_answers", [record.get("negative_answer")]),
                     "negative_strategy": self.negative_strategy,
@@ -566,9 +685,14 @@ class AdaptationExecutor:
                 continue
             target = parse_number(row["answer"])
             assert target is not None
-            negative_answers = build_negative_answers(
+            if "error_mode" not in record:
+                error = make_error_record(row["id"], record.get("baseline"), target)
+                record["error_mode"] = error.error_mode
+                record["error_record"] = error.to_dict()
+            negative_answers = build_error_mode_foils(
                 target,
-                parse_number(record.get("baseline", "")),
+                record.get("baseline"),
+                record.get("error_mode", "format_failure"),
                 strategy=self.negative_strategy,
                 seed=self.seed + index,
             )
@@ -591,6 +715,7 @@ class AdaptationExecutor:
             self._save_fit_checkpoint(checkpoint, record)
             pair_manifest.append({
                 "id": row["id"],
+                "error_mode": record.get("error_mode"),
                 "positive_answer": format_number(target),
                 "negative_answers": negative_answers,
                 "negative_strategy": self.negative_strategy,
@@ -629,9 +754,14 @@ class AdaptationExecutor:
             else:
                 positive, negative = state
                 row_negatives = [negative]
+            # Each question contributes one pair; multiple foils are averaged
+            # before estimation so they cannot multiply that question's weight.
+            negative_mean = torch.stack([
+                value.detach().float().reshape(-1) for value in row_negatives
+            ]).mean(0)
             positives.append(positive)
-            negatives.extend(row_negatives)
-            pairs.extend((positive, negative) for negative in row_negatives)
+            negatives.append(negative_mean)
+            pairs.append((positive, negative_mean))
         return pairs, positives, negatives
 
     def _fit_prompt_data(self, layer: int) -> tuple[list[torch.Tensor], list[int]]:
@@ -650,6 +780,421 @@ class AdaptationExecutor:
                 and abs(prediction - target) <= 1e-8
             ))
         return states, labels
+
+    def _load_error_training_data(self):
+        if not self.error_records:
+            path = self.out_dir / "error_records_fit.jsonl"
+            if not path.exists():
+                raise RuntimeError("Run analyze_fit_errors before DTVB construction.")
+            self.error_records = read_jsonl(path)
+        activation_records = {}
+        for index, row in enumerate(self.parts["fit"]):
+            _checkpoint, record = self._load_fit_checkpoint(index, row)
+            if "states" not in record:
+                raise RuntimeError("Run collect_activations before DTVB construction.")
+            activation_records[str(row["id"])] = record
+        return list(self.error_records), activation_records
+
+    def build_error_basis(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Error-mode basis construction is restricted to fit.")
+        error_records, activation_records = self._load_error_training_data()
+        basis, metadata = build_error_basis_bank(
+            error_records=error_records,
+            activation_records=activation_records,
+            layers=self.layers,
+            estimator=self.basis_estimator,
+            min_examples=self.min_atom_examples,
+            include_global_fallback=True,
+        )
+        self.basis_bank = basis
+        self.basis_metadata = metadata
+        torch.save(basis, self.out_dir / "basis_bank.pt")
+        write_json(self.out_dir / "basis_metadata.json", metadata)
+        return {
+            "source_split": "fit",
+            "estimator": self.basis_estimator,
+            "atoms": sorted(basis),
+            "support": metadata["support"],
+            "layers": self.layers,
+            "artifact": str(self.out_dir / "basis_bank.pt"),
+        }
+
+    def analyze_basis(self) -> dict[str, Any]:
+        if self.basis_bank is None:
+            path = self.out_dir / "basis_bank.pt"
+            if not path.exists():
+                raise RuntimeError("Build the error-mode basis before diagnostics.")
+            self.basis_bank = torch.load(path, map_location="cpu", weights_only=True)
+        if self.basis_metadata is None:
+            path = self.out_dir / "basis_metadata.json"
+            if path.exists():
+                self.basis_metadata = json.loads(path.read_text(encoding="utf-8"))
+        support = (self.basis_metadata or {}).get("support", {})
+        report = (
+            diagnose_basis(self.basis_bank, support=support)
+            if self.basis_bank else {
+                "schema_version": 1, "passed": False, "layers": {},
+                "reason": "no_error_mode_atom_met_minimum_fit_support",
+            }
+        )
+        self.basis_diagnostics = report
+        write_json(self.out_dir / "basis_diagnostics.json", report)
+        return report
+
+    def fit_task_weights(self, source_split: str = "fit") -> dict[str, Any]:
+        if source_split != "fit":
+            raise ValueError("Task-weight fitting is restricted to fit.")
+        error_records, activation_records = self._load_error_training_data()
+        if self.basis_bank is None:
+            basis_path = self.out_dir / "basis_bank.pt"
+            if not basis_path.exists():
+                raise RuntimeError("Build the final Fit basis before learning weights.")
+            self.basis_bank = torch.load(basis_path, map_location="cpu", weights_only=True)
+
+        if not self.basis_bank:
+            self.task_weights = {}
+            self.weight_training_metadata = {
+                "schema_version": 1, "source_split": "fit",
+                "status": "no_supported_error_atoms",
+                "reason": "No error-mode atom met the configured Fit support threshold.",
+            }
+            write_json(self.out_dir / "task_weights.json", {
+                "weights_by_layer_and_regularization": {},
+                "training": self.weight_training_metadata,
+            })
+            return {
+                "source_split": "fit", "layers_trained": [],
+                "no_supported_atoms": True,
+                "artifact": str(self.out_dir / "task_weights.json"),
+            }
+
+        fit_rows = self.parts["fit"]
+        n = len(fit_rows)
+        groups = None
+        if self.group_column:
+            groups = [
+                row.get(self.group_column) if row.get(self.group_column) is not None else row["id"]
+                for row in fit_rows
+            ]
+        n_splits = min(self.weight_oof_folds, n)
+        if groups is not None:
+            n_splits = min(n_splits, len({str(value) for value in groups}))
+        if n_splits < 2:
+            raise ValueError("Fit split has fewer than two distinct groups for OOF weight learning.")
+        fold_ids = make_oof_folds(
+            n_samples=n,
+            n_splits=n_splits,
+            seed=self.seed,
+            groups=groups,
+        )
+        baseline_margins: list[float | None] = [None] * n
+        all_layer_weights: dict[int, dict[str, dict[str, float]]] = {}
+        layer_metadata: dict[str, Any] = {}
+        oof_rows: list[dict[str, Any]] = []
+        final_basis: dict[str, dict[int, torch.Tensor]] = {}
+        basis_stability_by_layer: dict[str, Any] = {}
+
+        for layer in self.layers:
+            fold_bases: dict[int, dict[str, torch.Tensor]] = {}
+            fold_mode_sets = []
+            for fold in sorted(set(fold_ids)):
+                train_indices = [i for i in range(n) if fold_ids[i] != fold]
+                train_errors = [error_records[i] for i in train_indices]
+                train_activations = {
+                    str(fit_rows[i]["id"]): activation_records[str(fit_rows[i]["id"])]
+                    for i in train_indices
+                }
+                fold_basis, _fold_meta = build_error_basis_bank(
+                    error_records=train_errors,
+                    activation_records=train_activations,
+                    layers=[layer],
+                    estimator=self.basis_estimator,
+                    min_examples=self.min_atom_examples,
+                    include_global_fallback=True,
+                )
+                fold_bases[fold] = {
+                    mode: values[layer] for mode, values in fold_basis.items()
+                    if layer in values
+                }
+                fold_mode_sets.append(set(fold_bases[fold]))
+
+            common_modes = set.intersection(*fold_mode_sets) if fold_mode_sets else set()
+            full_layer_modes = {
+                mode for mode, values in self.basis_bank.items() if layer in values
+            }
+            common_modes &= full_layer_modes
+            if not common_modes:
+                layer_metadata[str(layer)] = {
+                    "status": "skipped_no_cross_fold_atoms",
+                    "fold_atom_modes": {str(k): sorted(v) for k, v in fold_bases.items()},
+                }
+                continue
+
+            basis_stability = diagnose_cross_fold_stability(
+                {mode: self.basis_bank[mode][layer] for mode in sorted(common_modes)},
+                fold_bases,
+            )
+            basis_stability_by_layer[str(layer)] = basis_stability
+            baseline_values = [0.0] * n
+            atom_values = {mode: [0.0] * n for mode in sorted(common_modes)}
+            for fold in sorted(set(fold_ids)):
+                heldout = [i for i in range(n) if fold_ids[i] == fold]
+                for index in heldout:
+                    row = fit_rows[index]
+                    record = activation_records[str(row["id"])]
+                    target = parse_number(row["answer"])
+                    if target is None:
+                        raise ValueError(f"Non-numeric target in Fit row {row['id']}.")
+                    positive = format_number(target)
+                    negative_answers = record.get("negative_answers") or build_error_mode_foils(
+                        target, record.get("baseline"),
+                        record.get("error_mode", "format_failure"),
+                        strategy=self.negative_strategy, seed=self.seed + index,
+                        max_negatives=1,
+                    )
+                    negative = str(negative_answers[0])
+                    if baseline_margins[index] is None:
+                        positive_base = self.runner.score_completion(row, positive)
+                        negative_base = self.runner.score_completion(row, negative)
+                        baseline_margins[index] = positive_base - negative_base
+                    baseline_values[index] = float(baseline_margins[index])
+                    for mode in sorted(common_modes):
+                        direction = fold_bases[fold][mode]
+                        positive_score = self.runner.score_completion(
+                            row, positive, layer=layer, direction=direction,
+                            strength=self.weight_reference_strength,
+                        )
+                        negative_score = self.runner.score_completion(
+                            row, negative, layer=layer, direction=direction,
+                            strength=self.weight_reference_strength,
+                        )
+                        atom_values[mode][index] = positive_score - negative_score
+
+            matrix_record = build_oof_margin_matrix(
+                sample_ids=[str(row["id"]) for row in fit_rows],
+                fold_ids=fold_ids,
+                baseline_margins=[float(value) for value in baseline_values],
+                atom_margins=atom_values,
+            )
+            matrix = matrix_record["margin_improvements"]
+            correct_mask = [
+                error_records[i]["error_mode"] == "correct" for i in range(n)
+            ]
+            layer_weights: dict[str, dict[str, float]] = {}
+            layer_results = {}
+            mean_improvement = {
+                mode: float(matrix[:, column].mean())
+                for column, mode in enumerate(matrix_record["atom_names"])
+            }
+            for regularization in self.weight_lambda_grid:
+                result = learn_simplex_weights(
+                    matrix,
+                    correct_mask=correct_mask,
+                    fold_ids=fold_ids,
+                    regularization=regularization,
+                )
+                lambda_key = f"{regularization:g}"
+                layer_weights[lambda_key] = {
+                    mode: float(result["weights"][column])
+                    for column, mode in enumerate(matrix_record["atom_names"])
+                }
+                layer_results[lambda_key] = result
+            all_layer_weights[layer] = layer_weights
+            layer_metadata[str(layer)] = {
+                "status": "trained",
+                "atom_names": matrix_record["atom_names"],
+                "mean_oof_margin_improvement": mean_improvement,
+                "basis_stability": basis_stability,
+                "oof_results_by_regularization": layer_results,
+                "oof_fold_sizes": {
+                    str(fold): fold_ids.count(fold) for fold in sorted(set(fold_ids))
+                },
+            }
+            for mode in sorted(common_modes):
+                final_basis.setdefault(mode, {})[layer] = self.basis_bank[mode][layer]
+            for index, row in enumerate(fit_rows):
+                oof_rows.append({
+                    "id": str(row["id"]),
+                    "layer": int(layer),
+                    "fold": int(fold_ids[index]),
+                    "baseline_margin": float(baseline_values[index]),
+                    "error_mode": error_records[index]["error_mode"],
+                    "margin_improvements": {
+                        mode: float(matrix[index, column])
+                        for column, mode in enumerate(matrix_record["atom_names"])
+                    },
+                })
+
+        if not all_layer_weights or not final_basis:
+            self.basis_bank = {}
+            self.task_weights = {}
+            self.weight_training_metadata = {
+                "schema_version": 1, "source_split": "fit",
+                "status": "no_stable_oof_atoms",
+                "reason": "No atom was supported in every group-safe OOF training fold.",
+                "fold_count": len(set(fold_ids)),
+            }
+            torch.save(self.basis_bank, self.out_dir / "basis_bank.pt")
+            write_json(self.out_dir / "task_weights.json", {
+                "weights_by_layer_and_regularization": {},
+                "training": self.weight_training_metadata,
+            })
+            return {
+                "source_split": "fit", "layers_trained": [],
+                "no_stable_oof_atoms": True,
+                "artifact": str(self.out_dir / "task_weights.json"),
+            }
+        self.basis_bank = final_basis
+        self.task_weights = all_layer_weights
+        self.weight_training_metadata = {
+            "schema_version": 1,
+            "source_split": "fit",
+            "method": "cross_fitted_teacher_forced_margin_simplex",
+            "fold_ids": fold_ids,
+            "fold_count": len(set(fold_ids)),
+            "reference_strength": self.weight_reference_strength,
+            "regularization_grid": self.weight_lambda_grid,
+            "correct_case_guard": "penalize negative OOF margin improvement on baseline-correct Fit rows",
+            "basis_stability_by_layer": basis_stability_by_layer,
+            "layers": layer_metadata,
+        }
+        torch.save(self.basis_bank, self.out_dir / "basis_bank.pt")
+        write_json(self.out_dir / "task_weights.json", {
+            "weights_by_layer_and_regularization": {
+                str(layer): values for layer, values in self.task_weights.items()
+            },
+            "training": self.weight_training_metadata,
+        })
+        write_json(self.out_dir / "basis_stability.json", basis_stability_by_layer)
+        if self.basis_diagnostics is not None:
+            self.basis_diagnostics["cross_fold_stability"] = basis_stability_by_layer
+            write_json(self.out_dir / "basis_diagnostics.json", self.basis_diagnostics)
+        write_jsonl(self.out_dir / "weight_oof_scores.jsonl", oof_rows)
+        return {
+            "source_split": "fit",
+            "layers_trained": sorted(self.task_weights),
+            "regularization_grid": self.weight_lambda_grid,
+            "weight_training": {
+                str(layer): values for layer, values in self.task_weights.items()
+            },
+            "oof_examples": n,
+            "artifact": str(self.out_dir / "task_weights.json"),
+        }
+
+    def compose_task_vectors(self) -> dict[str, Any]:
+        if not self.task_weights:
+            path = self.out_dir / "task_weights.json"
+            if not path.exists():
+                raise RuntimeError("Fit task weights before composing task vectors.")
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            self.task_weights = {
+                int(layer): values
+                for layer, values in payload["weights_by_layer_and_regularization"].items()
+            }
+        if self.basis_bank is None:
+            self.basis_bank = torch.load(
+                self.out_dir / "basis_bank.pt", map_location="cpu", weights_only=True
+            )
+        candidate_bank: dict[str, dict[int, torch.Tensor]] = {}
+        composition: dict[str, Any] = {}
+        if not self.task_weights or not self.basis_bank:
+            self.vector_bank = {}
+            self.directions = {}
+            self.composition_metadata = {
+                "architecture": "error_mode_basis_with_data_learned_simplex_weights",
+                "status": "disabled_no_supported_oof_basis",
+                "reason": self.weight_training_metadata.get("reason", "No stable Fit-only basis and weights."),
+            }
+            self.vector_diagnostics = {}
+            torch.save(self.vector_bank, self.out_dir / "vector_bank.pt")
+            torch.save(self.vector_bank, self.out_dir / "task_vectors.pt")
+            write_json(self.out_dir / "vector_bank_metadata.json", {
+                "layers": self.layers, "methods": [],
+                "composition": self.composition_metadata,
+            })
+            write_json(self.out_dir / "vector_diagnostics.json", {})
+            self._refresh_fingerprints()
+            return {
+                "architecture": "dtvb", "candidate_policies": [],
+                "layers": [], "composition": self.composition_metadata,
+                "artifact": str(self.out_dir / "task_vectors.pt"),
+            }
+        for layer, lambda_weights in self.task_weights.items():
+            modes = sorted(
+                mode for mode, values in self.basis_bank.items() if layer in values
+            )
+            if not modes:
+                continue
+            atoms = [normalize_atom(self.basis_bank[mode][layer]) for mode in modes]
+            candidate_bank.setdefault("dtvb_uniform", {})[layer] = compose_vector_tensors(
+                atoms, [1.0] * len(atoms)
+            )
+            mean_gain = (
+                self.weight_training_metadata.get("layers", {})
+                .get(str(layer), {}).get("mean_oof_margin_improvement", {})
+            )
+            best_single = max(modes, key=lambda mode: float(mean_gain.get(mode, 0.0)))
+            candidate_bank.setdefault("dtvb_best_single", {})[layer] = normalize_atom(
+                self.basis_bank[best_single][layer]
+            )
+            composition[str(layer)] = {
+                "atom_modes": modes,
+                "best_single_atom": best_single,
+            }
+            for lambda_key, weight_map in lambda_weights.items():
+                name = "dtvb_learned_lambda_" + lambda_key.replace(".", "p")
+                weights = [float(weight_map[mode]) for mode in modes]
+                candidate_bank.setdefault(name, {})[layer] = compose_vector_tensors(
+                    atoms, weights
+                )
+                composition[str(layer)][name] = {
+                    "weights": {mode: float(weight_map[mode]) for mode in modes}
+                }
+
+        if not candidate_bank:
+            raise RuntimeError("No layer has both a learned weight policy and a valid basis.")
+        self.vector_bank = candidate_bank
+        self.directions = candidate_bank.get(
+            "dtvb_learned_lambda_" + f"{self.weight_lambda_grid[0]:g}".replace(".", "p"),
+            candidate_bank.get("dtvb_uniform"),
+        )
+        self.composition_metadata = {
+            "architecture": "error_mode_basis_with_data_learned_simplex_weights",
+            "layers": composition,
+            "regularization_grid": self.weight_lambda_grid,
+            "normalization": "unit_l2_per_atom; no post-composition norm preservation",
+        }
+        self.vector_diagnostics = {}
+        for method, layer_vectors in candidate_bank.items():
+            for layer, vector in layer_vectors.items():
+                structural = validate_vector(vector)
+                self.vector_diagnostics.setdefault(method, {})[str(layer)] = {
+                    "finite": structural["finite"],
+                    "norm": structural["norm"],
+                    "eligible": bool(structural["passed"]),
+                    "structural_validation": structural,
+                    "basis_diagnostics_passed": bool(
+                        self.basis_diagnostics.get("passed", True)
+                        if self.basis_diagnostics else True
+                    ),
+                }
+        torch.save(candidate_bank, self.out_dir / "vector_bank.pt")
+        torch.save(candidate_bank, self.out_dir / "task_vectors.pt")
+        write_json(self.out_dir / "vector_bank_metadata.json", {
+            "layers": self.layers,
+            "methods": list(candidate_bank),
+            "composition": self.composition_metadata,
+        })
+        write_json(self.out_dir / "vector_diagnostics.json", self.vector_diagnostics)
+        self._refresh_fingerprints()
+        return {
+            "architecture": "dtvb",
+            "candidate_policies": list(candidate_bank),
+            "layers": sorted({layer for values in candidate_bank.values() for layer in values}),
+            "composition": self.composition_metadata,
+            "artifact": str(self.out_dir / "task_vectors.pt"),
+        }
 
     def build_steering_vectors(self, source_split: str = "fit") -> dict[str, Any]:
         if source_split != "fit":
@@ -1023,6 +1568,9 @@ class AdaptationExecutor:
             "selected_strength": best["strength"] if enabled else 0.0,
             "prompt_gate": bool(self.prompt_gate and best is not None and best.get("method") == "prompt_correctness_probe"),
             "target_vector_norm": self.target_vector_norm,
+            "architecture": self.architecture,
+            "basis_estimator": self.basis_estimator if self.architecture == "dtvb" else None,
+            "task_weights": self.task_weights if self.architecture == "dtvb" else None,
             "injection_validation_passed": len(eligible_pairs),
             "preflight_policy": self.preflight_policy,
             "gate": "candidate passes structural checks and configured injection screening, then must strictly improve selection MRA",
@@ -1048,6 +1596,16 @@ class AdaptationExecutor:
         policy = json.loads(policy_path.read_text(encoding="utf-8"))
         policy["frozen"] = True
         policy["selection_fingerprint"] = self.selection_fingerprint
+        if self.architecture == "dtvb":
+            basis_path = self.out_dir / "basis_bank.pt"
+            weights_path = self.out_dir / "task_weights.json"
+            if basis_path.exists():
+                policy["basis_sha256"] = hashlib.sha256(basis_path.read_bytes()).hexdigest()
+            if weights_path.exists():
+                policy["task_weights_sha256"] = hashlib.sha256(weights_path.read_bytes()).hexdigest()
+            vector_path = self.out_dir / "vector_bank.pt"
+            if vector_path.exists():
+                policy["vector_bank_sha256"] = hashlib.sha256(vector_path.read_bytes()).hexdigest()
         policy["final_validation_used_for_selection"] = False
         write_json(self.out_dir / "frozen_policy.json", policy)
         self.policy = policy
@@ -1124,6 +1682,7 @@ class AdaptationExecutor:
             "delta_exact_match": agent_metrics["exact_match"] - baseline_metrics["exact_match"],
             "delta_mra": agent_metrics["mra"] - baseline_metrics["mra"],
             "selected_policy": {
+                "architecture": self.architecture,
                 "enabled": enabled,
                 "method": method if enabled else None,
                 "layer": layer,
@@ -1143,6 +1702,24 @@ class AdaptationExecutor:
         if not frozen_path.exists():
             raise RuntimeError("Adapter export requires a frozen policy.")
         self.policy = json.loads(frozen_path.read_text(encoding="utf-8"))
+        if self.architecture == "dtvb":
+            basis_path = self.out_dir / "basis_bank.pt"
+            if basis_path.exists() and self.basis_bank is None:
+                self.basis_bank = torch.load(basis_path, map_location="cpu", weights_only=True)
+            metadata_path = self.out_dir / "basis_metadata.json"
+            if metadata_path.exists() and self.basis_metadata is None:
+                self.basis_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            diagnostics_path = self.out_dir / "basis_diagnostics.json"
+            if diagnostics_path.exists() and self.basis_diagnostics is None:
+                self.basis_diagnostics = json.loads(diagnostics_path.read_text(encoding="utf-8"))
+            weights_path = self.out_dir / "task_weights.json"
+            if weights_path.exists() and not self.task_weights:
+                payload = json.loads(weights_path.read_text(encoding="utf-8"))
+                self.task_weights = {
+                    int(layer): values
+                    for layer, values in payload.get("weights_by_layer_and_regularization", {}).items()
+                }
+                self.weight_training_metadata = payload.get("training", {})
         if self.vector_bank is None:
             self.vector_bank = torch.load(
                 self.out_dir / "vector_bank.pt", map_location="cpu", weights_only=True
@@ -1164,6 +1741,11 @@ class AdaptationExecutor:
             "target_vector_norm": self.policy.get("target_vector_norm"),
             "selected_direction": selected_direction,
             "directions_by_method_and_layer": self.vector_bank,
+            "basis_bank": self.basis_bank,
+            "basis_metadata": self.basis_metadata,
+            "basis_diagnostics": self.basis_diagnostics,
+            "task_weights": self.task_weights,
+            "weight_training_metadata": self.weight_training_metadata,
             "prompt_probe_bank": self.prompt_probe_bank,
             "policy": self.policy,
             "strategy_catalog": strategy_catalog(),
@@ -1315,6 +1897,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-vector-norm", type=float, default=None,
                         help="Optionally rescale each candidate direction to this exact L2 norm.")
     parser.add_argument("--max-candidates", type=int, default=32)
+    parser.add_argument("--architecture", choices=["dtvb", "legacy"], default="dtvb")
+    parser.add_argument(
+        "--basis-estimator",
+        choices=["actadd_single_pair", "mean_contrastive", "mass_mean_shift", "normalized_contrastive", "robust_mean_contrastive", "probe_direction", "regularized_lda", "pca_direction"],
+        default="robust_mean_contrastive",
+    )
+    parser.add_argument("--min-atom-examples", type=int, default=5)
+    parser.add_argument("--weight-oof-folds", type=int, default=5)
+    parser.add_argument("--weight-lambda-grid", type=float, nargs="+", default=[0.01, 0.1, 1.0])
+    parser.add_argument("--weight-reference-strength", type=float, default=0.1)
     parser.add_argument("--planner-mode", choices=["auto", "llm", "deterministic"], default="auto")
     parser.add_argument("--planner-model", default=None)
     parser.add_argument("--planner-base-url", default=None)
@@ -1358,6 +1950,16 @@ def main() -> None:
         not math.isfinite(args.target_vector_norm) or args.target_vector_norm <= 0
     ):
         raise ValueError("--target-vector-norm must be finite and greater than zero.")
+    if args.min_atom_examples < 2 or args.weight_oof_folds < 2:
+        raise ValueError("--min-atom-examples and --weight-oof-folds must be at least two.")
+    if (
+        not args.weight_lambda_grid
+        or len(set(args.weight_lambda_grid)) != len(args.weight_lambda_grid)
+        or any(not math.isfinite(value) or value < 0 for value in args.weight_lambda_grid)
+    ):
+        raise ValueError("--weight-lambda-grid must contain unique finite non-negative values.")
+    if not math.isfinite(args.weight_reference_strength) or args.weight_reference_strength <= 0:
+        raise ValueError("--weight-reference-strength must be finite and positive.")
     if args.finalize_only and not args.resume:
         raise ValueError("--finalize-only requires --resume and a frozen policy.")
 
@@ -1391,6 +1993,12 @@ def main() -> None:
         "preflight_policy": args.preflight_policy,
         "prompt_gate": args.prompt_gate,
         "target_vector_norm": args.target_vector_norm,
+        "architecture": args.architecture,
+        "basis_estimator": args.basis_estimator,
+        "min_atom_examples": args.min_atom_examples,
+        "weight_oof_folds": args.weight_oof_folds,
+        "weight_lambda_grid": args.weight_lambda_grid,
+        "weight_reference_strength": args.weight_reference_strength,
         "max_candidates": args.max_candidates,
         "planner_mode": args.planner_mode,
         "planner_backend": (
@@ -1404,13 +2012,17 @@ def main() -> None:
         "planner_base_url": args.planner_base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
         "num_frames": args.num_frames,
         "max_new_tokens": args.max_new_tokens,
-        "adaptation_backend": "repository QwenVSI forward hooks + registered vector estimators",
-        "react_actions": [
-            "inspect_model", "analyze_task", "configure_search_space",
-            "run_fit_baseline", "collect_activations", "build_steering_vectors",
-            "analyze_vectors", "compose_vectors", "validate_injection", "select_parameters",
-            "freeze_policy", "final_validation", "export_adapter",
-        ],
+        "adaptation_backend": "repository QwenVSI forward hooks + error-mode basis + cross-fitted simplex weights",
+        "react_actions": (
+            ["inspect_model", "analyze_task", "configure_search_space", "run_fit_baseline",
+             "analyze_fit_errors", "collect_activations", "build_error_basis", "analyze_basis",
+             "fit_task_weights", "compose_task_vectors", "validate_injection", "select_parameters",
+             "freeze_policy", "final_validation", "export_adapter"]
+            if args.architecture == "dtvb" else
+            ["inspect_model", "analyze_task", "configure_search_space", "run_fit_baseline",
+             "collect_activations", "build_steering_vectors", "analyze_vectors", "compose_vectors",
+             "validate_injection", "select_parameters", "freeze_policy", "final_validation", "export_adapter"]
+        ),
     }
     fingerprint = hashlib.sha256(
         json.dumps(protocol, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -1459,6 +2071,13 @@ def main() -> None:
         preflight_policy=args.preflight_policy,
         prompt_gate=args.prompt_gate,
         target_vector_norm=args.target_vector_norm,
+        architecture=args.architecture,
+        basis_estimator=args.basis_estimator,
+        min_atom_examples=args.min_atom_examples,
+        weight_oof_folds=args.weight_oof_folds,
+        weight_lambda_grid=args.weight_lambda_grid,
+        weight_reference_strength=args.weight_reference_strength,
+        group_column=args.group_column,
     )
     if args.finalize_only:
         policy_path = args.out / "frozen_policy.json"
@@ -1469,6 +2088,19 @@ def main() -> None:
         frozen = json.loads(policy_path.read_text(encoding="utf-8"))
         if not frozen.get("frozen"):
             raise RuntimeError("Refusing final evaluation of an unfrozen policy.")
+        if args.architecture == "dtvb":
+            for filename, hash_key in (
+                ("basis_bank.pt", "basis_sha256"),
+                ("task_weights.json", "task_weights_sha256"),
+                ("vector_bank.pt", "vector_bank_sha256"),
+            ):
+                expected = frozen.get(hash_key)
+                artifact_path = args.out / filename
+                if expected and (
+                    not artifact_path.exists()
+                    or hashlib.sha256(artifact_path.read_bytes()).hexdigest() != expected
+                ):
+                    raise RuntimeError(f"Frozen DTVB artifact integrity check failed: {filename}")
         executor.selection_fingerprint = frozen["selection_fingerprint"]
         # If the process crashed after metrics.json but before export, resume
         # the export without rerunning/retuning final validation.
@@ -1500,72 +2132,101 @@ def main() -> None:
     ))
     registry.register(ToolSpec(
         name="configure_search_space",
-        description="Choose supported decoder layers, steering strengths, and vector estimators from the inspected model.",
+        description="Choose inspected layers, strengths, and the DTVB error-basis estimator and support settings.",
         handler=executor.configure_search_space,
-        optional_args=("layers", "strengths", "vector_methods", "negative_strategy", "activation_pooling"),
+        optional_args=("layers", "strengths", "vector_methods", "negative_strategy", "activation_pooling",
+                       "basis_estimator", "min_atom_examples", "weight_oof_folds", "weight_lambda_grid"),
         enabled_when=lambda state: (
-            state.model_profile is not None
-            and state.task_profile is not None
+            state.model_profile is not None and state.task_profile is not None
             and state.search_space_observation is None
         ),
     ))
     registry.register(ToolSpec(
         name="run_fit_baseline",
-        description="Run baseline inference and checkpoint predictions for the 50 fit examples only.",
+        description="Run baseline inference and checkpoint predictions on Fit examples only.",
         handler=executor.run_fit_baseline,
         optional_args=("source_split",),
-        enabled_when=lambda state: (
-            state.search_space_observation is not None
-            and state.baseline_observation is None
-        ),
+        enabled_when=lambda state: state.search_space_observation is not None and state.baseline_observation is None,
     ))
-    registry.register(ToolSpec(
-        name="collect_activations",
-        description="Collect positive/negative teacher-forced activations from the 50 fit examples only.",
-        handler=executor.collect_activations,
-        optional_args=("source_split",),
-        enabled_when=lambda state: (
-            state.baseline_observation is not None
-            and state.activation_observation is None
-        ),
-    ))
-    registry.register(ToolSpec(
-        name="build_steering_vectors",
-        description="Build the configured steering-vector estimators from cached fit activations.",
-        handler=executor.build_steering_vectors,
-        optional_args=("source_split",),
-        enabled_when=lambda state: (
-            state.activation_observation is not None
-            and state.vector_observation is None
-        ),
-    ))
-    registry.register(ToolSpec(
-        name="analyze_vectors",
-        description="Analyze vector norms and cosine similarity only within matching layers.",
-        handler=executor.analyze_vectors,
-        enabled_when=lambda state: (
-            state.vector_observation is not None and state.vector_analysis is None
-        ),
-    ))
-    registry.register(ToolSpec(
-        name="compose_vectors",
-        description="Compose same-layer mean and normalized contrastive vectors using a bounded weighted sum.",
-        handler=executor.compose_vectors,
-        optional_args=("method", "weights"),
-        enabled_when=lambda state: (
-            state.vector_analysis is not None
-            and state.vector_analysis.get("suggest_composition")
-            and state.composition_observation is None
-            and state.selection_observation is None
-        ),
-    ))
+    if args.architecture == "dtvb":
+        registry.register(ToolSpec(
+            name="analyze_fit_errors",
+            description="Classify Fit baseline outputs into under-prediction, over-prediction, format failure, and correct controls.",
+            handler=executor.analyze_fit_errors,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.baseline_observation is not None and state.error_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="collect_activations",
+            description="Collect Fit-only answer activations with one cached record per question and error-mode label.",
+            handler=executor.collect_activations,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.error_observation is not None and state.activation_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="build_error_basis",
+            description="Build one task-local steering atom per sufficiently supported error mode from Fit activations.",
+            handler=executor.build_error_basis,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.activation_observation is not None and state.basis_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="analyze_basis",
+            description="Measure within-layer atom redundancy, effective rank, condition number, support, and dimensions.",
+            handler=executor.analyze_basis,
+            enabled_when=lambda state: state.basis_observation is not None and state.basis_analysis is None,
+        ))
+        registry.register(ToolSpec(
+            name="fit_task_weights",
+            description="Build out-of-fold teacher-forced margin improvements on Fit folds and learn non-negative simplex weights.",
+            handler=executor.fit_task_weights,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.basis_analysis is not None and state.weight_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="compose_task_vectors",
+            description="Compose learned, uniform, and best-single-atom policies using Fit-learned weights only.",
+            handler=executor.compose_task_vectors,
+            enabled_when=lambda state: state.weight_observation is not None and state.composition_observation is None,
+        ))
+    else:
+        registry.register(ToolSpec(
+            name="collect_activations",
+            description="Collect positive/negative teacher-forced activations from Fit examples only.",
+            handler=executor.collect_activations,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.baseline_observation is not None and state.activation_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="build_steering_vectors",
+            description="Build configured legacy vector estimators from cached Fit activations.",
+            handler=executor.build_steering_vectors,
+            optional_args=("source_split",),
+            enabled_when=lambda state: state.activation_observation is not None and state.vector_observation is None,
+        ))
+        registry.register(ToolSpec(
+            name="analyze_vectors",
+            description="Analyze legacy vector norms, projection gaps, pair consistency, and bootstrap stability.",
+            handler=executor.analyze_vectors,
+            enabled_when=lambda state: state.vector_observation is not None and state.vector_analysis is None,
+        ))
+        registry.register(ToolSpec(
+            name="compose_vectors",
+            description="Compose same-layer legacy estimators with a bounded weighted sum.",
+            handler=executor.compose_vectors,
+            optional_args=("method", "weights"),
+            enabled_when=lambda state: (
+                state.vector_analysis is not None and state.vector_analysis.get("suggest_composition")
+                and state.composition_observation is None and state.selection_observation is None
+            ),
+        ))
     registry.register(ToolSpec(
         name="validate_injection",
         description="Run hook-contract checks and teacher-forced answer-margin preflight on selection examples; only passing vectors proceed.",
         handler=executor.validate_injection,
         optional_args=("source_split",),
         enabled_when=lambda state: (
-            state.vector_analysis is not None
+            (state.vector_analysis is not None or state.composition_observation is not None)
             and state.injection_validation_observation is None
             and (
                 state.composition_observation is not None
@@ -1579,7 +2240,7 @@ def main() -> None:
         handler=executor.select_parameters,
         optional_args=("source_split",),
         enabled_when=lambda state: (
-            state.vector_analysis is not None
+            (state.vector_analysis is not None or state.composition_observation is not None)
             and state.injection_validation_observation is not None
             and state.selection_observation is None
         ),

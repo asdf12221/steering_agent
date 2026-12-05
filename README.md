@@ -206,6 +206,7 @@ Use the following command with your real paths:
       --video-root /path/to/videos \
       --model /path/to/Qwen3-VL-4B-Instruct \
       --out results/steering-construction-v2 \
+      --architecture legacy \
       --seed 42 --group-column scene_name \
       --layers 16 24 --strengths 0.1 0.4 \
       --vector-methods mean_contrastive mass_mean_shift probe_direction \
@@ -247,7 +248,7 @@ pooling method or vector estimator before launching the formal 200-question
 adaptation. Because a single example is used to build and verify the vector,
 the smoke is only a technical preflight, not an unbiased effectiveness estimate.
 
-### Agent tool flow
+### Legacy Agent tool flow (use --architecture legacy)
 
     inspect_model
       -> analyze_task
@@ -263,7 +264,7 @@ the smoke is only a technical preflight, not an unbiased effectiveness estimate.
       -> final_validation (100 independent questions)
       -> export_adapter
 
-The default search has five methods, two layers and two strengths (20
+The legacy search has five methods, two layers and two strengths (20
 candidate settings; up to 24 when weighted composition is allowed).
 --max-candidates bounds the full grid. The LLM only chooses registered
 tools and JSON arguments, not arbitrary shell or Python execution.
@@ -390,3 +391,27 @@ justify using the reserved 100 questions during the research loop.
 
 These changes are engineering support for new numeric-video tasks; new-task
 GPU improvements still require direct validation.
+
+
+## Error-mode-driven Task Vector Basis (DTVB)
+
+The default ReAct adaptation architecture supports task-local error-mode basis construction and data-driven simplex weight learning. It classifies Fit baseline outputs into under-prediction, over-prediction, format failure, and correct controls; constructs layer-local atoms; learns weights from cross-fitted teacher-forced margins; and compares learned, uniform, and best-single-atom policies on Selection.
+
+See docs/dtvb-agent.md for the complete architecture, data-boundary guarantees, commands, artifacts, and evaluation caveats.
+
+Quick start (use your actual data, video, and model paths):
+
+~~~bash
+python scripts/run_react_adaptation.py \
+  --data-jsonl /path/to/object_counting.jsonl \
+  --video-root /path/to/videos \
+  --model /path/to/Qwen3-VL-4B-Instruct \
+  --out results/dtvb-object-counting \
+  --group-column scene_name --layers 16 24 --strengths 0.1 0.4 \
+  --architecture dtvb --basis-estimator robust_mean_contrastive \
+  --min-atom-examples 5 --weight-oof-folds 5 \
+  --weight-lambda-grid 0.01 0.1 1.0 \
+  --weight-reference-strength 0.1 --planner-mode deterministic
+~~~
+
+Use architecture legacy to reproduce the original estimator-based path. The 100-example final-validation split remains frozen until the explicit finalization stage.
